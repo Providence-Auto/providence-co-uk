@@ -308,8 +308,12 @@ export default async function ImportChineseRhdCarsPage() {
                     className="rounded-[2rem] border border-black/5 bg-white p-8"
                   >
                     <h3 className="text-xl md:text-2xl font-bold tracking-tight text-black mb-5">
-                      Import {group.make === "Omoda" ? "an" : "a"} {group.make}{" "}
-                      in right-hand drive
+                      {/* "an" before a vowel sound: Omoda, and Xpeng ("ex-peng"). */}
+                      Import{" "}
+                      {group.make === "Omoda" || group.make === "Xpeng"
+                        ? "an"
+                        : "a"}{" "}
+                      {group.make} in right-hand drive
                     </h3>
                     <ul className="space-y-4">
                       {group.models.map((m) => {
