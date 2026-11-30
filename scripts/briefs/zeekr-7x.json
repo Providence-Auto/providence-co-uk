@@ -1,0 +1,196 @@
+{
+  "_comment": "Zeekr 7X, exported NEW from dealers in Australia (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: ZEEKR Australia brochure https://www.datocms-assets.com/130529/1755670382-au-7x-brochure-200825-web.pdf (dated 20 August 2025), linked from https://www.zeekrlife.com/en-au/models/zeekr-7x — the specification table taken wholesale: batteries and chemistry, WLTP range targets, motors, 310/475 kW and 440/710 Nm, 0–100, DC peaks, AC 22 kW, V2L, dimensions, seats, equipment by grade, paint and trim names. The live model page now shows newer figures (482 / 627 / 544 km, 5.6 / 5.5 / 3.7 s); they were not mixed with the brochure's, because the page gives no matching power figures. DELIBERATELY LEFT OUT: The live page's newer range and 0–100 figures (see above), pending a current Australian specification sheet. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: ZEEKR Australia website imagery from datocms-assets.com/130529/ (the Tech Grey and Onyx Black front-45-degree configurator renders, strength-in-simplicity, pure-form, ultra-low-drag-coefficient, and pc-1 — a right-hand-drive dashboard). Rejected: the 2024 pc-0/pc1/pc2 renders (a different Zeekr) and the lifestyle shots with people. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, mauritius, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago and Seychelles are left out because their registry copy describes used-import rules, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/zeekr-7x.json --env staging --publish (production is handed to Rakeez).",
+  "make": "Zeekr",
+  "model": "7X",
+  "year": "2026",
+  "trim": "",
+  "condition": "New",
+  "countryOfOrigin": "China",
+  "slug": "zeekr-7x",
+  "engineConfig": "Rear silicon-carbide permanent-magnet motor",
+  "maxPower": "310 kW",
+  "maxTorque": "440 Nm",
+  "transmission": "Single-speed, rear-wheel drive",
+  "fuelSystem": "Electric",
+  "upholstery": "Soft PU (RWD, Long Range RWD); Nappa full-grain leather (Performance AWD)",
+  "infotainment": "16-inch 3.5K Mini-LED centre screen, 13.02-inch instrument cluster, 36.21-inch head-up display",
+  "steeringOptions": ["RHD"],
+  "_destinationsComment": "Drive-on-the-left markets whose registry copy fits a new car. Australia and New Zealand are the source, so they are not offered.",
+  "destinations": [
+    "united-kingdom",
+    "ireland",
+    "kenya",
+    "tanzania",
+    "uganda",
+    "mauritius",
+    "sri-lanka",
+    "fiji"
+  ],
+  "tags": ["chinese-cars", "electric-cars", "suvs", "luxury-cars"],
+  "searchTags": [
+    "zeekr",
+    "7x",
+    "zeekr-7x",
+    "chinese",
+    "china",
+    "rhd",
+    "australia",
+    "new",
+    "electric",
+    "ev",
+    "suv",
+    "luxury-suv"
+  ],
+  "isUpcoming": false,
+  "features": [
+    "800-volt high-voltage system",
+    "Qualcomm Snapdragon 8295 cabin computer",
+    "Frameless doors with hidden handles",
+    "Power tailgate and a 62-litre front boot",
+    "Panoramic glass roof with power sunshade",
+    "Dual 50 W wireless chargers and tri-zone climate",
+    "360-degree camera, adaptive cruise and auto lane change",
+    "Seven airbags",
+    "3.3 kW vehicle-to-load"
+  ],
+  "grades": [
+    {
+      "name": "RWD",
+      "isDefault": true,
+      "summary": "Rear-wheel drive with the 75 kWh LFP battery.",
+      "highlights": [
+        "75 kWh LFP battery",
+        "480 km WLTP range target",
+        "DC charging up to 450 kW",
+        "19-inch multi-spoke wheels",
+        "ZEEKR Sound 10-speaker audio"
+      ]
+    },
+    {
+      "name": "Long Range RWD",
+      "summary": "The 100 kWh battery and the longest range.",
+      "highlights": [
+        "100 kWh NCM battery",
+        "615 km WLTP range target",
+        "Heated, ventilated and massaging front seats",
+        "ZEEKR Sound Pro 21-speaker 7.1.4 audio",
+        "Brook Blue with a silver roof available"
+      ]
+    },
+    {
+      "name": "Performance AWD",
+      "summary": "Two motors, 475 kW, air suspension and Nappa leather.",
+      "engineConfig": "Front asynchronous motor and rear silicon-carbide permanent-magnet motor",
+      "maxPower": "475 kW",
+      "maxTorque": "710 Nm",
+      "transmission": "Single-speed, all-wheel drive",
+      "highlights": [
+        "Dual-motor all-wheel drive, 475 kW and 710 Nm",
+        "0–100 km/h in about 3.8 seconds",
+        "543 km WLTP range target",
+        "Continuous damping control and air suspension",
+        "21-inch forged wheels",
+        "Frameless automatic doors and electric rear-window sunshades"
+      ]
+    }
+  ],
+  "valuePoints": [
+    {
+      "title": "You import it new, in right-hand drive",
+      "description": "Zeekr sells the 7X new in Australia in right-hand drive. Our own team in Australia exports it new from a local dealer, in the grade and colour you choose, to a port in a country that drives on the left."
+    },
+    {
+      "title": "You see the landed figure first",
+      "description": "Tell us the grade, the colour and your destination port, and the landed figure is worked out for that car: the CNF price you pay us, and the duty and taxes you pay your own customs authority, itemised before you commit."
+    },
+    {
+      "title": "Inspected before your money moves",
+      "description": "Our team in Australia inspects the car, photographed, before your funds are released. Our own office there clears it for export and ships it under marine cover, tracked by milestone, to your port."
+    }
+  ],
+  "customData": [
+    {
+      "label": "Exported from",
+      "value": "Australia, new"
+    },
+    {
+      "label": "AC charging",
+      "value": "22 kW"
+    },
+    {
+      "label": "Seats",
+      "value": "5"
+    },
+    {
+      "label": "Length × width × height",
+      "value": "4,787 × 1,930 × 1,650 mm"
+    },
+    {
+      "label": "Wheelbase",
+      "value": "2,900 mm"
+    },
+    {
+      "label": "Load space",
+      "value": "Up to 1,978 litres, plus a 62-litre front boot"
+    }
+  ],
+  "images": [
+    "/cars/zeekr-7x/front-three-quarter.webp",
+    "/cars/zeekr-7x/rear-three-quarter.webp",
+    "/cars/zeekr-7x/front.webp",
+    "/cars/zeekr-7x/side-profile.webp",
+    "/cars/zeekr-7x/studio-black.webp",
+    "/cars/zeekr-7x/dashboard.webp"
+  ],
+  "heroImageUrl": "/cars/zeekr-7x/front-three-quarter.webp",
+  "_colorsComment": "Paint and trim names are the manufacturer's own, from the source above. Hex values are our approximation.",
+  "exteriorColors": [
+    {
+      "name": "Tech Grey",
+      "hex": "#9aa0a8",
+      "imageIndex": 0
+    },
+    {
+      "name": "Crystal White",
+      "hex": "#f2f3f1",
+      "imageIndex": 1
+    },
+    {
+      "name": "Onyx Black",
+      "hex": "#141518",
+      "imageIndex": 4
+    },
+    {
+      "name": "Forest Green",
+      "hex": "#244a3b"
+    },
+    {
+      "name": "Brook Blue",
+      "hex": "#7f9cc4",
+      "isDualTone": true,
+      "hex2": "#c9ccd0",
+      "secondaryName": "Silver roof"
+    }
+  ],
+  "interiorColors": [
+    {
+      "name": "Black",
+      "hex": "#1a1a1a"
+    },
+    {
+      "name": "Black and Grey",
+      "hex": "#1a1a1a",
+      "isDualTone": true,
+      "hex2": "#8d9096",
+      "secondaryName": "Grey"
+    },
+    {
+      "name": "Purple and White",
+      "hex": "#6c5a7a",
+      "isDualTone": true,
+      "hex2": "#eeeeec",
+      "secondaryName": "White"
+    }
+  ],
+  "notes": "The Zeekr 7X is an all-electric mid-size SUV on an 800-volt system. In Australia it comes as the RWD with a 75 kWh LFP battery, the Long Range RWD with a 100 kWh NCM battery and a 615 km WLTP range target, and the Performance AWD, whose two motors make 475 kW and 710 Nm. All three seat five, with a 62-litre front boot. Our own team in Australia exports the Zeekr 7X new from a local dealer. Choose the grade, the paint and the interior, tell us your destination port, and you see the landed figure for that exact car before anything is committed. Colour swatches are our approximation of the factory paint, not a colour match."
+}

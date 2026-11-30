@@ -1,0 +1,154 @@
+{
+  "_comment": "Omoda E5, exported NEW from dealers in New Zealand (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: Omoda Jaecoo NZ model page https://www.omodajaecoo.co.nz/models/omoda-e5 (BX and EX grade lists, 150 kW / 340 Nm, 7.6 s, 58.9 kWh, 430 km WLTP, 155 Wh/km, 28-minute 30–80% charge, dimensions; the configurator's four paint names: Khaki White, Phantom Grey*, Aviation Silver*, Carbon Crystal Black*). Chosen in place of the Omoda 5, which is not sold in Australia or New Zealand; the E5 is not on the Australian site, so New Zealand is the only source named. DELIBERATELY LEFT OUT: Boot volume and seat count (not stated on the NZ page). PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: Omoda Jaecoo NZ website imagery from omodajaecoo.co.nz/sites/default/files/ (E5-Gallery-3-HD, the white NZ cut-out, E5-Gallery-1-HD, E5-Gallery-2-HD, the interior hero and the dual-screen shot, both right-hand drive). The gallery shots are in a pale green launch paint that is not in today's NZ palette, so no colour carries an imageIndex to them. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, mauritius, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago and Seychelles are left out because their registry copy describes used-import rules, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/omoda-e5.json --env staging --publish (production is handed to Rakeez).",
+  "make": "Omoda",
+  "model": "E5",
+  "year": "2026",
+  "trim": "",
+  "condition": "New",
+  "countryOfOrigin": "China",
+  "slug": "omoda-e5",
+  "engineConfig": "Front electric motor",
+  "maxPower": "150 kW",
+  "maxTorque": "340 Nm",
+  "transmission": "Single-speed, front-wheel drive",
+  "fuelSystem": "Electric",
+  "infotainment": "Dual 12.3-inch screens",
+  "steeringOptions": ["RHD"],
+  "_destinationsComment": "Drive-on-the-left markets whose registry copy fits a new car. Australia and New Zealand are the source, so they are not offered.",
+  "destinations": [
+    "united-kingdom",
+    "ireland",
+    "kenya",
+    "tanzania",
+    "uganda",
+    "mauritius",
+    "sri-lanka",
+    "fiji"
+  ],
+  "tags": ["chinese-cars", "electric-cars", "suvs"],
+  "searchTags": [
+    "omoda",
+    "e5",
+    "omoda-e5",
+    "chinese",
+    "china",
+    "rhd",
+    "new-zealand",
+    "new",
+    "electric",
+    "ev",
+    "suv"
+  ],
+  "isUpcoming": false,
+  "features": [
+    "18-inch wheels and a full spare",
+    "Dual 12.3-inch screens",
+    "Passive entry and start",
+    "LED headlights, fog lights and tail lights",
+    "Welcome light show",
+    "Seven airbags, including a front-centre airbag"
+  ],
+  "grades": [
+    {
+      "name": "BX",
+      "isDefault": true,
+      "summary": "The E5 with the 58.9 kWh battery and dual screens.",
+      "highlights": [
+        "58.9 kWh battery, 430 km WLTP range",
+        "Dual 12.3-inch screens",
+        "18-inch wheels and a full spare"
+      ]
+    },
+    {
+      "name": "EX",
+      "summary": "Adds the Sony audio, synthetic leather and power seats.",
+      "highlights": [
+        "360-degree camera",
+        "8-speaker Sony sound system",
+        "Synthetic leather interior",
+        "Power tailgate",
+        "6-way power driver seat and 4-way power front passenger seat",
+        "Power sunroof with retractable sunshade",
+        "Puddle lamps and second-row privacy glass"
+      ]
+    }
+  ],
+  "valuePoints": [
+    {
+      "title": "You import it new, in right-hand drive",
+      "description": "Omoda sells the E5 new in New Zealand in right-hand drive. Our own team in New Zealand exports it new from a local dealer, in the grade and colour you choose, to a port in a country that drives on the left."
+    },
+    {
+      "title": "You see the landed figure first",
+      "description": "Tell us the grade, the colour and your destination port, and the landed figure is worked out for that car: the CNF price you pay us, and the duty and taxes you pay your own customs authority, itemised before you commit."
+    },
+    {
+      "title": "Inspected before your money moves",
+      "description": "Our team in New Zealand inspects the car, photographed, before your funds are released. Our own office there clears it for export and ships it under marine cover, tracked by milestone, to your port."
+    }
+  ],
+  "customData": [
+    {
+      "label": "Exported from",
+      "value": "New Zealand, new"
+    },
+    {
+      "label": "Battery",
+      "value": "58.9 kWh"
+    },
+    {
+      "label": "Range (WLTP)",
+      "value": "430 km"
+    },
+    {
+      "label": "Energy consumption (WLTP)",
+      "value": "155 Wh/km"
+    },
+    {
+      "label": "0–100 km/h",
+      "value": "7.6 s"
+    },
+    {
+      "label": "DC charging",
+      "value": "30–80% in 28 minutes"
+    },
+    {
+      "label": "Length",
+      "value": "4,424 mm"
+    },
+    {
+      "label": "Wheelbase",
+      "value": "2,610 mm"
+    }
+  ],
+  "images": [
+    "/cars/omoda-e5/front-three-quarter.webp",
+    "/cars/omoda-e5/studio-white.webp",
+    "/cars/omoda-e5/side-profile.webp",
+    "/cars/omoda-e5/rear-three-quarter.webp",
+    "/cars/omoda-e5/dashboard.webp",
+    "/cars/omoda-e5/screens.webp"
+  ],
+  "heroImageUrl": "/cars/omoda-e5/front-three-quarter.webp",
+  "_colorsComment": "Paint and trim names are the manufacturer's own, from the source above. Hex values are our approximation.",
+  "exteriorColors": [
+    {
+      "name": "Khaki White",
+      "hex": "#d6d2c4"
+    },
+    {
+      "name": "Phantom Grey",
+      "hex": "#4a4d52"
+    },
+    {
+      "name": "Aviation Silver",
+      "hex": "#b8bcc2"
+    },
+    {
+      "name": "Carbon Crystal Black",
+      "hex": "#15161a"
+    }
+  ],
+  "interiorColors": [],
+  "notes": "The Omoda E5 is an all-electric compact SUV with a 58.9 kWh battery, a 150 kW front motor and 340 Nm, a 430 km WLTP range and a 30–80% DC charge in 28 minutes. New Zealand sells it as the BX and the better-equipped EX. Our own team in New Zealand exports the Omoda E5 new from a local dealer. Choose the grade, the paint and the interior, tell us your destination port, and you see the landed figure for that exact car before anything is committed. Colour swatches are our approximation of the factory paint, not a colour match."
+}

@@ -1,0 +1,188 @@
+{
+  "_comment": "Chery Tiggo 7, exported NEW from dealers in Australia (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: Chery Australia model pages https://www.cherymotor.com.au/models/tiggo-7 (MY26 petrol Urban and Ultimate lists, 108 kW / 210 Nm, 6DCT, 6.9 L/100 km, dimensions, paint names) and https://cherymotor.com.au/models/tiggo-7-super-hybrid (Super Hybrid Urban and Ultimate lists, 150 kW / 310 Nm motor, 18.4 kWh, 93 km NEDC, 1.4 L/100 km, paint names including Turquoise Blue, Super Hybrid only). DELIBERATELY LEFT OUT: The Super Hybrid's combined system output and drive layout (not published by Chery Australia; CarsGuide's engine figures conflict with the petrol car's), boot volumes (not published), and the all-new Tiggo 7 revealed on 21 October 2026, which has no Australian launch. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: Chery Australia website imagery from cherymotor.com.au/sites/default/files/ (MY26-T7-Gallery-1, the Turquoise Blue Super Hybrid and Mercurial Grey cut-outs, MY26-T7-Design-1, MY26-T7-Gallery-3, MY26-T7-Steering). Rejected: the Super Hybrid lifestyle set, which features children, and the interior shot with an identifiable driver. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, mauritius, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago and Seychelles are left out because their registry copy describes used-import rules, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/chery-tiggo-7.json --env staging --publish (production is handed to Rakeez).",
+  "make": "Chery",
+  "model": "Tiggo 7",
+  "year": "2026",
+  "trim": "",
+  "condition": "New",
+  "countryOfOrigin": "China",
+  "slug": "chery-tiggo-7",
+  "engineConfig": "1.5-litre turbo petrol",
+  "displacement": "1.5 litres",
+  "maxPower": "108 kW",
+  "maxTorque": "210 Nm",
+  "transmission": "6-speed dual-clutch transmission",
+  "fuelSystem": "Petrol",
+  "infotainment": "12.3-inch touch screen, 12.3-inch driver display",
+  "steeringOptions": ["RHD"],
+  "_destinationsComment": "Drive-on-the-left markets whose registry copy fits a new car. Australia and New Zealand are the source, so they are not offered.",
+  "destinations": [
+    "united-kingdom",
+    "ireland",
+    "kenya",
+    "tanzania",
+    "uganda",
+    "mauritius",
+    "sri-lanka",
+    "fiji"
+  ],
+  "tags": ["chinese-cars", "suvs", "hybrid-cars"],
+  "searchTags": [
+    "chery",
+    "tiggo",
+    "7",
+    "chery-tiggo-7",
+    "chinese",
+    "china",
+    "rhd",
+    "australia",
+    "new",
+    "mid-size-suv",
+    "plug-in-hybrid",
+    "petrol"
+  ],
+  "isUpcoming": false,
+  "features": [
+    "18-inch alloy wheels",
+    "LED projector headlights and LED daytime running lights",
+    "Hello Chery voice command",
+    "Wireless Apple CarPlay and Android Auto",
+    "Acoustic glass windscreen",
+    "Reversing camera"
+  ],
+  "grades": [
+    {
+      "name": "Urban",
+      "isDefault": true,
+      "summary": "The 1.5-litre turbo petrol with the 6-speed dual-clutch.",
+      "highlights": [
+        "1.5-litre turbo petrol, 108 kW and 210 Nm",
+        "Dual 12.3-inch screens",
+        "Dual-zone automatic air conditioning",
+        "Seven airbags"
+      ]
+    },
+    {
+      "name": "Ultimate",
+      "summary": "The petrol car with the panoramic roof and synthetic leather.",
+      "highlights": [
+        "Panoramic sunroof with powered sunshade",
+        "Heated and ventilated front seats",
+        "6-way power driver's seat, 4-way power passenger seat",
+        "50 W wireless charger",
+        "360-degree around-view monitor and front parking sensors",
+        "Power tailgate"
+      ]
+    },
+    {
+      "name": "Super Hybrid Urban",
+      "summary": "The plug-in hybrid, with 93 km of electric range.",
+      "imageIndex": 1,
+      "engineConfig": "1.5-litre turbo petrol engine with a 150 kW / 310 Nm electric motor (Chery Super Hybrid)",
+      "maxPower": "150 kW (electric motor)",
+      "maxTorque": "310 Nm (electric motor)",
+      "transmission": "Dedicated Hybrid Transmission (DHT)",
+      "fuelSystem": "Plug-in hybrid (petrol)",
+      "highlights": [
+        "18.4 kWh battery, 93 km electric range (NEDC)",
+        "1.4 L/100 km combined",
+        "Eight airbags",
+        "6-way power driver's seat"
+      ]
+    },
+    {
+      "name": "Super Hybrid Ultimate",
+      "summary": "The plug-in hybrid with the Sony audio and the panoramic roof.",
+      "imageIndex": 1,
+      "engineConfig": "1.5-litre turbo petrol engine with a 150 kW / 310 Nm electric motor (Chery Super Hybrid)",
+      "maxPower": "150 kW (electric motor)",
+      "maxTorque": "310 Nm (electric motor)",
+      "transmission": "Dedicated Hybrid Transmission (DHT)",
+      "fuelSystem": "Plug-in hybrid (petrol)",
+      "highlights": [
+        "8-speaker Sony sound",
+        "Panoramic sunroof with powered sunshade",
+        "Heated and ventilated front seats, driver's seat memory",
+        "Power tailgate and privacy glass",
+        "360-degree around-view monitor and 50 W wireless charger"
+      ]
+    }
+  ],
+  "valuePoints": [
+    {
+      "title": "You import it new, in right-hand drive",
+      "description": "Chery sells the Tiggo 7 new in Australia in right-hand drive. Our own team in Australia exports it new from a local dealer, in the grade and colour you choose, to a port in a country that drives on the left."
+    },
+    {
+      "title": "You see the landed figure first",
+      "description": "Tell us the grade, the colour and your destination port, and the landed figure is worked out for that car: the CNF price you pay us, and the duty and taxes you pay your own customs authority, itemised before you commit."
+    },
+    {
+      "title": "Inspected before your money moves",
+      "description": "Our team in Australia inspects the car, photographed, before your funds are released. Our own office there clears it for export and ships it under marine cover, tracked by milestone, to your port."
+    }
+  ],
+  "customData": [
+    {
+      "label": "Exported from",
+      "value": "Australia, new"
+    },
+    {
+      "label": "Fuel consumption (combined)",
+      "value": "6.9 L/100 km (petrol); 1.4 L/100 km (Super Hybrid)"
+    },
+    {
+      "label": "Super Hybrid battery",
+      "value": "18.4 kWh"
+    },
+    {
+      "label": "Super Hybrid electric range",
+      "value": "93 km (NEDC)"
+    },
+    {
+      "label": "Seats",
+      "value": "5"
+    },
+    {
+      "label": "Length",
+      "value": "4,540 mm (petrol)"
+    }
+  ],
+  "images": [
+    "/cars/chery-tiggo-7/front-three-quarter.webp",
+    "/cars/chery-tiggo-7/super-hybrid-turquoise-blue.webp",
+    "/cars/chery-tiggo-7/studio-mercurial-grey.webp",
+    "/cars/chery-tiggo-7/grille.webp",
+    "/cars/chery-tiggo-7/tail-light.webp",
+    "/cars/chery-tiggo-7/steering-wheel.webp"
+  ],
+  "heroImageUrl": "/cars/chery-tiggo-7/front-three-quarter.webp",
+  "_colorsComment": "Paint and trim names are the manufacturer's own, from the source above. Hex values are our approximation.",
+  "exteriorColors": [
+    {
+      "name": "Lunar White",
+      "hex": "#f4f5f2",
+      "imageIndex": 0
+    },
+    {
+      "name": "Mercurial Grey",
+      "hex": "#6b6f76",
+      "imageIndex": 2
+    },
+    {
+      "name": "Space Black",
+      "hex": "#0e0f11"
+    },
+    {
+      "name": "Star Silver",
+      "hex": "#a9adb3"
+    },
+    {
+      "name": "Turquoise Blue",
+      "hex": "#1f5f8a",
+      "imageIndex": 1
+    }
+  ],
+  "interiorColors": [],
+  "notes": "The Chery Tiggo 7 is a five-seat mid-size SUV sold in Australia as a 1.5-litre turbo petrol with a 6-speed dual-clutch (108 kW, 210 Nm) and as the Tiggo 7 Super Hybrid, a plug-in hybrid with a 150 kW motor, an 18.4 kWh battery and 93 km of electric range (NEDC). Each comes as the Urban or the Ultimate. Our own team in Australia exports the Chery Tiggo 7 new from a local dealer. Choose the grade, the paint and the interior, tell us your destination port, and you see the landed figure for that exact car before anything is committed. Colour swatches are our approximation of the factory paint, not a colour match."
+}

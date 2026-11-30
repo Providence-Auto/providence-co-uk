@@ -1,0 +1,194 @@
+{
+  "_comment": "BYD Shark 6, exported NEW from dealers in Australia (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: BYD Australia model page https://bydautomotive.com.au/shark-6 (grades, power, towing, colours) and the BYD Shark 6 brochure https://bydautomotive.com.au/brochures/BYD-SHARK-6-2026.pdf (version 260525: engine and motor outputs, 29.6 kWh battery, ranges, weights, 60 L tank, 55 kW DC, equipment by grade, paint and trim names). PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: BYD Australia website imagery from cdn.virtualyard.com.au/…/models/shark-6/ (tile-premium, tile-performance, showcase-2, showcase-1, banner-1, hero). The collage shot with two people was not used. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, mauritius, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago and Seychelles are left out because their registry copy describes used-import rules, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/byd-shark-6.json --env staging --publish (production is handed to Rakeez).",
+  "make": "BYD",
+  "model": "Shark 6",
+  "year": "2026",
+  "trim": "",
+  "condition": "New",
+  "countryOfOrigin": "China",
+  "slug": "byd-shark-6",
+  "engineConfig": "1.5-litre turbo petrol engine with front and rear permanent-magnet electric motors (DMO Super Hybrid)",
+  "displacement": "1.5 litres",
+  "maxPower": "321 kW combined",
+  "maxTorque": "650 Nm combined",
+  "transmission": "Dual Mode Off-road Super Hybrid, all-wheel drive",
+  "fuelSystem": "Plug-in hybrid (petrol)",
+  "emissions": "46 g/km CO₂ (NEDC)",
+  "upholstery": "Synthetic leather seats",
+  "infotainment": "12.8-inch (Dynamic) or 15.6-inch (Premium, Performance) intelligent touch screen, 10.25-inch instrument cluster",
+  "steeringOptions": ["RHD"],
+  "_destinationsComment": "Drive-on-the-left markets whose registry copy fits a new car. Australia and New Zealand are the source, so they are not offered.",
+  "destinations": [
+    "united-kingdom",
+    "ireland",
+    "kenya",
+    "tanzania",
+    "uganda",
+    "mauritius",
+    "sri-lanka",
+    "fiji"
+  ],
+  "tags": ["chinese-cars", "hybrid-cars"],
+  "searchTags": [
+    "byd",
+    "shark",
+    "6",
+    "byd-shark-6",
+    "chinese",
+    "china",
+    "rhd",
+    "australia",
+    "new",
+    "ute",
+    "pickup",
+    "plug-in-hybrid",
+    "4x4"
+  ],
+  "isUpcoming": false,
+  "features": [
+    "DMO Super Hybrid all-wheel drive",
+    "Double-wishbone suspension front and rear",
+    "Mud, Sand, Snow and Mountain terrain modes",
+    "Hill descent control and auto-hold",
+    "360-degree camera",
+    "Adaptive cruise control and lane-keeping assist",
+    "Wireless Apple CarPlay and Android Auto",
+    "Dynaudio 11-speaker premium audio",
+    "V2L vehicle-to-load, 230 V cargo socket",
+    "Full-size spare tyre"
+  ],
+  "grades": [
+    {
+      "name": "Dynamic Cab Chassis",
+      "summary": "The cab-chassis work ute, ready for a tray.",
+      "highlights": [
+        "Cab-chassis body, ready for a tray",
+        "12.8-inch intelligent touch screen",
+        "1.5-litre turbo DMO Super Hybrid, 321 kW and 650 Nm",
+        "2,500 kg braked towing"
+      ]
+    },
+    {
+      "name": "Premium",
+      "isDefault": true,
+      "summary": "The dual-cab pickup with the larger screen and a head-up display.",
+      "highlights": [
+        "Dual-cab pickup with a 1,200-litre tub",
+        "15.6-inch intelligent touch screen",
+        "Head-up display"
+      ]
+    },
+    {
+      "name": "Performance",
+      "summary": "The 2.0-litre Shark 6, for the heaviest towing.",
+      "engineConfig": "2.0-litre turbo petrol engine with front and rear permanent-magnet electric motors (DMO Super Hybrid)",
+      "displacement": "2.0 litres",
+      "maxPower": "350 kW combined",
+      "maxTorque": "700 Nm combined",
+      "emissions": "23 g/km CO₂ (WLTP)",
+      "highlights": [
+        "2.0-litre turbo DMO Super Hybrid, 350 kW and 700 Nm",
+        "0–100 km/h in 5.5 seconds",
+        "3,500 kg braked towing",
+        "Google Automotive Services with Google Maps"
+      ]
+    }
+  ],
+  "valuePoints": [
+    {
+      "title": "You import it new, in right-hand drive",
+      "description": "BYD sells the Shark 6 new in Australia in right-hand drive. Our own team in Australia exports it new from a local dealer, in the grade and colour you choose, to a port in a country that drives on the left."
+    },
+    {
+      "title": "You see the landed figure first",
+      "description": "Tell us the grade, the colour and your destination port, and the landed figure is worked out for that car: the CNF price you pay us, and the duty and taxes you pay your own customs authority, itemised before you commit."
+    },
+    {
+      "title": "Inspected before your money moves",
+      "description": "Our team in Australia inspects the car, photographed, before your funds are released. Our own office there clears it for export and ships it under marine cover, tracked by milestone, to your port."
+    },
+    {
+      "title": "Up to 3,500 kg on the hook",
+      "description": "BYD rates the 2.0-litre Shark 6 Performance at 3,500 kg braked and the 1.5-litre Dynamic and Premium at 2,500 kg, with a 1,200-litre tub on the pickups."
+    }
+  ],
+  "customData": [
+    {
+      "label": "Exported from",
+      "value": "Australia, new"
+    },
+    {
+      "label": "Battery",
+      "value": "29.6 kWh BYD Blade Battery"
+    },
+    {
+      "label": "Electric range",
+      "value": "100 km NEDC (Dynamic, Premium); 80 km WLTP (Performance)"
+    },
+    {
+      "label": "Combined range",
+      "value": "800 km NEDC (Dynamic, Premium); 640 km WLTP (Performance)"
+    },
+    {
+      "label": "Braked towing",
+      "value": "2,500 kg (Dynamic, Premium); 3,500 kg (Performance)"
+    },
+    {
+      "label": "Seats",
+      "value": "5"
+    },
+    {
+      "label": "Length",
+      "value": "5,457 mm (pickup)"
+    },
+    {
+      "label": "Fuel tank",
+      "value": "60 litres"
+    },
+    {
+      "label": "DC charging",
+      "value": "CCS2, up to 55 kW"
+    }
+  ],
+  "images": [
+    "/cars/byd-shark-6/front-three-quarter.webp",
+    "/cars/byd-shark-6/front-three-quarter-black.webp",
+    "/cars/byd-shark-6/side-profile.webp",
+    "/cars/byd-shark-6/rear-driving.webp",
+    "/cars/byd-shark-6/line-up.webp",
+    "/cars/byd-shark-6/side-studio.webp"
+  ],
+  "heroImageUrl": "/cars/byd-shark-6/front-three-quarter.webp",
+  "_colorsComment": "Paint and trim names are the manufacturer's own, from the source above. Hex values are our approximation.",
+  "exteriorColors": [
+    {
+      "name": "Deep Sea Blue",
+      "hex": "#2b4766",
+      "imageIndex": 0
+    },
+    {
+      "name": "Tidal Black",
+      "hex": "#141517",
+      "imageIndex": 1
+    },
+    {
+      "name": "Great White",
+      "hex": "#f2f2ef"
+    },
+    {
+      "name": "Mist Grey",
+      "hex": "#8c9096"
+    },
+    {
+      "name": "Outback Orange",
+      "hex": "#b5532a"
+    }
+  ],
+  "interiorColors": [
+    {
+      "name": "Thaumas Black",
+      "hex": "#1a1a1a"
+    }
+  ],
+  "notes": "The BYD Shark 6 is a dual-cab plug-in hybrid ute with all-wheel drive. Its DMO Super Hybrid pairs a turbocharged petrol engine with a front and a rear electric motor and a 29.6 kWh BYD Blade battery: 321 kW and 650 Nm from the 1.5-litre Dynamic and Premium, and 350 kW and 700 Nm from the 2.0-litre Performance, which tows 3,500 kg braked. Our own team in Australia exports the BYD Shark 6 new from a local dealer. Choose the grade, the paint and the interior, tell us your destination port, and you see the landed figure for that exact car before anything is committed. Colour swatches are our approximation of the factory paint, not a colour match."
+}
