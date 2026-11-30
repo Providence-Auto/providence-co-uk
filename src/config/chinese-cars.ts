@@ -166,7 +166,7 @@ export const CHINESE_CARS_FAQS = [
   },
   {
     q: "Which countries can you ship a Chinese car to?",
-    a: "Markets that drive on the left, among them the United Kingdom, Ireland, Kenya, Tanzania, Uganda and Fiji. Your consultant confirms your country's import rules for the exact car before you commit, and the car ships CNF to your port.",
+    a: "Markets that drive on the left, among them the United Kingdom, Ireland, Kenya, Tanzania, Uganda and Fiji. Your consultant confirms your country's import rules for the exact car before you commit, and the car ships CNF to your nearest port.",
   },
   {
     q: "What does my quote include?",
