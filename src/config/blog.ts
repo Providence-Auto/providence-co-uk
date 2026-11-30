@@ -19,6 +19,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { ARTICLE_CTAS, blogCtaFields } from "./article-ctas";
+import { CHINESE_RHD_POSTS } from "./blog-chinese-rhd";
 import { COUNTRY_BLOG_POSTS } from "./blog-countries";
 import { DEALER_SOURCING_POSTS } from "./blog-dealer-sourcing";
 import { JAPAN_UK_POSTS } from "./blog-japan-uk";
@@ -38,6 +39,10 @@ export type BlogCluster =
   | "Japan to UK"
   // Importing a motorcycle (src/config/blog-motorcycles.ts); CTA /import-bikes.
   | "Motorcycles"
+  // Chinese-brand cars in right-hand drive, and why they are exported from
+  // Australia and New Zealand (src/config/blog-chinese-rhd.ts); CTA
+  // /import-chinese-rhd-cars.
+  | "Chinese RHD Cars"
   // Importing *into* the UK. Deliberately separate from the "United Kingdom"
   // cluster, which is about buying *from* Britain — the reader is a different
   // person with a different question.
@@ -1312,6 +1317,7 @@ export const BLOG_POSTS: BlogPost[] = [
   ...COUNTRY_BLOG_POSTS,
   ...DEALER_SOURCING_POSTS,
   ...MOTORCYCLE_POSTS,
+  ...CHINESE_RHD_POSTS,
 ];
 
 // ── Roadmap — remaining cluster posts to build in later batches ──────────────
@@ -1476,6 +1482,7 @@ export const CLUSTER_ORDER: BlogCluster[] = [
   "Dealer Sourcing",
   "Japan to UK",
   "Motorcycles",
+  "Chinese RHD Cars",
   "Japan",
   "United Kingdom",
   "UK Registration & IVA",

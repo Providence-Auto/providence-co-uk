@@ -272,7 +272,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       };
     }),
   );
-  // /import-chinese-cars owns the `chinese-cars` tag (its /import/ URL
+  // /import-chinese-rhd-cars owns the `chinese-cars` tag (its /import/ URL
   // redirects there), on the same class-page floor.
   const chineseResult = await getVehiclesForTag(resolveTag(CHINESE_CARS_TAG));
   if (chineseResult.success && classPageIndexable(chineseResult.data.length)) {

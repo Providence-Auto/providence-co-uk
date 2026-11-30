@@ -36,23 +36,23 @@ const allCopy = [
 describe("/import-chinese-cars metadata (seo-page-rules.md T-01, T-02)", () => {
   it("keeps the title within 60 characters, keyword first", () => {
     expect(CHINESE_CARS_TITLE.length).toBeLessThanOrEqual(60);
-    expect(CHINESE_CARS_TITLE.startsWith("Import Chinese Cars")).toBe(true);
+    expect(CHINESE_CARS_TITLE.startsWith("Import Chinese RHD Cars")).toBe(true);
   });
 
   it("keeps the description 120–155 characters, with the keyword", () => {
     expect(CHINESE_CARS_DESCRIPTION.length).toBeGreaterThanOrEqual(120);
     expect(CHINESE_CARS_DESCRIPTION.length).toBeLessThanOrEqual(155);
     expect(CHINESE_CARS_DESCRIPTION.toLowerCase()).toContain(
-      "import chinese cars",
+      "import chinese rhd cars",
     );
   });
 });
 
 describe("/import-chinese-cars copy", () => {
   it("opens on a 40–55 word direct answer that starts 'You can'", () => {
-    expect(CHINESE_CARS_ANSWER.startsWith("You can import Chinese cars")).toBe(
-      true,
-    );
+    expect(
+      CHINESE_CARS_ANSWER.startsWith("You can import Chinese RHD cars"),
+    ).toBe(true);
     expect(words(CHINESE_CARS_ANSWER)).toBeGreaterThanOrEqual(40);
     expect(words(CHINESE_CARS_ANSWER)).toBeLessThanOrEqual(55);
   });
