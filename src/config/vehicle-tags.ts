@@ -102,7 +102,7 @@ export const TAG_COLLECTIONS: TagCollection[] = [
     label: "Chinese Cars",
     vehicleType: "car",
     footer: true,
-    redirectTo: "/import-chinese-cars",
+    redirectTo: "/import-chinese-rhd-cars",
   },
   {
     slug: "electric-motorcycles",

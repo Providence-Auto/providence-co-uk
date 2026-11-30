@@ -1,4 +1,21 @@
 import type { ComponentType } from "react";
+import ChineseRhd_HowToImportAChineseRhdCar from "./how-to-import-a-chinese-rhd-car";
+import ChineseRhd_WhereChineseRhdCarsAreCheapest from "./where-chinese-rhd-cars-are-cheapest";
+import ChineseRhd_WhyChineseCarsAreCheaperInAustralia from "./why-chinese-cars-are-cheaper-in-australia";
+import ChineseRhd_WhyChineseCarsAreCheaperInNewZealand from "./why-chinese-cars-are-cheaper-in-new-zealand";
+import ChineseRhd_ChineseCarBrandsThatBuildRightHandDrive from "./chinese-car-brands-that-build-right-hand-drive";
+import ChineseRhd_ImportingABydInRightHandDrive from "./importing-a-byd-in-right-hand-drive";
+import ChineseRhd_ImportingAChineseElectricCarToTheUk from "./importing-a-chinese-electric-car-to-the-uk";
+import ChineseRhd_ImportingAChineseElectricCarToIreland from "./importing-a-chinese-electric-car-to-ireland";
+import ChineseRhd_ChinesePlugInHybridsInRightHandDrive from "./chinese-plug-in-hybrids-in-right-hand-drive";
+import ChineseRhd_ChecksBeforeImportingAChineseEv from "./checks-before-importing-a-chinese-ev";
+import ChineseRhd_BydShark6ImportGuide from "./byd-shark-6-import-guide";
+import ChineseRhd_JaecooJ7ShsVsBydSealion6 from "./jaecoo-j7-shs-vs-byd-sealion-6";
+import ChineseRhd_Zeekr7xVsXpengG6 from "./zeekr-7x-vs-xpeng-g6";
+import ChineseRhd_LandedCostOfAChineseRhdCar from "./landed-cost-of-a-chinese-rhd-car";
+import ChineseRhd_ImportingChineseBrandCarsFromThailand from "./importing-chinese-brand-cars-from-thailand";
+import ChineseRhd_WhyImportACarFromAustralia from "./why-import-a-car-from-australia";
+import ChineseRhd_WhyImportACarFromNewZealand from "./why-import-a-car-from-new-zealand";
 import AustraliaCarExportDocumentsExplained from "./australia-car-export-documents-explained";
 import BestCarsToImportFromAustralia from "./best-cars-to-import-from-australia";
 import BestCarsToImportFromDubai from "./best-cars-to-import-from-dubai";
@@ -107,6 +124,24 @@ import WhyAreIndianManufacturedCarsCheaper from "./why-are-indian-manufactured-c
 // in src/config/blog.ts (Ireland cluster) and src/config/blog-countries.ts
 // (per-source-country clusters).
 export const BLOG_BODIES: Record<string, ComponentType> = {
+  // ── Chinese RHD Cars (src/config/blog-chinese-rhd.ts) ─────────────────────
+  "how-to-import-a-chinese-rhd-car": ChineseRhd_HowToImportAChineseRhdCar,
+  "where-chinese-rhd-cars-are-cheapest": ChineseRhd_WhereChineseRhdCarsAreCheapest,
+  "why-chinese-cars-are-cheaper-in-australia": ChineseRhd_WhyChineseCarsAreCheaperInAustralia,
+  "why-chinese-cars-are-cheaper-in-new-zealand": ChineseRhd_WhyChineseCarsAreCheaperInNewZealand,
+  "chinese-car-brands-that-build-right-hand-drive": ChineseRhd_ChineseCarBrandsThatBuildRightHandDrive,
+  "importing-a-byd-in-right-hand-drive": ChineseRhd_ImportingABydInRightHandDrive,
+  "importing-a-chinese-electric-car-to-the-uk": ChineseRhd_ImportingAChineseElectricCarToTheUk,
+  "importing-a-chinese-electric-car-to-ireland": ChineseRhd_ImportingAChineseElectricCarToIreland,
+  "chinese-plug-in-hybrids-in-right-hand-drive": ChineseRhd_ChinesePlugInHybridsInRightHandDrive,
+  "checks-before-importing-a-chinese-ev": ChineseRhd_ChecksBeforeImportingAChineseEv,
+  "byd-shark-6-import-guide": ChineseRhd_BydShark6ImportGuide,
+  "jaecoo-j7-shs-vs-byd-sealion-6": ChineseRhd_JaecooJ7ShsVsBydSealion6,
+  "zeekr-7x-vs-xpeng-g6": ChineseRhd_Zeekr7xVsXpengG6,
+  "landed-cost-of-a-chinese-rhd-car": ChineseRhd_LandedCostOfAChineseRhdCar,
+  "importing-chinese-brand-cars-from-thailand": ChineseRhd_ImportingChineseBrandCarsFromThailand,
+  "why-import-a-car-from-australia": ChineseRhd_WhyImportACarFromAustralia,
+  "why-import-a-car-from-new-zealand": ChineseRhd_WhyImportACarFromNewZealand,
   "best-country-to-import-cars-from": BestCountryToImportCarsFrom,
   "car-import-duty-and-taxes-explained": CarImportDutyAndTaxesExplained,
   "customs-valuation-of-imported-cars": CustomsValuationOfImportedCars,

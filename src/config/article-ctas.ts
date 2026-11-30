@@ -86,6 +86,13 @@ export const ARTICLE_CTAS = {
     heading: "Ready to import a bike? Tell us your market and the models.",
     body: "Name the market, the quantities and the models you want, from Honda to Harley-Davidson, and we'll provide a tailored quote and shipping options before you commit.",
   },
+  /** /import-chinese-rhd-cars — Chinese-brand cars in RHD, from Australia and New Zealand. */
+  chineseRhd: {
+    href: "/import-chinese-rhd-cars#inquiry",
+    label: "Import Chinese RHD cars",
+    heading: "Ready to import a Chinese RHD car? Start with the landed figure.",
+    body: "Tell us the model, the grade and your destination port. Our team in Australia or New Zealand inspects the car before your money moves, and you see the landed figure itemised into what you pay us to your port and what you pay on arrival before you commit.",
+  },
   /** /b2c — market-neutral default for a story with no matching page. */
   neutral: {
     href: "/b2c#inquiry",
