@@ -96,6 +96,15 @@ export const TAG_COLLECTIONS: TagCollection[] = [
     aliases: ["7-seater", "seven-seater"],
   },
   {
+    // Chinese-brand cars in right-hand drive, exported new from Australia and
+    // New Zealand — a dedicated landing page (src/config/chinese-cars.ts).
+    slug: "chinese-cars",
+    label: "Chinese Cars",
+    vehicleType: "car",
+    footer: true,
+    redirectTo: "/import-chinese-cars",
+  },
+  {
     slug: "electric-motorcycles",
     label: "Electric Motorcycles",
     vehicleType: "motorcycle",

@@ -1,0 +1,136 @@
+{
+  "_comment": "Jaecoo J7 SHS, exported NEW from dealers in New Zealand (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: Omoda Jaecoo NZ model page https://www.omodajaecoo.co.nz/models/jaecoo-j7-shs (MY27 EX+ 2WD and EX+ AWD grade lists, motor outputs, 106 km NEDC electric range, 1.3 and 1.9 L/100 km NEDC, screens, upholstery, the four SHS paint names). The NZ ladder only: Australia sells the car as the J7 SHS-P in Track and Summit grades. DELIBERATELY LEFT OUT: Battery capacity and charge rates (stated on the Australian page, not the NZ one), combined system output (not published), and the petrol-only J7, which is a different model. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: Omoda Jaecoo NZ website imagery from omodajaecoo.co.nz/sites/default/files/ (J7-SHS-desktop, J7-shs-design1, the green colour-configurator cut-out, DSC03612-Edit, DSC03708-Edit, J7SHS-MY27-1 — a right-hand-drive dashboard — and '23 - Jaecoo Lewispotter Photography', credited to Lewispotter Photography). Rejected: '18 - Jaecoo Lewispotter Photography' and J7SHS-MY27-4, which carry a legible Australian registration plate. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, mauritius, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago and Seychelles are left out because their registry copy describes used-import rules, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/jaecoo-j7-shs.json --env staging --publish (production is handed to Rakeez).",
+  "make": "Jaecoo",
+  "model": "J7 SHS",
+  "year": "2027",
+  "trim": "",
+  "condition": "New",
+  "countryOfOrigin": "China",
+  "slug": "jaecoo-j7-shs",
+  "engineConfig": "1.5-litre turbo petrol engine with a 150 kW electric motor (Super Hybrid System)",
+  "displacement": "1.5 litres",
+  "transmission": "Dedicated Hybrid Transmission, front-wheel drive",
+  "fuelSystem": "Plug-in hybrid (petrol)",
+  "upholstery": "Premium synthetic leather, heated and ventilated in front",
+  "infotainment": "14.8-inch touch screen, 10.25-inch instrument cluster, head-up display",
+  "steeringOptions": ["RHD"],
+  "_destinationsComment": "Drive-on-the-left markets whose registry copy fits a new car. Australia and New Zealand are the source, so they are not offered.",
+  "destinations": [
+    "united-kingdom",
+    "ireland",
+    "kenya",
+    "tanzania",
+    "uganda",
+    "mauritius",
+    "sri-lanka",
+    "fiji"
+  ],
+  "tags": ["chinese-cars", "hybrid-cars", "suvs"],
+  "searchTags": [
+    "jaecoo",
+    "j7",
+    "shs",
+    "jaecoo-j7-shs",
+    "chinese",
+    "china",
+    "rhd",
+    "new-zealand",
+    "new",
+    "plug-in-hybrid",
+    "phev",
+    "suv"
+  ],
+  "isUpcoming": false,
+  "features": [
+    "19-inch aero alloy wheels",
+    "8-speaker Sony sound system",
+    "Head-up display",
+    "Built-in dashcam",
+    "Heated and ventilated front seats",
+    "Panoramic sunroof",
+    "8-airbag system"
+  ],
+  "grades": [
+    {
+      "name": "EX+ 2WD",
+      "isDefault": true,
+      "summary": "Front-wheel drive, with the 150 kW motor.",
+      "highlights": [
+        "1.5-litre turbo petrol and 150 kW electric motor",
+        "106 km electric range (NEDC)",
+        "1.3 L/100 km combined (NEDC)"
+      ]
+    },
+    {
+      "name": "EX+ AWD",
+      "summary": "A second motor at the back for all-wheel drive.",
+      "engineConfig": "1.5-litre turbo petrol engine with front (150 kW / 310 Nm) and rear (113 kW / 210 Nm) electric motors (Super Hybrid System)",
+      "transmission": "Dedicated Hybrid Transmission, all-wheel drive",
+      "highlights": [
+        "Dual-motor all-wheel drive",
+        "Front motor 150 kW / 310 Nm, rear motor 113 kW / 210 Nm",
+        "1.9 L/100 km combined (NEDC)"
+      ]
+    }
+  ],
+  "valuePoints": [
+    {
+      "title": "You import it new, in right-hand drive",
+      "description": "Jaecoo sells the J7 SHS new in New Zealand in right-hand drive. Our own team in New Zealand exports it new from a local dealer, in the grade and colour you choose, to a port in a country that drives on the left."
+    },
+    {
+      "title": "You see the landed figure first",
+      "description": "Tell us the grade, the colour and your destination port, and the landed figure is worked out for that car: the CNF price you pay us, and the duty and taxes you pay your own customs authority, itemised before you commit."
+    },
+    {
+      "title": "Inspected before your money moves",
+      "description": "Our team in New Zealand inspects the car, photographed, before your funds are released. Our own office there clears it for export and ships it under marine cover, tracked by milestone, to your port."
+    }
+  ],
+  "customData": [
+    {
+      "label": "Exported from",
+      "value": "New Zealand, new"
+    },
+    {
+      "label": "Electric range",
+      "value": "106 km (NEDC), EX+ 2WD"
+    },
+    {
+      "label": "Fuel consumption (NEDC)",
+      "value": "1.3 L/100 km (2WD); 1.9 L/100 km (AWD)"
+    }
+  ],
+  "images": [
+    "/cars/jaecoo-j7-shs/front-three-quarter.webp",
+    "/cars/jaecoo-j7-shs/gravel.webp",
+    "/cars/jaecoo-j7-shs/side-studio.webp",
+    "/cars/jaecoo-j7-shs/grille.webp",
+    "/cars/jaecoo-j7-shs/tail-light.webp",
+    "/cars/jaecoo-j7-shs/dashboard.webp",
+    "/cars/jaecoo-j7-shs/front-seats.webp"
+  ],
+  "heroImageUrl": "/cars/jaecoo-j7-shs/front-three-quarter.webp",
+  "_colorsComment": "Paint and trim names are the manufacturer's own, from the source above. Hex values are our approximation.",
+  "exteriorColors": [
+    {
+      "name": "Model Green",
+      "hex": "#8a9670",
+      "imageIndex": 0
+    },
+    {
+      "name": "Moon Silver",
+      "hex": "#bfc3c6"
+    },
+    {
+      "name": "Carbon Crystal Black",
+      "hex": "#1b1c1f"
+    },
+    {
+      "name": "Khaki White",
+      "hex": "#d9d3c0"
+    }
+  ],
+  "interiorColors": [],
+  "notes": "The Jaecoo J7 SHS is a plug-in hybrid mid-size SUV on Jaecoo's Super Hybrid System: a 1.5-litre turbo petrol engine with a 150 kW electric motor and a Dedicated Hybrid Transmission. The EX+ 2WD gives 106 km of electric range (NEDC); the EX+ AWD adds a 113 kW rear motor for dual-motor all-wheel drive. Our own team in New Zealand exports the Jaecoo J7 SHS new from a local dealer. Choose the grade, the paint and the interior, tell us your destination port, and you see the landed figure for that exact car before anything is committed. Colour swatches are our approximation of the factory paint, not a colour match."
+}

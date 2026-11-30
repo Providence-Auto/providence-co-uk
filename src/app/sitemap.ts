@@ -10,6 +10,7 @@ import {
 import { getPublicStock } from "@/actions/stock-actions";
 import { bikeSourcePath, bikeSources } from "@/config/bike-routes";
 import { BLOG_BASE_PATH, BLOG_POSTS } from "@/config/blog";
+import { CHINESE_CARS_PATH, CHINESE_CARS_TAG } from "@/config/chinese-cars";
 import { COUNTRY_BASE_PATH, SOURCE_COUNTRY_PAGES } from "@/config/countries";
 import { DEALER_SOURCING_PATH } from "@/config/dealer-sourcing";
 import {
@@ -271,6 +272,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       };
     }),
   );
+  // /import-chinese-cars owns the `chinese-cars` tag (its /import/ URL
+  // redirects there), on the same class-page floor.
+  const chineseResult = await getVehiclesForTag(resolveTag(CHINESE_CARS_TAG));
+  if (chineseResult.success && classPageIndexable(chineseResult.data.length)) {
+    tagResults.push({
+      url: `${baseUrl}${CHINESE_CARS_PATH}`,
+      lastModified: latest(
+        chineseResult.data.map((v: { updatedAt?: string }) => v.updatedAt),
+      ),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    });
+  }
   const tagRoutes = tagResults.filter(
     (route): route is NonNullable<typeof route> => route !== null,
   );

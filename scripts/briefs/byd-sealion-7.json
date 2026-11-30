@@ -1,0 +1,171 @@
+{
+  "_comment": "BYD Sealion 7, exported NEW from dealers in Australia (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: BYD Australia model page https://bydautomotive.com.au/sealion-7 and the BYD Sealion 7 brochure https://bydautomotive.com.au/brochures/BYD-SEALION-7-2026.pdf (version 01.0D: motors, outputs, 82.56 kWh, WLTP and NEDC ranges, 0–100, dimensions, boots, kerb weights, equipment by grade, paint and trim names). PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: BYD Australia website imagery from cdn.virtualyard.com.au/…/models/sealion-7/ (showcase-1, banner-1, showcase-feature-1, showcase-2 — a right-hand-drive dashboard — and hero). The page notes some overseas imagery may be used. The collage shot with a person and a dog was not used. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, mauritius, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago and Seychelles are left out because their registry copy describes used-import rules, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/byd-sealion-7.json --env staging --publish (production is handed to Rakeez).",
+  "make": "BYD",
+  "model": "Sealion 7",
+  "year": "2026",
+  "trim": "",
+  "condition": "New",
+  "countryOfOrigin": "China",
+  "slug": "byd-sealion-7",
+  "engineConfig": "Rear permanent-magnet synchronous motor",
+  "maxPower": "230 kW",
+  "maxTorque": "380 Nm",
+  "transmission": "Single-speed, rear-wheel drive",
+  "fuelSystem": "Electric",
+  "upholstery": "Genuine leather-wrapped seats",
+  "infotainment": "15.6-inch rotating touch screen, 10.25-inch instrument cluster, head-up display",
+  "steeringOptions": ["RHD"],
+  "_destinationsComment": "Drive-on-the-left markets whose registry copy fits a new car. Australia and New Zealand are the source, so they are not offered.",
+  "destinations": [
+    "united-kingdom",
+    "ireland",
+    "kenya",
+    "tanzania",
+    "uganda",
+    "mauritius",
+    "sri-lanka",
+    "fiji"
+  ],
+  "tags": ["chinese-cars", "electric-cars", "suvs"],
+  "searchTags": [
+    "byd",
+    "sealion",
+    "7",
+    "byd-sealion-7",
+    "chinese",
+    "china",
+    "rhd",
+    "australia",
+    "new",
+    "electric",
+    "ev",
+    "suv"
+  ],
+  "isUpcoming": false,
+  "features": [
+    "Panoramic glass roof with electronic sunshade",
+    "Frequency Selective Damping shock absorbers",
+    "Heated and ventilated front seats",
+    "Dynaudio 12-speaker premium sound",
+    "360-degree camera",
+    "Adaptive cruise control and lane-keeping control",
+    "Head-up display",
+    "Wireless phone charger, Apple CarPlay and Android Auto",
+    "V2L vehicle-to-load",
+    "Electronic hidden door handles"
+  ],
+  "grades": [
+    {
+      "name": "Premium",
+      "isDefault": true,
+      "summary": "Rear-wheel drive, with the longer range.",
+      "highlights": [
+        "Rear-wheel drive, 230 kW and 380 Nm",
+        "482 km WLTP range",
+        "19-inch alloy wheels"
+      ]
+    },
+    {
+      "name": "Performance",
+      "summary": "Dual-motor all-wheel drive and 390 kW.",
+      "engineConfig": "Front induction motor and rear permanent-magnet synchronous motor",
+      "maxPower": "390 kW",
+      "maxTorque": "690 Nm",
+      "transmission": "Single-speed, all-wheel drive",
+      "highlights": [
+        "All-wheel drive, 390 kW and 690 Nm",
+        "0–100 km/h in 4.5 seconds",
+        "20-inch alloy wheels",
+        "Heated steering wheel and heated rear seats",
+        "Painted front brake calipers"
+      ]
+    }
+  ],
+  "valuePoints": [
+    {
+      "title": "You import it new, in right-hand drive",
+      "description": "BYD sells the Sealion 7 new in Australia in right-hand drive. Our own team in Australia exports it new from a local dealer, in the grade and colour you choose, to a port in a country that drives on the left."
+    },
+    {
+      "title": "You see the landed figure first",
+      "description": "Tell us the grade, the colour and your destination port, and the landed figure is worked out for that car: the CNF price you pay us, and the duty and taxes you pay your own customs authority, itemised before you commit."
+    },
+    {
+      "title": "Inspected before your money moves",
+      "description": "Our team in Australia inspects the car, photographed, before your funds are released. Our own office there clears it for export and ships it under marine cover, tracked by milestone, to your port."
+    }
+  ],
+  "customData": [
+    {
+      "label": "Exported from",
+      "value": "Australia, new"
+    },
+    {
+      "label": "Battery",
+      "value": "82.56 kWh BYD Blade Battery"
+    },
+    {
+      "label": "Range (WLTP)",
+      "value": "482 km (Premium); 456 km (Performance)"
+    },
+    {
+      "label": "0–100 km/h",
+      "value": "6.7 s (Premium); 4.5 s (Performance)"
+    },
+    {
+      "label": "Charging",
+      "value": "DC up to 150 kW (CCS2); AC 11 kW (Type 2)"
+    },
+    {
+      "label": "Boot",
+      "value": "500 litres, plus a 58-litre front boot"
+    },
+    {
+      "label": "Seats",
+      "value": "5"
+    },
+    {
+      "label": "Length",
+      "value": "4,830 mm"
+    },
+    {
+      "label": "Wheelbase",
+      "value": "2,930 mm"
+    }
+  ],
+  "images": [
+    "/cars/byd-sealion-7/front-three-quarter.webp",
+    "/cars/byd-sealion-7/side-profile.webp",
+    "/cars/byd-sealion-7/rear-three-quarter.webp",
+    "/cars/byd-sealion-7/dashboard.webp",
+    "/cars/byd-sealion-7/side-studio.webp"
+  ],
+  "heroImageUrl": "/cars/byd-sealion-7/front-three-quarter.webp",
+  "_colorsComment": "Paint and trim names are the manufacturer's own, from the source above. Hex values are our approximation.",
+  "exteriorColors": [
+    {
+      "name": "Atlantis Grey",
+      "hex": "#5d6f86",
+      "imageIndex": 0
+    },
+    {
+      "name": "Aurora White",
+      "hex": "#f2f2ef"
+    },
+    {
+      "name": "Cosmos Black",
+      "hex": "#141519"
+    },
+    {
+      "name": "Shark Grey",
+      "hex": "#4b4e54"
+    }
+  ],
+  "interiorColors": [
+    {
+      "name": "Black",
+      "hex": "#1a1a1a"
+    }
+  ],
+  "notes": "The BYD Sealion 7 is an all-electric mid-size SUV with an 82.56 kWh BYD Blade Battery. The rear-wheel-drive Premium makes 230 kW and 380 Nm with a 482 km WLTP range; the all-wheel-drive Performance makes 390 kW and 690 Nm and reaches 100 km/h in 4.5 seconds. Our own team in Australia exports the BYD Sealion 7 new from a local dealer. Choose the grade, the paint and the interior, tell us your destination port, and you see the landed figure for that exact car before anything is committed. Colour swatches are our approximation of the factory paint, not a colour match."
+}
