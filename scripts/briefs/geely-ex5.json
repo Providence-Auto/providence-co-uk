@@ -1,5 +1,5 @@
 {
-  "_comment": "Geely EX5, exported NEW from dealers in Australia (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: Geely Australia model page https://www.geely.com.au/models/EX5 (475 km WLTP, 20-minute 30–80%, 7.4 s, 15.4-inch display, 11 kW AC / 100 kW DC, Shortblade battery, safety list) and build page https://www.geely.com.au/build/geely-ex5?model=geely-ex5 (Complete and Inspire lists and ranges, the six paint names and the Midnight interior). geelyauto.com.au, the address in older coverage, no longer resolves. DELIBERATELY LEFT OUT: Motor power and torque and battery capacity: not on Geely Australia's pages today, and press figures (160 kW / 320 Nm, 6.9 s) belong to the 2025 launch car, so none is printed. Drive layout likewise. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: Geely Australia website imagery from a-ap.storyblok.com/f/3000753/ (ex5.jpg, harbor-bridge-cropped — on the Sydney Harbour Bridge, the plate position showing Geely's own 'GEELY EX5' placard — ex5_side-view_white, b225, ex5_exterior_front, 1-1 — a right-hand-drive screen — and e5_-b). Rejected: the 'crafted for comfort' shot with ANCAP and warranty badges overlaid, and the photo with a person reclining. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, mauritius, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago and Seychelles are left out because their registry copy describes used-import rules, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/geely-ex5.json --env staging --publish (production is handed to Rakeez).",
+  "_comment": "Geely EX5, exported NEW from dealers in Australia (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: Geely Australia model page https://www.geely.com.au/models/EX5 (475 km WLTP, 20-minute 30–80%, 7.4 s, 15.4-inch display, 11 kW AC / 100 kW DC, Shortblade battery, safety list) and build page https://www.geely.com.au/build/geely-ex5?model=geely-ex5 (Complete and Inspire lists and ranges, the six paint names and the Midnight interior). geelyauto.com.au, the address in older coverage, no longer resolves. DELIBERATELY LEFT OUT: Motor power and torque and battery capacity: not on Geely Australia's pages today, and press figures (160 kW / 320 Nm, 6.9 s) belong to the 2025 launch car, so none is printed. Drive layout likewise. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: Geely Australia website imagery from a-ap.storyblok.com/f/3000753/ (ex5.jpg, harbor-bridge-cropped — on the Sydney Harbour Bridge, the plate position showing Geely's own 'GEELY EX5' placard — ex5_side-view_white, b225, ex5_exterior_front, 1-1 — a right-hand-drive screen — and e5_-b). Rejected: the 'crafted for comfort' shot with ANCAP and warranty badges overlaid, and the photo with a person reclining. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago, Seychelles and Mauritius are left out because their registry copy describes used-import or engine-size rules that do not fit a new (often electric) car, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/geely-ex5.json --env staging --publish (production is handed to Rakeez).",
   "make": "Geely",
   "model": "EX5",
   "year": "2026",
@@ -17,7 +17,6 @@
     "kenya",
     "tanzania",
     "uganda",
-    "mauritius",
     "sri-lanka",
     "fiji"
   ],
@@ -118,13 +117,12 @@
   "exteriorColors": [
     {
       "name": "Aquatic Green",
-      "hex": "#6f9a9a",
-      "imageIndex": 0
+      "hex": "#6f9a9a"
     },
     {
       "name": "Arctic White",
       "hex": "#f2f2ef",
-      "imageIndex": 1
+      "imageIndex": 2
     },
     {
       "name": "Shadow Black",
@@ -136,8 +134,7 @@
     },
     {
       "name": "Moonlit Silver",
-      "hex": "#b9bdc2",
-      "imageIndex": 3
+      "hex": "#b9bdc2"
     },
     {
       "name": "Jungle Green",

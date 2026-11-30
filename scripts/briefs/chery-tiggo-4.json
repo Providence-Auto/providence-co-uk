@@ -1,5 +1,5 @@
 {
-  "_comment": "Chery Tiggo 4, exported NEW from dealers in Australia (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: Chery Australia model pages https://cherymotor.com.au/models/tiggo-4 and https://cherymotor.com.au/models/tiggo-4-hybrid (grades and 'in addition to Urban' lists, engines, outputs, transmissions, consumption, dimensions, the 470 L VDA boot on the Hybrid, paint names). DELIBERATELY LEFT OUT: Drive layout (not stated on either page) and the petrol car's boot and upholstery (not stated). PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: Chery Australia website imagery from cherymotor.com.au/sites/default/files/ (T4-design-new1, T4-HEV-gallery-02, the Martian Red cut-out, T4-HEV-gallery-03, T4-design-front1, T4hybrid-interior — right-hand drive). Rejected: the three T4-Gallery lifestyle shots, captioned 'Overseas model shown' and full of people, and the HEV key visual with the same caption. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, mauritius, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago and Seychelles are left out because their registry copy describes used-import rules, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/chery-tiggo-4.json --env staging --publish (production is handed to Rakeez).",
+  "_comment": "Chery Tiggo 4, exported NEW from dealers in Australia (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: Chery Australia model pages https://cherymotor.com.au/models/tiggo-4 and https://cherymotor.com.au/models/tiggo-4-hybrid (grades and 'in addition to Urban' lists, engines, outputs, transmissions, consumption, dimensions, the 470 L VDA boot on the Hybrid, paint names). DELIBERATELY LEFT OUT: Drive layout (not stated on either page) and the petrol car's boot and upholstery (not stated). PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: Chery Australia website imagery from cherymotor.com.au/sites/default/files/ (T4-design-new1, T4-HEV-gallery-02, the Martian Red cut-out, T4-HEV-gallery-03, T4-design-front1, T4hybrid-interior — right-hand drive). Rejected: the three T4-Gallery lifestyle shots, captioned 'Overseas model shown' and full of people, and the HEV key visual with the same caption. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago, Seychelles and Mauritius are left out because their registry copy describes used-import or engine-size rules that do not fit a new (often electric) car, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/chery-tiggo-4.json --env staging --publish (production is handed to Rakeez).",
   "make": "Chery",
   "model": "Tiggo 4",
   "year": "2026",
@@ -22,7 +22,6 @@
     "kenya",
     "tanzania",
     "uganda",
-    "mauritius",
     "sri-lanka",
     "fiji"
   ],
@@ -162,8 +161,7 @@
   "exteriorColors": [
     {
       "name": "Lunar White",
-      "hex": "#f2f2ef",
-      "imageIndex": 0
+      "hex": "#f2f2ef"
     },
     {
       "name": "Martian Red",
@@ -172,8 +170,7 @@
     },
     {
       "name": "Lunar Silver",
-      "hex": "#b9bec4",
-      "imageIndex": 1
+      "hex": "#b9bec4"
     },
     {
       "name": "Mercurial Grey",

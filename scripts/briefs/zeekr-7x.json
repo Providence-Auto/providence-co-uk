@@ -1,5 +1,5 @@
 {
-  "_comment": "Zeekr 7X, exported NEW from dealers in Australia (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: ZEEKR Australia brochure https://www.datocms-assets.com/130529/1755670382-au-7x-brochure-200825-web.pdf (dated 20 August 2025), linked from https://www.zeekrlife.com/en-au/models/zeekr-7x — the specification table taken wholesale: batteries and chemistry, WLTP range targets, motors, 310/475 kW and 440/710 Nm, 0–100, DC peaks, AC 22 kW, V2L, dimensions, seats, equipment by grade, paint and trim names. The live model page now shows newer figures (482 / 627 / 544 km, 5.6 / 5.5 / 3.7 s); they were not mixed with the brochure's, because the page gives no matching power figures. DELIBERATELY LEFT OUT: The live page's newer range and 0–100 figures (see above), pending a current Australian specification sheet. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: ZEEKR Australia website imagery from datocms-assets.com/130529/ (the Tech Grey and Onyx Black front-45-degree configurator renders, strength-in-simplicity, pure-form, ultra-low-drag-coefficient, and pc-1 — a right-hand-drive dashboard). Rejected: the 2024 pc-0/pc1/pc2 renders (a different Zeekr) and the lifestyle shots with people. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, mauritius, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago and Seychelles are left out because their registry copy describes used-import rules, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/zeekr-7x.json --env staging --publish (production is handed to Rakeez).",
+  "_comment": "Zeekr 7X, exported NEW from dealers in Australia (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: ZEEKR Australia brochure https://www.datocms-assets.com/130529/1755670382-au-7x-brochure-200825-web.pdf (dated 20 August 2025), linked from https://www.zeekrlife.com/en-au/models/zeekr-7x — the specification table taken wholesale: batteries and chemistry, WLTP range targets, motors, 310/475 kW and 440/710 Nm, 0–100, DC peaks, AC 22 kW, V2L, dimensions, seats, equipment by grade, paint and trim names. The live model page now shows newer figures (482 / 627 / 544 km, 5.6 / 5.5 / 3.7 s); they were not mixed with the brochure's, because the page gives no matching power figures. DELIBERATELY LEFT OUT: The live page's newer range and 0–100 figures (see above), pending a current Australian specification sheet. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: ZEEKR Australia website imagery from datocms-assets.com/130529/ (the Tech Grey and Onyx Black front-45-degree configurator renders, strength-in-simplicity, pure-form, ultra-low-drag-coefficient, and pc-1 — a right-hand-drive dashboard). Rejected: the 2024 pc-0/pc1/pc2 renders (a different Zeekr) and the lifestyle shots with people. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago, Seychelles and Mauritius are left out because their registry copy describes used-import or engine-size rules that do not fit a new (often electric) car, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/zeekr-7x.json --env staging --publish (production is handed to Rakeez).",
   "make": "Zeekr",
   "model": "7X",
   "year": "2026",
@@ -22,7 +22,6 @@
     "kenya",
     "tanzania",
     "uganda",
-    "mauritius",
     "sri-lanka",
     "fiji"
   ],
@@ -147,18 +146,15 @@
   "exteriorColors": [
     {
       "name": "Tech Grey",
-      "hex": "#9aa0a8",
-      "imageIndex": 0
+      "hex": "#9aa0a8"
     },
     {
       "name": "Crystal White",
-      "hex": "#f2f3f1",
-      "imageIndex": 1
+      "hex": "#f2f3f1"
     },
     {
       "name": "Onyx Black",
-      "hex": "#141518",
-      "imageIndex": 4
+      "hex": "#141518"
     },
     {
       "name": "Forest Green",
