@@ -19,8 +19,7 @@ export default function Body() {
         The Zeekr 7X and the Xpeng G6 are two of the most technically advanced
         Chinese electric SUVs sold in right-hand drive: both run 800-volt
         systems and both charge fast enough to change how a long trip is
-        planned. Here they are on the figures each maker publishes in
-        Australia.
+        planned. Here they are on the figures each maker publishes in Australia.
       </Lead>
 
       <KeyTakeaways
@@ -51,12 +50,28 @@ export default function Body() {
       <Table
         head={["", "Zeekr 7X", "Xpeng G6"]}
         rows={[
-          ["Grades", "RWD, Long Range RWD, Performance AWD", "RWD Standard Range, RWD Long Range, AWD Performance"],
+          [
+            "Grades",
+            "RWD, Long Range RWD, Performance AWD",
+            "RWD Standard Range, RWD Long Range, AWD Performance",
+          ],
           ["Battery", "75 kWh LFP; 100 kWh NCM", "68.5 kWh LFP; 80.8 kWh LFP"],
-          ["Range", "480 / 615 / 543 km (WLTP target)", "480 / 525 / 510 km (WLTP)"],
+          [
+            "Range",
+            "480 / 615 / 543 km (WLTP target)",
+            "480 / 525 / 510 km (WLTP)",
+          ],
           ["Power", "310 kW (RWD), 475 kW (AWD)", "185 / 218 / 358 kW"],
-          ["0–100 km/h", "About 6.0 s (RWD), about 3.8 s (AWD)", "6.94 / 6.7 / 4.13 s"],
-          ["DC charging peak", "450 kW (75 kWh), 420 kW (100 kWh)", "382 kW (Standard Range), 451 kW (Long Range, AWD)"],
+          [
+            "0–100 km/h",
+            "About 6.0 s (RWD), about 3.8 s (AWD)",
+            "6.94 / 6.7 / 4.13 s",
+          ],
+          [
+            "DC charging peak",
+            "450 kW (75 kWh), 420 kW (100 kWh)",
+            "382 kW (Standard Range), 451 kW (Long Range, AWD)",
+          ],
           ["Seats", "5", "5"],
         ]}
         caption="ZEEKR Australia brochure (20 August 2025) and XPENG Australia configurator, read 30 November 2026."
@@ -65,17 +80,17 @@ export default function Body() {
       <H2 id="charging">Charging</H2>
       <P>
         XPENG Australia quotes 10–80% in 12 minutes for the G6, and ZEEKR
-        Australia 10–80% in 13 minutes for the 7X's 75 kWh battery. Those
-        times depend on a charger that can deliver the peak rate; at slower
-        public chargers both take longer. AC charging is 11 kW on the G6 and
-        22 kW on the 7X.
+        Australia 10–80% in 13 minutes for the 7X's 75 kWh battery. Those times
+        depend on a charger that can deliver the peak rate; at slower public
+        chargers both take longer. AC charging is 11 kW on the G6 and 22 kW on
+        the 7X.
       </P>
 
       <H2 id="duty">The duty question for Ireland</H2>
       <P>
-        Both are battery-electric cars made in China, so an Irish importer
-        pays the EU's countervailing duty for the maker on top of customs duty,
-        VAT and VRT — see{" "}
+        Both are battery-electric cars made in China, so an Irish importer pays
+        the EU's countervailing duty for the maker on top of customs duty, VAT
+        and VRT — see{" "}
         <InlineLink href="/blog/importing-a-chinese-electric-car-to-ireland">
           importing a Chinese electric car to Ireland
         </InlineLink>
@@ -89,9 +104,9 @@ export default function Body() {
 
       <Disclaimer>
         Figures from ZEEKR Australia's brochure dated 20 August 2025 (its live
-        site has since shown revised range and acceleration figures) and
-        XPENG Australia's configurator, read 30 November 2026. Confirm the
-        exact car's specification before you commit.
+        site has since shown revised range and acceleration figures) and XPENG
+        Australia's configurator, read 30 November 2026. Confirm the exact car's
+        specification before you commit.
       </Disclaimer>
     </>
   );

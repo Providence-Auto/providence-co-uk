@@ -15,19 +15,33 @@ export default function Body() {
   return (
     <>
       <Lead>
-        New Zealand is a small car market with an unusually open one: no
-        customs duty on passenger cars, a steady flow of ex-Japan used cars and
-        a growing range of new Chinese brands. For a buyer in another country
-        that drives on the left, five things make it worth considering.
+        New Zealand is a small car market, and an unusually open one: no customs
+        duty on passenger cars, a steady flow of ex-Japan used cars and a
+        growing range of new Chinese brands. For a buyer in another country that
+        drives on the left, five things make it worth considering.
       </Lead>
 
       <KeyTakeaways
         items={[
-          <>New Zealand <Strong>drives on the left</Strong>; its cars are right-hand drive.</>,
-          <>Passenger cars enter it at <Strong>no duty</Strong>, whatever their origin.</>,
-          <>An export can be <Strong>zero-rated for GST</Strong> within 28 days.</>,
-          <>It sells <Strong>new Chinese brands</Strong> and holds <Strong>ex-Japan</Strong> used stock.</>,
-          <><Strong>Three ports</Strong> serve the Pacific, Asia, Africa and the UK.</>,
+          <>
+            New Zealand <Strong>drives on the left</Strong>; its cars are
+            right-hand drive.
+          </>,
+          <>
+            Passenger cars enter it at <Strong>no duty</Strong>, whatever their
+            origin.
+          </>,
+          <>
+            An export can be <Strong>zero-rated for GST</Strong> within 28 days.
+          </>,
+          <>
+            It sells <Strong>new Chinese brands</Strong> and holds{" "}
+            <Strong>ex-Japan</Strong> used stock.
+          </>,
+          <>
+            <Strong>Three ports</Strong> serve the Pacific, Asia, Africa and the
+            UK.
+          </>,
         ]}
       />
 
@@ -55,8 +69,8 @@ export default function Body() {
       <H2 id="gst">3. GST is zero-rated on export</H2>
       <P>
         Inland Revenue lists exported goods among zero-rated supplies — GST at
-        0% — provided goods entered for export leave within 28 days of the
-        time of supply. Your own duty and tax are paid when the car arrives.
+        0% — provided goods entered for export leave within 28 days of the time
+        of supply. Your own duty and tax are paid when the car arrives.
       </P>
 
       <H2 id="stock">4. New Chinese brands and ex-Japan stock</H2>
@@ -76,8 +90,8 @@ export default function Body() {
       <H2 id="ports">5. Three ports and the routes from them</H2>
       <P>
         Cars ship from Auckland, Tauranga and Lyttelton, roughly 2–3 weeks to
-        Australia and the Pacific and 5–8 weeks further afield. When you have
-        a car in mind, you can{" "}
+        Australia and the Pacific and 5–8 weeks further afield. When you have a
+        car in mind, you can{" "}
         <InlineLink href="/import-cars-from/new-zealand">
           import a car from New Zealand
         </InlineLink>{" "}
@@ -85,11 +99,11 @@ export default function Body() {
       </P>
 
       <Disclaimer>
-        The tax rules were read at New Zealand Customs (Working Tariff
-        Document, effective 20 October 2026) and Inland Revenue (updated 22
-        June 2026) on 30 November 2026. Transit times are typical and vary by
-        sailing. Your own country's duty, tax and registration rules apply
-        when the car arrives.
+        The tax rules were read at New Zealand Customs (Working Tariff Document,
+        effective 20 October 2026) and Inland Revenue (updated 22 June 2026) on
+        30 November 2026. Transit times are typical and vary by sailing. Your
+        own country's duty, tax and registration rules apply when the car
+        arrives.
       </Disclaimer>
     </>
   );

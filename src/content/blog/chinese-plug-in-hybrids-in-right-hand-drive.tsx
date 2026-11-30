@@ -49,13 +49,55 @@ export default function Body() {
 
       <H2 id="models">The models, side by side</H2>
       <Table
-        head={["Model", "Body", "Output", "Battery", "Electric range", "Market"]}
+        head={[
+          "Model",
+          "Body",
+          "Output",
+          "Battery",
+          "Electric range",
+          "Market",
+        ]}
         rows={[
-          ["BYD Shark 6", "Dual-cab ute, AWD", "321–350 kW combined", "29.6 kWh", "100 km NEDC (1.5L)", "Australia"],
-          ["BYD Sealion 6", "SUV, FWD or AWD", "160–253 kW combined", "18.3 / 26.6 kWh", "Up to 140 km NEDC", "Australia"],
-          ["Jaecoo J7 SHS", "SUV, 2WD or AWD", "150 kW motor (+113 kW rear on AWD)", "Not stated by Jaecoo NZ", "106 km NEDC (2WD)", "New Zealand"],
-          ["Jaecoo J8 SHS", "Seven-seat SUV, AWD", "315 kW combined", "Not stated by Jaecoo NZ", "Up to 169 km NEDC", "New Zealand"],
-          ["Chery Tiggo 7 Super Hybrid", "SUV", "150 kW motor", "18.4 kWh", "93 km NEDC", "Australia"],
+          [
+            "BYD Shark 6",
+            "Dual-cab ute, AWD",
+            "321–350 kW combined",
+            "29.6 kWh",
+            "100 km NEDC (1.5L)",
+            "Australia",
+          ],
+          [
+            "BYD Sealion 6",
+            "SUV, FWD or AWD",
+            "160–253 kW combined",
+            "18.3 / 26.6 kWh",
+            "Up to 140 km NEDC",
+            "Australia",
+          ],
+          [
+            "Jaecoo J7 SHS",
+            "SUV, 2WD or AWD",
+            "150 kW motor (+113 kW rear on AWD)",
+            "Not stated by Jaecoo NZ",
+            "106 km NEDC (2WD)",
+            "New Zealand",
+          ],
+          [
+            "Jaecoo J8 SHS",
+            "Seven-seat SUV, AWD",
+            "315 kW combined",
+            "Not stated by Jaecoo NZ",
+            "Up to 169 km NEDC",
+            "New Zealand",
+          ],
+          [
+            "Chery Tiggo 7 Super Hybrid",
+            "SUV",
+            "150 kW motor",
+            "18.4 kWh",
+            "93 km NEDC",
+            "Australia",
+          ],
         ]}
         caption="Each maker's Australian or New Zealand site or brochure, read 30 November 2026."
       />
@@ -74,10 +116,10 @@ export default function Body() {
         In the European Union — Ireland included — the countervailing duty on
         Chinese cars covers vehicles "propelled solely by one or more electric
         motors" (Regulation (EU) 2024/2754). A plug-in hybrid has an engine as
-        well, so it pays the normal customs duty, VAT and VRT, without the
-        extra 17.0%–35.3%. Elsewhere, ask how your country taxes a plug-in
-        hybrid against a petrol car or an EV; many treat them differently. To
-        compare two of these head to head, see{" "}
+        well, so it pays the normal customs duty, VAT and VRT, without the extra
+        17.0%–35.3%. Elsewhere, ask how your country taxes a plug-in hybrid
+        against a petrol car or an EV; many treat them differently. To compare
+        two of these head to head, see{" "}
         <InlineLink href="/blog/jaecoo-j7-shs-vs-byd-sealion-6">
           Jaecoo J7 SHS vs BYD Sealion 6
         </InlineLink>
@@ -91,8 +133,8 @@ export default function Body() {
       <Disclaimer>
         Figures from BYD Australia, Chery Australia and Omoda Jaecoo New
         Zealand, and the EU rule from Regulation (EU) 2024/2754, read 30
-        November 2026. Ranges are laboratory figures. Confirm your own
-        country's duty on a plug-in hybrid before you commit.
+        November 2026. Ranges are laboratory figures. Confirm your own country's
+        duty on a plug-in hybrid before you commit.
       </Disclaimer>
     </>
   );

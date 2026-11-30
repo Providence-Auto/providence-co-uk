@@ -99,11 +99,15 @@ export const CHINESE_CARS_FACTS: { label: string; value: string }[] = [
     label: "Steering",
     value: "Right-hand drive, as sold new in Australia and New Zealand",
   },
-  { label: "Condition", value: "New, from dealers in Australia and New Zealand" },
+  {
+    label: "Condition",
+    value: "New, from dealers in Australia and New Zealand",
+  },
   { label: "Makes", value: CHINESE_MAKES_SENTENCE },
   {
     label: "Powertrains",
-    value: "Electric, plug-in hybrid, hybrid and petrol, depending on the model",
+    value:
+      "Electric, plug-in hybrid, hybrid and petrol, depending on the model",
   },
   {
     label: "Inspection",
@@ -375,7 +379,10 @@ export const CHINESE_CARS_GUIDES = [
 ];
 
 export const CHINESE_CARS_SOURCE_LINKS = [
-  { href: `${COUNTRY_BASE_PATH}/australia`, label: "Import cars from Australia" },
+  {
+    href: `${COUNTRY_BASE_PATH}/australia`,
+    label: "Import cars from Australia",
+  },
   {
     href: `${COUNTRY_BASE_PATH}/new-zealand`,
     label: "Import cars from New Zealand",

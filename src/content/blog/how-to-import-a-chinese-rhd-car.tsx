@@ -22,9 +22,9 @@ export default function Body() {
         Chinese brands now sell right-hand-drive cars new in markets that drive
         on the left, and Australia and New Zealand carry the widest ranges of
         them. A BYD, Jaecoo, Chery or Zeekr built for those markets can be
-        bought there and shipped to your own port. This guide takes the steps
-        in order, and explains the one point that decides most of the cost:
-        the car is still Chinese when it reaches your border.
+        bought there and shipped to your own port. This guide takes the steps in
+        order, and explains the one point that decides most of the cost: the car
+        is still Chinese when it reaches your border.
       </Lead>
 
       <KeyTakeaways
@@ -38,9 +38,8 @@ export default function Body() {
             (ABF Schedule 12), and New Zealand none on passenger cars at all.
           </>,
           <>
-            An export from Australia within 60 days is{" "}
-            <Strong>GST-free</Strong>, and luxury car tax doesn't apply to a
-            GST-free export (ATO).
+            An export from Australia within 60 days is <Strong>GST-free</Strong>
+            , and luxury car tax doesn't apply to a GST-free export (ATO).
           </>,
           <>
             At your border the car is charged{" "}
@@ -50,15 +49,17 @@ export default function Body() {
         ]}
       />
 
-      <H2 id="short-answer">How importing a Chinese RHD car works, in one paragraph</H2>
+      <H2 id="short-answer">
+        How importing a Chinese RHD car works, in one paragraph
+      </H2>
       <P>
         To import a Chinese RHD car, choose the model in the right-hand-drive
         specification sold in Australia or New Zealand, confirm your country
-        will register it and what duty it charges a China-built car, buy it
-        from a dealer there for export, ship it under marine cover to your
-        port, then clear it through customs, pay the duty and tax in your own
-        name and register it. The price at source leaves the local taxes
-        behind; the duty at your end does not change with where you bought it.
+        will register it and what duty it charges a China-built car, buy it from
+        a dealer there for export, ship it under marine cover to your port, then
+        clear it through customs, pay the duty and tax in your own name and
+        register it. The price at source leaves the local taxes behind; the duty
+        at your end does not change with where you bought it.
       </P>
 
       <H2 id="where-from">Where Chinese RHD cars come from</H2>
@@ -73,10 +74,22 @@ export default function Body() {
         head={["Brand", "Right-hand-drive models on sale", "Market"]}
         rows={[
           ["BYD", "Shark 6, Sealion 7, Sealion 6, Atto 3 EVO", "Australia"],
-          ["Chery", "Tiggo 4, Tiggo 4 Hybrid, Tiggo 7, Tiggo 7 Super Hybrid", "Australia"],
-          ["Geely", "EX2, EX5, Starray EM-i, Monjaro EM-i, Emgrand EM-i", "Australia"],
+          [
+            "Chery",
+            "Tiggo 4, Tiggo 4 Hybrid, Tiggo 7, Tiggo 7 Super Hybrid",
+            "Australia",
+          ],
+          [
+            "Geely",
+            "EX2, EX5, Starray EM-i, Monjaro EM-i, Emgrand EM-i",
+            "Australia",
+          ],
           ["Jaecoo", "J5, J7, J7 SHS, J8 SHS", "Australia, New Zealand"],
-          ["Omoda", "C5 and E5 (New Zealand); 9 SHS (both)", "New Zealand, Australia"],
+          [
+            "Omoda",
+            "C5 and E5 (New Zealand); 9 SHS (both)",
+            "New Zealand, Australia",
+          ],
           ["Xpeng", "G6", "Australia, New Zealand"],
           ["Zeekr", "7X", "Australia"],
         ]}
@@ -95,9 +108,9 @@ export default function Body() {
           China-built car of that powertrain.
         </LI>
         <LI>
-          <Strong>Agree the landed figure.</Strong> The price at source,
-          freight and marine cover to your port, and the duty and tax you will
-          pay on arrival.
+          <Strong>Agree the landed figure.</Strong> The price at source, freight
+          and marine cover to your port, and the duty and tax you will pay on
+          arrival.
         </LI>
         <LI>
           <Strong>Buy and inspect it.</Strong> The car is bought new from a
@@ -108,21 +121,21 @@ export default function Body() {
           New Zealand, then RoRo or container to your port.
         </LI>
         <LI>
-          <Strong>Clear and register it.</Strong> The import entry, the duty
-          and the registration are made in your name.
+          <Strong>Clear and register it.</Strong> The import entry, the duty and
+          the registration are made in your name.
         </LI>
       </OL>
 
       <H2 id="origin">Why the car is still Chinese at your border</H2>
       <P>
-        Import duty is charged on a car's origin — the country where it was
-        made — not on the country it was bought in or shipped from. A BYD
-        bought in Sydney is a China-built car when it lands in Mombasa or
-        Dublin, so your country's rate for China-built cars applies. The
-        European Union's countervailing duty on battery-electric cars, for
-        example, applies to cars "originating in the People's Republic of
-        China" (Regulation (EU) 2024/2754): an Irish importer of a Chinese
-        battery-electric car pays it whichever country the car came through.
+        Import duty is charged on a car's origin — the country where it was made
+        — not on the country it was bought in or shipped from. A BYD bought in
+        Sydney is a China-built car when it lands in Mombasa or Dublin, so your
+        country's rate for China-built cars applies. The European Union's
+        countervailing duty on battery-electric cars, for example, applies to
+        cars "originating in the People's Republic of China" (Regulation (EU)
+        2024/2754): an Irish importer of a Chinese battery-electric car pays it
+        whichever country the car came through.
       </P>
       <P>
         What buying in Australia or New Zealand changes is the price at source.
@@ -147,8 +160,8 @@ export default function Body() {
         </LI>
         <LI>
           <Strong>At your end, to your own authorities:</Strong> import duty at
-          your rate for a China-built car, VAT or GST, any registration tax,
-          and the port and clearance charges.
+          your rate for a China-built car, VAT or GST, any registration tax, and
+          the port and clearance charges.
         </LI>
       </UL>
       <P>
@@ -170,8 +183,8 @@ export default function Body() {
           Australia is built to Australian rules, not to yours.
         </LI>
         <LI>
-          <Strong>Comparing prices on different bases.</Strong> A price with
-          GST in it and a price without it are not the same number.
+          <Strong>Comparing prices on different bases.</Strong> A price with GST
+          in it and a price without it are not the same number.
         </LI>
         <LI>
           <Strong>Not reading the warranty.</Strong> A manufacturer's warranty
@@ -180,11 +193,11 @@ export default function Body() {
       </UL>
 
       <Disclaimer>
-        Rates and rules were read at their official sources on 30 November
-        2026 — the Australian Border Force Customs Tariff, the Australian
-        Taxation Office, New Zealand Customs and Commission Implementing
-        Regulation (EU) 2024/2754 — and change. Confirm your own case with the
-        authority in your country before you commit.
+        Rates and rules were read at their official sources on 30 November 2026
+        — the Australian Border Force Customs Tariff, the Australian Taxation
+        Office, New Zealand Customs and Commission Implementing Regulation (EU)
+        2024/2754 — and change. Confirm your own case with the authority in your
+        country before you commit.
       </Disclaimer>
     </>
   );

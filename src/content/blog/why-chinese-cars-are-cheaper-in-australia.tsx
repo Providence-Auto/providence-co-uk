@@ -19,8 +19,8 @@ export default function Body() {
         Chinese brands have built a large right-hand-drive range for Australia,
         and the country's tax rules treat those cars — and cars leaving the
         country — in three ways that matter to an importer abroad. Each one is
-        set out below as the Australian Border Force and the Australian
-        Taxation Office state it.
+        set out below as the Australian Border Force and the Australian Taxation
+        Office state it.
       </Lead>
 
       <KeyTakeaways
@@ -45,20 +45,20 @@ export default function Body() {
       <P>
         Chinese cars cost less to export from Australia because none of
         Australia's own import and sales taxes need to stay in the price. The
-        cars entered Australia without duty under the China–Australia Free
-        Trade Agreement, an export can leave the 10% GST behind, and the luxury
-        car tax on dearer models does not apply to a car exported GST-free.
+        cars entered Australia without duty under the China–Australia Free Trade
+        Agreement, an export can leave the 10% GST behind, and the luxury car
+        tax on dearer models does not apply to a car exported GST-free.
       </P>
 
       <H2 id="duty">No duty on a Chinese-built car</H2>
       <P>
         Australia's Customs Tariff sets a general rate of 5% on passenger cars
-        (Schedule 3, chapter 87). Schedule 12, "Chinese originating goods",
-        made under the China-Australia Free Trade Agreement Implementation Act
-        2015, sets every rate at Free except for a list of exceptions — and
-        passenger cars are not on it. A BYD, Chery or Zeekr built in China
-        therefore entered Australia without import duty, and its Australian
-        price never had one added.
+        (Schedule 3, chapter 87). Schedule 12, "Chinese originating goods", made
+        under the China-Australia Free Trade Agreement Implementation Act 2015,
+        sets every rate at Free except for a list of exceptions — and passenger
+        cars are not on it. A BYD, Chery or Zeekr built in China therefore
+        entered Australia without import duty, and its Australian price never
+        had one added.
       </P>
       <P>
         Schedule 3 also sets new electric passenger cars valued under the
@@ -88,18 +88,17 @@ export default function Body() {
       />
       <P>
         Luxury car tax applies at 33% to the part of a car's value above the
-        threshold. The ATO lists "a car exported as a GST-free export" among
-        the cases where LCT doesn't apply. For a model priced above the
-        threshold, that is the difference between a price with LCT in it and
-        one without.
+        threshold. The ATO lists "a car exported as a GST-free export" among the
+        cases where LCT doesn't apply. For a model priced above the threshold,
+        that is the difference between a price with LCT in it and one without.
       </P>
 
       <H2 id="market">A right-hand-drive market the brands chose</H2>
       <P>
         Australia drives on the left, and BYD, Chery, Geely, Jaecoo, Omoda,
-        Xpeng and Zeekr all sell right-hand-drive models new there. That gives
-        a buyer in another left-driving country current factory cars, in their
-        own hand, from one market. When you have one in mind, you can{" "}
+        Xpeng and Zeekr all sell right-hand-drive models new there. That gives a
+        buyer in another left-driving country current factory cars, in their own
+        hand, from one market. When you have one in mind, you can{" "}
         <InlineLink href="/import-chinese-rhd-cars">
           import a Chinese RHD car
         </InlineLink>{" "}

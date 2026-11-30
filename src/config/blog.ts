@@ -19,10 +19,10 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { ARTICLE_CTAS, blogCtaFields } from "./article-ctas";
+import { CHINESE_RHD_POSTS } from "./blog-chinese-rhd";
 import { COUNTRY_BLOG_POSTS } from "./blog-countries";
 import { DEALER_SOURCING_POSTS } from "./blog-dealer-sourcing";
 import { JAPAN_UK_POSTS } from "./blog-japan-uk";
-import { CHINESE_RHD_POSTS } from "./blog-chinese-rhd";
 import { MOTORCYCLE_POSTS } from "./blog-motorcycles";
 
 export type BlogCluster =

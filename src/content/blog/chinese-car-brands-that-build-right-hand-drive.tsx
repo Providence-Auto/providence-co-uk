@@ -56,12 +56,42 @@ export default function Body() {
       <Table
         head={["Brand", "Models listed", "Where", "Site"]}
         rows={[
-          ["BYD", "Shark 6, Sealion 7, Sealion 6, Atto 3 EVO and others", "Australia", "bydautomotive.com.au"],
-          ["Chery", "Tiggo 4, Tiggo 4 Hybrid, Tiggo 7, Tiggo 7 Super Hybrid", "Australia", "cherymotor.com.au"],
-          ["Geely", "EX2, EX5, Starray EM-i, Monjaro EM-i, Emgrand EM-i", "Australia", "geely.com.au"],
-          ["Jaecoo", "J5, J7, J7 SHS, J8 SHS", "Australia and New Zealand", "omodajaecoo.com.au, omodajaecoo.co.nz"],
-          ["Omoda", "C5 and E5 (NZ); 9 SHS (both)", "Australia and New Zealand", "omodajaecoo.com.au, omodajaecoo.co.nz"],
-          ["Xpeng", "G6", "Australia and New Zealand", "xpeng.com/au, xpeng.com/nz"],
+          [
+            "BYD",
+            "Shark 6, Sealion 7, Sealion 6, Atto 3 EVO and others",
+            "Australia",
+            "bydautomotive.com.au",
+          ],
+          [
+            "Chery",
+            "Tiggo 4, Tiggo 4 Hybrid, Tiggo 7, Tiggo 7 Super Hybrid",
+            "Australia",
+            "cherymotor.com.au",
+          ],
+          [
+            "Geely",
+            "EX2, EX5, Starray EM-i, Monjaro EM-i, Emgrand EM-i",
+            "Australia",
+            "geely.com.au",
+          ],
+          [
+            "Jaecoo",
+            "J5, J7, J7 SHS, J8 SHS",
+            "Australia and New Zealand",
+            "omodajaecoo.com.au, omodajaecoo.co.nz",
+          ],
+          [
+            "Omoda",
+            "C5 and E5 (NZ); 9 SHS (both)",
+            "Australia and New Zealand",
+            "omodajaecoo.com.au, omodajaecoo.co.nz",
+          ],
+          [
+            "Xpeng",
+            "G6",
+            "Australia and New Zealand",
+            "xpeng.com/au, xpeng.com/nz",
+          ],
           ["Zeekr", "7X", "Australia", "zeekrlife.com/en-au"],
         ]}
         caption="Read on each site on 30 November 2026. Ranges change; a model not listed here may still be on sale."
@@ -85,7 +115,9 @@ export default function Body() {
       <H2 id="check">How to check a model is RHD</H2>
       <OL>
         <LI>
-          <Strong>Find it on the brand's Australian or New Zealand site.</Strong>{" "}
+          <Strong>
+            Find it on the brand's Australian or New Zealand site.
+          </Strong>{" "}
           A model on sale there is sold in right-hand drive.
         </LI>
         <LI>

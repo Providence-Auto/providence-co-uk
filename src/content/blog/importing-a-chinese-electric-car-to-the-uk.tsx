@@ -18,10 +18,10 @@ export default function Body() {
     <>
       <Lead>
         Several Chinese brands, Jaecoo among them, sell new in the UK already,
-        so importing one is a narrower decision than it is elsewhere: it makes sense for a model,
-        grade or specification the UK doesn't offer. Here is what a Chinese
-        electric car from Australia or New Zealand pays at a UK port, and what
-        it needs before it can be registered.
+        so importing one is a narrower decision than it is elsewhere: it makes
+        sense for a model, grade or specification the UK doesn't offer. Here is
+        what a Chinese electric car from Australia or New Zealand pays at a UK
+        port, and what it needs before it can be registered.
       </Lead>
 
       <KeyTakeaways
@@ -32,8 +32,9 @@ export default function Body() {
             <Strong>no preferential rate for China</Strong>.
           </>,
           <>
-            The Trade Tariff showed <Strong>no China-specific extra duty</Strong>{" "}
-            on electric cars, unlike the EU.
+            The Trade Tariff showed{" "}
+            <Strong>no China-specific extra duty</Strong> on electric cars,
+            unlike the EU.
           </>,
           <>
             A car built for Australia has no GB type approval, so plan for{" "}
@@ -55,9 +56,9 @@ export default function Body() {
         The UK Trade Tariff classifies a new battery-electric passenger car
         under 8703 80 10 and sets its third-country duty at 10%, for every
         origin ("ERGA OMNES"). There is no preferential rate for China, so a
-        Chinese EV pays the full 10% — whether it was bought in China,
-        Australia or New Zealand, because duty follows where the car was made.
-        Import VAT is charged on top.
+        Chinese EV pays the full 10% — whether it was bought in China, Australia
+        or New Zealand, because duty follows where the car was made. Import VAT
+        is charged on top.
       </P>
       <P>
         The European Union charges an extra countervailing duty on Chinese
@@ -71,11 +72,10 @@ export default function Body() {
 
       <H2 id="approval">Approval for a car built for Australia</H2>
       <P>
-        An imported car generally needs approval before it can be registered
-        in Great Britain. A Chinese
-        EV built for Australia is built to Australian Design Rules, not to GB
-        type approval, so expect it to need individual approval before the
-        DVLA will register it. Our guide{" "}
+        An imported car generally needs approval before it can be registered in
+        Great Britain. A Chinese EV built for Australia is built to Australian
+        Design Rules, not to GB type approval, so expect it to need individual
+        approval before the DVLA will register it. Our guide{" "}
         <InlineLink href="/blog/do-i-need-an-iva-test">
           do I need an IVA test?
         </InlineLink>{" "}
@@ -103,10 +103,9 @@ export default function Body() {
       </P>
 
       <Disclaimer>
-        The duty was read on the UK Trade Tariff (commodity 8703 80 10 90) on
-        30 November 2026. Approval rules are set by the DVSA and DVLA; confirm
-        the route for your exact car, and the import VAT on it, before you
-        commit.
+        The duty was read on the UK Trade Tariff (commodity 8703 80 10 90) on 30
+        November 2026. Approval rules are set by the DVSA and DVLA; confirm the
+        route for your exact car, and the import VAT on it, before you commit.
       </Disclaimer>
     </>
   );

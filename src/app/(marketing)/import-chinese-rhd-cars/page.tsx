@@ -142,9 +142,9 @@ export default async function ImportChineseRhdCarsPage() {
     ),
   })).filter((group) => group.models.length > 0);
 
-  const sources = CHINESE_CAR_SOURCES.map((slug) => getCountryPage(slug)).filter(
-    (c) => c !== undefined,
-  );
+  const sources = CHINESE_CAR_SOURCES.map((slug) =>
+    getCountryPage(slug),
+  ).filter((c) => c !== undefined);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -340,8 +340,7 @@ export default async function ImportChineseRhdCarsPage() {
             <Reveal y={24} duration={0.7} className="max-w-3xl mb-12">
               <SectionRule align="left" />
               <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
-                Why Chinese RHD cars are exported from Australia and New
-                Zealand
+                Why Chinese RHD cars are exported from Australia and New Zealand
               </h2>
             </Reveal>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

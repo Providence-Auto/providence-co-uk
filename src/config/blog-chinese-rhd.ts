@@ -194,7 +194,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
     h1: "Why Chinese Cars Cost Less in Australia: Duty, GST and LCT Explained",
     seoTitle: "Why Chinese Cars Are Cheaper in Australia",
     description:
-      "Why Chinese cars cost less in Australia: duty-free entry under ChAFTA, GST-free exports and no luxury car tax on an exported car, checked at the ABF and ATO.",
+      "Why Chinese cars cost less in Australia: duty-free entry under ChAFTA, GST-free exports and no luxury car tax on export, checked at the ABF and ATO.",
     excerpt:
       "Australia charges no duty on a Chinese-built car, and an export sheds both GST and luxury car tax. The rules, read at the ABF and the ATO.",
     primaryKeyword: "why are chinese cars cheaper in australia",
@@ -334,7 +334,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
     h1: "Importing a BYD in Right-Hand Drive: Models, Specs and the Route",
     seoTitle: "Import a BYD in Right-Hand Drive: Models & Route",
     description:
-      "Import a BYD in right-hand drive: the Shark 6, Sealion 7, Sealion 6 and Atto 3 EVO as sold in Australia, their specifications, and how one reaches your port.",
+      "Import a BYD in right-hand drive: the Shark 6, Sealion 7, Sealion 6 and Atto 3 EVO as sold in Australia, their specs, and how one reaches your port.",
     excerpt:
       "Four of BYD's Australian right-hand-drive models, from the Shark 6 ute to the Atto 3 EVO, with the figures BYD Australia publishes.",
     primaryKeyword: "import byd right hand drive",
@@ -437,7 +437,8 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
       "chinese car vrt ireland",
     ],
     readingTimeMins: 6,
-    heroAlt: "An Omoda E5 electric SUV in a pale green launch paint, studio shot",
+    heroAlt:
+      "An Omoda E5 electric SUV in a pale green launch paint, studio shot",
     related: [
       "importing-a-chinese-electric-car-to-the-uk",
       "chinese-plug-in-hybrids-in-right-hand-drive",
@@ -472,7 +473,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
     h1: "Chinese Plug-In Hybrids in Right-Hand Drive: The Models to Know",
     seoTitle: "Chinese Plug-In Hybrids in Right-Hand Drive",
     description:
-      "Chinese plug-in hybrids in right-hand drive: Shark 6, Sealion 6, Jaecoo J7 and J8 SHS and Tiggo 7 Super Hybrid, with each maker's electric range and output.",
+      "Chinese plug-in hybrids in right-hand drive: Shark 6, Sealion 6, Jaecoo J7 and J8 SHS and Tiggo 7 Super Hybrid, with each one's electric range.",
     excerpt:
       "Plug-in hybrids from BYD, Jaecoo and Chery, with the electric range and output each maker publishes in Australia and New Zealand.",
     primaryKeyword: "chinese plug in hybrid right hand drive",

@@ -128,6 +128,7 @@ export const ARTICLE_CTA_ROUTES = [
   "/b2b-inquiry",
   "/b2c",
   "/import-bikes",
+  "/import-chinese-rhd-cars",
   "/import-cars-from/japan",
   "/import-cars-from/united-kingdom",
   "/import-cars-from/uae",

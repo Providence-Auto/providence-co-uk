@@ -18,11 +18,10 @@ export default function Body() {
   return (
     <>
       <Lead>
-        The BYD Shark 6 is a plug-in hybrid dual-cab ute built in
-        right-hand drive for Australia. For a
-        buyer elsewhere in the right-hand-drive world it is a current
-        Australian-spec ute, new, with all-wheel drive on every grade. Here
-        are the grades and figures BYD Australia publishes.
+        The BYD Shark 6 is a plug-in hybrid dual-cab ute built in right-hand
+        drive for Australia. For a buyer elsewhere in the right-hand-drive world
+        it is a current Australian-spec ute, new, with all-wheel drive on every
+        grade. Here are the grades and figures BYD Australia publishes.
       </Lead>
 
       <KeyTakeaways
@@ -36,8 +35,8 @@ export default function Body() {
             <Strong>350 kW / 700 Nm</Strong> (2.0-litre) combined.
           </>,
           <>
-            Tows <Strong>2,500 kg</Strong> braked, or{" "}
-            <Strong>3,500 kg</Strong> on the Performance.
+            Tows <Strong>2,500 kg</Strong> braked, or <Strong>3,500 kg</Strong>{" "}
+            on the Performance.
           </>,
         ]}
       />
@@ -45,18 +44,30 @@ export default function Body() {
       <H2 id="short-answer">The short answer</H2>
       <P>
         The BYD Shark 6 is a plug-in hybrid ute with a turbo petrol engine, a
-        front and a rear electric motor and a 29.6 kWh BYD Blade Battery. It
-        is sold new in Australia in right-hand drive, so it can be exported
-        from there to another country that drives on the left.
+        front and a rear electric motor and a 29.6 kWh BYD Blade Battery. It is
+        sold new in Australia in right-hand drive, so it can be exported from
+        there to another country that drives on the left.
       </P>
 
       <H2 id="grades">The three grades</H2>
       <Table
         head={["Grade", "Engine", "Combined output", "Braked towing", "Screen"]}
         rows={[
-          ["Dynamic Cab Chassis", "1.5L turbo", "321 kW / 650 Nm", "2,500 kg", "12.8-inch"],
+          [
+            "Dynamic Cab Chassis",
+            "1.5L turbo",
+            "321 kW / 650 Nm",
+            "2,500 kg",
+            "12.8-inch",
+          ],
           ["Premium", "1.5L turbo", "321 kW / 650 Nm", "2,500 kg", "15.6-inch"],
-          ["Performance", "2.0L turbo", "350 kW / 700 Nm", "3,500 kg", "15.6-inch"],
+          [
+            "Performance",
+            "2.0L turbo",
+            "350 kW / 700 Nm",
+            "3,500 kg",
+            "15.6-inch",
+          ],
         ]}
         caption="BYD Australia, Shark 6 brochure version 260525."
       />
@@ -64,8 +75,8 @@ export default function Body() {
       <H2 id="specs">The specifications that matter</H2>
       <UL>
         <LI>
-          <Strong>Engines:</Strong> 1.5-litre turbo, 135 kW and 260 Nm; 2.0-litre
-          turbo, 180 kW and 380 Nm.
+          <Strong>Engines:</Strong> 1.5-litre turbo, 135 kW and 260 Nm;
+          2.0-litre turbo, 180 kW and 380 Nm.
         </LI>
         <LI>
           <Strong>Motors:</Strong> front 170 kW (200 kW on the Performance),
@@ -76,8 +87,8 @@ export default function Body() {
           (NEDC) on the 1.5-litre grades, 80 km (WLTP) on the Performance.
         </LI>
         <LI>
-          <Strong>Pickup body:</Strong> 5,457 mm long, a 1,200-litre tub,
-          five seats, a 60-litre fuel tank.
+          <Strong>Pickup body:</Strong> 5,457 mm long, a 1,200-litre tub, five
+          seats, a 60-litre fuel tank.
         </LI>
         <LI>
           <Strong>Charging:</Strong> DC up to 55 kW (CCS2), AC 7 kW (Type 2),
@@ -91,16 +102,16 @@ export default function Body() {
 
       <H2 id="export">Exporting one from Australia</H2>
       <P>
-        A new Shark 6 bought for export and shipped within 60 days of payment
-        or invoice is GST-free under the ATO's rules. It ships from an
-        Australian port, and your country's duty for a China-built ute is
-        charged when it arrives. A Shark 6 is a plug-in hybrid, so in the EU it
-        is outside the countervailing duty on Chinese battery-electric cars.
-        For the wider BYD range, see{" "}
+        A new Shark 6 bought for export and shipped within 60 days of payment or
+        invoice is GST-free under the ATO's rules. It ships from an Australian
+        port, and your country's duty for a China-built ute is charged when it
+        arrives. A Shark 6 is a plug-in hybrid, so in the EU it is outside the
+        countervailing duty on Chinese battery-electric cars. For the wider BYD
+        range, see{" "}
         <InlineLink href="/blog/importing-a-byd-in-right-hand-drive">
           importing a BYD in right-hand drive
         </InlineLink>
-; when the Shark 6 is the one, you can{" "}
+        ; when the Shark 6 is the one, you can{" "}
         <InlineLink href="/import-chinese-rhd-cars">
           import Chinese RHD cars
         </InlineLink>{" "}

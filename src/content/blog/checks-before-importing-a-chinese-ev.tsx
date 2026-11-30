@@ -25,33 +25,41 @@ export default function Body() {
 
       <KeyTakeaways
         items={[
-          <>Check <Strong>approval and registration</Strong> first.</>,
-          <>Match the <Strong>charging sockets</Strong> to your network.</>,
-          <>Read the <Strong>warranty terms</Strong> for the market of sale.</>,
-          <>Confirm the <Strong>duty on a China-built EV</Strong> where you live.</>,
+          <>
+            Check <Strong>approval and registration</Strong> first.
+          </>,
+          <>
+            Match the <Strong>charging sockets</Strong> to your network.
+          </>,
+          <>
+            Read the <Strong>warranty terms</Strong> for the market of sale.
+          </>,
+          <>
+            Confirm the <Strong>duty on a China-built EV</Strong> where you
+            live.
+          </>,
         ]}
       />
 
       <H2 id="short-answer">The short answer</H2>
       <P>
-        Before importing a Chinese EV, check that your country will register
-        it, that its charging sockets match your chargers, how the warranty
-        applies outside the country of sale, who can service it locally, and
-        the duty your country charges a China-built electric car.
+        Before importing a Chinese EV, check that your country will register it,
+        that its charging sockets match your chargers, how the warranty applies
+        outside the country of sale, who can service it locally, and the duty
+        your country charges a China-built electric car.
       </P>
 
       <H2 id="checklist">The six checks</H2>
       <OL>
         <LI>
           <Strong>Registration and approval.</Strong> A car built for Australia
-          is built to Australian rules. Find out what your country needs
-          before it will register it.
+          is built to Australian rules. Find out what your country needs before
+          it will register it.
         </LI>
         <LI>
           <Strong>Charging sockets.</Strong> BYD Australia lists a CCS2 socket
-          for DC charging and Type 2 for AC on the Sealion 7 and Shark 6.
-          Check the exact car's sockets against your home charger and public
-          network.
+          for DC charging and Type 2 for AC on the Sealion 7 and Shark 6. Check
+          the exact car's sockets against your home charger and public network.
         </LI>
         <LI>
           <Strong>The warranty.</Strong> A manufacturer's warranty is written
@@ -60,8 +68,8 @@ export default function Body() {
         </LI>
         <LI>
           <Strong>Servicing and parts.</Strong> Ask whether the brand has a
-          dealer or service partner where you live, and whether it will work
-          on a car it did not sell.
+          dealer or service partner where you live, and whether it will work on
+          a car it did not sell.
         </LI>
         <LI>
           <Strong>Connected services.</Strong> Apps, maps and over-the-air
@@ -69,10 +77,10 @@ export default function Body() {
           country.
         </LI>
         <LI>
-          <Strong>The duty on a China-built EV.</Strong> Your country's rate
-          for a China-built electric car applies. In the EU, Ireland included,
-          that adds a countervailing duty of 17.0% to 35.3% by maker
-          (Regulation (EU) 2024/2754).
+          <Strong>The duty on a China-built EV.</Strong> Your country's rate for
+          a China-built electric car applies. In the EU, Ireland included, that
+          adds a countervailing duty of 17.0% to 35.3% by maker (Regulation (EU)
+          2024/2754).
         </LI>
       </OL>
 

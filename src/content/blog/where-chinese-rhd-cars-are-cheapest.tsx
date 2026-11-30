@@ -19,19 +19,19 @@ export default function Body() {
   return (
     <>
       <Lead>
-        The same Chinese car carries a different price in every market, and
-        most of the difference is tax: import duty paid when the car entered
-        that country, and the consumption tax inside a consumer price. A car
-        bought for export sheds some of those layers and not others. This guide
-        sets out which, market by market, so you can see why Australia and New
+        The same Chinese car carries a different price in every market, and most
+        of the difference is tax: import duty paid when the car entered that
+        country, and the consumption tax inside a consumer price. A car bought
+        for export sheds some of those layers and not others. This guide sets
+        out which, market by market, so you can see why Australia and New
         Zealand are where right-hand-drive Chinese cars start cheapest.
       </Lead>
 
       <KeyTakeaways
         items={[
           <>
-            Australia charges <Strong>no import duty</Strong> on a
-            Chinese-built car; New Zealand charges none on any passenger car.
+            Australia charges <Strong>no import duty</Strong> on a Chinese-built
+            car; New Zealand charges none on any passenger car.
           </>,
           <>
             Both let an export <Strong>leave GST behind</Strong>: GST-free in
@@ -53,10 +53,10 @@ export default function Body() {
       <P>
         For a buyer in a country that drives on the left, Chinese
         right-hand-drive cars start cheapest in Australia and New Zealand. The
-        reason is not that the cars are built for less there: it is that
-        neither country charged import duty on them when they arrived, and
-        both let an exported car leave its GST behind. Your own duty and tax
-        still apply when the car reaches you.
+        reason is not that the cars are built for less there: it is that neither
+        country charged import duty on them when they arrived, and both let an
+        exported car leave its GST behind. Your own duty and tax still apply
+        when the car reaches you.
       </P>
 
       <H2 id="layers">The tax layers inside a car's price</H2>
@@ -122,10 +122,10 @@ export default function Body() {
       <H2 id="prices">Reading a listed price</H2>
       <P>
         Prices on a manufacturer's site are set for local buyers, so they are
-        stated with the local taxes the site says are in them. Omoda Jaecoo
-        New Zealand, for example, listed the Jaecoo J7 SHS EX+ 2WD from
-        NZ$46,990 and the Omoda E5 BX from NZ$39,990 on 30 November 2026, each
-        marked "Price does NOT include ORC" (on-road costs).
+        stated with the local taxes the site says are in them. Omoda Jaecoo New
+        Zealand, for example, listed the Jaecoo J7 SHS EX+ 2WD from NZ$46,990
+        and the Omoda E5 BX from NZ$39,990 on 30 November 2026, each marked
+        "Price does NOT include ORC" (on-road costs).
       </P>
       <Callout title="Compare like with like" tone="amber">
         Where a price includes GST, the GST share is the rate divided by 100
@@ -137,12 +137,12 @@ export default function Body() {
 
       <H2 id="your-border">What still applies at your border</H2>
       <P>
-        Duty is charged on a car's origin. A Chinese car exported from
-        Australia is still a China-built car in your country, so your rate for
-        China-built cars applies — in Ireland that includes the EU's
-        countervailing duty on a battery-electric car. What buying in Australia
-        or New Zealand saves is the tax that would otherwise sit in the price
-        before the car ever leaves. When you have a model in mind, you can{" "}
+        Duty is charged on a car's origin. A Chinese car exported from Australia
+        is still a China-built car in your country, so your rate for China-built
+        cars applies — in Ireland that includes the EU's countervailing duty on
+        a battery-electric car. What buying in Australia or New Zealand saves is
+        the tax that would otherwise sit in the price before the car ever
+        leaves. When you have a model in mind, you can{" "}
         <InlineLink href="/import-chinese-rhd-cars">
           import Chinese RHD cars
         </InlineLink>{" "}
@@ -150,11 +150,11 @@ export default function Body() {
       </P>
 
       <Disclaimer>
-        Rates and rules were read at their official sources on 30 November
-        2026 — the ABF Customs Tariff (Schedules 3 and 12), the ATO, New
-        Zealand Customs, Inland Revenue, the UK Trade Tariff and Regulation
-        (EU) 2024/2754 — and listed prices on Omoda Jaecoo New Zealand's site
-        the same day. They change. Confirm your own case before you commit.
+        Rates and rules were read at their official sources on 30 November 2026
+        — the ABF Customs Tariff (Schedules 3 and 12), the ATO, New Zealand
+        Customs, Inland Revenue, the UK Trade Tariff and Regulation (EU)
+        2024/2754 — and listed prices on Omoda Jaecoo New Zealand's site the
+        same day. They change. Confirm your own case before you commit.
       </Disclaimer>
     </>
   );

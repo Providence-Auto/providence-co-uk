@@ -1,21 +1,4 @@
 import type { ComponentType } from "react";
-import ChineseRhd_HowToImportAChineseRhdCar from "./how-to-import-a-chinese-rhd-car";
-import ChineseRhd_WhereChineseRhdCarsAreCheapest from "./where-chinese-rhd-cars-are-cheapest";
-import ChineseRhd_WhyChineseCarsAreCheaperInAustralia from "./why-chinese-cars-are-cheaper-in-australia";
-import ChineseRhd_WhyChineseCarsAreCheaperInNewZealand from "./why-chinese-cars-are-cheaper-in-new-zealand";
-import ChineseRhd_ChineseCarBrandsThatBuildRightHandDrive from "./chinese-car-brands-that-build-right-hand-drive";
-import ChineseRhd_ImportingABydInRightHandDrive from "./importing-a-byd-in-right-hand-drive";
-import ChineseRhd_ImportingAChineseElectricCarToTheUk from "./importing-a-chinese-electric-car-to-the-uk";
-import ChineseRhd_ImportingAChineseElectricCarToIreland from "./importing-a-chinese-electric-car-to-ireland";
-import ChineseRhd_ChinesePlugInHybridsInRightHandDrive from "./chinese-plug-in-hybrids-in-right-hand-drive";
-import ChineseRhd_ChecksBeforeImportingAChineseEv from "./checks-before-importing-a-chinese-ev";
-import ChineseRhd_BydShark6ImportGuide from "./byd-shark-6-import-guide";
-import ChineseRhd_JaecooJ7ShsVsBydSealion6 from "./jaecoo-j7-shs-vs-byd-sealion-6";
-import ChineseRhd_Zeekr7xVsXpengG6 from "./zeekr-7x-vs-xpeng-g6";
-import ChineseRhd_LandedCostOfAChineseRhdCar from "./landed-cost-of-a-chinese-rhd-car";
-import ChineseRhd_ImportingChineseBrandCarsFromThailand from "./importing-chinese-brand-cars-from-thailand";
-import ChineseRhd_WhyImportACarFromAustralia from "./why-import-a-car-from-australia";
-import ChineseRhd_WhyImportACarFromNewZealand from "./why-import-a-car-from-new-zealand";
 import AustraliaCarExportDocumentsExplained from "./australia-car-export-documents-explained";
 import BestCarsToImportFromAustralia from "./best-cars-to-import-from-australia";
 import BestCarsToImportFromDubai from "./best-cars-to-import-from-dubai";
@@ -28,6 +11,7 @@ import BestCountryToImportCarsFrom from "./best-country-to-import-cars-from";
 import BestPickupsToImportFromThailand from "./best-pickups-to-import-from-thailand";
 import BillOfLadingForCarImports from "./bill-of-lading-for-car-imports";
 import BuyingCarsAtOverseasAuctions from "./buying-cars-at-overseas-auctions";
+import ChineseRhd_BydShark6ImportGuide from "./byd-shark-6-import-guide";
 import CarImportDocumentsChecklist from "./car-import-documents-checklist";
 import CarImportDutyAndTaxesExplained from "./car-import-duty-and-taxes-explained";
 import CarImportGlossary from "./car-import-glossary";
@@ -37,6 +21,9 @@ import CarImportTimelineForDealers from "./car-import-timeline-for-dealers";
 import BestCarsToImportToIreland from "./cheapest-cars-to-import-to-ireland";
 import CheapestWayToImportACarToIreland from "./cheapest-way-to-import-a-car-to-ireland";
 import CheckingMileageOnImportedCars from "./checking-mileage-on-imported-cars";
+import ChineseRhd_ChecksBeforeImportingAChineseEv from "./checks-before-importing-a-chinese-ev";
+import ChineseRhd_ChineseCarBrandsThatBuildRightHandDrive from "./chinese-car-brands-that-build-right-hand-drive";
+import ChineseRhd_ChinesePlugInHybridsInRightHandDrive from "./chinese-plug-in-hybrids-in-right-hand-drive";
 import ChoosingAShippingLineForCarImports from "./choosing-a-shipping-line-for-car-imports";
 import CostOfImportingACarToIreland from "./cost-of-importing-a-car-to-ireland";
 import CostToImportACarFromAustralia from "./cost-to-import-a-car-from-australia";
@@ -58,13 +45,17 @@ import HowToImportACarFromNewZealand from "./how-to-import-a-car-from-new-zealan
 import HowToImportACarFromThailand from "./how-to-import-a-car-from-thailand";
 import HowToImportACarFromTheUae from "./how-to-import-a-car-from-the-uae";
 import HowToImportACarFromTheUk from "./how-to-import-a-car-from-the-uk";
+import ChineseRhd_HowToImportAChineseRhdCar from "./how-to-import-a-chinese-rhd-car";
 import HowToImportAMotorcycle from "./how-to-import-a-motorcycle";
 import HowToImportANissanPatrol from "./how-to-import-a-nissan-patrol";
 import HowToImportASuzukiJimny from "./how-to-import-a-suzuki-jimny";
 import HowToSourceCarsOverseas from "./how-to-source-cars-overseas";
 import ImportCarFromJapanOrUkToIreland from "./import-car-from-japan-or-uk-to-ireland";
 import ImportJapaneseCarsToUk from "./import-japanese-cars-to-uk";
+import ChineseRhd_ImportingABydInRightHandDrive from "./importing-a-byd-in-right-hand-drive";
 import ImportingACarToSriLanka from "./importing-a-car-to-sri-lanka";
+import ChineseRhd_ImportingAChineseElectricCarToIreland from "./importing-a-chinese-electric-car-to-ireland";
+import ChineseRhd_ImportingAChineseElectricCarToTheUk from "./importing-a-chinese-electric-car-to-the-uk";
 import ImportingASuzukiJimnyFromIndia from "./importing-a-suzuki-jimny-from-india";
 import ImportingASuzukiJimnyFromJapan from "./importing-a-suzuki-jimny-from-japan";
 import ImportingASuzukiJimnyToTheUk from "./importing-a-suzuki-jimny-to-the-uk";
@@ -78,6 +69,7 @@ import ImportingCarsFromThailandForDealers from "./importing-cars-from-thailand-
 import ImportingCarsFromTheUaeForDealers from "./importing-cars-from-the-uae-for-dealers";
 import ImportingCarsFromTheUkForDealers from "./importing-cars-from-the-uk-for-dealers";
 import ImportingCarsToIreland from "./importing-cars-to-ireland";
+import ChineseRhd_ImportingChineseBrandCarsFromThailand from "./importing-chinese-brand-cars-from-thailand";
 import ImportingHybridsAndEvsToSriLanka from "./importing-hybrids-and-evs-to-sri-lanka";
 import ImportingJapaneseCarsForUkDealers from "./importing-japanese-cars-for-uk-dealers";
 import IncotermsForCarImports from "./incoterms-for-car-imports";
@@ -87,6 +79,7 @@ import IvaTestCentresUk from "./iva-test-centres-uk";
 import IvaTestCost from "./iva-test-cost";
 import IvaTestExplained from "./iva-test-explained";
 import IvaTestRequirements from "./iva-test-requirements";
+import ChineseRhd_JaecooJ7ShsVsBydSealion6 from "./jaecoo-j7-shs-vs-byd-sealion-6";
 import JapanCarExportDocumentsExplained from "./japan-car-export-documents-explained";
 import JapaneseAuctionGradesExplained from "./japanese-auction-grades-explained";
 import JapaneseCarImportDutyUk from "./japanese-car-import-duty-uk";
@@ -94,6 +87,7 @@ import JapaneseImportAgeRulesUk from "./japanese-import-age-rules-uk";
 import JapaneseImportConditionExplained from "./japanese-import-condition-explained";
 import JapaneseImportPartsUk from "./japanese-import-parts-uk";
 import JapaneseImportRoadTaxUk from "./japanese-import-road-tax-uk";
+import ChineseRhd_LandedCostOfAChineseRhdCar from "./landed-cost-of-a-chinese-rhd-car";
 import LandedCostOfAnImportedCar from "./landed-cost-of-an-imported-car";
 import MarineInsuranceForImportedCars from "./marine-insurance-for-imported-cars";
 import NewZealandVsJapanForUsedImports from "./new-zealand-vs-japan-for-used-imports";
@@ -118,7 +112,13 @@ import UkCarHistoryChecksExplained from "./uk-car-history-checks-explained";
 import VehicleBiosecurityCleaningForImport from "./vehicle-biosecurity-cleaning-for-import";
 import VehicleImportAgeLimitsByCountry from "./vehicle-import-age-limits-by-country";
 import VrtExplainedIreland from "./vrt-explained-ireland";
+import ChineseRhd_WhereChineseRhdCarsAreCheapest from "./where-chinese-rhd-cars-are-cheapest";
 import WhyAreIndianManufacturedCarsCheaper from "./why-are-indian-manufactured-cars-cheaper";
+import ChineseRhd_WhyChineseCarsAreCheaperInAustralia from "./why-chinese-cars-are-cheaper-in-australia";
+import ChineseRhd_WhyChineseCarsAreCheaperInNewZealand from "./why-chinese-cars-are-cheaper-in-new-zealand";
+import ChineseRhd_WhyImportACarFromAustralia from "./why-import-a-car-from-australia";
+import ChineseRhd_WhyImportACarFromNewZealand from "./why-import-a-car-from-new-zealand";
+import ChineseRhd_Zeekr7xVsXpengG6 from "./zeekr-7x-vs-xpeng-g6";
 
 // Maps a post slug to its body component. Keep keys in sync with BLOG_POSTS
 // in src/config/blog.ts (Ireland cluster) and src/config/blog-countries.ts
@@ -126,20 +126,30 @@ import WhyAreIndianManufacturedCarsCheaper from "./why-are-indian-manufactured-c
 export const BLOG_BODIES: Record<string, ComponentType> = {
   // ── Chinese RHD Cars (src/config/blog-chinese-rhd.ts) ─────────────────────
   "how-to-import-a-chinese-rhd-car": ChineseRhd_HowToImportAChineseRhdCar,
-  "where-chinese-rhd-cars-are-cheapest": ChineseRhd_WhereChineseRhdCarsAreCheapest,
-  "why-chinese-cars-are-cheaper-in-australia": ChineseRhd_WhyChineseCarsAreCheaperInAustralia,
-  "why-chinese-cars-are-cheaper-in-new-zealand": ChineseRhd_WhyChineseCarsAreCheaperInNewZealand,
-  "chinese-car-brands-that-build-right-hand-drive": ChineseRhd_ChineseCarBrandsThatBuildRightHandDrive,
-  "importing-a-byd-in-right-hand-drive": ChineseRhd_ImportingABydInRightHandDrive,
-  "importing-a-chinese-electric-car-to-the-uk": ChineseRhd_ImportingAChineseElectricCarToTheUk,
-  "importing-a-chinese-electric-car-to-ireland": ChineseRhd_ImportingAChineseElectricCarToIreland,
-  "chinese-plug-in-hybrids-in-right-hand-drive": ChineseRhd_ChinesePlugInHybridsInRightHandDrive,
-  "checks-before-importing-a-chinese-ev": ChineseRhd_ChecksBeforeImportingAChineseEv,
+  "where-chinese-rhd-cars-are-cheapest":
+    ChineseRhd_WhereChineseRhdCarsAreCheapest,
+  "why-chinese-cars-are-cheaper-in-australia":
+    ChineseRhd_WhyChineseCarsAreCheaperInAustralia,
+  "why-chinese-cars-are-cheaper-in-new-zealand":
+    ChineseRhd_WhyChineseCarsAreCheaperInNewZealand,
+  "chinese-car-brands-that-build-right-hand-drive":
+    ChineseRhd_ChineseCarBrandsThatBuildRightHandDrive,
+  "importing-a-byd-in-right-hand-drive":
+    ChineseRhd_ImportingABydInRightHandDrive,
+  "importing-a-chinese-electric-car-to-the-uk":
+    ChineseRhd_ImportingAChineseElectricCarToTheUk,
+  "importing-a-chinese-electric-car-to-ireland":
+    ChineseRhd_ImportingAChineseElectricCarToIreland,
+  "chinese-plug-in-hybrids-in-right-hand-drive":
+    ChineseRhd_ChinesePlugInHybridsInRightHandDrive,
+  "checks-before-importing-a-chinese-ev":
+    ChineseRhd_ChecksBeforeImportingAChineseEv,
   "byd-shark-6-import-guide": ChineseRhd_BydShark6ImportGuide,
   "jaecoo-j7-shs-vs-byd-sealion-6": ChineseRhd_JaecooJ7ShsVsBydSealion6,
   "zeekr-7x-vs-xpeng-g6": ChineseRhd_Zeekr7xVsXpengG6,
   "landed-cost-of-a-chinese-rhd-car": ChineseRhd_LandedCostOfAChineseRhdCar,
-  "importing-chinese-brand-cars-from-thailand": ChineseRhd_ImportingChineseBrandCarsFromThailand,
+  "importing-chinese-brand-cars-from-thailand":
+    ChineseRhd_ImportingChineseBrandCarsFromThailand,
   "why-import-a-car-from-australia": ChineseRhd_WhyImportACarFromAustralia,
   "why-import-a-car-from-new-zealand": ChineseRhd_WhyImportACarFromNewZealand,
   "best-country-to-import-cars-from": BestCountryToImportCarsFrom,

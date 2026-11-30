@@ -50,9 +50,9 @@ describe("/import-chinese-cars metadata (seo-page-rules.md T-01, T-02)", () => {
 
 describe("/import-chinese-cars copy", () => {
   it("opens on a 40–55 word direct answer that starts 'You can'", () => {
-    expect(CHINESE_CARS_ANSWER.startsWith("You can import Chinese RHD cars")).toBe(
-      true,
-    );
+    expect(
+      CHINESE_CARS_ANSWER.startsWith("You can import Chinese RHD cars"),
+    ).toBe(true);
     expect(words(CHINESE_CARS_ANSWER)).toBeGreaterThanOrEqual(40);
     expect(words(CHINESE_CARS_ANSWER)).toBeLessThanOrEqual(55);
   });

@@ -20,8 +20,8 @@ export default function Body() {
       <Lead>
         BYD sells a wide right-hand-drive range in Australia, from a plug-in
         hybrid ute to compact electric SUVs. Four of the models are set out
-        below with the figures BYD Australia publishes for them, followed by
-        how one gets from an Australian dealer to your port.
+        below with the figures BYD Australia publishes for them, followed by how
+        one gets from an Australian dealer to your port.
       </Lead>
 
       <KeyTakeaways
@@ -54,10 +54,34 @@ export default function Body() {
       <Table
         head={["Model", "Powertrain", "Output", "Battery", "Range"]}
         rows={[
-          ["Shark 6", "Plug-in hybrid ute, AWD", "321 kW (1.5L) / 350 kW (2.0L) combined", "29.6 kWh", "100 km electric (NEDC, 1.5L)"],
-          ["Sealion 7", "Electric SUV, RWD or AWD", "230 kW / 390 kW", "82.56 kWh", "482 / 456 km (WLTP)"],
-          ["Sealion 6", "Plug-in hybrid SUV, FWD or AWD", "160 kW / 253 kW combined", "18.3 or 26.6 kWh", "Up to 140 km electric (NEDC)"],
-          ["Atto 3 EVO", "Electric compact SUV, FWD or RWD", "150 kW / 230 kW", "60.48 / 74.88 kWh", "420 / up to 510 km (WLTP)"],
+          [
+            "Shark 6",
+            "Plug-in hybrid ute, AWD",
+            "321 kW (1.5L) / 350 kW (2.0L) combined",
+            "29.6 kWh",
+            "100 km electric (NEDC, 1.5L)",
+          ],
+          [
+            "Sealion 7",
+            "Electric SUV, RWD or AWD",
+            "230 kW / 390 kW",
+            "82.56 kWh",
+            "482 / 456 km (WLTP)",
+          ],
+          [
+            "Sealion 6",
+            "Plug-in hybrid SUV, FWD or AWD",
+            "160 kW / 253 kW combined",
+            "18.3 or 26.6 kWh",
+            "Up to 140 km electric (NEDC)",
+          ],
+          [
+            "Atto 3 EVO",
+            "Electric compact SUV, FWD or RWD",
+            "150 kW / 230 kW",
+            "60.48 / 74.88 kWh",
+            "420 / up to 510 km (WLTP)",
+          ],
         ]}
         caption="BYD Australia model pages and brochures, read 30 November 2026. Ranges are on the test cycle BYD names."
       />
@@ -65,10 +89,10 @@ export default function Body() {
       <H2 id="electric">The electric BYDs</H2>
       <P>
         The <Strong>Sealion 7</Strong> is a mid-size SUV on an 82.56 kWh BYD
-        Blade Battery: the rear-wheel-drive Premium makes 230 kW and 380 Nm
-        with a 482 km WLTP range, and the all-wheel-drive Performance 390 kW
-        and 690 Nm, reaching 100 km/h in 4.5 seconds. It has a 500-litre boot
-        and a 58-litre front boot.
+        Blade Battery: the rear-wheel-drive Premium makes 230 kW and 380 Nm with
+        a 482 km WLTP range, and the all-wheel-drive Performance 390 kW and 690
+        Nm, reaching 100 km/h in 4.5 seconds. It has a 500-litre boot and a
+        58-litre front boot.
       </P>
       <P>
         The <Strong>Atto 3 EVO</Strong> is the compact one: the
@@ -92,14 +116,16 @@ export default function Body() {
 
       <H2 id="route">From an Australian dealer to your port</H2>
       <UL>
-        <LI>The car is bought new from a BYD dealer in Australia for export.</LI>
+        <LI>
+          The car is bought new from a BYD dealer in Australia for export.
+        </LI>
         <LI>
           Exported within 60 days of payment or invoice, the sale is GST-free
           under the ATO's rules.
         </LI>
         <LI>
-          It ships from an Australian port to yours, and your duty and tax for
-          a China-built car are paid in your name on arrival.
+          It ships from an Australian port to yours, and your duty and tax for a
+          China-built car are paid in your name on arrival.
         </LI>
       </UL>
       <P>
@@ -111,8 +137,8 @@ export default function Body() {
       </P>
 
       <Disclaimer>
-        Figures from BYD Australia's model pages and brochures, and the GST
-        rule from the ATO's "GST-free sales", read 30 November 2026. Ranges are
+        Figures from BYD Australia's model pages and brochures, and the GST rule
+        from the ATO's "GST-free sales", read 30 November 2026. Ranges are
         laboratory figures on the cycle named. Confirm your own country's duty
         and approval rules before you commit.
       </Disclaimer>

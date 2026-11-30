@@ -16,11 +16,11 @@ export default function Body() {
   return (
     <>
       <Lead>
-        New Zealand is a small market with an unusually open door: it charges
-        no customs duty on passenger cars from anywhere, and it zero-rates GST
-        on goods that leave the country. Chinese brands — Jaecoo, Omoda and
-        Xpeng among them — sell right-hand-drive cars new there. Here is what
-        those rules mean for a car bought to export.
+        New Zealand is a small market with an unusually open door: it charges no
+        customs duty on passenger cars from anywhere, and it zero-rates GST on
+        goods that leave the country. Chinese brands — Jaecoo, Omoda and Xpeng
+        among them — sell right-hand-drive cars new there. Here is what those
+        rules mean for a car bought to export.
       </Lead>
 
       <KeyTakeaways
@@ -44,18 +44,17 @@ export default function Body() {
       <P>
         Chinese cars start cheap in New Zealand for export because no import
         duty was ever added to them there, and the GST in a New Zealand price
-        can be left behind when the car is exported. Your own country's duty
-        and tax still apply when it arrives.
+        can be left behind when the car is exported. Your own country's duty and
+        tax still apply when it arrives.
       </P>
 
       <H2 id="duty">No customs duty on passenger cars</H2>
       <P>
-        New Zealand Customs' Working Tariff Document, effective 20 October
-        2026, lists passenger cars under heading 87.03 — the petrol, hybrid
-        and electric car lines alike — at a normal tariff of Free. The
-        preferential rate for China is Free as well, so the trade agreement
-        makes no difference to the rate: no passenger car pays duty entering
-        New Zealand.
+        New Zealand Customs' Working Tariff Document, effective 20 October 2026,
+        lists passenger cars under heading 87.03 — the petrol, hybrid and
+        electric car lines alike — at a normal tariff of Free. The preferential
+        rate for China is Free as well, so the trade agreement makes no
+        difference to the rate: no passenger car pays duty entering New Zealand.
       </P>
 
       <H2 id="gst">GST, and zero-rating an export</H2>
@@ -72,8 +71,8 @@ export default function Body() {
         NZ Transport Agency Waka Kotahi announced that light electric vehicles
         and plug-in hybrids would pay road user charges from 1 April 2024. A
         road user charge is paid for distance driven on New Zealand's roads, so
-        it is a cost of running a car there — not part of the price of a new
-        car bought to export.
+        it is a cost of running a car there — not part of the price of a new car
+        bought to export.
       </P>
 
       <H2 id="prices">Reading a New Zealand price</H2>
@@ -88,10 +87,10 @@ export default function Body() {
         caption="omodajaecoo.co.nz, read 30 November 2026. Not converted; on-road costs excluded, as the page states."
       />
       <P>
-        These are prices for New Zealand buyers, on the basis the page states.
-        A price for an export is worked out on its own basis — without the
-        on-road costs a local registration carries, and with the GST position
-        of an export. When you have a model in mind, you can{" "}
+        These are prices for New Zealand buyers, on the basis the page states. A
+        price for an export is worked out on its own basis — without the on-road
+        costs a local registration carries, and with the GST position of an
+        export. When you have a model in mind, you can{" "}
         <InlineLink href="/import-chinese-rhd-cars">
           import a Chinese RHD car
         </InlineLink>{" "}
