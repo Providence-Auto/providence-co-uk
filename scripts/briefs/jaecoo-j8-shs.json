@@ -1,5 +1,5 @@
 {
-  "_comment": "Jaecoo J8 SHS, exported NEW from dealers in New Zealand (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: Omoda Jaecoo NZ model page https://www.omodajaecoo.co.nz/models/jaecoo-j8-shs (its banner reads 'All-New Jaecoo J8 Super Hybrid. Available now.' — taken as the on-sale evidence, though the price card still read 'Coming soon'; the one grade, 315 kW / 580 Nm, 169 km NEDC, 3-speed DHT, seven seats, 738 L, the included-features list, the four paint names). DELIBERATELY LEFT OUT: Battery capacity, dimensions, towing and consumption (CarExpert reports them; Jaecoo NZ's own page does not), and the Australian J8's separate grade list. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: Omoda Jaecoo NZ website imagery from omodajaecoo.co.nz/sites/default/files/2026-09/ (J8-SHS-gallery-5, J8-SHS-SHS-15, J8-SHS-SHS-3, J8-SHS-gallery-6, the Ocean Blue cut-out, J8-SHS-interior-7 — right-hand drive — and J8-SHS-SHS-8). The site notes 'Overseas model shown' on some images. Rejected: the 5000x2800 banner (text overlay) and the powertrain and chassis renders. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, mauritius, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago and Seychelles are left out because their registry copy describes used-import rules, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/jaecoo-j8-shs.json --env staging --publish (production is handed to Rakeez).",
+  "_comment": "Jaecoo J8 SHS, exported NEW from dealers in New Zealand (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: Omoda Jaecoo NZ model page https://www.omodajaecoo.co.nz/models/jaecoo-j8-shs (its banner reads 'All-New Jaecoo J8 Super Hybrid. Available now.' — taken as the on-sale evidence, though the price card still read 'Coming soon'; the one grade, 315 kW / 580 Nm, 169 km NEDC, 3-speed DHT, seven seats, 738 L, the included-features list, the four paint names). DELIBERATELY LEFT OUT: Battery capacity, dimensions, towing and consumption (CarExpert reports them; Jaecoo NZ's own page does not), and the Australian J8's separate grade list. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: Omoda Jaecoo NZ website imagery from omodajaecoo.co.nz/sites/default/files/2026-09/ (J8-SHS-gallery-5, J8-SHS-SHS-15, J8-SHS-SHS-3, J8-SHS-gallery-6, the Ocean Blue cut-out, J8-SHS-interior-7 — right-hand drive — and J8-SHS-SHS-8). The site notes 'Overseas model shown' on some images. Rejected: the 5000x2800 banner (text overlay) and the powertrain and chassis renders. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago, Seychelles and Mauritius are left out because their registry copy describes used-import or engine-size rules that do not fit a new (often electric) car, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/jaecoo-j8-shs.json --env staging --publish (production is handed to Rakeez).",
   "make": "Jaecoo",
   "model": "J8 SHS",
   "year": "2027",
@@ -23,7 +23,6 @@
     "kenya",
     "tanzania",
     "uganda",
-    "mauritius",
     "sri-lanka",
     "fiji"
   ],
@@ -101,17 +100,15 @@
     {
       "name": "Ocean Blue",
       "hex": "#2f5d8a",
-      "imageIndex": 2
+      "imageIndex": 4
     },
     {
       "name": "Iridium Silver",
-      "hex": "#b4b7bc",
-      "imageIndex": 0
+      "hex": "#b4b7bc"
     },
     {
       "name": "Arctic White",
-      "hex": "#f5f6f8",
-      "imageIndex": 1
+      "hex": "#f5f6f8"
     },
     {
       "name": "Carbon Black",

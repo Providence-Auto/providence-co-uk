@@ -1,5 +1,5 @@
 {
-  "_comment": "BYD Atto 3 EVO, exported NEW from dealers in Australia (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: BYD Australia model page https://bydautomotive.com.au/atto-3-evo (ATTO 3 EVO: grades, batteries, power, 0–100, kerb weights, boots, 800 V and 220 kW DC on Premium, screens, colours). The page gives range both as WLTP in its text (420 km / up to 510 km) and as NEDC in its table (480 / 600 km); the WLTP figures are used. DELIBERATELY LEFT OUT: Torque (not published by BYD Australia), and the legacy ATTO 3 Essential still shown in the site's comparison table. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: BYD Australia website imagery from cdn.virtualyard.com.au/…/models/atto-3-evo/ (showcase-1, banner-1, collage-1, showcase-2 and showcase-feature-1 — both right-hand drive — and hero). The page notes some overseas imagery may be used. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, mauritius, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago and Seychelles are left out because their registry copy describes used-import rules, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/byd-atto-3-evo.json --env staging --publish (production is handed to Rakeez).",
+  "_comment": "BYD Atto 3 EVO, exported NEW from dealers in Australia (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: BYD Australia model page https://bydautomotive.com.au/atto-3-evo (ATTO 3 EVO: grades, batteries, power, 0–100, kerb weights, boots, 800 V and 220 kW DC on Premium, screens, colours). The page gives range both as WLTP in its text (420 km / up to 510 km) and as NEDC in its table (480 / 600 km); the WLTP figures are used. DELIBERATELY LEFT OUT: Torque (not published by BYD Australia), and the legacy ATTO 3 Essential still shown in the site's comparison table. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: BYD Australia website imagery from cdn.virtualyard.com.au/…/models/atto-3-evo/ (showcase-1, banner-1, collage-1, showcase-2 and showcase-feature-1 — both right-hand drive — and hero). The page notes some overseas imagery may be used. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago, Seychelles and Mauritius are left out because their registry copy describes used-import or engine-size rules that do not fit a new (often electric) car, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/byd-atto-3-evo.json --env staging --publish (production is handed to Rakeez).",
   "make": "BYD",
   "model": "Atto 3 EVO",
   "year": "2026",
@@ -20,7 +20,6 @@
     "kenya",
     "tanzania",
     "uganda",
-    "mauritius",
     "sri-lanka",
     "fiji"
   ],
@@ -121,8 +120,7 @@
   "exteriorColors": [
     {
       "name": "Cosmos Black",
-      "hex": "#141519",
-      "imageIndex": 0
+      "hex": "#141519"
     },
     {
       "name": "Ski White",
@@ -134,8 +132,7 @@
     },
     {
       "name": "Atlantis Grey",
-      "hex": "#8a8f94",
-      "imageIndex": 1
+      "hex": "#8a8f94"
     }
   ],
   "interiorColors": [
