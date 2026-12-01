@@ -1,5 +1,5 @@
 {
-  "_comment": "All-new Toyota Hilux built in India by Toyota Kirloskar Motor (TKM), requested 30 November 2026 with three photo albums of the same model. SOURCE for every specification, grade difference, feature and colour name: the TKM e-brochure 'Introducing the all-new Hilux' (file supplied by the business, e-brochure-hilux.pdf, 28 pages; technical specification tables on pages 26-27, colour page 27 and 'Pick your shade' page 23; sales network dated 30 June 2026). Nothing here comes from any other source. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: the business's own photographs, from three Google Photos albums of VX 4x4 trucks at port before export (Ash, Pearl White, Super White; odometers 16-40 km). Every exterior frame where the plate position is visible carries a Providence Auto display plate added in post (business request 30 November 2026: 'add Providence Number Plate on each car picture'), drawn from public/logo.png in the long 520 x 111 mm format and perspective-matched to the bumper bracket; the cars had no registration plates. side-ash.webp shows no plate position, so it has none. Shots of the VIN / chassis plates, keys and odometers were left out, and no VIN or mileage appears in any rendered field. No other vehicle's plate is legible in any selected frame (checked at full size). DESTINATIONS: the core five (DEFAULT_DESTINATION_SLUGS); Sri Lanka stays out of the button slots by its focusList flag. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/toyota-hilux-2026-india.json --env staging --publish (production is handed to Rakeez).",
+  "_comment": "All-new Toyota Hilux built in India by Toyota Kirloskar Motor (TKM), requested 30 November 2026 with three photo albums of the same model. SOURCE for every specification, grade difference, feature and colour name: the TKM e-brochure 'Introducing the all-new Hilux' (file supplied by the business, e-brochure-hilux.pdf, 28 pages; technical specification tables on pages 26-27, colour page 27 and 'Pick your shade' page 23; sales network dated 30 June 2026). Nothing here comes from any other source. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: the business's own photographs, from three Google Photos albums of VX 4x4 trucks at port before export (Ash, Pearl White, Super White; odometers 16-40 km). Every exterior frame where the plate position is visible carries a Providence Auto display plate added in post (business request 30 November 2026: 'add Providence Number Plate on each car picture'), drawn from public/logo.png in the long 520 x 111 mm format and perspective-matched to the bumper bracket; the cars had no registration plates. side-ash.webp shows no plate position, so it has none. Shots of the VIN / chassis plates, keys, odometers and the instrument cluster were left out; the barcode labels on the two screen shots and the windscreen sticker on the head-on shot are blurred (scripts/blur-plate.mjs), and no VIN or mileage appears in any rendered field. No other vehicle's plate is legible in any selected frame (checked at full size). DESTINATIONS: the core five (DEFAULT_DESTINATION_SLUGS); Sri Lanka stays out of the button slots by its focusList flag. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/toyota-hilux-2026-india.json --env staging --publish (production is handed to Rakeez).",
 
   "make": "Toyota",
   "model": "Hilux",
@@ -125,14 +125,14 @@
   "images": [
     "/cars/toyota-hilux-india/front-three-quarter-white-pearl.webp",
     "/cars/toyota-hilux-india/rear-three-quarter-white-pearl.webp",
-    "/cars/toyota-hilux-india/front-white-pearl.webp",
+    "/cars/toyota-hilux-india/front-head-on-white-pearl.webp",
     "/cars/toyota-hilux-india/rear-white-pearl.webp",
     "/cars/toyota-hilux-india/front-three-quarter-super-white.webp",
     "/cars/toyota-hilux-india/front-three-quarter-ash.webp",
     "/cars/toyota-hilux-india/side-ash.webp",
-    "/cars/toyota-hilux-india/dashboard.webp",
-    "/cars/toyota-hilux-india/multimedia-display.webp",
-    "/cars/toyota-hilux-india/panoramic-view-monitor.webp",
+    "/cars/toyota-hilux-india/front-seats.webp",
+    "/cars/toyota-hilux-india/multimedia-display-screen.webp",
+    "/cars/toyota-hilux-india/panoramic-view-monitor-screen.webp",
     "/cars/toyota-hilux-india/rear-seats.webp",
     "/cars/toyota-hilux-india/load-bed.webp",
     "/cars/toyota-hilux-india/engine-bay.webp"
