@@ -63,9 +63,14 @@ export type AuctionListing = {
 /**
  * The 360° viewers a car page may embed. Each is framed on our page, so only
  * a host we have checked is allowed: it must serve over https and let other
- * sites frame it. USS sends the link with some cars (checked 2026-11-26).
+ * sites frame it. USS sends the link with some cars (checked 2026-11-26);
+ * other cars come with a Cartoru tour (cartoru.net, checked 2026-12-02).
  */
-export const VIEW_360_HOSTS = ["uss.360.car"] as const;
+export const VIEW_360_HOSTS = [
+  "uss.360.car",
+  "cartoru.net",
+  "www.cartoru.net",
+] as const;
 
 /** The link, if it is an https link to a known 360° viewer; "" otherwise. */
 export function parseView360Url(value: unknown): string {
