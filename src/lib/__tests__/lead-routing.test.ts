@@ -15,9 +15,91 @@ import {
   PAGE_LEAD_OWNERS,
   pageLeadOwner,
   pagePathFromUrl,
+  pageRotationFor,
+  pageRotationWeight,
   pickNextInRotation,
+  pickNextInWeightedCycle,
   rotationTurnOwner,
 } from "@/lib/lead-routing";
+
+describe("page rotations", () => {
+  const hilux = "/b2c/gallery/toyota-hilux-2026-india";
+
+  it("covers the Hilux India car page and its import-to pages only", () => {
+    expect(pageRotationFor(hilux)?.path).toBe(hilux);
+    expect(pageRotationFor(`${hilux}/`)?.path).toBe(hilux);
+    expect(pageRotationFor(`${hilux}/import-to-kenya`)?.path).toBe(hilux);
+    expect(pageRotationFor("/B2C/Gallery/Toyota-Hilux-2026-India")?.path).toBe(
+      hilux,
+    );
+    expect(pageRotationFor(`${hilux}-old`)).toBeNull();
+    expect(pageRotationFor("/b2c/gallery/byd-shark-6")).toBeNull();
+    expect(pageRotationFor(null)).toBeNull();
+  });
+
+  it("weights Kisal and Chathuranga at two, by email in any case", () => {
+    const rotation = pageRotationFor(hilux);
+    if (!rotation) throw new Error("no Hilux rotation");
+    expect(pageRotationWeight(rotation, "kisal@providenceauto.uk.com")).toBe(2);
+    expect(
+      pageRotationWeight(rotation, " Chathuranga@ProvidenceAuto.uk.com "),
+    ).toBe(2);
+    expect(pageRotationWeight(rotation, "shaq@providenceauto.uk.com")).toBe(1);
+    expect(pageRotationWeight(rotation, null)).toBe(1);
+  });
+});
+
+describe("pickNextInWeightedCycle", () => {
+  const m = (id: string, name: string, weight = 1) => ({ id, name, weight });
+  const pool = [
+    m("a", "Abdallah"),
+    m("c", "Chathuranga", 2),
+    m("k", "Kisal", 2),
+    m("s", "Shaq"),
+  ];
+  const run = (members: typeof pool, from: string[], n: number) => {
+    const turns = [...from];
+    for (let i = 0; i < n; i++) {
+      const next = pickNextInWeightedCycle(members, turns);
+      if (!next) throw new Error("empty pool");
+      turns.push(next.id);
+    }
+    return turns.slice(from.length);
+  };
+  const count = (ids: string[]) => {
+    const totals: Record<string, number> = {};
+    for (const id of ids) totals[id] = (totals[id] ?? 0) + 1;
+    return totals;
+  };
+
+  it("gives each member their weight per cycle, spreading the double shares", () => {
+    const cycle = run(pool, [], 6);
+    expect(cycle).toEqual(["a", "c", "k", "s", "c", "k"]);
+    expect(count(run(pool, cycle, 6))).toEqual({ a: 1, c: 2, k: 2, s: 1 });
+  });
+
+  it("returns null for an empty pool", () => {
+    expect(pickNextInWeightedCycle([], ["a"])).toBeNull();
+  });
+
+  it("lets a newcomer join the cycle in progress without a catch-up run", () => {
+    const before = run(pool, [], 9); // a full cycle and three into the next
+    const withNewcomer = [...pool, m("z", "Zarkir")];
+    const rest = run(withNewcomer, before, 4);
+    expect(count([...before.slice(6), ...rest])).toEqual({
+      a: 1,
+      c: 2,
+      k: 2,
+      s: 1,
+      z: 1,
+    });
+  });
+
+  it("drops a departed member's turns", () => {
+    const turns = ["gone", "gone", "a", "c", "k", "s"];
+    expect(pickNextInWeightedCycle(pool, turns)?.id).toBe("c");
+  });
+});
 import { LHD_LANDING_PATH } from "@/lib/leadSource";
 import { JAPAN_UK_PATHS } from "@/config/japan-uk";
 import { repLinkEmail } from "@/lib/rep-link";
