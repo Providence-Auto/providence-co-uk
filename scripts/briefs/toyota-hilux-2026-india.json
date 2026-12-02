@@ -1,5 +1,5 @@
 {
-  "_comment": "All-new Toyota Hilux built in India by Toyota Kirloskar Motor (TKM), requested 30 November 2026 with three photo albums of the same model. SOURCE for every specification, grade difference, feature and colour name: the TKM e-brochure 'Introducing the all-new Hilux' (file supplied by the business, e-brochure-hilux.pdf, 28 pages; technical specification tables on pages 26-27, colour page 27 and 'Pick your shade' page 23; sales network dated 30 June 2026). Nothing here comes from any other source. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: the business's own photographs, from three Google Photos albums of VX 4x4 trucks at port before export (Ash, Pearl White, Super White; odometers 16-40 km). Every exterior frame where the plate position is visible carries a Providence Auto display plate added in post (business request 30 November 2026: 'add Providence Number Plate on each car picture'), drawn from public/logo.png in the long 520 x 111 mm format and perspective-matched to the bumper bracket; the cars had no registration plates. side-ash.webp shows no plate position, so it has none. Shots of the VIN / chassis plates, keys, odometers and the instrument cluster were left out; the barcode labels on the two screen shots and the windscreen sticker on the head-on shot are blurred (scripts/blur-plate.mjs), and no VIN or mileage appears in any rendered field. No other vehicle's plate is legible in any selected frame (checked at full size). DESTINATIONS: the core five (DEFAULT_DESTINATION_SLUGS); Sri Lanka stays out of the button slots by its focusList flag. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/toyota-hilux-2026-india.json --env staging --publish (production is handed to Rakeez).",
+  "_comment": "All-new Toyota Hilux built in India by Toyota Kirloskar Motor (TKM), requested 30 November 2026 with three photo albums of the same model. SOURCE for every specification, grade difference, feature and colour name: the TKM e-brochure 'Introducing the all-new Hilux' (file supplied by the business, e-brochure-hilux.pdf, 28 pages; technical specification tables on pages 26-27, colour page 27 and 'Pick your shade' page 23; sales network dated 30 June 2026). Nothing here comes from any other source. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: the business's own photographs, from three Google Photos albums of VX 4x4 trucks at port before export (Ash, Pearl White, Super White; odometers 16-40 km). Every exterior frame where the plate position is visible carries a Providence Auto display plate added in post (business request 30 November 2026: 'add Providence Number Plate on each car picture'), redrawn on 2 December 2026 to the plate artwork the business supplied (logo left, PROVIDENCE / AUTO on two lines, 3.2 : 1, grey on light ground), sized to the bumper bracket and perspective-matched to it; the cars had no registration plates. side-ash.webp shows no plate position, so it has none. Shots of the VIN / chassis plates, keys, odometers and the instrument cluster were left out; the barcode labels on the two screen shots and the windscreen sticker on the head-on shot are blurred (scripts/blur-plate.mjs), and no VIN or mileage appears in any rendered field. No other vehicle's plate is legible in any selected frame (checked at full size). DESTINATIONS: ranked by business instruction (2 December 2026): Kenya, Uganda, Tanzania, then the Caribbean (Jamaica, Trinidad and Tobago, Grenada, Barbados, Bahamas, Guyana), then the UK, Ireland and Sri Lanka. The first five become the buttons; the rest render as text links. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/toyota-hilux-2026-india.json --env staging --publish (production is handed to Rakeez).",
 
   "make": "Toyota",
   "model": "Hilux",
@@ -18,7 +18,7 @@
   "emissions": "BS6 Phase 2",
   "steeringOptions": ["RHD"],
 
-  "destinations": ["ireland", "united-kingdom", "kenya", "tanzania", "sri-lanka"],
+  "destinations": ["kenya", "uganda", "tanzania", "jamaica", "trinidad-and-tobago", "grenada", "barbados", "bahamas", "guyana", "united-kingdom", "ireland", "sri-lanka"],
   "tags": [],
   "searchTags": [
     "toyota",
@@ -123,12 +123,12 @@
   ],
 
   "images": [
-    "/cars/toyota-hilux-india/front-three-quarter-white-pearl.webp",
-    "/cars/toyota-hilux-india/rear-three-quarter-white-pearl.webp",
-    "/cars/toyota-hilux-india/front-head-on-white-pearl.webp",
-    "/cars/toyota-hilux-india/rear-white-pearl.webp",
-    "/cars/toyota-hilux-india/front-three-quarter-super-white.webp",
-    "/cars/toyota-hilux-india/front-three-quarter-ash.webp",
+    "/cars/toyota-hilux-india/front-three-quarter-white-pearl-plate.webp",
+    "/cars/toyota-hilux-india/rear-three-quarter-white-pearl-plate.webp",
+    "/cars/toyota-hilux-india/front-head-on-white-pearl-plate.webp",
+    "/cars/toyota-hilux-india/rear-white-pearl-plate.webp",
+    "/cars/toyota-hilux-india/front-three-quarter-super-white-plate.webp",
+    "/cars/toyota-hilux-india/front-three-quarter-ash-plate.webp",
     "/cars/toyota-hilux-india/side-ash.webp",
     "/cars/toyota-hilux-india/front-seats.webp",
     "/cars/toyota-hilux-india/multimedia-display-screen.webp",
@@ -137,7 +137,7 @@
     "/cars/toyota-hilux-india/load-bed.webp",
     "/cars/toyota-hilux-india/engine-bay.webp"
   ],
-  "heroImageUrl": "/cars/toyota-hilux-india/front-three-quarter-white-pearl.webp",
+  "heroImageUrl": "/cars/toyota-hilux-india/front-three-quarter-white-pearl-plate.webp",
 
   "_colorsComment": "Paint names are TKM's own. The brochure names the pearl white twice: 'Platinum Pearl White Metallic' on the 'Pick your shade' page and 'White Pearl Crystal Shine' in the specification table; the shade-page name is used here, confirmed by the business on 2 December 2026. Sulphur Metallic and Attitude Black are VX-only (brochure footnote), which is also stated in the VX grade's highlights. Hex values are our approximation.",
   "exteriorColors": [
