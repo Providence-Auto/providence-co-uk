@@ -44,6 +44,11 @@ export type AuctionListing = {
   lotNumber: string;
   startPrice: number | null;
   currency: AuctionCurrency;
+  /**
+   * The starting price in US dollars, shown in brackets after it — optional,
+   * typed by staff or filled from that day's ECB rate in the admin.
+   */
+  startPriceUsd: number | null;
   grade: string;
   exteriorGrade: string;
   interiorGrade: string;
@@ -83,6 +88,15 @@ const text = (value: unknown) =>
 const lines = (value: unknown): string[] =>
   Array.isArray(value) ? value.map(text).filter(Boolean) : [];
 
+/** A positive number from a number or a typed string; null otherwise. */
+function positive(value: unknown): number | null {
+  const n =
+    typeof value === "number"
+      ? value
+      : Number.parseFloat(text(value).replace(/[^\d.]/g, ""));
+  return Number.isFinite(n) && n > 0 ? Math.round(n) : null;
+}
+
 const record = (value: unknown): Record<string, unknown> =>
   value && typeof value === "object" ? (value as Record<string, unknown>) : {};
 
@@ -111,6 +125,7 @@ export function parseAuctionListing(value: unknown): AuctionListing {
     house: text(raw.house),
     lotNumber: text(raw.lotNumber),
     startPrice: Number.isFinite(price) && price > 0 ? price : null,
+    startPriceUsd: positive(raw.startPriceUsd),
     currency: (AUCTION_CURRENCIES as readonly string[]).includes(currency)
       ? (currency as AuctionCurrency)
       : "JPY",
@@ -205,6 +220,31 @@ export function formatStartPrice(
   }).format(auction.startPrice);
 }
 
+/**
+ * "US$290,000" — the USD figure shown in brackets after the starting price.
+ * Null when none is set, or when the price is already in dollars.
+ */
+export function formatStartPriceUsd(
+  auction: Pick<AuctionListing, "startPrice" | "currency" | "startPriceUsd">,
+): string | null {
+  if (!auction.startPrice || !auction.startPriceUsd) return null;
+  if (auction.currency === "USD") return null;
+  return `US${new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  }).format(auction.startPriceUsd)}`;
+}
+
+/** "¥43,000,000 (US$290,000)", or the price alone. */
+export function startPriceLabel(
+  auction: Pick<AuctionListing, "startPrice" | "currency" | "startPriceUsd">,
+): string | null {
+  const price = formatStartPrice(auction);
+  const usd = formatStartPriceUsd(auction);
+  return price && usd ? `${price} (${usd})` : price;
+}
+
 /** "Thursday 3 December 2026": the day in Japan, whatever the server's timezone. */
 export function formatAuctionDate(date: string): string {
   if (!isCalendarDate(date)) return "";
@@ -254,6 +294,7 @@ export function publicAuction(
     house: a.house,
     startPrice: a.startPrice,
     currency: a.currency,
+    startPriceUsd: a.startPriceUsd,
     grade: a.grade,
     exteriorGrade: a.exteriorGrade,
     interiorGrade: a.interiorGrade,
