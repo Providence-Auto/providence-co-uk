@@ -215,7 +215,10 @@ describe("the 360° view", () => {
     );
     const uss = "https://uss.360.car/v1/share/0a03e715d5276189";
     expect(parseView360Url(` ${uss} `)).toBe(uss);
+    const cartoru = "https://cartoru.net/tour/ae174240ff744f13bd2c22250275fc7a";
+    expect(parseView360Url(cartoru)).toBe(cartoru);
     expect(parseView360Url("http://uss.360.car/v1/share/x")).toBe("");
+    expect(parseView360Url("https://cartoru.net.evil.example/tour/x")).toBe("");
     expect(parseView360Url("https://evil.example/uss.360.car")).toBe("");
     expect(parseView360Url("javascript:alert(1)")).toBe("");
     expect(publicAuction({ ...ready, view360Url: uss }).view360Url).toBe(uss);
