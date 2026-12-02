@@ -80,9 +80,18 @@ const translateButton = () =>
 async function clickTranslate() {
   await act(async () => {
     translateButton().click();
-    // The file is read through FileReader before the action is called.
-    await new Promise((r) => setTimeout(r, 50));
   });
+  // The file is read through FileReader before the action is called, then the
+  // reply is applied: wait for the button to come back rather than for a fixed
+  // time, which ran out when the whole suite ran at once.
+  await vi.waitFor(
+    () => {
+      expect(translateAuctionSheet).toHaveBeenCalled();
+      expect(translateButton().textContent).toContain("Translate with Gemini");
+    },
+    { timeout: 5000 },
+  );
+  await act(async () => {});
 }
 
 describe("AuctionListingEditor", () => {

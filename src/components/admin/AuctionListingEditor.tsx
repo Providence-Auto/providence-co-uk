@@ -287,7 +287,7 @@ export function AuctionListingEditor({
             type="url"
             value={value.view360Url}
             onChange={(e) => set({ view360Url: e.target.value })}
-            placeholder="https://uss.360.car/v1/share/…"
+            placeholder="https://uss.360.car/v1/share/… or https://cartoru.net/tour/…"
             className="rounded-xl h-12"
           />
           <p
@@ -298,8 +298,8 @@ export function AuctionListingEditor({
             }`}
           >
             {value.view360Url.trim() && !parseView360Url(value.view360Url)
-              ? "Only a USS 360° share link (https://uss.360.car/…) can be shown on the page. This one won't be saved."
-              : "Optional. The USS share link, when the auction sends one: the car's page shows the 360° view in place."}
+              ? "Only a USS 360° share link (https://uss.360.car/…) or a Cartoru tour (https://cartoru.net/tour/…) can be shown on the page. This one won't be saved."
+              : "Optional. The USS or Cartoru 360° link, when the auction sends one: the car's page shows the view in place."}
           </p>
         </div>
 
