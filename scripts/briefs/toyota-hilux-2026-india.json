@@ -139,7 +139,7 @@
   ],
   "heroImageUrl": "/cars/toyota-hilux-india/front-three-quarter-white-pearl.webp",
 
-  "_colorsComment": "Paint names are TKM's own. The brochure names the pearl white twice: 'Platinum Pearl White Metallic' on the 'Pick your shade' page and 'White Pearl Crystal Shine' in the specification table; the shade-page name is used here (open question to the business). Sulphur Metallic and Attitude Black are VX-only (brochure footnote), which is also stated in the VX grade's highlights. Hex values are our approximation.",
+  "_colorsComment": "Paint names are TKM's own. The brochure names the pearl white twice: 'Platinum Pearl White Metallic' on the 'Pick your shade' page and 'White Pearl Crystal Shine' in the specification table; the shade-page name is used here, confirmed by the business on 2 December 2026. Sulphur Metallic and Attitude Black are VX-only (brochure footnote), which is also stated in the VX grade's highlights. Hex values are our approximation.",
   "exteriorColors": [
     { "name": "Platinum Pearl White Metallic", "hex": "#ecebe6", "imageIndex": 0 },
     { "name": "Super White", "hex": "#f6f6f4", "imageIndex": 4 },
