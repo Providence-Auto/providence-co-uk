@@ -601,6 +601,16 @@ interface AgentData {
   image?: string;
 }
 
+/** A car the inquiry is fixed to, summarised where the vehicle step would be. */
+export type FixedVehicle = {
+  title: string;
+  image?: string;
+  /** A short label above the title, e.g. "Auction car". */
+  badge?: string;
+  /** One-line facts: "At auction 27 Nov 2026", "Grade 4.5", "¥43,000,000". */
+  details: string[];
+};
+
 export default function RequestForm({
   prefill,
   defaultPhoneCountry = "US",
@@ -613,6 +623,7 @@ export default function RequestForm({
   selectedSteering,
   selectedDestination,
   vehicleType = "car",
+  fixedVehicle,
 }: {
   prefill?: Partial<typeof initialFormState>;
   defaultPhoneCountry?: string;
@@ -653,11 +664,21 @@ export default function RequestForm({
    * prefilled make that is one of its options.
    */
   vehicleType?: VehicleType | "choose";
+  /**
+   * The one car this inquiry is for (an auction car's page). The vehicle step
+   * is skipped — the make, model and spec arrive through `prefill` — and this
+   * summary of the car opens the form in its place.
+   */
+  fixedVehicle?: FixedVehicle;
 }) {
   const searchParams = useSearchParams();
   const pathname = usePathname();
 
-  const [step, setStep] = useState(1);
+  // With a fixed vehicle there is no vehicle step: the form opens on Delivery.
+  const firstStep = fixedVehicle ? 2 : 1;
+  const [step, setStep] = useState(firstStep);
+  const stepNumber = step - firstStep + 1;
+  const stepCount = TOTAL_STEPS - firstStep + 1;
   // Which way the last step change went: Next slides the new step in from the
   // right, Back from the left (rule book principle 7). 0 on first render, so
   // the form never moves on page load.
@@ -1104,7 +1125,7 @@ export default function RequestForm({
 
   const handlePrev = () => {
     setStepDirection(-1);
-    setStep((prev) => Math.max(prev - 1, 1));
+    setStep((prev) => Math.max(prev - 1, firstStep));
   };
 
   const toggleContactDay = (day: string) => {
@@ -1228,7 +1249,7 @@ export default function RequestForm({
         <motion.div
           className="h-full w-full origin-left bg-[#4da8da]"
           initial={false}
-          animate={{ scaleX: step / TOTAL_STEPS }}
+          animate={{ scaleX: stepNumber / stepCount }}
           transition={springTransition()}
         />
       </div>
@@ -1328,7 +1349,7 @@ export default function RequestForm({
             <button
               onClick={() => {
                 setIsSuccess(false);
-                setStep(1);
+                setStep(firstStep);
                 setFormData(initialFormState);
                 setSubmittedRequestId("");
                 setAssignedAgent(null);
@@ -1350,12 +1371,12 @@ export default function RequestForm({
         <div className="p-5 sm:p-8 md:p-14 min-h-[520px] flex flex-col">
           <div className="flex justify-between items-end border-b border-black/5 pb-4 mb-6 sm:pb-6 sm:mb-8">
             <h3 className="text-xl sm:text-2xl font-bold">
-              {step === 1 && "1. Vehicle & Specs"}
-              {step === 2 && "2. Delivery Details"}
-              {step === 3 && "3. How should we reach you?"}
+              {stepNumber}. {step === 1 && "Vehicle & Specs"}
+              {step === 2 && "Delivery Details"}
+              {step === 3 && "How should we reach you?"}
             </h3>
             <span className="text-[#4da8da] text-xs font-bold uppercase tracking-widest">
-              Step {step}/{TOTAL_STEPS}
+              Step {stepNumber}/{stepCount}
             </span>
           </div>
 
@@ -1673,6 +1694,31 @@ export default function RequestForm({
 
             {step === 2 && (
               <div className="space-y-8">
+                {fixedVehicle ? (
+                  <div className="flex items-center gap-4 rounded-2xl border border-black/5 bg-zinc-50 p-3 sm:p-4">
+                    {fixedVehicle.image ? (
+                      // biome-ignore lint/performance/noImgElement: dossier photos are served as they are, per site convention
+                      <img
+                        src={fixedVehicle.image}
+                        alt=""
+                        className="h-16 w-24 shrink-0 rounded-xl object-cover sm:h-20 sm:w-28"
+                      />
+                    ) : null}
+                    <div className="min-w-0">
+                      {fixedVehicle.badge ? (
+                        <span className="inline-block rounded-full bg-black px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                          {fixedVehicle.badge}
+                        </span>
+                      ) : null}
+                      <p className="mt-1 font-bold tracking-tight text-black">
+                        {fixedVehicle.title}
+                      </p>
+                      <p className="text-sm text-zinc-500">
+                        {fixedVehicle.details.join(" · ")}
+                      </p>
+                    </div>
+                  </div>
+                ) : null}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="relative">
                     <input
@@ -2099,7 +2145,7 @@ export default function RequestForm({
           <div className="mt-12 pt-8 flex items-center justify-between border-t border-black/5">
             <button
               onClick={handlePrev}
-              className={`flex items-center gap-2 font-bold transition-feedback ${step === 1 ? "opacity-0 pointer-events-none" : "opacity-100 text-zinc-500 hover:text-[#4da8da]"}`}
+              className={`flex items-center gap-2 font-bold transition-feedback ${step === firstStep ? "opacity-0 pointer-events-none" : "opacity-100 text-zinc-500 hover:text-[#4da8da]"}`}
             >
               <ArrowLeft size={18} /> Back
             </button>

@@ -22,7 +22,9 @@ import {
   auctionCarName,
   formatAuctionDate,
   formatStartPrice,
+  formatStartPriceUsd,
   publicAuction,
+  startPriceLabel,
 } from "@/lib/auction-listing";
 import { carOgImagePath, NOT_FOUND_METADATA } from "@/lib/car-page";
 import { canViewCar, loadCar } from "@/lib/car-page-data";
@@ -117,6 +119,8 @@ export default async function AuctionCarPage({
   const auction = publicAuction(car.auction);
   const sheet = auction.translation;
   const price = formatStartPrice(auction);
+  const priceUsd = formatStartPriceUsd(auction);
+  const priceLabel = startPriceLabel(auction);
   // A sheet uploaded as a PDF is linked; a photo or scan is shown beside the
   // translation.
   const sheetImage =
@@ -124,6 +128,7 @@ export default async function AuctionCarPage({
       ? auction.sheetUrl
       : null;
   const day = formatAuctionDate(auction.date);
+  const shortDay = day.replace(/^\w+ /, "");
   const path = auctionCarPath(car.slug || slug);
   const images: string[] = [
     ...new Set<string>(
@@ -136,7 +141,7 @@ export default async function AuctionCarPage({
   const rows = [
     ["Auction date", day],
     ["Auction house", auction.house],
-    ["Starting price", price],
+    ["Starting price", priceLabel],
     ["Auction grade", auction.grade],
     ["Exterior grade", auction.exteriorGrade],
     ["Interior grade", auction.interiorGrade],
@@ -230,6 +235,11 @@ export default async function AuctionCarPage({
                     <p className="text-4xl font-bold tracking-tighter text-black">
                       {price}
                     </p>
+                    {priceUsd ? (
+                      <p className="mt-1 text-lg font-semibold text-zinc-500">
+                        ({priceUsd})
+                      </p>
+                    ) : null}
                     <p className="mt-2 text-sm text-zinc-600">
                       The bid the auction opens at. The bidding decides the
                       final price, and we bid only up to the maximum you
@@ -444,6 +454,23 @@ export default async function AuctionCarPage({
             >
               <RequestForm
                 vehicleType="car"
+                // While the auction is to come the inquiry is for this car, so
+                // the form skips the vehicle step and shows the car instead.
+                // Once it has passed, the reader is asking for a similar one.
+                fixedVehicle={
+                  auction.upcoming
+                    ? {
+                        title: name,
+                        image: images[0],
+                        badge: "Auction car",
+                        details: [
+                          `At auction ${shortDay}`,
+                          auction.grade ? `Grade ${auction.grade}` : "",
+                          priceLabel ? `Starting price ${priceLabel}` : "",
+                        ].filter(Boolean),
+                      }
+                    : undefined
+                }
                 prefill={{
                   make: car.make ?? "",
                   vehicle_model: car.model ?? "",
@@ -453,7 +480,7 @@ export default async function AuctionCarPage({
                   steering: steering ?? "",
                   exteriorColor: colour,
                   // So the sales team opens the lead knowing which car it is.
-                  specs: `${auction.upcoming ? "Auction car" : "Similar to a past auction car"}: ${name}, ${day}${price ? `, starting price ${price}` : ""}. ${SITE}${path}`,
+                  specs: `${auction.upcoming ? "Auction car" : "Similar to a past auction car"}: ${name}, ${day}${priceLabel ? `, starting price ${priceLabel}` : ""}. ${SITE}${path}`,
                 }}
               />
             </Suspense>

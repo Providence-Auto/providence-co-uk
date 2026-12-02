@@ -49,6 +49,7 @@ import {
   auctionCarName,
   formatAuctionDate,
   formatStartPrice,
+  formatStartPriceUsd,
   type PublicAuction,
   publicAuction,
 } from "@/lib/auction-listing";
@@ -668,12 +669,15 @@ function Tile({
 /** The auction's four facts: the starting price leads, in the ink box. */
 function AuctionTiles({ auction }: { auction: PublicAuction }) {
   const price = formatStartPrice(auction);
+  const priceUsd = formatStartPriceUsd(auction);
   const tiles = [
     price
       ? {
           label: "Starting price",
           value: price,
-          note: "The bid the auction opens at",
+          note: priceUsd
+            ? `(${priceUsd}) The bid the auction opens at`
+            : "The bid the auction opens at",
           lead: true,
         }
       : null,

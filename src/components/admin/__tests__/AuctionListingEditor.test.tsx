@@ -12,6 +12,9 @@ import {
 vi.mock("@/actions/auction-sheet-actions", () => ({
   translateAuctionSheet: vi.fn(),
 }));
+vi.mock("@/actions/sourcing-actions", () => ({
+  getGbpFxRates: vi.fn(),
+}));
 
 (
   globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }

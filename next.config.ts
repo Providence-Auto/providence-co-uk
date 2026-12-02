@@ -83,6 +83,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The Chinese-brand RHD page moved to its keyword on 2026-11-30
+      // (src/config/chinese-cars.ts).
+      {
+        source: "/import-chinese-cars",
+        destination: "/import-chinese-rhd-cars",
+        permanent: true,
+      },
       {
         source: "/campaigns/luxury-lhd-japan",
         destination: "/japanese-luxury-cars-lhd",

@@ -222,3 +222,39 @@ describe("the 360° view", () => {
     expect(publicAuction(ready).view360Url).toBeNull();
   });
 });
+
+describe("the starting price in US dollars", () => {
+  it("shows in brackets after the price, and only when set", async () => {
+    const { formatStartPriceUsd, startPriceLabel, parseAuctionListing } =
+      await import("@/lib/auction-listing");
+    const a = parseAuctionListing({
+      ...ready,
+      startPrice: 43000000,
+      startPriceUsd: "287,450",
+    });
+    expect(a.startPriceUsd).toBe(287450);
+    expect(formatStartPriceUsd(a)).toBe("US$287,450");
+    expect(startPriceLabel(a)).toBe("¥43,000,000 (US$287,450)");
+    expect(startPriceLabel({ ...a, startPriceUsd: null })).toBe("¥43,000,000");
+    // A price already in dollars needs no brackets.
+    expect(formatStartPriceUsd({ ...a, currency: "USD" })).toBeNull();
+  });
+});
+
+describe("a lead from an auction car's page", () => {
+  it("is marked, and labelled with the car", async () => {
+    const { isAuctionLead, pathnameToSource } = await import(
+      "@/lib/leadSource"
+    );
+    const car =
+      "/import-cars-from/japan/auction-cars/2023-ferrari-812-competizione-auction";
+    expect(isAuctionLead(car)).toBe(true);
+    expect(isAuctionLead("/import-cars-from/japan/auction-cars")).toBe(false);
+    expect(isAuctionLead("/import-cars-from/japan/auction-cars/")).toBe(false);
+    expect(isAuctionLead("/b2c/gallery/ferrari-430-scuderia")).toBe(false);
+    expect(isAuctionLead(undefined)).toBe(false);
+    expect(pathnameToSource(car)).toBe(
+      "Auction Car: 2023 Ferrari 812 Competizione",
+    );
+  });
+});
