@@ -17,6 +17,7 @@ import {
   type AuctionSheetTranslation,
   translateAuctionSheet,
 } from "@/actions/auction-sheet-actions";
+import { getGbpFxRates } from "@/actions/sourcing-actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -27,8 +28,10 @@ import {
   type AuctionTranslation,
   auctionLiveProblem,
   formatStartPrice,
+  formatStartPriceUsd,
   parseAuctionListing,
   parseView360Url,
+  startPriceLabel,
 } from "@/lib/auction-listing";
 
 /** Read a File as a bare base64 string (no data: prefix). */
@@ -64,6 +67,8 @@ export function AuctionListingEditor({
 }) {
   const id = useId();
   const [isTranslating, setIsTranslating] = useState(false);
+  const [isConverting, setIsConverting] = useState(false);
+  const [fxNote, setFxNote] = useState("");
   const [message, setMessage] = useState("");
 
   const set = (patch: Partial<AuctionListing>) =>
@@ -182,10 +187,71 @@ export function AuctionListingEditor({
           </div>
           <p className="text-xs text-zinc-500">
             {formatStartPrice(value)
-              ? `Shown as ${formatStartPrice(value)}, the bid the auction opens at.`
+              ? `Shown as ${startPriceLabel(value) ?? formatStartPrice(value)}, the bid the auction opens at.`
               : "The bid the auction opens at. Typed by you, never read from the sheet."}
           </p>
         </div>
+
+        {value.currency !== "USD" ? (
+          <div className="space-y-2 md:col-span-2">
+            <Label htmlFor={`${id}-usd`} className="font-bold text-zinc-700">
+              Starting price in USD (optional, shown in brackets)
+            </Label>
+            <div className="flex gap-2">
+              <span className="flex h-12 items-center rounded-xl border border-zinc-200 bg-zinc-50 px-3 text-sm font-bold">
+                USD
+              </span>
+              <Input
+                id={`${id}-usd`}
+                inputMode="numeric"
+                value={value.startPriceUsd ?? ""}
+                onChange={(e) => {
+                  const digits = e.target.value.replace(/[^\d]/g, "");
+                  set({ startPriceUsd: digits ? Number(digits) : null });
+                }}
+                placeholder="Leave empty to show the price alone"
+                className="rounded-xl h-12 flex-1"
+              />
+              <Button
+                type="button"
+                variant="outline"
+                disabled={!value.startPrice || isConverting}
+                onClick={async () => {
+                  if (!value.startPrice) return;
+                  setIsConverting(true);
+                  try {
+                    const fx = await getGbpFxRates();
+                    const from = fx.rates[value.currency];
+                    const usd = fx.rates.USD;
+                    if (from && usd) {
+                      set({
+                        startPriceUsd: Math.round(
+                          (value.startPrice * from) / usd,
+                        ),
+                      });
+                      setFxNote(
+                        fx.source === "ecb"
+                          ? `Converted at the ECB rate of ${fx.date}.`
+                          : "The live rate was unavailable; a fallback rate was used. Check the figure.",
+                      );
+                    }
+                  } finally {
+                    setIsConverting(false);
+                  }
+                }}
+                className="h-12 rounded-xl"
+              >
+                {isConverting ? "Converting…" : "Fill from today's rate"}
+              </Button>
+            </div>
+            <p className="text-xs text-zinc-500">
+              {fxNote ||
+                (formatStartPriceUsd(value)
+                  ? `Shown as ${startPriceLabel(value)}.`
+                  : "Empty: the page shows the starting price alone.")}
+            </p>
+          </div>
+        ) : null}
 
         <div className="space-y-2">
           <Label htmlFor={`${id}-house`} className="font-bold text-zinc-700">

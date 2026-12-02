@@ -9,6 +9,7 @@ import {
   DollarSign,
   ExternalLink,
   Eye,
+  Gavel,
   MapPin,
   MessageCircle,
   MoreHorizontal,
@@ -40,7 +41,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { formatBudget } from "@/lib/currencies";
-import { isLhdLead, pathnameToSource } from "@/lib/leadSource";
+import { isAuctionLead, isLhdLead, pathnameToSource } from "@/lib/leadSource";
 import { type PageSize, paginate } from "@/lib/pagination";
 import { isMotorcycle } from "@/lib/vehicle-type";
 
@@ -414,6 +415,13 @@ export default function RequestTableClient({
                         )}
                         {/* Pre-order rather than a car we can quote today —
                             the agent needs to see this before they call. */}
+                        {/* A bid on a car at auction: the agent has until
+                            the auction day to set the maximum. */}
+                        {isAuctionLead(req.source) && (
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-violet-600 text-white rounded text-[10px] font-bold tracking-wide">
+                            <Gavel size={9} /> Auction Car
+                          </span>
+                        )}
                         {req.isUpcomingVehicle && (
                           <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-sky-600 text-white rounded text-[10px] font-bold tracking-wide">
                             <CalendarClock size={9} /> Upcoming Car
