@@ -2,16 +2,7 @@
 "use server";
 
 import crypto from "node:crypto";
-import {
-  and,
-  asc,
-  desc,
-  eq,
-  ilike,
-  inArray,
-  ne,
-  sql,
-} from "drizzle-orm";
+import { and, asc, desc, eq, ilike, inArray, ne, sql } from "drizzle-orm";
 import { BLOG_BASE_PATH, getSuggestedPosts } from "@/config/blog";
 import { db, requests, users } from "@/db";
 import { getAgentPhotoUrl } from "@/lib/agent-photo";
@@ -33,7 +24,11 @@ import {
   lastRotationTurns,
   pageLeadOwner,
   pagePathFromUrl,
+  pageRotationFor,
+  pageRotationWeight,
   pickNextInRotation,
+  pickNextInWeightedCycle,
+  rotationTurnOwner,
   SALES_ROLES,
 } from "@/lib/lead-routing";
 import { LEAD_EVENT } from "@/lib/leadConversion";
@@ -67,6 +62,12 @@ const takesB2cLeads = () => holdsRole(B2C_LEAD_ROLES);
  * turn among them is treated as never having had one and comes up next.
  */
 const ROTATION_LOOKBACK = 100;
+
+/**
+ * How many of the most recent page-rotation leads are replayed to find where
+ * a page's current cycle stands. Far more than one cycle of the whole team.
+ */
+const PAGE_ROTATION_LOOKBACK = 500;
 
 export async function submitCarRequest(data: {
   // When present, update the existing lead instead of creating a new one
@@ -188,6 +189,9 @@ export async function submitCarRequest(data: {
     //      rep-link    — the customer arrived through a salesperson's rep
     //                    link; it beats a country owner (business
     //                    instruction 2026-10-16). Any sales position.
+    //      page-rotation — the page is shared across the whole sales team
+    //                    in weighted cycles (PAGE_ROTATIONS: the Hilux India
+    //                    car page, business instruction 2026-12-02).
     //      country     — the destination market has a named B2C owner.
     //      round-robin — everything else goes to whoever in B2C Sales and
     //                    Sales has waited longest for a turn.
@@ -197,6 +201,7 @@ export async function submitCarRequest(data: {
       | "hard-rule"
       | "direct"
       | "rep-link"
+      | "page-rotation"
       | "country"
       | "round-robin" = "round-robin";
 
@@ -295,6 +300,70 @@ export async function submitCarRequest(data: {
           _id: repAgent.id,
         };
         assignmentMethod = "rep-link";
+      }
+    }
+
+    // 1b2. Page rotation — the page's leads are shared across everyone in a
+    //      sales position, in weighted cycles. Anyone held out of every
+    //      rotation stays out; an empty pool falls through to the routing
+    //      below.
+    const pageRotation = pageRotationFor(pagePath);
+    if (!assignedAgent && pageRotation) {
+      const salesTeam = await db
+        .select()
+        .from(users)
+        .where(holdsRole(SALES_ROLES))
+        .orderBy(asc(users.name));
+
+      const pool = salesTeam
+        .filter((member) => !isHeldOutOfRotations(member.email))
+        .map((member) => ({
+          ...member,
+          _id: member.id,
+          weight: pageRotationWeight(pageRotation, member.email),
+        }));
+
+      for (const email of Object.keys(pageRotation.weights)) {
+        if (!pool.some((m) => m.email.trim().toLowerCase() === email)) {
+          console.warn(
+            `[lead-routing] page rotation for ${pageRotation.path}: ${email} is not an active sales account — their weighted share is skipped.`,
+          );
+        }
+      }
+
+      if (pool.length > 0) {
+        // The page's earlier rotation leads, oldest first. Each counts for
+        // whoever the rotation gave it to, even if reassigned by hand since.
+        const history = await db
+          .select({
+            assignedToId: requests.assignedToId,
+            statusHistory: requests.statusHistory,
+            createdAt: requests.createdAt,
+            pageUrl: requests.pageUrl,
+          })
+          .from(requests)
+          .where(eq(requests.assignmentMethod, "page-rotation"))
+          .orderBy(desc(requests.createdAt))
+          .limit(PAGE_ROTATION_LOOKBACK);
+
+        const turns = history
+          .filter(
+            (lead) =>
+              pageRotationFor(pagePathFromUrl(lead.pageUrl)) === pageRotation,
+          )
+          .reverse()
+          .map((lead) => rotationTurnOwner(lead))
+          .filter((id): id is string => Boolean(id));
+
+        const next = pickNextInWeightedCycle(pool, turns);
+        if (next) {
+          assignedAgent = next;
+          assignmentMethod = "page-rotation";
+        }
+      } else {
+        console.warn(
+          `[lead-routing] page rotation for ${pageRotation.path} found no active sales account — lead routed normally.`,
+        );
       }
     }
 
