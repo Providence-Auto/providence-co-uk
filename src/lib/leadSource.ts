@@ -22,6 +22,21 @@ export function isLhdLead(source?: string): boolean {
  * format (a readable label already, e.g. "Request Page") stored before the
  * pathname-storage fix — legacy values are passed through unchanged.
  */
+/** The auction cars list's own path; a car's page is one level under it. */
+const AUCTION_CARS_PREFIX = "/import-cars-from/japan/auction-cars/";
+
+/**
+ * A lead sent from one auction car's page. Read from the page it came from, so
+ * it needs no column of its own and holds for every lead already stored.
+ */
+export function isAuctionLead(source?: string): boolean {
+  return (
+    typeof source === "string" &&
+    source.startsWith(AUCTION_CARS_PREFIX) &&
+    source.length > AUCTION_CARS_PREFIX.length
+  );
+}
+
 export function pathnameToSource(pathname: string): string {
   if (!pathname) return "";
   if (pathname === "/") return "Home Page";
@@ -45,6 +60,14 @@ export function pathnameToSource(pathname: string): string {
   // lead is always assigned to that page's owner, so "My Profile Page" reads
   // correctly in the owning member's own lead list and stats.
   if (slug.startsWith("team/")) return "My Profile Page";
+  if (isAuctionLead(`/${slug}`)) {
+    const car = slug
+      .slice(AUCTION_CARS_PREFIX.length - 1)
+      .replace(/-auction(-[a-z0-9]+)?$/, "")
+      .replace(/-/g, " ")
+      .replace(/\b\w/g, (c) => c.toUpperCase());
+    return `Auction Car: ${car}`;
+  }
   if (slug.startsWith("campaigns/"))
     return `Campaign: ${slug.replace("campaigns/", "")}`;
   // Prettify unknown slugs: kebab-case → Title Case

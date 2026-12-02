@@ -8,6 +8,7 @@ import {
   auctionCarName,
   formatAuctionDate,
   formatStartPrice,
+  formatStartPriceUsd,
   type PublicAuction,
 } from "@/lib/auction-listing";
 import { auctionCarPath } from "@/lib/listing-audience";
@@ -33,6 +34,7 @@ export default function AuctionCarGrid({ cars }: { cars: AuctionCar[] }) {
         const img = car.heroImageUrl || car.images[0];
         const name = auctionCarName(car);
         const price = formatStartPrice(car.auction);
+        const priceUsd = formatStartPriceUsd(car.auction);
         const detail = [car.trim, car.mileage, car.transmission]
           .filter(Boolean)
           .join(" · ");
@@ -87,6 +89,11 @@ export default function AuctionCarGrid({ cars }: { cars: AuctionCar[] }) {
                     <dt className="text-xs text-zinc-500">Starting price</dt>
                     <dd className="text-lg font-bold tracking-tight text-black">
                       {price}
+                      {priceUsd ? (
+                        <span className="block text-sm font-semibold text-zinc-500">
+                          ({priceUsd})
+                        </span>
+                      ) : null}
                     </dd>
                   </div>
                   <div className="text-right">
