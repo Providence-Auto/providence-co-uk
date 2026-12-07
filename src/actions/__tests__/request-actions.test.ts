@@ -40,6 +40,7 @@ vi.mock("@/db", () => {
       id: "requests_id_col",
       assignmentMethod: "requests_assignmentMethod_col",
       createdAt: "requests_createdAt_col",
+      pageUrl: "requests_pageUrl_col",
     },
     users: {
       id: "users_id_col",
@@ -76,6 +77,128 @@ describe("request-actions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     routing.owner = null;
+  });
+
+  describe("submitCarRequest — the Hilux India page rotation", () => {
+    const team = [
+      {
+        id: "abd",
+        name: "Abdallah",
+        email: "abdallah@providenceauto.uk.com",
+        role: "B2B Sales",
+      },
+      {
+        id: "amy",
+        name: "Amy",
+        email: "amy@providenceauto.uk.com",
+        role: "Sales",
+      },
+      {
+        id: "chat",
+        name: "Chathuranga",
+        email: "Chathuranga@providenceauto.uk.com",
+        role: "B2C Sales",
+      },
+      {
+        id: "kisal",
+        name: "Kisal",
+        email: "kisal@providenceauto.uk.com",
+        role: "B2C Sales",
+      },
+      {
+        id: "shaq",
+        name: "Shaqeeq Shahiq",
+        email: "shaq@providenceauto.uk.com",
+        role: "B2B Sales",
+      },
+    ];
+    const CAR =
+      "https://www.providenceauto.co.uk/b2c/gallery/toyota-hilux-2026-india";
+    const lead = (pageUrl: string) => ({
+      make: "Toyota",
+      vehicle_model: "Hilux",
+      condition: "New",
+      name: "Hilux Customer",
+      email: "hilux@test.com",
+      countryCode: "KE",
+      phone: "+254700000000",
+      countryOfImport: "Kenya",
+      pageUrl,
+    });
+    type Row = {
+      assignedToId: string;
+      statusHistory: unknown[];
+      createdAt: Date;
+      pageUrl: string;
+    };
+    const row = (assignedToId: string, minute: number, pageUrl = CAR): Row => ({
+      assignedToId,
+      statusHistory: [],
+      createdAt: new Date(Date.UTC(2026, 11, 2, 9, minute)),
+      pageUrl,
+    });
+    const next = async (rows: Row[], pageUrl = CAR) => {
+      vi.mocked(db.then)
+        .mockImplementationOnce((onFulfilled) => onFulfilled(team)) // sales team
+        .mockImplementationOnce((onFulfilled) => onFulfilled(rows)) // history
+        .mockImplementationOnce((onFulfilled) => onFulfilled([{ id: "r" }]));
+      const result = await submitCarRequest(lead(pageUrl));
+      return result.agent?.id ?? "";
+    };
+
+    it("gives Kisal and Chathuranga two leads a cycle and everyone else one, never Amy", async () => {
+      const rows: Row[] = [];
+      const order: string[] = [];
+      for (let i = 0; i < 12; i++) {
+        const id = await next([...rows]);
+        order.push(id);
+        rows.unshift(row(id, i));
+      }
+      expect(order).toEqual([
+        "abd",
+        "chat",
+        "kisal",
+        "shaq",
+        "chat",
+        "kisal",
+        "abd",
+        "chat",
+        "kisal",
+        "shaq",
+        "chat",
+        "kisal",
+      ]);
+      expect(db.values).toHaveBeenCalledWith(
+        expect.objectContaining({ assignmentMethod: "page-rotation" }),
+      );
+    });
+
+    it("covers the car page's import-to pages, which share one cycle", async () => {
+      const rows = [
+        row("abd", 0, `${CAR}/import-to-kenya`),
+        row("chat", 1, `${CAR}?rep=`),
+      ].reverse();
+      expect(await next(rows, `${CAR}/import-to-jamaica`)).toBe("kisal");
+    });
+
+    it("ignores page-rotation leads from other pages", async () => {
+      const rows = [
+        row("abd", 0, "https://www.providenceauto.co.uk/b2c/gallery/other-car"),
+      ];
+      expect(await next(rows)).toBe("abd");
+    });
+
+    it("lets a rep link keep the customer", async () => {
+      const shaq = team[4];
+      vi.mocked(db.then)
+        .mockImplementationOnce((onFulfilled) => onFulfilled([shaq])) // rep
+        .mockImplementationOnce((onFulfilled) => onFulfilled([{ id: "r" }]));
+      const result = await submitCarRequest({ ...lead(CAR), repCode: "shaq" });
+      expect(result.agent?.id).toBe("shaq");
+      expect(db.values).toHaveBeenCalledWith(
+        expect.objectContaining({ assignmentMethod: "rep-link" }),
+      );
+    });
   });
 
   describe("submitCarRequest — the all-leads hard rule", () => {

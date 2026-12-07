@@ -93,7 +93,9 @@ export const PAGE_LEAD_OWNERS: Record<string, string> = {
 };
 
 /** The pathname of a page URL as the browser sent it, or null. */
-export function pagePathFromUrl(value: string | null | undefined): string | null {
+export function pagePathFromUrl(
+  value: string | null | undefined,
+): string | null {
   if (!value) return null;
   try {
     return new URL(value).pathname;
@@ -118,11 +120,7 @@ export function isHeldOutOfRotations(email: string | null | undefined) {
 
 /** A pathname as the owner tables key it: no query, hash or trailing slash. */
 function pageKey(path: string | null | undefined): string {
-  return (path ?? "")
-    .trim()
-    .split(/[?#]/)[0]
-    .replace(/\/+$/, "")
-    .toLowerCase();
+  return (path ?? "").trim().split(/[?#]/)[0].replace(/\/+$/, "").toLowerCase();
 }
 
 /** The owner of the page a form was sent from, lower-cased, or null. */
@@ -146,6 +144,108 @@ export const REP_LINK_BEATS_PAGE_OWNER = new Set([
 
 export function repLinkBeatsPageOwner(path: string | null | undefined) {
   return REP_LINK_BEATS_PAGE_OWNER.has(pageKey(path));
+}
+
+// ── Page rotations (business instruction 2026-12-02) ───────────────────────
+//
+// A page whose leads are shared across the whole sales team — every account
+// in any sales position, B2B Sales included — in weighted cycles, instead of
+// going through the B2C rotation. In one cycle each member takes as many leads
+// as their weight (1 unless named), and a new cycle starts once everyone has
+// had their share. Recorded as `assignmentMethod: "page-rotation"`, so these
+// leads are no one's turn in the B2C rotation and vice versa.
+//
+// A page rotation covers its path and everything under it, so a car page's
+// `/import-to-<market>` pages share it. It sits below a profile-page pin and a
+// rep link (a rep who shared their own link keeps that customer — business
+// answer 2026-12-02) and above a country owner and the B2C rotation. Anyone
+// held out of every rotation (ROTATION_EXCLUDED) is held out here too.
+// Weights are keyed on account email, compared case-insensitively.
+export const PAGE_ROTATIONS: {
+  path: string;
+  weights: Record<string, number>;
+}[] = [
+  {
+    // Toyota Hilux 2026 (India): Kisal and Chathuranga take two leads a
+    // cycle, everyone else one.
+    path: "/b2c/gallery/toyota-hilux-2026-india",
+    weights: {
+      "kisal@providenceauto.uk.com": 2,
+      "chathuranga@providenceauto.uk.com": 2,
+    },
+  },
+];
+
+export type PageRotation = (typeof PAGE_ROTATIONS)[number];
+
+/** The page rotation a form's page falls under, or null. */
+export function pageRotationFor(
+  path: string | null | undefined,
+): PageRotation | null {
+  const key = pageKey(path);
+  if (!key) return null;
+  return (
+    PAGE_ROTATIONS.find((rotation) => {
+      const root = pageKey(rotation.path);
+      return key === root || key.startsWith(`${root}/`);
+    }) ?? null
+  );
+}
+
+/** A member's share of each cycle in a page rotation. */
+export function pageRotationWeight(
+  rotation: PageRotation,
+  email: string | null | undefined,
+): number {
+  const key = (email ?? "").trim().toLowerCase();
+  const entry = Object.entries(rotation.weights).find(
+    ([weighted]) => weighted.trim().toLowerCase() === key,
+  );
+  return entry ? entry[1] : 1;
+}
+
+/**
+ * The next member of a weighted page rotation.
+ *
+ * `turns` are the member ids of the page's earlier rotation leads, oldest
+ * first. A cycle is as many leads as the pool's weights add up to; the next
+ * lead goes to whoever is furthest below their share (fewest leads for their
+ * weight) across the last cycle-length-less-one turns. Over a stable pool that
+ * repeats exactly: in every cycle each member takes their weight, and a double
+ * share is spread out rather than handed over back to back. Only today's pool
+ * counts, so a departure frees their place and a newcomer slots in once at the
+ * next turn — never a catch-up run. Ties go to whoever has waited longest,
+ * then alphabetically by name.
+ */
+export function pickNextInWeightedCycle<
+  T extends { id: string; name: string; weight: number },
+>(pool: T[], turns: string[]): T | null {
+  if (pool.length === 0) return null;
+  const members = new Set(pool.map((member) => member.id));
+  const cycle = pool.reduce((sum, m) => sum + Math.max(1, m.weight), 0);
+  const poolTurns = turns.filter((id) => members.has(id));
+
+  const used = new Map<string, number>();
+  for (const id of poolTurns.slice(
+    Math.max(0, poolTurns.length - (cycle - 1)),
+  )) {
+    used.set(id, (used.get(id) ?? 0) + 1);
+  }
+  const lastTurn = new Map<string, number>();
+  poolTurns.forEach((id, index) => {
+    lastTurn.set(id, index);
+  });
+
+  const share = (member: T) =>
+    (used.get(member.id) ?? 0) / Math.max(1, member.weight);
+
+  return [...pool].sort(
+    (a, b) =>
+      share(a) - share(b) ||
+      (lastTurn.get(a.id) ?? -1) - (lastTurn.get(b.id) ?? -1) ||
+      a.name.localeCompare(b.name) ||
+      a.id.localeCompare(b.id),
+  )[0];
 }
 
 // ── Country owners ─────────────────────────────────────────────────────────
