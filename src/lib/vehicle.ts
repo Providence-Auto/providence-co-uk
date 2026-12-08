@@ -20,6 +20,21 @@ const CURRENCY_SYMBOLS: Record<string, string> = {
   CAD: "C$",
 };
 
+/**
+ * The statuses a dossier can be set to — the same three the editor's
+ * Template Status select offers. "Published" and "Sold" are legacy values
+ * still read (see `isLiveStatus`) but never written.
+ */
+export const DOSSIER_STATUSES = ["Draft", "Active", "Archived"] as const;
+export type DossierStatus = (typeof DOSSIER_STATUSES)[number];
+
+export function isDossierStatus(status: unknown): status is DossierStatus {
+  return (
+    typeof status === "string" &&
+    (DOSSIER_STATUSES as readonly string[]).includes(status)
+  );
+}
+
 /** True when a dossier is publicly live (published to the gallery). */
 export function isLiveStatus(status?: string): boolean {
   return status === "Active" || status === "Published";
