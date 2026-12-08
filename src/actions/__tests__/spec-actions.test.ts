@@ -208,9 +208,39 @@ describe("spec-actions", () => {
       vi.mocked(db.update(specDossiers).returning).mockResolvedValue([
         mockDossier,
       ] as any);
+      vi.mocked(db.query.specDossiers.findFirst).mockResolvedValue({
+        slug: "toyota-supra",
+        audience: "b2c",
+        auction: {},
+      } as any);
 
       const result = await updateDossierStatus("spec-123", "Active");
       expect(result.success).toBe(true);
+      expect(db.update).toHaveBeenCalled();
+    });
+
+    it("refuses a status that is not Draft, Active or Archived", async () => {
+      const result = await updateDossierStatus("spec-123", "Sold");
+      expect(result.success).toBe(false);
+      expect(db.update).not.toHaveBeenCalled();
+    });
+
+    it("refuses to make a listing with no slug Active", async () => {
+      vi.mocked(db.query.specDossiers.findFirst).mockResolvedValue({
+        slug: null,
+        audience: "b2c",
+        auction: {},
+      } as any);
+      const result = await updateDossierStatus("spec-123", "Active");
+      expect(result.success).toBe(false);
+      expect(result.message).toContain("needs a URL slug");
+      expect(db.update).not.toHaveBeenCalled();
+    });
+
+    it("lets a listing go back to Draft without the live checks", async () => {
+      const result = await updateDossierStatus("spec-123", "Draft");
+      expect(result.success).toBe(true);
+      expect(db.query.specDossiers.findFirst).not.toHaveBeenCalled();
       expect(db.update).toHaveBeenCalled();
     });
   });

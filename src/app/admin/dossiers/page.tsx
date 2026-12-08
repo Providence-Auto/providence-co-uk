@@ -2,6 +2,8 @@
 
 import {
   Car,
+  Check,
+  ChevronDown,
   Copy,
   Edit3,
   ExternalLink,
@@ -17,8 +19,13 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState, useTransition } from "react";
+import { toast } from "sonner";
 // Actions
-import { deleteSpecDossier, getAllSpecDossiers } from "@/actions/spec-actions";
+import {
+  deleteSpecDossier,
+  getAllSpecDossiers,
+  updateDossierStatus,
+} from "@/actions/spec-actions";
 import { Badge } from "@/components/ui/badge";
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -40,7 +47,12 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { isAuctionListing } from "@/lib/listing-audience";
-import { galleryPathForDossier, isLiveStatus } from "@/lib/vehicle";
+import {
+  DOSSIER_STATUSES,
+  type DossierStatus,
+  galleryPathForDossier,
+  isLiveStatus,
+} from "@/lib/vehicle";
 
 export default function InventoryPage() {
   const [dossiers, setDossiers] = useState<any[]>([]);
@@ -84,6 +96,35 @@ export default function InventoryPage() {
         alert(res.message);
       }
     });
+  };
+
+  // 2b. Quick status change from the badge. The row shows the new status at
+  // once and goes back if the server refuses (an auction car missing its
+  // details, a listing with no slug), with the server's reason in a toast.
+  const [statusSavingId, setStatusSavingId] = useState<string | null>(null);
+  const handleStatusChange = async (id: string, status: DossierStatus) => {
+    const previous = dossiers.find((d) => d._id === id)?.status;
+    if ((previous || "Draft") === status) return;
+    setStatusSavingId(id);
+    setDossiers((prev) =>
+      prev.map((d) => (d._id === id ? { ...d, status } : d)),
+    );
+    try {
+      const res = await updateDossierStatus(id, status);
+      if (!res.success) throw new Error(res.message);
+      toast.success(res.message);
+    } catch (err) {
+      setDossiers((prev) =>
+        prev.map((d) => (d._id === id ? { ...d, status: previous } : d)),
+      );
+      toast.error(
+        err instanceof Error && err.message
+          ? err.message
+          : "Failed to update status.",
+      );
+    } finally {
+      setStatusSavingId(null);
+    }
   };
 
   // 3. Dynamic Filter Logic
@@ -291,14 +332,56 @@ export default function InventoryPage() {
                       </div>
                     </TableCell>
 
-                    {/* Status Column */}
+                    {/* Status Column — click the badge to change it */}
                     <TableCell>
                       <div className="flex flex-col items-start gap-1.5">
-                        <Badge
-                          className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${getStatusColor(d.status)}`}
-                        >
-                          {d.status || "Draft"}
-                        </Badge>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <button
+                              type="button"
+                              disabled={statusSavingId === d._id}
+                              aria-label={`Status: ${d.status || "Draft"}. Change status`}
+                              className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider cursor-pointer hover:brightness-95 transition-feedback disabled:cursor-wait disabled:opacity-70 ${getStatusColor(d.status)}`}
+                            >
+                              {statusSavingId === d._id ? (
+                                <Loader2 size={10} className="animate-spin" />
+                              ) : null}
+                              {d.status || "Draft"}
+                              <ChevronDown size={10} className="opacity-60" />
+                            </button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent
+                            align="start"
+                            className="w-40 rounded-2xl p-2 shadow-2xl border-black/5 bg-white"
+                          >
+                            <DropdownMenuLabel className="text-[10px] font-black uppercase text-zinc-400 px-3 py-2">
+                              Set status
+                            </DropdownMenuLabel>
+                            <DropdownMenuSeparator className="bg-black/5" />
+                            {DOSSIER_STATUSES.map((s) => {
+                              const current = (d.status || "Draft") === s;
+                              return (
+                                <DropdownMenuItem
+                                  key={s}
+                                  disabled={current}
+                                  onClick={() => handleStatusChange(d._id, s)}
+                                  className="gap-2 rounded-xl cursor-pointer py-2 font-medium hover:bg-zinc-50"
+                                >
+                                  <span
+                                    className={`h-2 w-2 rounded-full border ${getStatusColor(s)}`}
+                                  />
+                                  {s}
+                                  {current ? (
+                                    <Check
+                                      size={14}
+                                      className="ml-auto text-zinc-500"
+                                    />
+                                  ) : null}
+                                </DropdownMenuItem>
+                              );
+                            })}
+                          </DropdownMenuContent>
+                        </DropdownMenu>
                       </div>
                     </TableCell>
 
