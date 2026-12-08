@@ -24,7 +24,7 @@ import {
   parseListingAudience,
   RETAIL_AUDIENCES,
 } from "@/lib/listing-audience";
-import { isLiveStatus } from "@/lib/vehicle";
+import { isDossierStatus, isLiveStatus } from "@/lib/vehicle";
 import { parseVehicleType, type VehicleType } from "@/lib/vehicle-type";
 import { auth } from "@/utils/auth";
 
@@ -400,13 +400,24 @@ export async function updateDossierStatus(id: string, status: string) {
   if (!(await requireAuth())) {
     return { success: false, message: "Unauthorized. Please sign in." };
   }
+  if (!isDossierStatus(status)) {
+    return { success: false, message: `Unknown status "${status}".` };
+  }
   try {
-    // The quick switch answers to the same auction rules as a full save.
+    // The quick switch answers to the same rules as a full save: a live
+    // listing needs a slug, and an auction car needs its auction details.
     if (isLiveStatus(status)) {
       const current = await db.query.specDossiers.findFirst({
-        columns: { audience: true, auction: true },
+        columns: { slug: true, audience: true, auction: true },
         where: eq(specDossiers.id, id),
       });
+      if (current && !current.slug) {
+        return {
+          success: false,
+          message:
+            "This listing needs a URL slug before it can go Active. Open it in the editor and save it once.",
+        };
+      }
       if (current && isAuctionListing(current.audience)) {
         const problem = auctionLiveProblem(
           parseAuctionListing(current.auction),
@@ -421,10 +432,13 @@ export async function updateDossierStatus(id: string, status: string) {
       .where(eq(specDossiers.id, id));
 
     revalidatePath("/admin/dossiers");
+    revalidatePath("/admin/specs");
     // Status is what makes a dossier public, so it both adds and removes a
     // sitemap URL — and the gallery listing changes with it.
     revalidatePath("/b2c/gallery");
     revalidatePath("/b2b/gallery");
+    revalidatePath(AUCTION_CARS_PATH);
+    revalidatePath("/import-bikes");
     revalidatePath("/latest-news");
     revalidatePath("/sitemap.xml");
     return { success: true, message: `Status updated to ${status}` };
