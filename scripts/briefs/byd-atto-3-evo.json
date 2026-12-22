@@ -1,18 +1,20 @@
 {
-  "_comment": "BYD Atto 3 EVO, exported NEW from dealers in Australia (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: BYD Australia model page https://bydautomotive.com.au/atto-3-evo (ATTO 3 EVO: grades, batteries, power, 0–100, kerb weights, boots, 800 V and 220 kW DC on Premium, screens, colours). The page gives range both as WLTP in its text (420 km / up to 510 km) and as NEDC in its table (480 / 600 km); the WLTP figures are used. DELIBERATELY LEFT OUT: Torque (not published by BYD Australia), and the legacy ATTO 3 Essential still shown in the site's comparison table. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: BYD Australia website imagery from cdn.virtualyard.com.au/…/models/atto-3-evo/ (showcase-1, banner-1, collage-1, showcase-2 and showcase-feature-1 — both right-hand drive — and hero). The page notes some overseas imagery may be used. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago, Seychelles and Mauritius are left out because their registry copy describes used-import or engine-size rules that do not fit a new (often electric) car, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/byd-atto-3-evo.json --env staging --publish (production is handed to Rakeez).",
+  "_comment": "BYD Atto 3 EVO, exported NEW from dealers in Australia (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: BYD Australia model page https://bydautomotive.com.au/atto-3-evo (ATTO 3 EVO: grades, batteries, power, 0–100, kerb weights, boots, 800 V and 220 kW DC on Premium, screens, colours). The page gives range both as WLTP in its text (420 km / up to 510 km) and as NEDC in its table (480 / 600 km); the WLTP figures are used. DELIBERATELY LEFT OUT: Torque (not published by BYD Australia), and the legacy ATTO 3 Essential still shown in the site's comparison table. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: BYD Australia website imagery from cdn.virtualyard.com.au/…/models/atto-3-evo/ (showcase-1, banner-1, collage-1, showcase-2 and showcase-feature-1 — both right-hand drive — and hero). The page notes some overseas imagery may be used. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago, Seychelles and Mauritius are left out because their registry copy describes used-import or engine-size rules that do not fit a new (often electric) car, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/byd-atto-3-evo.json --env staging --publish (production is handed to Rakeez). UPDATED 22 December 2026 (business instruction): the page names no source country and no origin — countryOfOrigin blanked, the Exported-from row and the source-country searchTags removed, and every Australia/New Zealand mention taken out of the notes and value points.",
   "make": "BYD",
   "model": "Atto 3 EVO",
   "year": "2026",
   "trim": "",
   "condition": "New",
-  "countryOfOrigin": "China",
+  "countryOfOrigin": "",
   "slug": "byd-atto-3-evo",
   "engineConfig": "Front electric motor",
   "maxPower": "150 kW",
   "transmission": "Single-speed, front-wheel drive",
   "fuelSystem": "Electric",
   "infotainment": "15.6-inch touch screen, 8.8-inch digital driver display",
-  "steeringOptions": ["RHD"],
+  "steeringOptions": [
+    "RHD"
+  ],
   "_destinationsComment": "Drive-on-the-left markets whose registry copy fits a new car. Australia and New Zealand are the source, so they are not offered.",
   "destinations": [
     "united-kingdom",
@@ -23,7 +25,11 @@
     "sri-lanka",
     "fiji"
   ],
-  "tags": ["chinese-cars", "electric-cars", "suvs"],
+  "tags": [
+    "chinese-cars",
+    "electric-cars",
+    "suvs"
+  ],
   "searchTags": [
     "byd",
     "atto",
@@ -31,9 +37,7 @@
     "evo",
     "byd-atto-3-evo",
     "chinese",
-    "china",
     "rhd",
-    "australia",
     "new",
     "atto-3",
     "electric",
@@ -78,7 +82,7 @@
   "valuePoints": [
     {
       "title": "You import it new, in right-hand drive",
-      "description": "BYD sells the Atto 3 EVO new in Australia in right-hand drive. Our own team in Australia exports it new from a local dealer, in the grade and colour you choose, to a port in a country that drives on the left."
+      "description": "BYD builds the Atto 3 EVO in right-hand drive. Our own team exports it new, in the grade and colour you choose, to a port in a country that drives on the left."
     },
     {
       "title": "You see the landed figure first",
@@ -86,14 +90,10 @@
     },
     {
       "title": "Inspected before your money moves",
-      "description": "Our team in Australia inspects the car, photographed, before your funds are released. Our own office there clears it for export and ships it under marine cover, tracked by milestone, to your port."
+      "description": "Our own team inspects the car, photographed, before your funds are released. Our own office clears it for export and ships it under marine cover, tracked by milestone, to your port."
     }
   ],
   "customData": [
-    {
-      "label": "Exported from",
-      "value": "Australia, new"
-    },
     {
       "label": "Range (WLTP)",
       "value": "420 km (Dynamic); up to 510 km (Premium)"
@@ -148,5 +148,5 @@
       "secondaryName": "Grey"
     }
   ],
-  "notes": "The BYD Atto 3 EVO is an all-electric compact SUV on BYD Blade (LFP) batteries. The front-wheel-drive Dynamic has a 60.48 kWh battery, 150 kW and a 420 km WLTP range; the rear-wheel-drive Premium has 74.88 kWh, 230 kW, up to 510 km WLTP and 800-volt DC charging at up to 220 kW. Our own team in Australia exports the BYD Atto 3 EVO new from a local dealer. Choose the grade, the paint and the interior, tell us your destination port, and you see the landed figure for that exact car before anything is committed. Colour swatches are our approximation of the factory paint, not a colour match."
+  "notes": "The BYD Atto 3 EVO is an all-electric compact SUV on BYD Blade (LFP) batteries. The front-wheel-drive Dynamic has a 60.48 kWh battery, 150 kW and a 420 km WLTP range; the rear-wheel-drive Premium has 74.88 kWh, 230 kW, up to 510 km WLTP and 800-volt DC charging at up to 220 kW. Our own team exports the BYD Atto 3 EVO new. Choose the grade, the paint and the interior, tell us your destination port, and you see the landed figure for that exact car before anything is committed. Colour swatches are our approximation of the factory paint, not a colour match."
 }

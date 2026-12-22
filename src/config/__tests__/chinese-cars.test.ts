@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { CAR_MAKES } from "@/lib/vehicle-inquiry";
 import { BLOG_POSTS } from "../blog";
 import {
-  CHINESE_CAR_SOURCES,
   CHINESE_CARS_ANSWER,
   CHINESE_CARS_DESCRIPTION,
   CHINESE_CARS_DOCUMENTS,
@@ -15,8 +14,8 @@ import {
   CHINESE_CARS_TAG,
   CHINESE_CARS_TITLE,
   CHINESE_MAKES,
+  CHINESE_MODELS,
 } from "../chinese-cars";
-import { getCountryPage } from "../countries";
 import { tagPath } from "../vehicle-tags";
 
 const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
@@ -31,6 +30,8 @@ const allCopy = [
   ...CHINESE_CARS_QUOTE.toCustoms,
   ...CHINESE_CARS_DOCUMENTS,
   ...CHINESE_CARS_FAQS.flatMap((f) => [f.q, f.a]),
+  ...CHINESE_MODELS.map((m) => m.line),
+  ...CHINESE_CARS_GUIDES.map((g) => g.label),
 ].join("\n");
 
 describe("/import-chinese-cars metadata (seo-page-rules.md T-01, T-02)", () => {
@@ -74,6 +75,14 @@ describe("/import-chinese-cars copy", () => {
     expect(allCopy).not.toMatch(/cheapest|cheaper|0%|duty[- ]free|\$\d|£\d/i);
   });
 
+  // Business instruction 2026-12-22: the page never says where a car is
+  // exported from. China is named only as where a car is made (duty).
+  it("names no source country", () => {
+    expect(allCopy).not.toMatch(
+      /australia|new zealand|thailand|exported from|imported from|from china/i,
+    );
+  });
+
   it("never claims auction buying (auctions are Japan only)", () => {
     expect(allCopy).not.toMatch(/auction/i);
   });
@@ -95,9 +104,4 @@ describe("/import-chinese-cars wiring", () => {
     }
   });
 
-  it("names only source countries that have a page", () => {
-    for (const slug of CHINESE_CAR_SOURCES) {
-      expect(getCountryPage(slug), slug).toBeDefined();
-    }
-  });
 });

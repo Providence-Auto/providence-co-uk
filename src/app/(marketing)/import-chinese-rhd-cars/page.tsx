@@ -1,5 +1,6 @@
 // /import-chinese-rhd-cars — "import Chinese RHD cars": Chinese-brand cars in
-// right-hand drive, exported new from Australia and New Zealand.
+// right-hand drive, exported new. The page names no source country (business
+// instruction 2026-12-22).
 //
 // The copy, and the primary source behind every rate and rule on it, lives in
 // src/config/chinese-cars.ts. The listings are every live dossier tagged
@@ -21,7 +22,6 @@ import VehicleListingGrid, {
 } from "@/components/VehicleListingGrid";
 import { BLOG_BASE_PATH } from "@/config/blog";
 import {
-  CHINESE_CAR_SOURCES,
   CHINESE_CARS_ANSWER,
   CHINESE_CARS_CHECKED,
   CHINESE_CARS_DESCRIPTION,
@@ -33,15 +33,12 @@ import {
   CHINESE_CARS_PATH,
   CHINESE_CARS_PROOF,
   CHINESE_CARS_QUOTE,
-  CHINESE_CARS_SOURCE_LINKS,
   CHINESE_CARS_STEPS,
   CHINESE_CARS_TAG,
   CHINESE_CARS_TITLE,
-  CHINESE_CARS_WHY,
   CHINESE_MAKES,
   CHINESE_MODELS,
 } from "@/config/chinese-cars";
-import { getCountryPage } from "@/config/countries";
 import { classPageIndexable, resolveTag } from "@/config/vehicle-tags";
 import { carOgImagePath } from "@/lib/car-page";
 import { vehiclePath } from "@/lib/vehicle-type";
@@ -142,10 +139,6 @@ export default async function ImportChineseRhdCarsPage() {
     ),
   })).filter((group) => group.models.length > 0);
 
-  const sources = CHINESE_CAR_SOURCES.map((slug) =>
-    getCountryPage(slug),
-  ).filter((c) => c !== undefined);
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -153,7 +146,7 @@ export default async function ImportChineseRhdCarsPage() {
         "@type": "Service",
         name: "Import Chinese RHD cars",
         serviceType:
-          "Export of new right-hand-drive Chinese-brand cars from Australia and New Zealand",
+          "Export of new right-hand-drive Chinese-brand cars",
         description: CHINESE_CARS_ANSWER,
         url: `${SITE}${CHINESE_CARS_PATH}`,
         areaServed: "Worldwide",
@@ -326,7 +319,6 @@ export default async function ImportChineseRhdCarsPage() {
                             </Link>
                             <p className="text-base text-zinc-600 font-light mt-1">
                               {m.line}.
-                              {m.source && ` Exported new from ${m.source}.`}
                             </p>
                           </li>
                         );
@@ -338,51 +330,6 @@ export default async function ImportChineseRhdCarsPage() {
             </div>
           </section>
         )}
-
-        {/* ── WHY AUSTRALIA AND NEW ZEALAND ── */}
-        <section className="py-20 md:py-28 px-6 bg-white border-t border-black/5">
-          <div className="max-w-6xl mx-auto">
-            <Reveal y={24} duration={0.7} className="max-w-3xl mb-12">
-              <SectionRule align="left" />
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
-                Why Chinese RHD cars are exported from Australia and New Zealand
-              </h2>
-            </Reveal>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {CHINESE_CARS_WHY.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-[2rem] border border-black/5 bg-[#FAFAFA] p-8"
-                >
-                  <h3 className="text-xl font-bold tracking-tight text-black mb-3">
-                    {item.title}
-                  </h3>
-                  <p className="text-base text-zinc-600 font-light leading-relaxed">
-                    {item.body}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-10 text-zinc-500 font-light">
-              Rates and rules read at their source on {CHINESE_CARS_CHECKED}.
-              For the prices and the arithmetic, read{" "}
-              <Link
-                href={`${BLOG_BASE_PATH}/why-import-a-car-from-australia`}
-                className={linkClass}
-              >
-                why import a car from Australia
-              </Link>{" "}
-              and{" "}
-              <Link
-                href={`${BLOG_BASE_PATH}/why-import-a-car-from-new-zealand`}
-                className={linkClass}
-              >
-                why import a car from New Zealand
-              </Link>
-              .
-            </p>
-          </div>
-        </section>
 
         {/* ── WHAT CHANGES AT YOUR BORDER ── */}
         <section className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-t border-black/5">
@@ -425,7 +372,7 @@ export default async function ImportChineseRhdCarsPage() {
             <Reveal y={24} duration={0.7} className="mb-10">
               <SectionRule align="left" />
               <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
-                Your Chinese RHD car comes new from Australia or New Zealand,{" "}
+                Your Chinese RHD car comes new, in right-hand drive,{" "}
                 <span className="text-zinc-400">on these terms.</span>
               </h2>
             </Reveal>
@@ -438,17 +385,6 @@ export default async function ImportChineseRhdCarsPage() {
                     </th>
                     <td className="py-4 text-zinc-600 font-light">
                       {fact.value}
-                    </td>
-                  </tr>
-                ))}
-                {sources.map((source) => (
-                  <tr key={source.slug}>
-                    <th className="py-4 pr-6 font-bold text-black align-top w-1/3">
-                      Loading ports and transit, {source.country}
-                    </th>
-                    <td className="py-4 text-zinc-600 font-light">
-                      {source.logistics.ports.join(", ")}.{" "}
-                      {source.logistics.transit}.
                     </td>
                   </tr>
                 ))}
@@ -626,7 +562,7 @@ export default async function ImportChineseRhdCarsPage() {
           </div>
         </section>
 
-        {/* ── GUIDES AND THE TWO SOURCE PAGES ── */}
+        {/* ── GUIDES ── */}
         <section className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-t border-black/5">
           <div className="max-w-5xl mx-auto">
             <h2 className="text-2xl md:text-4xl font-bold tracking-tighter text-black mb-8">
@@ -640,18 +576,6 @@ export default async function ImportChineseRhdCarsPage() {
                     className="text-base text-zinc-600 hover:text-black underline-offset-4 hover:underline"
                   >
                     {guide.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-10 flex flex-wrap gap-3">
-              {CHINESE_CARS_SOURCE_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="inline-flex rounded-full border border-black/15 bg-white px-5 py-2.5 text-sm font-bold text-black transition-feedback hover:-translate-y-0.5 hover:border-black/40"
-                  >
-                    {link.label}
                   </Link>
                 </li>
               ))}
