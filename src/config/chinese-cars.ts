@@ -134,7 +134,12 @@ export type ChineseModel = {
   make: ChineseMake;
   model: string;
   line: string;
-  source: "Australia" | "New Zealand";
+  /**
+   * Where we export it from, printed beside the line. Left out on purpose for
+   * a model whose source country the page does not name (business
+   * instruction 2026-12-22: the Omoda C9 SHS and Jaecoo J5 Hybrid).
+   */
+  source?: "Australia" | "New Zealand";
 };
 
 export const CHINESE_MODELS: ChineseModel[] = [
@@ -188,6 +193,12 @@ export const CHINESE_MODELS: ChineseModel[] = [
     source: "Australia",
   },
   {
+    slug: "jaecoo-j5-hybrid",
+    make: "Jaecoo",
+    model: "J5 Hybrid",
+    line: "Hybrid compact SUV, 165 kW and 295 Nm, 5.3 L/100 km",
+  },
+  {
     slug: "jaecoo-j7-shs",
     make: "Jaecoo",
     model: "J7 SHS",
@@ -207,6 +218,12 @@ export const CHINESE_MODELS: ChineseModel[] = [
     model: "E5",
     line: "Electric compact SUV, 430 km range (WLTP)",
     source: "New Zealand",
+  },
+  {
+    slug: "omoda-c9-shs",
+    make: "Omoda",
+    model: "C9 SHS",
+    line: "Plug-in hybrid SUV, three motors, all-wheel drive, 149 km electric range (WLTP)",
   },
   {
     slug: "xpeng-g6",
