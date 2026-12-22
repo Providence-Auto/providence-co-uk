@@ -1,5 +1,5 @@
 {
-  "_comment": "Omoda C9 SHS (plug-in hybrid, AWD). Built from the Omoda C9 specification sheet the business supplied on 22 December 2026 ('OMODA C9 | Performance & Luxury as Standard'); every figure below is that sheet's. NAME: the model exists as the 'Omoda C9 SHS' on the official South African distributor site (https://www.omoda.co.za/models/omoda-c9-shs, checked 22 December 2026) and is sold as the 'Omoda 9 SHS' in New Zealand (https://www.omodajaecoo.co.nz/models/omoda-9-shs) and Australia (omodajaecoo.com.au/models/omoda-9), which is why the photographs carry 'OMODA 9' placards and the copy says 'sold as the Omoda 9 in some markets'. CROSS-CHECK against Omoda Jaecoo NZ, 22 December 2026: 34 kWh, 169 km NEDC, 1,100 km combined, 4.9 s, DC 30–80% in 25 min at 70 kW all agree. DISCREPANCIES, deliberately handled: the sheet says 12 Sony speakers, the NZ page 14 — the count is left out of the copy; the sheet labels the 5.5-hour AC charge '30%–80%', the NZ page '30%–100%' — the window is left out. Combined system output (395 kW on the NZ page) is not on the sheet and is not stated. SOURCE COUNTRY: business instruction 22 December 2026 — we do not import from China and export these cars from various other countries, which the page does not name. countryOfOrigin is therefore deliberately \"\" (the gallery card reads 'Global'); never omit the key, because the seeder defaults a missing origin to 'Japan'. Not tagged 'chinese-cars': that tag lists the car on /import-chinese-rhd-cars, whose copy says the cars are exported from Australia and New Zealand. CONDITION: New — the sheet is a new-car brochure; assumed, not stated by the business. PRICING: none, per the car-landing-page skill; no price was supplied. IMAGES: Omoda Jaecoo New Zealand website imagery from omodajaecoo.co.nz/sites/default/files/2025-06/ and 2025-07/ (O9-nz-batd-1, O9-nz-gallery3, O9-nz-design-1, O9-nz-gallery2, Omoda_9_Side_View_Silk_White, O9-nz-design-kv, O9-nz-design-2, O9-nz-interior-2, -3, -1). Commercial use confirmed by the account owner (Rakeez) on 22 December 2026 ('use official pics and we have confirmation so can push live'). Every interior shot is right-hand drive. PLATES: no registration plate in any frame; the plate positions carry Omoda's own 'OMODA' / 'OMODA 9' model placards. Checked at full size 22 December 2026. DESTINATIONS: the same drive-on-the-left markets as the Jaecoo J7 SHS page, whose registry copy fits a new car. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/omoda-c9-shs.json --env staging --publish (production is run by Rakeez).",
+  "_comment": "Omoda C9 SHS (plug-in hybrid, AWD). Built from the Omoda C9 specification sheet the business supplied on 22 December 2026 ('OMODA C9 | Performance & Luxury as Standard'); every figure below is that sheet's. NAME: the model exists as the 'Omoda C9 SHS' on the official South African distributor site (https://www.omoda.co.za/models/omoda-c9-shs, checked 22 December 2026) and is sold as the 'Omoda 9 SHS' in New Zealand (https://www.omodajaecoo.co.nz/models/omoda-9-shs) and Australia (omodajaecoo.com.au/models/omoda-9), which is why the photographs carry 'OMODA 9' placards and the copy says 'sold as the Omoda 9 in some markets'. CROSS-CHECK against Omoda Jaecoo NZ, 22 December 2026: 34 kWh, 169 km NEDC, 1,100 km combined, 4.9 s, DC 30–80% in 25 min at 70 kW all agree. DISCREPANCIES, deliberately handled: the sheet says 12 Sony speakers, the NZ page 14 — the count is left out of the copy; the sheet labels the 5.5-hour AC charge '30%–80%', the NZ page '30%–100%' — the window is left out. Combined system output (395 kW on the NZ page) is not on the sheet and is not stated. SOURCE COUNTRY: business instruction 22 December 2026 — we do not import from China and export these cars from various other countries, which the page does not name. countryOfOrigin is therefore deliberately \"\" (the gallery card reads 'Global'); never omit the key, because the seeder defaults a missing origin to 'Japan'. Tagged 'chinese-cars' on business instruction 22 December 2026, so it lists on /import-chinese-rhd-cars; its CHINESE_MODELS entry carries no source, so the page prints no source country beside it. CONDITION: New — the sheet is a new-car brochure; assumed, not stated by the business. PRICING: none, per the car-landing-page skill; no price was supplied. IMAGES: Omoda Jaecoo New Zealand website imagery from omodajaecoo.co.nz/sites/default/files/2025-06/ and 2025-07/ (O9-nz-batd-1, O9-nz-gallery3, O9-nz-design-1, O9-nz-gallery2, Omoda_9_Side_View_Silk_White, O9-nz-design-kv, O9-nz-design-2, O9-nz-interior-2, -3, -1). Commercial use confirmed by the account owner (Rakeez) on 22 December 2026 ('use official pics and we have confirmation so can push live'). Every interior shot is right-hand drive. PLATES: no registration plate in any frame; the plate positions carry Omoda's own 'OMODA' / 'OMODA 9' model placards. Checked at full size 22 December 2026. DESTINATIONS: the same drive-on-the-left markets as the Jaecoo J7 SHS page, whose registry copy fits a new car. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/omoda-c9-shs.json --env staging --publish (production is run by Rakeez).",
   "make": "Omoda",
   "model": "C9 SHS",
   "year": "2026",
@@ -13,7 +13,9 @@
   "fuelSystem": "Plug-in hybrid (petrol)",
   "upholstery": "Heated and ventilated front and rear outboard seats; 8-way power driver's seat with memory, 4-way power passenger seat",
   "infotainment": "12.3-inch touch screen and 12.3-inch LCD instrument cluster, wired and wireless Apple CarPlay and Android Auto, Sony sound system with speakers in the driver's headrest",
-  "steeringOptions": ["RHD"],
+  "steeringOptions": [
+    "RHD"
+  ],
   "_destinationsComment": "Drive-on-the-left markets whose registry copy fits a new car, as on the Jaecoo J7 SHS page.",
   "destinations": [
     "united-kingdom",
@@ -24,7 +26,11 @@
     "sri-lanka",
     "fiji"
   ],
-  "tags": ["hybrid-cars", "suvs"],
+  "tags": [
+    "chinese-cars",
+    "hybrid-cars",
+    "suvs"
+  ],
   "searchTags": [
     "omoda",
     "c9",
@@ -69,33 +75,102 @@
     }
   ],
   "customData": [
-    { "label": "Also sold as", "value": "Omoda 9 SHS, in some markets" },
-    { "label": "Battery", "value": "NCM, 34 kWh" },
-    { "label": "DC charging", "value": "30–80% in about 25 minutes (70 kW)" },
-    { "label": "AC charging", "value": "About 5.5 hours (6.6 kW)" },
-    { "label": "Electric range", "value": "149 km (WLTP); 169 km (NEDC)" },
-    { "label": "Electric energy consumption", "value": "193 Wh/km" },
-    { "label": "Combined driving range", "value": "1,100 km" },
-    { "label": "Fuel consumption (combined)", "value": "1.4 L/100 km" },
-    { "label": "Fuel tank", "value": "70 L, 95 octane only" },
-    { "label": "Petrol engine", "value": "1.5-litre DGI turbo, 105 kW / 215 Nm" },
+    {
+      "label": "Also sold as",
+      "value": "Omoda 9 SHS, in some markets"
+    },
+    {
+      "label": "Battery",
+      "value": "NCM, 34 kWh"
+    },
+    {
+      "label": "DC charging",
+      "value": "30–80% in about 25 minutes (70 kW)"
+    },
+    {
+      "label": "AC charging",
+      "value": "About 5.5 hours (6.6 kW)"
+    },
+    {
+      "label": "Electric range",
+      "value": "149 km (WLTP); 169 km (NEDC)"
+    },
+    {
+      "label": "Electric energy consumption",
+      "value": "193 Wh/km"
+    },
+    {
+      "label": "Combined driving range",
+      "value": "1,100 km"
+    },
+    {
+      "label": "Fuel consumption (combined)",
+      "value": "1.4 L/100 km"
+    },
+    {
+      "label": "Fuel tank",
+      "value": "70 L, 95 octane only"
+    },
+    {
+      "label": "Petrol engine",
+      "value": "1.5-litre DGI turbo, 105 kW / 215 Nm"
+    },
     {
       "label": "Electric motors",
       "value": "Front 75 kW / 170 Nm and 90 kW / 220 Nm; rear 175 kW / 310 Nm (permanent magnet synchronous)"
     },
-    { "label": "0–100 km/h", "value": "4.9 seconds" },
-    { "label": "Top speed", "value": "178 km/h" },
-    { "label": "Energy modes", "value": "EV, HEV" },
-    { "label": "Tyres", "value": "245/50 R20" },
-    { "label": "Suspension", "value": "MacPherson strut front, multi-link rear, Continuous Damping Control" },
-    { "label": "Brakes", "value": "Ventilated discs, front and rear" },
-    { "label": "Length", "value": "4,775 mm" },
-    { "label": "Width", "value": "1,920 mm" },
-    { "label": "Height", "value": "1,671 mm" },
-    { "label": "Wheelbase", "value": "2,800 mm" },
-    { "label": "Luggage space", "value": "660 L to the roof; 1,783 L seats folded" },
-    { "label": "Kerb weight", "value": "2,203 kg" },
-    { "label": "Gross weight", "value": "2,717 kg" },
+    {
+      "label": "0–100 km/h",
+      "value": "4.9 seconds"
+    },
+    {
+      "label": "Top speed",
+      "value": "178 km/h"
+    },
+    {
+      "label": "Energy modes",
+      "value": "EV, HEV"
+    },
+    {
+      "label": "Tyres",
+      "value": "245/50 R20"
+    },
+    {
+      "label": "Suspension",
+      "value": "MacPherson strut front, multi-link rear, Continuous Damping Control"
+    },
+    {
+      "label": "Brakes",
+      "value": "Ventilated discs, front and rear"
+    },
+    {
+      "label": "Length",
+      "value": "4,775 mm"
+    },
+    {
+      "label": "Width",
+      "value": "1,920 mm"
+    },
+    {
+      "label": "Height",
+      "value": "1,671 mm"
+    },
+    {
+      "label": "Wheelbase",
+      "value": "2,800 mm"
+    },
+    {
+      "label": "Luggage space",
+      "value": "660 L to the roof; 1,783 L seats folded"
+    },
+    {
+      "label": "Kerb weight",
+      "value": "2,203 kg"
+    },
+    {
+      "label": "Gross weight",
+      "value": "2,717 kg"
+    },
     {
       "label": "Driver assistance",
       "value": "Forward Collision Warning, Autonomous Emergency Braking, Emergency Lane Keeping, Lane Departure Warning and Prevention, Adaptive Cruise Control, Traffic Jam Assist, Integrated Cruise Assist, Blind Spot Detection, Lane Change Assist, Rear Collision Warning, Rear Cross Traffic Alert and Braking, Door Opening Warning, Speed Limit Information, Speed Control Assist, Driver Monitoring System"
@@ -128,10 +203,23 @@
   "heroImageUrl": "/cars/omoda-c9-shs/driving.webp",
   "_colorsComment": "Paint names are the manufacturer's own, from the supplied sheet (they match the Omoda Jaecoo NZ configurator). Hex values are our approximation.",
   "exteriorColors": [
-    { "name": "Silk White", "hex": "#ecece8", "imageIndex": 4 },
-    { "name": "Dove Grey", "hex": "#a7abae" },
-    { "name": "Shadow Grey (Matte Finish)", "hex": "#6b6f73" },
-    { "name": "Ink Black", "hex": "#1a1b1d" }
+    {
+      "name": "Silk White",
+      "hex": "#ecece8",
+      "imageIndex": 4
+    },
+    {
+      "name": "Dove Grey",
+      "hex": "#a7abae"
+    },
+    {
+      "name": "Shadow Grey (Matte Finish)",
+      "hex": "#6b6f73"
+    },
+    {
+      "name": "Ink Black",
+      "hex": "#1a1b1d"
+    }
   ],
   "interiorColors": [],
   "notes": "The Omoda C9 SHS, sold as the Omoda 9 in some markets, is a plug-in hybrid SUV on Omoda's Super Hybrid System: a 1.5-litre turbo petrol engine and three electric motors, a three-speed Dedicated Hybrid Transmission and all-wheel drive. It reaches 100 km/h in 4.9 seconds, covers 149 km on electricity alone (WLTP; 169 km NEDC) from a 34 kWh battery, charges from 30 to 80% in about 25 minutes at 70 kW, and has a combined driving range of 1,100 km. Continuous Damping Control, 20-inch wheels, heated and ventilated front and rear outboard seats, a head-up display and a 540-degree camera are standard. Choose the colour, tell us your destination port, and you see the landed figure for that exact car before anything is committed. Colour swatches are our approximation of the factory paint, not a colour match."
