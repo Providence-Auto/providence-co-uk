@@ -325,7 +325,8 @@ export default async function ImportChineseRhdCarsPage() {
                               {m.make} {m.model}
                             </Link>
                             <p className="text-base text-zinc-600 font-light mt-1">
-                              {m.line}. Exported new from {m.source}.
+                              {m.line}.
+                              {m.source && ` Exported new from ${m.source}.`}
                             </p>
                           </li>
                         );
