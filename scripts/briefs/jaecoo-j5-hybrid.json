@@ -1,0 +1,126 @@
+{
+  "_comment": "Jaecoo J5 Hybrid (HEV, front-wheel drive). Built from the Jaecoo J5 specification sheet the business supplied on 22 December 2026 ('JAECOO J5 | Urban Comfort Every Day'); every figure below is that sheet's. NAME: the model exists as the 'Jaecoo J5 Hybrid' on Omoda Jaecoo New Zealand (https://www.omodajaecoo.co.nz/models/jaecoo-j5-hybrid) and Australia (https://www.omodajaecoo.com.au/models/jaecoo-j5-hybrid), both checked 22 December 2026. CROSS-CHECK against the NZ page: 165 kW / 295 Nm combined and the DHT agree. DISCREPANCIES, kept at the sheet's value because the sheet is the specification the business exports: the NZ page says 7 airbags (sheet 6), a 410 L boot (sheet 480 L) and up to 900 km WLTP combined range (sheet about 950 km); the NZ page also says 'overseas model shown, specifications may vary'. SOURCE COUNTRY: business instruction 22 December 2026 — we do not import from China and export these cars from various other countries, which the page does not name. countryOfOrigin is therefore deliberately \"\" (the gallery card reads 'Global'); never omit the key, because the seeder defaults a missing origin to 'Japan'. Not tagged 'chinese-cars': that tag lists the car on /import-chinese-rhd-cars, whose copy says the cars are exported from Australia and New Zealand. CONDITION: New — the sheet is a new-car brochure; assumed, not stated by the business. PRICING: none, per the car-landing-page skill; no price was supplied. IMAGES: Omoda Jaecoo New Zealand website imagery from omodajaecoo.co.nz/sites/default/files/2026-07/ (J5HEV-8, J5HJEV-Green, J5HEV-2, -6, -5, -1, -4, -9). Commercial use confirmed by the account owner (Rakeez) on 22 December 2026 ('use official pics and we have confirmation so can push live'). Rejected: J5HEV-KV-Desktop (carries the burned-in text 'Overseas model shown'), J5HEV-3 and J5HEV-7 (the dog, not the car, is the subject). Interior shots are right-hand drive. PLATES: no registration plate in any frame; plate positions carry Jaecoo's own 'J5' model placards. Checked at full size 22 December 2026. DESTINATIONS: the same drive-on-the-left markets as the Jaecoo J7 SHS page, whose registry copy fits a new car. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/jaecoo-j5-hybrid.json --env staging --publish (production is run by Rakeez).",
+  "make": "Jaecoo",
+  "model": "J5 Hybrid",
+  "year": "2026",
+  "trim": "",
+  "condition": "New",
+  "countryOfOrigin": "",
+  "slug": "jaecoo-j5-hybrid",
+  "engineConfig": "1.5-litre turbo petrol (GDI) hybrid with a 1.83 kWh battery",
+  "displacement": "1.5 litres",
+  "maxPower": "165 kW (system)",
+  "maxTorque": "295 Nm (system)",
+  "transmission": "Dedicated Hybrid Transmission (DHT150), front-wheel drive",
+  "fuelSystem": "Hybrid (petrol)",
+  "upholstery": "Black synthetic leather; heated and ventilated front seats, 6-way electric driver's seat, 4-way electric passenger seat",
+  "infotainment": "13.2-inch touch screen, 8.8-inch instrument cluster, wired and wireless Apple CarPlay and Android Auto, 8 speakers",
+  "steeringOptions": ["RHD"],
+  "_destinationsComment": "Drive-on-the-left markets whose registry copy fits a new car, as on the Jaecoo J7 SHS page.",
+  "destinations": [
+    "united-kingdom",
+    "ireland",
+    "kenya",
+    "tanzania",
+    "uganda",
+    "sri-lanka",
+    "fiji"
+  ],
+  "tags": ["hybrid-cars", "suvs"],
+  "searchTags": [
+    "jaecoo",
+    "j5",
+    "hybrid",
+    "hev",
+    "jaecoo-j5-hybrid",
+    "chinese",
+    "rhd",
+    "new",
+    "suv"
+  ],
+  "isUpcoming": false,
+  "features": [
+    "540-degree HD panoramic camera",
+    "Adaptive Cruise Control and Traffic Jam Assist",
+    "Heated and ventilated front seats",
+    "Moonroof with electric sunshade",
+    "Electric tailgate",
+    "Remote start, air conditioning and tailgate opening",
+    "Dual-zone air conditioning with rear air outlet",
+    "50 W wireless charging pad",
+    "18-inch alloy wheels",
+    "6 airbags"
+  ],
+  "valuePoints": [
+    {
+      "title": "Hybrid power without a plug",
+      "description": "A 1.5-litre turbo petrol engine and a Dedicated Hybrid Transmission give 165 kW and 295 Nm, 0–100 km/h in 7.9 seconds and 5.3 L/100 km, with a 1.83 kWh battery that charges as you drive."
+    },
+    {
+      "title": "You see the landed figure first",
+      "description": "Tell us the colour and your destination port, and the landed figure is worked out for that car: the CNF price you pay us, and the duty and taxes you pay your own customs authority, itemised before you commit."
+    },
+    {
+      "title": "Inspected before your money moves",
+      "description": "Our own team inspects the car, photographed, before your funds are released. Our own office clears it for export and ships it under marine cover, tracked by milestone, to your port."
+    }
+  ],
+  "customData": [
+    { "label": "Petrol engine", "value": "1.5-litre turbo GDI, 105 kW / 215 Nm" },
+    { "label": "System output", "value": "165 kW / 295 Nm" },
+    { "label": "Hybrid battery", "value": "1.83 kWh" },
+    { "label": "Fuel consumption", "value": "5.3 L/100 km" },
+    { "label": "Fuel tank", "value": "51 L, 95 octane only" },
+    { "label": "Driving range", "value": "About 950 km" },
+    { "label": "0–100 km/h", "value": "7.9 seconds" },
+    { "label": "Drive modes", "value": "Eco, Normal, Sport" },
+    { "label": "Tyres", "value": "235/55 R18" },
+    { "label": "Suspension", "value": "MacPherson strut front, independent rear" },
+    { "label": "Brakes", "value": "Ventilated discs front, solid discs rear" },
+    { "label": "Steering", "value": "Electric power steering" },
+    { "label": "Length", "value": "4,380 mm" },
+    { "label": "Width", "value": "1,860 mm" },
+    { "label": "Height", "value": "1,650 mm" },
+    { "label": "Wheelbase", "value": "2,620 mm" },
+    { "label": "Boot space", "value": "480 L seats up; 1,180 L seats down" },
+    { "label": "Ground clearance", "value": "176 mm" },
+    { "label": "Gross weight", "value": "2,185 kg" },
+    {
+      "label": "Driver assistance",
+      "value": "Lane Departure Warning, Lane Keeping Assist, Lane Departure Prevention, Emergency Lane Keeping, Driver Monitoring System, Blind Spot Detection, Adaptive Cruise Control, Traffic Jam Assist, Integrated Cruise Control, Rear Cross Traffic Alert and Braking, Door Opening Warning, Rear Collision Warning, Multi Collision Braking"
+    },
+    {
+      "label": "Safety",
+      "value": "Forward Collision Warning with Automatic Emergency Braking, ABS with EBD, Brake Assist and Emergency Brake Assist, Brake Override, Traction Control, Roll Stability Control, hill start assist and hill descent control, tyre pressure monitoring, front and rear parking sensors, ISOFIX anchor points"
+    },
+    {
+      "label": "Interior",
+      "value": "Multi-colour ambient lighting, column gear shifter, manual tilt and telescopic steering wheel, 60:40 split rear seats, rear armrest with cupholders, rain-sensing wipers, anti-pinch power windows, keyless entry, USB-A and USB-C ports, 12 V supply front and in the boot"
+    },
+    {
+      "label": "Exterior",
+      "value": "LED headlamps, daytime running lights and rear lights, follow-me-home lights, roof rails, rear spoiler, hidden exhaust, body-colour door handles, powered folding mirrors, frameless wipers"
+    }
+  ],
+  "images": [
+    "/cars/jaecoo-j5-hybrid/front-three-quarter.webp",
+    "/cars/jaecoo-j5-hybrid/studio-alpine-green.webp",
+    "/cars/jaecoo-j5-hybrid/driving.webp",
+    "/cars/jaecoo-j5-hybrid/front-driveway.webp",
+    "/cars/jaecoo-j5-hybrid/side-off-road.webp",
+    "/cars/jaecoo-j5-hybrid/tailgate-open.webp",
+    "/cars/jaecoo-j5-hybrid/front-seats-rhd.webp",
+    "/cars/jaecoo-j5-hybrid/sunroof.webp"
+  ],
+  "heroImageUrl": "/cars/jaecoo-j5-hybrid/front-three-quarter.webp",
+  "_colorsComment": "Paint names are the manufacturer's own, from the supplied sheet. Hex values are our approximation.",
+  "exteriorColors": [
+    { "name": "Alpine Green", "hex": "#2e5e5a", "imageIndex": 1 },
+    { "name": "Zircon Grey", "hex": "#8c9193" },
+    { "name": "Snowy White", "hex": "#f0f0ee" },
+    { "name": "Glacier Blue", "hex": "#33606b" },
+    { "name": "Canyon Black", "hex": "#18191b" }
+  ],
+  "interiorColors": [{ "name": "Black", "hex": "#1c1c1e", "imageIndex": 6 }],
+  "notes": "The Jaecoo J5 Hybrid is a compact SUV with a 1.5-litre turbo petrol engine and a Dedicated Hybrid Transmission: 165 kW and 295 Nm, front-wheel drive, 0–100 km/h in 7.9 seconds and 5.3 L/100 km, with no plug to find. It is 4,380 mm long on a 2,620 mm wheelbase, with 480 litres of boot space (1,180 litres seats down) and 176 mm of ground clearance. A 13.2-inch touch screen, heated and ventilated front seats, a 540-degree camera and adaptive cruise control are standard. Choose the colour, tell us your destination port, and you see the landed figure for that exact car before anything is committed. Colour swatches are our approximation of the factory paint, not a colour match."
+}
