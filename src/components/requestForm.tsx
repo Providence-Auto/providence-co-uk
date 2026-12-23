@@ -623,6 +623,7 @@ export default function RequestForm({
   selectedSteering,
   selectedDestination,
   vehicleType = "car",
+  makes,
   fixedVehicle,
 }: {
   prefill?: Partial<typeof initialFormState>;
@@ -664,6 +665,12 @@ export default function RequestForm({
    * prefilled make that is one of its options.
    */
   vehicleType?: VehicleType | "choose";
+  /**
+   * The only makes to offer, for a page about certain brands
+   * (/import-chinese-rhd-cars). Each must be in the form's own make list.
+   * Unset offers every make for the vehicle type.
+   */
+  makes?: readonly string[];
   /**
    * The one car this inquiry is for (an auction car's page). The vehicle step
    * is skipped — the make, model and spec arrive through `prefill` — and this
@@ -718,7 +725,7 @@ export default function RequestForm({
   const canChooseType = vehicleType === "choose";
   const [chosenType, setChosenType] = useState<VehicleType>("car");
   const activeType: VehicleType = canChooseType ? chosenType : vehicleType;
-  const makeOptions = makesFor(activeType);
+  const makeOptions = makes ?? makesFor(activeType);
   const noun = vehicleNoun(activeType);
 
   const chooseType = (next: VehicleType) => {
@@ -875,24 +882,36 @@ export default function RequestForm({
     if (!formData.make) {
       setAvailableModels([]);
       setApiFailed(false); // Reset on empty
+      setIsLoadingModels(false);
       return;
     }
+    // Set when the make changes again: a slow answer for the old make must not
+    // replace the new make's list.
+    let cancelled = false;
+    // From the moment the make changes, so the old make's models cannot be
+    // picked while the lookup waits to start.
+    setIsLoadingModels(true);
+    setApiFailed(false); // Reset before new attempt
     const fetchModels = async () => {
-      setIsLoadingModels(true);
-      setApiFailed(false); // Reset before new attempt
-
+      let models: string[] = [];
       try {
-        setAvailableModels(await fetchModelsForMake(formData.make, activeType));
+        models = await fetchModelsForMake(formData.make, activeType);
       } catch (err) {
         console.error("Fetch Error:", err);
-        setApiFailed(true); // <-- Trigger the manual input fallback
-      } finally {
-        setIsLoadingModels(false);
       }
+      if (cancelled) return;
+      setAvailableModels(models);
+      // No list, whether the lookup failed or knows no models for this make:
+      // open the typing box, because the model is required.
+      setApiFailed(models.length === 0);
+      setIsLoadingModels(false);
     };
 
     const delayDebounceFn = setTimeout(fetchModels, 500);
-    return () => clearTimeout(delayDebounceFn);
+    return () => {
+      cancelled = true;
+      clearTimeout(delayDebounceFn);
+    };
   }, [formData.make, activeType]);
 
   // If a prefilled model doesn't exist in API results, fall back to manual entry
@@ -1446,19 +1465,22 @@ export default function RequestForm({
                         ) : (
                           <span />
                         )}
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setApiFailed(false);
-                            setFormData((prev) => ({
-                              ...prev,
-                              vehicle_model: "",
-                            }));
-                          }}
-                          className="text-[10px] text-zinc-400 hover:text-sky-500 transition-colors"
-                        >
-                          Use dropdown instead
-                        </button>
+                        {/* No list, no dropdown to go back to. */}
+                        {availableModels.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setApiFailed(false);
+                              setFormData((prev) => ({
+                                ...prev,
+                                vehicle_model: "",
+                              }));
+                            }}
+                            className="text-[10px] text-zinc-400 hover:text-sky-500 transition-colors"
+                          >
+                            Use dropdown instead
+                          </button>
+                        )}
                       </div>
                     </div>
                   ) : (
