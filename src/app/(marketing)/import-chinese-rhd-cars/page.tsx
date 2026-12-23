@@ -145,8 +145,7 @@ export default async function ImportChineseRhdCarsPage() {
       {
         "@type": "Service",
         name: "Import Chinese RHD cars",
-        serviceType:
-          "Export of new right-hand-drive Chinese-brand cars",
+        serviceType: "Export of new right-hand-drive Chinese-brand cars",
         description: CHINESE_CARS_ANSWER,
         url: `${SITE}${CHINESE_CARS_PATH}`,
         areaServed: "Worldwide",
@@ -517,7 +516,11 @@ export default async function ImportChineseRhdCarsPage() {
                 </div>
               }
             >
-              <RequestForm prefill={{ condition: "New" }} vehicleType="car" />
+              <RequestForm
+                prefill={{ condition: "New" }}
+                vehicleType="car"
+                makes={CHINESE_MAKES}
+              />
             </Suspense>
           </div>
           {/* The page's one secondary CTA: dealers go to the dealer form,
