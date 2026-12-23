@@ -9,6 +9,7 @@
  * it came through.
  */
 
+import { MAKE_MODELS } from "@/config/make-models";
 import {
   MOTORCYCLE_MAKES,
   parseVehicleType,
@@ -142,8 +143,9 @@ export function makesFor(vehicleType: unknown): readonly string[] {
 }
 
 /**
- * Model names for a make, from NHTSA's vPIC database — the source the B2C form
- * has always used. vPIC is a US register, so plenty of Japanese-, Indian- and
+ * Model names for a make: our own list where we keep one (MAKE_MODELS, for the
+ * makes vPIC gets wrong), otherwise NHTSA's vPIC database — the source the B2C
+ * form has always used. vPIC is a US register, so plenty of Japanese-, Indian- and
  * Thai-market models are missing; callers offer a "type it in" fallback rather
  * than trusting the list to be complete. Throws on any network or upstream
  * failure so the caller can switch to it.
@@ -163,6 +165,9 @@ export async function fetchModelsForMake(
   make: string,
   vehicleType: VehicleType = "car",
 ): Promise<string[]> {
+  if (vehicleType === "car" && Object.hasOwn(MAKE_MODELS, make)) {
+    return [...MAKE_MODELS[make]];
+  }
   const encoded = encodeURIComponent(make);
   const res = await fetch(
     vehicleType === "motorcycle"

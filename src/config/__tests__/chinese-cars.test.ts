@@ -16,6 +16,7 @@ import {
   CHINESE_MAKES,
   CHINESE_MODELS,
 } from "../chinese-cars";
+import { MAKE_MODELS } from "../make-models";
 import { tagPath } from "../vehicle-tags";
 
 const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
@@ -93,6 +94,12 @@ describe("/import-chinese-cars wiring", () => {
     for (const make of CHINESE_MAKES) expect(CAR_MAKES).toContain(make);
   });
 
+  it("offers every model on the page in the form's model list", () => {
+    for (const { make, model } of CHINESE_MODELS) {
+      expect(MAKE_MODELS[make], make).toContain(model);
+    }
+  });
+
   it("owns the chinese-cars tag", () => {
     expect(tagPath(CHINESE_CARS_TAG)).toBe(CHINESE_CARS_PATH);
   });
@@ -103,5 +110,4 @@ describe("/import-chinese-cars wiring", () => {
       expect(slugs.has(guide.slug), guide.slug).toBe(true);
     }
   });
-
 });

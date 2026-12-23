@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { MAKE_MODELS } from "@/config/make-models";
 import { CAR_MAKES, fetchModelsForMake, makesFor } from "@/lib/vehicle-inquiry";
 import {
   isBikePath,
@@ -115,5 +116,20 @@ describe("fetchModelsForMake", () => {
     );
     // De-duplicated after title-casing.
     expect(models).toEqual(["Cb650r"]);
+  });
+
+  it("answers from our own list, without vPIC, where we keep one", async () => {
+    const fetchMock = stubFetch();
+    expect(await fetchModelsForMake("BYD")).toContain("Shark 6");
+    expect(await fetchModelsForMake("MG")).toContain("MG4 EV");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("keeps our own lists to makes the form offers, with no repeats", () => {
+    for (const [make, models] of Object.entries(MAKE_MODELS)) {
+      expect(CAR_MAKES, make).toContain(make);
+      expect(models.length, make).toBeGreaterThan(0);
+      expect(new Set(models).size, make).toBe(models.length);
+    }
   });
 });
