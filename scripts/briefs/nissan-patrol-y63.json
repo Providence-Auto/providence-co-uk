@@ -1,5 +1,5 @@
 {
-  "_comment": "Nissan Patrol Y63, Australian spec, right-hand drive. Coming soon. Each environment has its own database, so publishing this page on one does not create it on the others. Recreate it with: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/nissan-patrol-y63.json --env staging --publish (or --env production). Sources: nissan.com.au all-new-patrol (grade equipment, colours, engine, towing); nissan.com.au news 2026/august, 'Nissan announces pricing and key specifications for all-new Patrol in Australia', 27 August 2026 (the six-grade ladder and the MSRPs); CarExpert (Australian launch timing). Images are Nissan Australia press shots of a pre-production car, stored under public/cars/nissan-patrol-y63/.",
+  "_comment": "Nissan Patrol Y63, Australian spec, right-hand drive. Coming soon. Each environment has its own database, so publishing this page on one does not create it on the others. Recreate it with: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/nissan-patrol-y63.json --env staging --publish (or --env production). Sources: nissan.com.au all-new-patrol (grade equipment, colours, engine, towing); nissan.com.au news 2026/august, 'Nissan announces pricing and key specifications for all-new Patrol in Australia', 27 August 2026 (the six-grade ladder and the MSRPs); CarExpert (Australian launch timing). Images: the ten real-*.webp files under public/cars/nissan-patrol-y63/ are photographs of one actual black, right-hand-drive Y63 taken in Australia, supplied by the business on 24 December 2026 (WhatsApp). They replaced the Nissan Australia press shots, whose licence is editorial; those files stay in the folder because three news articles use them. No number plate is fitted to the car, so nothing was blurred; the front photo is cropped to leave out a bystander and business signage, the engine photo to leave out the photographer's reflection. The trim shown matches neither listed interior colour, so no interior swatch is linked to a photo; only Black Onyx is linked outside.",
 
   "make": "Nissan",
   "model": "Patrol",
@@ -114,23 +114,22 @@
   ],
 
   "images": [
-    "/cars/nissan-patrol-y63/range-hero.webp",
-    "/cars/nissan-patrol-y63/black-front.webp",
-    "/cars/nissan-patrol-y63/black-rear.webp",
-    "/cars/nissan-patrol-y63/black-rear-wide.webp",
-    "/cars/nissan-patrol-y63/black-quarry.webp",
-    "/cars/nissan-patrol-y63/white-front.webp",
-    "/cars/nissan-patrol-y63/white-rear.webp",
-    "/cars/nissan-patrol-y63/interior-dashboard.webp",
-    "/cars/nissan-patrol-y63/interior-display.webp",
-    "/cars/nissan-patrol-y63/interior-massage-seats.webp",
-    "/cars/nissan-patrol-y63/engine-v6.webp"
+    "/cars/nissan-patrol-y63/real-side.webp",
+    "/cars/nissan-patrol-y63/real-front.webp",
+    "/cars/nissan-patrol-y63/real-rear-three-quarter.webp",
+    "/cars/nissan-patrol-y63/real-rear.webp",
+    "/cars/nissan-patrol-y63/real-cabin-front.webp",
+    "/cars/nissan-patrol-y63/real-cabin-second-row.webp",
+    "/cars/nissan-patrol-y63/real-second-row-screens.webp",
+    "/cars/nissan-patrol-y63/real-boot-open.webp",
+    "/cars/nissan-patrol-y63/real-boot-third-row-up.webp",
+    "/cars/nissan-patrol-y63/real-engine-v6.webp"
   ],
-  "heroImageUrl": "/cars/nissan-patrol-y63/range-hero.webp",
+  "heroImageUrl": "/cars/nissan-patrol-y63/real-side.webp",
 
   "exteriorColors": [
-    { "name": "Black Onyx", "hex": "#141414", "imageIndex": 1 },
-    { "name": "Pearl White", "hex": "#f1f1ee", "imageIndex": 5 },
+    { "name": "Black Onyx", "hex": "#141414", "imageIndex": 0 },
+    { "name": "Pearl White", "hex": "#f1f1ee" },
     { "name": "Gun Metallic", "hex": "#6a6d70" },
     { "name": "Deep Ocean Blue", "hex": "#1f3550" },
     {
@@ -138,16 +137,14 @@
       "hex": "#f1f1ee",
       "isDualTone": true,
       "hex2": "#141414",
-      "secondaryName": "Black roof",
-      "imageIndex": 0
+      "secondaryName": "Black roof"
     },
     {
       "name": "Forest Green",
       "hex": "#31463a",
       "isDualTone": true,
       "hex2": "#141414",
-      "secondaryName": "Black roof",
-      "imageIndex": 0
+      "secondaryName": "Black roof"
     },
     {
       "name": "Gun Metallic",
@@ -159,8 +156,8 @@
   ],
 
   "interiorColors": [
-    { "name": "Synthetic leather", "hex": "#23262b", "imageIndex": 8 },
-    { "name": "Beige genuine leather-accented", "hex": "#cec2ad", "imageIndex": 7 }
+    { "name": "Synthetic leather", "hex": "#23262b" },
+    { "name": "Beige genuine leather-accented", "hex": "#cec2ad" }
   ],
 
   "features": [
@@ -211,5 +208,5 @@
     "coming-soon"
   ],
 
-  "notes": "The Y63 Patrol drops the V8 for a 317 kW twin-turbo V6 — order it in Australian spec, right-hand drive, in Ti, Ti+, Ti-L, Ti-L+, PRO-4X or Ti-L Reserve. It is the same 3.5-litre engine and nine-speed automatic in all of them, on a dual-range transfer case and rated to tow 3.7 tonnes braked, so the ladder from Ti to Ti-L Reserve is about wheels, screens and suspension rather than what is under the bonnet. Pick a grade above and the specification below follows it. Australia is one of the seven countries we buy in, so you can order this one at Australian retail and ship it to your own market. Register your interest and we will come back with a landed cost for your country. Photography is Nissan Australia press imagery of a pre-production car; Nissan states that Australian specifications, features, design elements and availability are subject to change without notice."
+  "notes": "The Y63 Patrol drops the V8 for a 317 kW twin-turbo V6 — order it in Australian spec, right-hand drive, in Ti, Ti+, Ti-L, Ti-L+, PRO-4X or Ti-L Reserve. It is the same 3.5-litre engine and nine-speed automatic in all of them, on a dual-range transfer case and rated to tow 3.7 tonnes braked, so the ladder from Ti to Ti-L Reserve is about wheels, screens and suspension rather than what is under the bonnet. Pick a grade above and the specification below follows it. Australia is one of the seven countries we buy in, so you can order this one at Australian retail and ship it to your own market. Register your interest and we will come back with a landed cost for your country. Nissan states that Australian specifications, features, design elements and availability are subject to change without notice."
 }
