@@ -102,8 +102,8 @@ export default function Body() {
       <P>
         Two cars at a similar purchase price, landed in Ireland. Note how the
         Japan hybrid and the UK-built hatch end up close — while an EU-built
-        premium car imported from Britain is dragged up by 10% duty and a higher VRT
-        band.
+        premium car imported from Britain is dragged up by 10% duty and a higher
+        VRT band.
       </P>
       <CostTable
         title="Japan-built hybrid"
@@ -137,6 +137,18 @@ export default function Body() {
           because of where it was built and what it emits.
         </p>
       </Callout>
+
+      <H2 id="traders">Import VAT for motor traders</H2>
+      <P>
+        A VAT-registered dealer can choose{" "}
+        <InlineLink href="https://www.revenue.ie/en/vrt/registration-of-imported-used-vehicles/vat-implications-importing-vehicles-gb-ni.aspx">
+          postponed accounting
+        </InlineLink>
+        : the import VAT is declared and reclaimed on the same VAT return,
+        rather than paid when the car arrives. Revenue sets conditions and can
+        exclude a trader who does not meet them. A private buyer cannot use it,
+        and pays the VAT at import (checked 29 December 2026).
+      </P>
 
       <H2 id="calculator">Estimate your own car</H2>
       <P>

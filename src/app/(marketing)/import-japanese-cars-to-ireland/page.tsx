@@ -361,7 +361,7 @@ export default function ImportJapaneseCarsIreland() {
           >
             Still weighing up source countries?{" "}
             <Link
-              href="/import-cars-to-ireland"
+              href="/blog/importing-cars-to-ireland"
               className="font-medium text-sky-600 underline decoration-sky-600/30 hover:decoration-sky-600 transition-colors"
             >
               Our full guide to importing a car to Ireland
@@ -552,7 +552,7 @@ export default function ImportJapaneseCarsIreland() {
                   </a>
                   , or see{" "}
                   <Link
-                    href="/import-cars-to-ireland"
+                    href="/blog/importing-cars-to-ireland"
                     className="underline decoration-zinc-300 hover:decoration-zinc-500 hover:text-zinc-600 transition-colors"
                   >
                     how these charges are calculated for every source country

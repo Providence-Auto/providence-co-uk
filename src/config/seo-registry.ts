@@ -196,12 +196,6 @@ export const KNOWN_CLASHES: (KeywordClash & {
   fix: string;
 })[] = [
   {
-    keyword: "import cars to Ireland",
-    paths: ["/import-cars-to-ireland", "/blog/importing-cars-to-ireland"],
-    found: "2026-12-29",
-    fix: "The Ireland split: the page is rebuilt as the landing page and keeps the keyword; the guide takes 'how to import a car to Ireland'.",
-  },
-  {
     keyword: "import a car to Sri Lanka",
     paths: ["/import-cars-to/sri-lanka", "/blog/importing-a-car-to-sri-lanka"],
     found: "2026-12-29",
