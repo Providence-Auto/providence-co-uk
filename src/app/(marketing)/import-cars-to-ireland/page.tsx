@@ -16,6 +16,7 @@ import MinimalHeader from "@/components/MinimalHeader";
 import PreferredSourceCallout from "@/components/PreferredSourceCallout";
 import RequestForm from "@/components/requestForm";
 import { BLOG_BASE_PATH, type BlogPost, getPost } from "@/config/blog";
+import { VRT_TABLE_2027, vrtBandGroups } from "@/lib/ireland-vrt";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // /import-cars-to-ireland — the destination pillar page.
@@ -28,7 +29,8 @@ import { BLOG_BASE_PATH, type BlogPost, getPost } from "@/config/blog";
 //
 // EVERY tax figure here is the same one the calculator computes
 // (src/app/(marketing)/ireland-cost-calculator/page.tsx and src/lib/ireland-cost.ts)
-// so the two surfaces can never disagree. Figures reflect Revenue's 2026 rates
+// so the two surfaces can never disagree. VRT is on the rates in force from
+// 1 January 2027 (src/lib/ireland-vrt.ts); the other figures come from Revenue
 // via the "Ireland Car Import Research" report; per the standing editorial rule
 // nothing here is invented, and the page tells the reader to confirm with
 // Revenue before committing money.
@@ -38,14 +40,19 @@ const SITE = "https://www.providenceauto.co.uk";
 const PATH = "/import-cars-to-ireland";
 const URL = `${SITE}${PATH}`;
 
-/** Shown on the page and in the JSON-LD `dateModified`. */
-const LAST_REVIEWED_ISO = "2026-08-21";
+/** When the whole page was last reviewed, shown on it. */
 const LAST_REVIEWED_LABEL = "21 August 2026";
+/**
+ * The VRT rates alone were re-checked, against the Finance (No. 2) Act 2026.
+ * Shown on the page and in the JSON-LD `dateModified`.
+ */
+const VRT_CHECKED_ISO = "2026-12-29";
+const VRT_CHECKED_LABEL = "29 December 2026";
 
 const TITLE =
-  "Importing a Car to Ireland (2026): Full Cost, VRT, VAT & Customs Duty";
+  "Importing a Car to Ireland (2027): Full Cost, VRT, VAT & Customs Duty";
 const DESCRIPTION =
-  "What it actually costs to import a car to Ireland in 2026 — customs duty (0% or 10%), VAT at 23%, VRT from 7% to 41% of OMSP and the NOx levy, with worked totals, the age and mileage sweet spot, and every relief you can legally claim.";
+  "What it actually costs to import a car to Ireland in 2027 — customs duty (0% or 10%), VAT at 23%, VRT from 7% to 42% of OMSP and the NOx levy, with worked totals, the age and mileage sweet spot, and every relief you can legally claim.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -54,8 +61,8 @@ export const metadata: Metadata = {
     "import cars to ireland",
     "importing a car to ireland",
     "how much does it cost to import a car to ireland",
-    "car import ireland 2026",
-    "VRT rates 2026",
+    "car import ireland 2027",
+    "VRT rates 2027",
     "VRT calculator ireland",
     "customs duty on cars ireland",
     "VAT on imported car ireland",
@@ -75,7 +82,7 @@ export const metadata: Metadata = {
     siteName: "Providence Auto",
     title: TITLE,
     description: DESCRIPTION,
-    modifiedTime: LAST_REVIEWED_ISO,
+    modifiedTime: VRT_CHECKED_ISO,
   },
   twitter: {
     card: "summary_large_image",
@@ -117,6 +124,10 @@ const SECTIONS: { id: string; label: string }[] = [
  * CIF = price + shipping; duty on CIF; VAT on (CIF + duty); total = the sum.
  * e.g. EU-built from GB: 15,000 + 450 = 15,450 CIF → 10% duty = 1,545 →
  * VAT 23% of 16,995 = 3,909 → + 5,200 VRT = 26,104.
+ *
+ * VRT is on the rates from 1 January 2027 and an assumed OMSP of €20,000 for
+ * all three: 100 g/km at 13% = 2,600; 110 g/km at 14.5% = 2,900; 150 g/km at
+ * 26% = 5,200. The NOx levy is left out. ireland-vrt.test.ts holds the sums.
  */
 const WORKED_EXAMPLE = {
   columns: [
@@ -137,102 +148,22 @@ const WORKED_EXAMPLE = {
       values: ["€2,875", "€3,094", "€3,909"],
     },
     {
-      label: "VRT (varies with CO₂)",
-      values: ["€2,400 (low CO₂)", "€2,900", "€5,200 (higher CO₂)"],
+      label: "VRT on a €20,000 OMSP, before any NOx levy",
+      values: [
+        "€2,600 (100 g/km, 13%)",
+        "€2,900 (110 g/km, 14.5%)",
+        "€5,200 (150 g/km, 26%)",
+      ],
     },
   ],
   total: {
     label: "Landed in Ireland",
-    values: ["€17,775", "€19,444", "€26,104"],
+    values: ["€17,975", "€19,444", "€26,104"],
   },
 };
 
-/** 2026 VRT bands — identical to `getVRTRate()` in the calculator. */
-const VRT_BANDS: {
-  co2: string;
-  rate: string;
-  typical: string;
-  onTwentyK: string;
-  tone: "low" | "mid" | "high";
-}[] = [
-  {
-    co2: "0 – 50",
-    rate: "7%",
-    typical: "Battery EV, plug-in hybrid",
-    onTwentyK: "€1,400",
-    tone: "low",
-  },
-  {
-    co2: "51 – 80",
-    rate: "9%",
-    typical: "Efficient full hybrid",
-    onTwentyK: "€1,800",
-    tone: "low",
-  },
-  {
-    co2: "81 – 90",
-    rate: "9.75 – 10.5%",
-    typical: "Hybrid / small petrol",
-    onTwentyK: "~€2,025",
-    tone: "low",
-  },
-  {
-    co2: "91 – 100",
-    rate: "11.25 – 12%",
-    typical: "Small modern petrol",
-    onTwentyK: "~€2,325",
-    tone: "mid",
-  },
-  {
-    co2: "101 – 110",
-    rate: "12.75 – 13.5%",
-    typical: "Mid-size petrol",
-    onTwentyK: "~€2,625",
-    tone: "mid",
-  },
-  {
-    co2: "111 – 120",
-    rate: "15.25 – 16%",
-    typical: "Larger petrol / small diesel",
-    onTwentyK: "~€3,125",
-    tone: "mid",
-  },
-  {
-    co2: "121 – 135",
-    rate: "16.75 – 19.25%",
-    typical: "Diesel saloon / compact SUV",
-    onTwentyK: "~€3,600",
-    tone: "mid",
-  },
-  {
-    co2: "136 – 150",
-    rate: "20 – 25%",
-    typical: "Mid-size SUV",
-    onTwentyK: "~€4,500",
-    tone: "high",
-  },
-  {
-    co2: "151 – 170",
-    rate: "27.5 – 30%",
-    typical: "Large SUV / large diesel",
-    onTwentyK: "~€5,750",
-    tone: "high",
-  },
-  {
-    co2: "171 – 190",
-    rate: "35%",
-    typical: "Large premium SUV / V6",
-    onTwentyK: "€7,000",
-    tone: "high",
-  },
-  {
-    co2: "Over 190",
-    rate: "41%",
-    typical: "Performance / luxury / 4x4",
-    onTwentyK: "€8,200",
-    tone: "high",
-  },
-];
+/** The bands in force from 1 January 2027, from the calculator's own table. */
+const VRT_BANDS = vrtBandGroups(VRT_TABLE_2027);
 
 /** Source-country comparison. Shipping figures match the calculator's ranges. */
 const SOURCE_COUNTRIES: {
@@ -399,7 +330,7 @@ const BUY: { title: string; body: string }[] = [
 const AVOID: { title: string; body: string }[] = [
   {
     title: "Large diesel SUVs",
-    body: "The worst combination on the board: a 35–41% VRT band and the heaviest NOx levy, which is capped at €4,850 for diesels rather than €600 for petrol.",
+    body: "The worst combination on the board: a 36–42% VRT band and the heaviest NOx levy, which is capped at €4,850 for diesels rather than €600 for petrol.",
   },
   {
     title: "German premium brands imported from Great Britain",
@@ -407,7 +338,7 @@ const AVOID: { title: string; body: string }[] = [
   },
   {
     title: "Anything over 190 g/km",
-    body: "The 41% VRT band. Only worth it when the specific car is the point of the exercise and the tax is simply the price of admission.",
+    body: "The 42% VRT band. Only worth it when the specific car is the point of the exercise and the tax is simply the price of admission.",
   },
   {
     title: "Pre-2018 cars with NEDC-only CO₂ data",
@@ -444,8 +375,8 @@ const PROCESS: { title: string; body: string }[] = [
 
 const FAQS: { q: string; a: string }[] = [
   {
-    q: "How much does it cost to import a car to Ireland in 2026?",
-    a: "The landed cost is the purchase price plus shipping, then customs duty (0% or 10%), VAT at 23% where it applies, VRT at 7%–41% of the car's OMSP, and a NOx levy on petrol and diesel. As a worked example, a Japanese-built hybrid bought for €11,000 lands at roughly €17,775 all-in, while an EU-built premium car bought for €15,000 in Britain lands at roughly €26,104 — because it pays 10% duty and sits in a higher CO₂ band.",
+    q: "How much does it cost to import a car to Ireland in 2027?",
+    a: "The landed cost is the purchase price plus shipping, then customs duty (0% or 10%), VAT at 23% where it applies, VRT at 7%–42% of the car's OMSP, and a NOx levy on petrol and diesel. As a worked example, a Japanese-built hybrid bought for €11,000 lands at roughly €17,975, while an EU-built premium car bought for €15,000 in Britain lands at roughly €26,104, both on the VRT rates from 1 January 2027 and before any NOx levy — because it pays 10% duty and sits in a higher CO₂ band.",
   },
   {
     q: "Do I pay customs duty on a car imported from the UK to Ireland?",
@@ -461,7 +392,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What is VRT and how is it calculated?",
-    a: "Vehicle Registration Tax is a once-off Irish charge of 7% to 41% of the car's OMSP, with the rate set by WLTP CO₂ emissions. A battery EV or plug-in hybrid under 50 g/km pays 7%; a performance car over 190 g/km pays 41%. On a €20,000 OMSP that is the difference between €1,400 and €8,200 of tax on the same money.",
+    a: "Vehicle Registration Tax is a once-off Irish charge of 7% to 42% of the car's OMSP on the rates from 1 January 2027, with the rate set by WLTP CO₂ emissions. A battery EV or plug-in hybrid under 50 g/km pays 7%; a performance car over 190 g/km pays 42%. On a €20,000 OMSP that is the difference between €1,400 and €8,400 of tax on the same money.",
   },
   {
     q: "What is OMSP and why does it matter more than what I paid?",
@@ -516,7 +447,7 @@ const TOOLS: {
   {
     href: "/ireland-cost-calculator",
     title: "Ireland Landed Cost Calculator",
-    body: "Price a specific car: duty, VAT, VRT, NOx and OMSP depreciation on 2026 Revenue rates, with live ECB exchange rates. This is the tool to use before you bid on anything.",
+    body: "Price a specific car: duty, VAT, VRT, NOx and OMSP depreciation on the VRT rates in force today, with live ECB exchange rates. This is the tool to use before you bid on anything.",
     icon: Calculator,
   },
   {
@@ -562,7 +493,7 @@ const webPageSchema = {
   name: TITLE,
   description: DESCRIPTION,
   inLanguage: "en-IE",
-  dateModified: LAST_REVIEWED_ISO,
+  dateModified: VRT_CHECKED_ISO,
   about: {
     "@type": "Thing",
     name: "Importing a car to Ireland",
@@ -784,7 +715,7 @@ export default function ImportCarsToIrelandPage() {
             </nav>
 
             <p className="text-[11px] font-bold tracking-[0.25em] text-zinc-500 uppercase mb-4">
-              Reference · Ireland · 2026 rates
+              Reference · Ireland · 2027 rates
             </p>
             <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.12] mb-5 max-w-3xl">
               Importing a car to Ireland: what it costs, and what decides the
@@ -803,7 +734,9 @@ export default function ImportCarsToIrelandPage() {
                 <Clock size={13} />
                 Last reviewed {LAST_REVIEWED_LABEL}
               </span>
-              <span>Reflects Revenue&apos;s 2026 VRT rates</span>
+              <span>
+                VRT rates from 1 January 2027, checked {VRT_CHECKED_LABEL}
+              </span>
               <span>EU–Japan EPA at 0% since 1 February 2026</span>
             </div>
 
@@ -812,7 +745,7 @@ export default function ImportCarsToIrelandPage() {
               {[
                 { t: "Customs duty", v: "0% or 10%", s: "on CIF value" },
                 { t: "VAT", v: "23%", s: "on landed value + duty" },
-                { t: "VRT", v: "7% – 41%", s: "of Revenue's OMSP" },
+                { t: "VRT", v: "7% – 42%", s: "of Revenue's OMSP" },
                 {
                   t: "NOx levy",
                   v: "€0 – €4,850",
@@ -920,7 +853,7 @@ export default function ImportCarsToIrelandPage() {
               id="cost-summary"
               index="01"
               title="What an import actually costs"
-              standfirst="Three real cases, priced end to end. Same idea, three source markets — and the spread between the best and worst is €8,329 before anyone has negotiated a discount."
+              standfirst="Three real cases, priced end to end. Same idea, three source markets — and the spread between the best and worst is €8,129 before anyone has negotiated a discount."
             />
 
             <div className="overflow-x-auto -mx-6 px-6">
@@ -1001,7 +934,7 @@ export default function ImportCarsToIrelandPage() {
               </p>
               <p className="text-sm text-zinc-700 leading-relaxed">
                 The EU-built premium car costs €4,000 more to buy than the
-                Japanese hybrid, but €8,329 more to land. Two of the four
+                Japanese hybrid, but €8,129 more to land. Two of the four
                 charges turned against it at once: it pays 10% duty rather than
                 0% because it was built in Germany rather than Britain, and its
                 higher CO₂ pushes it several VRT bands up. Neither of those is
@@ -1015,7 +948,7 @@ export default function ImportCarsToIrelandPage() {
                 <>
                   The charges are the same for everyone. What changes is the car
                   you point them at — across these three examples the tax bill
-                  alone runs from <strong>€5,275 to €10,654</strong>, and the
+                  alone runs from <strong>€5,475 to €10,654</strong>, and the
                   buyer decided that spread the moment they chose the car.
                 </>
               }
@@ -1165,7 +1098,7 @@ export default function ImportCarsToIrelandPage() {
                 id="vrt"
                 className="scroll-mt-28 text-xl font-bold tracking-tight mb-3"
               >
-                2.3 · VRT — 7% to 41% of OMSP
+                2.3 · VRT — 7% to 42% of OMSP
               </h3>
               <div className="space-y-4 text-zinc-700 leading-relaxed max-w-3xl">
                 <p>
@@ -1176,7 +1109,7 @@ export default function ImportCarsToIrelandPage() {
                   CO₂ emissions.
                 </p>
                 <p className="font-mono text-sm bg-zinc-50 border border-black/[0.07] rounded-xl px-5 py-4">
-                  VRT = OMSP × CO₂ rate (7% – 41%) &nbsp;+&nbsp; NOx levy
+                  VRT = OMSP × CO₂ rate (7% – 42%) &nbsp;+&nbsp; NOx levy
                 </p>
                 <p>
                   Because it is a percentage of Irish retail value, a low
@@ -1189,7 +1122,8 @@ export default function ImportCarsToIrelandPage() {
               <div className="mt-8 overflow-x-auto -mx-6 px-6">
                 <table className="w-full min-w-[620px] text-sm border border-black/[0.07] rounded-2xl overflow-hidden">
                   <caption className="sr-only">
-                    2026 Irish VRT rates by WLTP CO₂ emissions band
+                    Irish VRT rates by WLTP CO₂ emissions band, from 1 January
+                    2027
                   </caption>
                   <thead>
                     <tr className="bg-zinc-50 border-b border-black/[0.07]">
@@ -1244,8 +1178,10 @@ export default function ImportCarsToIrelandPage() {
                 </table>
               </div>
               <p className="mt-4 text-xs text-zinc-500 max-w-3xl">
-                Condensed for readability — Revenue publishes 20 bands. The
-                calculator applies all of them.
+                Rates for a car registered from 1 January 2027 (Finance (No. 2)
+                Act 2026, section 53, checked {VRT_CHECKED_LABEL}). Condensed
+                for readability — the law sets 20 bands, and the calculator
+                applies all of them.
               </p>
 
               <Trap title="The NEDC-to-WLTP conversion trap">
@@ -1253,10 +1189,10 @@ export default function ImportCarsToIrelandPage() {
                   Cars first registered before roughly 2018–2020 often carry
                   only an older NEDC CO₂ figure. Revenue will not use it
                   directly — it applies a conversion formula that inflates the
-                  number, which can push the car up a band or two. A car showing
-                  95 g/km NEDC is assessed at roughly 114 g/km WLTP-equivalent,
-                  moving it from the 11.25% band into the 15.25% band before you
-                  have done anything wrong.
+                  number, which can push the car up a band or two. A diesel
+                  showing 97 g/km NEDC is assessed at roughly 123.5 g/km
+                  WLTP-equivalent, moving it from the 13% band into the 17.75%
+                  band before you have done anything wrong.
                 </p>
               </Trap>
             </div>
@@ -1720,8 +1656,8 @@ export default function ImportCarsToIrelandPage() {
                   the conditions matter more than the headline. The EV relief is
                   the urgent one:{" "}
                   <strong>
-                    registration, not purchase, has to happen before 31 December
-                    2026
+                    registration, not purchase, has to happen by 31 December
+                    2028
                   </strong>
                   , and shipping time has to fit inside that.
                 </>
@@ -1909,10 +1845,11 @@ export default function ImportCarsToIrelandPage() {
             </div>
 
             <p className="mt-8 text-xs text-zinc-500 leading-relaxed max-w-3xl">
-              Every tax figure on this page reflects Revenue&apos;s 2026 rates
-              and current EU trade agreements as reviewed on{" "}
-              {LAST_REVIEWED_LABEL}. Rates, bands and trade terms change.
-              Confirm the position for your specific vehicle with{" "}
+              The VRT rates on this page are those in force from 1 January 2027,
+              checked on {VRT_CHECKED_LABEL}. The other tax figures reflect
+              Revenue&apos;s guidance and current EU trade agreements as
+              reviewed on {LAST_REVIEWED_LABEL}. Rates, bands and trade terms
+              change. Confirm the position for your specific vehicle with{" "}
               <a
                 href="https://www.revenue.ie/en/importing-vehicles-duty-free-allowances/index.aspx"
                 target="_blank"

@@ -7,7 +7,7 @@ const URL = `https://www.providenceauto.co.uk${PATH}`;
 
 const TITLE = "Ireland Car Import Cost Calculator: VRT, VAT, Duty";
 const DESCRIPTION =
-  "Work out the cost of importing a car to Ireland: VRT, VAT, customs duty and the NOx levy on 2026 Revenue rates, for cars from the UK, Japan and the EU.";
+  "Work out the cost of importing a car to Ireland: VRT, VAT, customs duty and the NOx levy on 2027 VRT rates, for cars from the UK, Japan and the EU.";
 
 // A static file, not an opengraph-image route: the generated card was served
 // `max-age=0` and uncached at the edge, slow enough on a cold render for
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     "cost of importing a car to Ireland",
     "customs duty Ireland car",
     "VAT on imported car Ireland",
-    "VRT rates 2026",
+    "VRT rates 2027",
     "import Japanese car to Ireland",
     "import UK car to Ireland",
     "OMSP calculator",
@@ -78,7 +78,7 @@ const webAppSchema = {
   featureList: [
     "Customs duty (0% or 10%) based on country of manufacture and source",
     "Irish VAT at 23% with used-vehicle exemption for EU/NI imports",
-    "VRT from 7% to 41% of OMSP based on WLTP CO₂ emissions",
+    "VRT from 7% to 42% of OMSP based on WLTP CO₂ emissions",
     "NOx levy for petrol and diesel cars",
     "OMSP estimation using Revenue depreciation tables",
     "Live ECB exchange rates",
@@ -116,10 +116,10 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "How much does it cost to import a car to Ireland in 2026?",
+      name: "How much does it cost to import a car to Ireland in 2027?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The total landed cost is the purchase price plus shipping, customs duty (0% or 10%), VAT (23% where it applies), Vehicle Registration Tax (VRT, 7%–41% of the car's OMSP based on CO₂ emissions) and a NOx levy on petrol and diesel cars. Use the calculator for an exact estimate based on your car and where you're importing it from.",
+        text: "The total landed cost is the purchase price plus shipping, customs duty (0% or 10%), VAT (23% where it applies), Vehicle Registration Tax (VRT, 7%–42% of the car's OMSP based on CO₂ emissions) and a NOx levy on petrol and diesel cars. Use the calculator for an exact estimate based on your car and where you're importing it from.",
       },
     },
     {
@@ -151,7 +151,7 @@ const faqSchema = {
       name: "What is VRT and how is it calculated in Ireland?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Vehicle Registration Tax is charged at 7% to 41% of the car's OMSP (Open Market Selling Price), with the rate set by the car's WLTP CO₂ emissions. Electric cars fall in the lowest 7% band and qualify for VRT relief of up to €5,000 until 31 December 2028. Classic cars over 30 years old pay a flat €200.",
+        text: "Vehicle Registration Tax is charged at 7% to 42% of the car's OMSP (Open Market Selling Price), with the rate set by the car's WLTP CO₂ emissions. Electric cars fall in the lowest 7% band and qualify for VRT relief of up to €5,000 until 31 December 2028. Classic cars over 30 years old pay a flat €200.",
       },
     },
     {

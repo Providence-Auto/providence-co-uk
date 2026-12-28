@@ -12,7 +12,7 @@
 // src/content/blog/index.ts. This file holds only the metadata.
 //
 // Ireland tax/cost figures come from the "Ireland Car Import Research" report
-// (2026 Revenue VRT bands, NOx levy, VAT 23%, 0%/10% duty, EU–Japan EPA). The
+// (VRT bands from 1 January 2027 in src/lib/ireland-vrt.ts, NOx levy, VAT 23%, 0%/10% duty, EU–Japan EPA). The
 // report itself notes "verify all figures with Revenue.ie", so tax/cost posts
 // carry an indicative-figures disclaimer — as do the source-country posts, whose
 // import regimes change frequently.
@@ -123,6 +123,8 @@ export type BlogPost = {
 const AUTHOR = "Providence Auto";
 const PUBLISHED = "2026-06-26";
 const UPDATED = "2026-06-26";
+/** The Ireland posts that quote VRT, moved to the rates from 1 January 2027. */
+const VRT_UPDATED = "2026-12-29";
 
 // The Ireland import cluster — the original content hub.
 const IRELAND_POSTS: BlogPost[] = [
@@ -130,11 +132,11 @@ const IRELAND_POSTS: BlogPost[] = [
   {
     slug: "importing-cars-to-ireland",
     isPillar: true,
-    title: "Importing a Car to Ireland in 2026: The Complete Guide",
-    h1: "Importing a Car to Ireland in 2026: Costs, Tax & the Best Cars to Import",
-    seoTitle: "Importing Cars to Ireland in 2026: The Complete Guide",
+    title: "Importing a Car to Ireland in 2027: The Complete Guide",
+    h1: "Importing a Car to Ireland in 2027: Costs, Tax & the Best Cars to Import",
+    seoTitle: "Importing Cars to Ireland in 2027: The Complete Guide",
     description:
-      "The 2026 guide to importing a car to Ireland: customs duty, VAT and VRT explained, what it really costs, and the cheapest cars to import.",
+      "The 2027 guide to importing a car to Ireland: customs duty, VAT and VRT explained, what it really costs, and the cheapest cars to import.",
     excerpt:
       "Everything that decides the price of an Irish import — the three taxes, the best source countries, and the cars that land cheapest — in one place.",
     cluster: "Guides",
@@ -142,13 +144,13 @@ const IRELAND_POSTS: BlogPost[] = [
     keywords: [
       "import cars to ireland",
       "importing a car to ireland",
-      "import car to ireland 2026",
+      "import car to ireland 2027",
       "how to import a car to ireland",
       "car import ireland",
     ],
     author: AUTHOR,
     publishDate: PUBLISHED,
-    updatedDate: UPDATED,
+    updatedDate: VRT_UPDATED,
     readingTimeMins: 12,
     heroImage: "/source-cars/blog/importing-cars-to-ireland.webp",
     ogImage: "/source-cars/blog/og/importing-cars-to-ireland.jpg",
@@ -172,8 +174,8 @@ const IRELAND_POSTS: BlogPost[] = [
     ],
     faqs: [
       {
-        q: "How much does it cost to import a car to Ireland in 2026?",
-        a: "The landed cost is the purchase price plus shipping, customs duty (0% or 10%), VAT at 23% where it applies, Vehicle Registration Tax (VRT, 7%–41% of the car's OMSP based on CO₂), and a NOx levy on petrol and diesel cars. A typical Japanese hybrid lands around €17,000–€18,000 all-in versus €22,000–€26,000 on an Irish forecourt.",
+        q: "How much does it cost to import a car to Ireland in 2027?",
+        a: "The landed cost is the purchase price plus shipping, customs duty (0% or 10%), VAT at 23% where it applies, Vehicle Registration Tax (VRT, 7%–42% of the car's OMSP based on CO₂), and a NOx levy on petrol and diesel cars. A typical Japanese hybrid lands around €17,000–€18,000 all-in versus €22,000–€26,000 on an Irish forecourt.",
       },
       {
         q: "Is it cheaper to import a car to Ireland than to buy one here?",
@@ -189,11 +191,11 @@ const IRELAND_POSTS: BlogPost[] = [
   // ── 2 · CHEAPEST CARS (money) ─────────────────────────────────────────────
   {
     slug: "cheapest-cars-to-import-to-ireland",
-    title: "The Cheapest Cars to Import to Ireland in 2026",
-    h1: "The Cheapest Cars to Import to Ireland in 2026 (Real Landed Costs)",
-    seoTitle: "The Cheapest Cars to Import to Ireland in 2026",
+    title: "The Cheapest Cars to Import to Ireland in 2027",
+    h1: "The Cheapest Cars to Import to Ireland in 2027 (Real Landed Costs)",
+    seoTitle: "The Cheapest Cars to Import to Ireland in 2027",
     description:
-      "The cheapest cars to import to Ireland in 2026, ranked: makes and models with low VRT bands, 0% customs duty and real landed-cost examples.",
+      "The cheapest cars to import to Ireland in 2027, ranked: makes and models with low VRT bands, 0% customs duty and real landed-cost examples.",
     excerpt:
       "Not all imports are cheap. These specific models combine 0% duty, low VRT and genuine auction value — with landed costs to prove it.",
     cluster: "Cost & Cheapest",
@@ -207,7 +209,7 @@ const IRELAND_POSTS: BlogPost[] = [
     ],
     author: AUTHOR,
     publishDate: PUBLISHED,
-    updatedDate: UPDATED,
+    updatedDate: VRT_UPDATED,
     readingTimeMins: 10,
     heroImage: "/source-cars/blog/cheapest-cars-to-import-to-ireland.webp",
     ogImage: "/source-cars/blog/og/cheapest-cars-to-import-to-ireland.jpg",
@@ -228,7 +230,7 @@ const IRELAND_POSTS: BlogPost[] = [
     faqs: [
       {
         q: "What is the cheapest car to import to Ireland?",
-        a: "The cheapest cars to import are low-CO₂ Japanese-built hybrids and kei/small petrols — the Toyota Aqua, Suzuki Swift, Honda Fit/Jazz hybrid and Nissan Note e-Power. They combine 0% customs duty (EU–Japan EPA), the lowest VRT bands (7%–12%) and low auction prices, so they land well below Irish retail.",
+        a: "The cheapest cars to import are low-CO₂ Japanese-built hybrids and kei/small petrols — the Toyota Aqua, Suzuki Swift, Honda Fit/Jazz hybrid and Nissan Note e-Power. They combine 0% customs duty (EU–Japan EPA), the lowest VRT bands (7%–13%) and low auction prices, so they land well below Irish retail.",
       },
       {
         q: "Are Japanese imports cheaper than UK imports in Ireland now?",
@@ -236,7 +238,7 @@ const IRELAND_POSTS: BlogPost[] = [
       },
       {
         q: "Do cheap imported cars still have to pay VRT in Ireland?",
-        a: "Yes. Every imported car pays VRT, but the rate is set by CO₂ emissions — 7% for EVs up to 41% for high-emission cars. Choosing a low-CO₂ model is the single biggest lever on the final price, which is why efficient hybrids are the cheapest cars to import overall.",
+        a: "Yes. Every imported car pays VRT, but the rate is set by CO₂ emissions — 7% for EVs up to 42% for high-emission cars. Choosing a low-CO₂ model is the single biggest lever on the final price, which is why efficient hybrids are the cheapest cars to import overall.",
       },
     ],
   },
@@ -246,9 +248,9 @@ const IRELAND_POSTS: BlogPost[] = [
     slug: "cheapest-way-to-import-a-car-to-ireland",
     title: "The Cheapest Way to Import a Car to Ireland",
     h1: "The Cheapest Way to Import a Car to Ireland (Without Cutting Corners)",
-    seoTitle: "The Cheapest Way to Import a Car to Ireland in 2026",
+    seoTitle: "The Cheapest Way to Import a Car to Ireland in 2027",
     description:
-      "The cheapest legal way to import a car to Ireland in 2026: origin proof, the right source country, age and mileage, and reliefs that cut VRT.",
+      "The cheapest legal way to import a car to Ireland in 2027: origin proof, the right source country, age and mileage, and reliefs that cut VRT.",
     excerpt:
       "The cheapest import isn't a trick — it's a sequence of legal decisions. Here's the playbook that keeps duty, VAT and VRT as low as the rules allow.",
     cluster: "Cost & Cheapest",
@@ -262,7 +264,7 @@ const IRELAND_POSTS: BlogPost[] = [
     ],
     author: AUTHOR,
     publishDate: PUBLISHED,
-    updatedDate: UPDATED,
+    updatedDate: VRT_UPDATED,
     readingTimeMins: 11,
     heroImage: "/source-cars/blog/cheapest-way-to-import-a-car-to-ireland.webp",
     ogImage: "/source-cars/blog/og/cheapest-way-to-import-a-car-to-ireland.jpg",
@@ -303,10 +305,10 @@ const IRELAND_POSTS: BlogPost[] = [
   {
     slug: "cost-of-importing-a-car-to-ireland",
     title: "How Much Does It Cost to Import a Car to Ireland?",
-    h1: "How Much Does It Cost to Import a Car to Ireland? Full 2026 Breakdown",
+    h1: "How Much Does It Cost to Import a Car to Ireland? Full 2027 Breakdown",
     seoTitle: "How Much Does It Cost to Import a Car to Ireland?",
     description:
-      "A line-by-line 2026 breakdown of importing a car to Ireland: price, shipping, duty, VAT, VRT and the NOx levy, with Japan and UK examples.",
+      "A line-by-line 2027 breakdown of importing a car to Ireland: price, shipping, duty, VAT, VRT and the NOx levy, with Japan and UK examples.",
     excerpt:
       "Purchase price is only the start. Here's every line on the bill — duty, VAT, VRT, NOx — with worked totals so there are no surprises at the port.",
     cluster: "Cost & Cheapest",
@@ -320,7 +322,7 @@ const IRELAND_POSTS: BlogPost[] = [
     ],
     author: AUTHOR,
     publishDate: PUBLISHED,
-    updatedDate: UPDATED,
+    updatedDate: VRT_UPDATED,
     readingTimeMins: 9,
     heroImage: "/source-cars/blog/cost-of-importing-a-car-to-ireland.webp",
     ogImage: "/source-cars/blog/og/cost-of-importing-a-car-to-ireland.jpg",
@@ -342,7 +344,7 @@ const IRELAND_POSTS: BlogPost[] = [
     faqs: [
       {
         q: "How much does it cost to import a car to Ireland?",
-        a: "Total landed cost = purchase price + shipping + customs duty (0% or 10%) + VAT at 23% (where it applies) + VRT (7%–41% of OMSP) + NOx levy on petrol/diesel. As an example, an €11,000 Japanese hybrid lands around €17,775 all-in; an EU-built premium car from Britain can exceed €26,000 on the same purchase price because of 10% duty and a higher VRT band.",
+        a: "Total landed cost = purchase price + shipping + customs duty (0% or 10%) + VAT at 23% (where it applies) + VRT (7%–42% of OMSP) + NOx levy on petrol/diesel. As an example, an €11,000 Japanese hybrid lands around €17,975 before any NOx levy; an EU-built premium car from Britain can exceed €26,000 on the same purchase price because of 10% duty and a higher VRT band.",
       },
       {
         q: "Do you pay both VAT and VRT on an imported car in Ireland?",
@@ -350,7 +352,7 @@ const IRELAND_POSTS: BlogPost[] = [
       },
       {
         q: "Is there a calculator for the cost of importing a car to Ireland?",
-        a: "Yes. Providence Auto's free Ireland Car Import Cost Calculator estimates customs duty, VAT, VRT and the NOx levy on 2026 Revenue rates using live exchange rates, for cars from the UK, Japan, the EU and beyond.",
+        a: "Yes. Providence Auto's free Ireland Car Import Cost Calculator estimates customs duty, VAT, VRT and the NOx levy on the rates in force today, using live exchange rates, for cars from the UK, Japan, the EU and beyond.",
       },
     ],
   },
@@ -359,10 +361,10 @@ const IRELAND_POSTS: BlogPost[] = [
   {
     slug: "vrt-explained-ireland",
     title: "VRT Explained: How Vehicle Registration Tax Works in Ireland",
-    h1: "VRT Explained: How Vehicle Registration Tax Is Calculated in Ireland (2026)",
-    seoTitle: "VRT Explained: How Irish Registration Tax Works (2026)",
+    h1: "VRT Explained: How Vehicle Registration Tax Is Calculated in Ireland (2027)",
+    seoTitle: "VRT Explained: How Irish Registration Tax Works (2027)",
     description:
-      "How Vehicle Registration Tax is calculated in Ireland in 2026: OMSP, the CO₂ bands from 7% to 41%, the NOx levy and the NEDC-to-WLTP trap.",
+      "How Vehicle Registration Tax is calculated in Ireland in 2027: OMSP, the CO₂ bands from 7% to 42%, the NOx levy and the NEDC-to-WLTP trap.",
     excerpt:
       "VRT is the biggest and most controllable cost of any Irish import. Here's exactly how Revenue calculates it — and where buyers get caught.",
     cluster: "Tax & Rules",
@@ -370,13 +372,13 @@ const IRELAND_POSTS: BlogPost[] = [
     keywords: [
       "vrt ireland",
       "how is vrt calculated ireland",
-      "vrt rates 2026",
+      "vrt rates 2027",
       "what is omsp",
       "vehicle registration tax ireland",
     ],
     author: AUTHOR,
     publishDate: PUBLISHED,
-    updatedDate: UPDATED,
+    updatedDate: VRT_UPDATED,
     readingTimeMins: 9,
     heroImage: "/source-cars/blog/vrt-explained-ireland.webp",
     ogImage: "/source-cars/blog/og/vrt-explained-ireland.jpg",
@@ -391,7 +393,7 @@ const IRELAND_POSTS: BlogPost[] = [
       { id: "what-is-vrt", label: "What is VRT?" },
       { id: "formula", label: "The VRT formula" },
       { id: "omsp", label: "OMSP — what VRT is charged on" },
-      { id: "bands", label: "The 2026 CO₂ bands" },
+      { id: "bands", label: "The CO₂ bands from 1 January 2027" },
       { id: "nox", label: "The NOx levy" },
       { id: "nedc-trap", label: "The NEDC-to-WLTP trap" },
       { id: "reliefs", label: "Reliefs and the flat rates" },
@@ -400,7 +402,7 @@ const IRELAND_POSTS: BlogPost[] = [
     faqs: [
       {
         q: "How is VRT calculated in Ireland?",
-        a: "VRT = (CO₂ rate % × OMSP) + NOx levy. The CO₂ rate runs from 7% to 41% across 20 bands based on the car's WLTP CO₂ emissions, and it is charged on the OMSP — Revenue's estimate of the car's Irish retail price, not the price you paid abroad. A separate NOx levy is added for petrol and diesel cars.",
+        a: "VRT = (CO₂ rate % × OMSP) + NOx levy. From 1 January 2027 the CO₂ rate runs from 7% to 42% across 20 bands based on the car's WLTP CO₂ emissions, and it is charged on the OMSP — Revenue's estimate of the car's Irish retail price, not the price you paid abroad. A separate NOx levy is added for petrol and diesel cars.",
       },
       {
         q: "What is OMSP for VRT?",

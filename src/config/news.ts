@@ -778,7 +778,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     ],
     author: AUTHOR,
     publishDate: "2026-10-28",
-    updatedDate: "2026-10-28",
+    updatedDate: "2026-12-29",
     readingTimeMins: 8,
     heroImage: "/source-cars/blog/vrt-explained-ireland.webp",
     heroAlt:
@@ -800,11 +800,11 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     faqs: [
       {
         q: "Is VRT going up in 2027?",
-        a: "Yes, for most cars. From 1 January 2027 the Category A VRT rates for bands 3 to 20, covering every car above 80 g/km of CO₂, rise by 1 per cent, according to the Department of Finance's note on the Finance (No. 2) Bill 2026. Bands 1 and 2, up to 80 g/km, are unchanged.",
+        a: "Yes, for most cars. From 1 January 2027 the Category A VRT rates for bands 3 to 20, covering every car above 80 g/km of CO₂, rise by one percentage point under section 53 of the Finance (No. 2) Act 2026, signed on 22 December 2026. Bands 1 and 2, up to 80 g/km, are unchanged.",
       },
       {
         q: "How much will VRT go up by in 2027?",
-        a: "On the reading used by published band tables, one percentage point, which is €100 more for every €10,000 of open market selling price, taking the top band from 41 to 42 per cent. The Department of Finance's wording is 'increased by 1%', and Revenue had not published its 2027 table when we checked on 28 October 2026.",
+        a: "One percentage point on bands 3 to 20, which is €100 more for every €10,000 of open market selling price. The top band goes from 41 to 42 per cent. The minimum charges for those bands rise as well, to between €215 and €840. The rates are in section 53 of the Finance (No. 2) Act 2026.",
       },
       {
         q: "Does the 2027 VRT increase apply to an imported car?",
@@ -816,10 +816,21 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       },
       {
         q: "Should I register my imported car before 1 January 2027?",
-        a: "If it lands in time, yes, because a car registered on or before 31 December 2026 pays the current rate. But the saving is modest: up to €300 on a €30,000 car in band 8, and up to €700 on a €70,000 car in band 20. It is rarely worth paying for faster freight or choosing a worse car to beat the date.",
+        a: "If it lands in time, yes, because a car registered on or before 31 December 2026 pays the 2026 rate. But the saving is modest: €300 on a €30,000 car in band 8, and €700 on a €70,000 car in band 20. It is rarely worth paying for faster freight or choosing a worse car to beat the date.",
       },
     ],
     sources: [
+      {
+        label:
+          "Finance (No. 2) Bill 2026, as passed by both Houses — sections 53 and 54",
+        href: "https://data.oireachtas.ie/ie/oireachtas/bill/2026/98/eng/ver_c/b98c26d.pdf",
+        publisher: "Houses of the Oireachtas",
+      },
+      {
+        label: "President Connolly signs the Finance (No. 2) Bill 2026",
+        href: "https://president.ie/en/media-library/news-releases/president-connolly-signs-the-finance-no-2-bill-2026",
+        publisher: "President of Ireland",
+      },
       {
         label: "Department of Finance publishes Finance (No.2) Bill 2026",
         href: "https://www.gov.ie/en/department-of-finance/press-releases/department-of-finance-publishes-finance-bill-no2-2026/",
@@ -1686,7 +1697,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     ],
     author: AUTHOR,
     publishDate: "2026-08-10",
-    updatedDate: "2026-10-28",
+    updatedDate: "2026-12-29",
     readingTimeMins: 7,
     heroImage:
       "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=2400&auto=format&fit=crop",
@@ -1704,15 +1715,15 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     faqs: [
       {
         q: "When does Ireland's VRT relief for electric vehicles end?",
-        a: "The VRT relief for electric vehicles — up to €5,000 for a new EV with an OMSP under €40,000 — was due to end on 31 December 2025 and has been extended by one year to 31 December 2026. It has been extended before, so a further extension is possible, but no relief beyond that date is currently legislated. Always confirm the position with Revenue before committing to a purchase.",
+        a: "The VRT relief for electric vehicles — up to €5,000 for a new EV with an OMSP under €40,000 — ends on 31 December 2028. It was due to end on 31 December 2026, and the Finance (No. 2) Act 2026 extended it by two years. Cars between €40,000 and €50,000 receive reduced relief. No relief beyond that date is currently legislated. Always confirm the position with Revenue before committing to a purchase.",
       },
       {
         q: "How is BIK on electric company cars in Ireland changing?",
         a: "From 1 January 2026 zero-emission company cars sit in BIK Category A1, with the charge running from 6% to 15% of original market value depending on business mileage. Separately, the temporary universal reduction to OMV remains at €10,000 for 2026, then tapers to €5,000 for 2027 and €2,500 for 2028, ending on 31 December 2028.",
       },
       {
-        q: "Should I import an EV to Ireland before the end of 2026?",
-        a: "If the car qualifies — a new EV with an OMSP under €40,000 — then registering before 31 December 2026 is worth up to €5,000 that is not currently legislated to exist afterwards. That is a real number and it should be weighed against shipping lead times, which for most of our source markets run to several weeks. For used EVs the relief position differs, so model the specific car rather than assuming.",
+        q: "Do I need to import an EV to Ireland before the end of 2026?",
+        a: "No. The VRT relief of up to €5,000 now runs to 31 December 2028, after the Finance (No. 2) Act 2026 extended it. The car must be registered in Ireland by then, not just ordered or shipped, and sea freight from most of our source markets runs to several weeks. For used EVs the relief position differs, so model the specific car rather than assuming.",
       },
       {
         q: "Does the VRT relief apply to used imported EVs?",
@@ -2585,7 +2596,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     ],
     author: AUTHOR,
     publishDate: "2026-09-03",
-    updatedDate: "2026-09-03",
+    updatedDate: "2026-12-29",
     readingTimeMins: 11,
     heroImage: "/cars/range-rover-electric/front-driving.webp",
     heroAlt:
@@ -4486,7 +4497,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     ],
     author: AUTHOR,
     publishDate: "2026-09-10",
-    updatedDate: "2026-09-10",
+    updatedDate: "2026-12-29",
     readingTimeMins: 9,
     heroImage: "/import-cars/bmw.webp",
     heroAlt:
@@ -4522,8 +4533,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
         a: "The ZEV mandate places an obligation on manufacturers to sell a rising proportion of zero-emission vehicles, shaping what is available and at what discount. eVED places a charge on the person driving one, shaping what it costs to run. They are separate mechanisms and are frequently confused.",
       },
       {
-        q: "What is the nearest EV deadline for an importer?",
-        a: "Ireland, not Britain. Ireland's VRT relief of up to €5,000 for qualifying new EVs with an OMSP under €40,000 is legislated to 31 December 2026, and registration — not order, not shipping — must happen by then. That is fifteen months nearer than eVED and it is worth real money.",
+        q: "Which EV deadline matters most to an importer?",
+        a: "Ireland, not Britain. Ireland's VRT relief of up to €5,000 for qualifying new EVs with an OMSP under €40,000 runs to 31 December 2028, extended from 2026 by the Finance (No. 2) Act 2026. Registration — not order, not shipping — must happen by then. eVED is a UK running charge that an importer elsewhere does not pay.",
       },
     ],
     sources: [
