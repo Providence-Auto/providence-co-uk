@@ -31,7 +31,6 @@ export const STATIC_INDEXABLE_ROUTES: readonly string[] = [
   "/japanese-luxury-cars-lhd",
   "/about-us",
   "/contact",
-  "/import-cars-to-ireland",
   "/import-japanese-cars",
   "/import-japanese-cars/uk",
   "/import-japanese-cars/uk/personal-buyer",

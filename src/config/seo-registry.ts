@@ -8,8 +8,8 @@
 //
 // ── ADDING A PAGE ────────────────────────────────────────────────────────────
 //
-//   • A blog post or a source-country page: nothing to do here. Both are read
-//     from their own registries.
+//   • A blog post, a source-country page or a destination page: nothing to do
+//     here. Each is read from its own registry.
 //   • A static page: add it to src/config/static-routes.ts and claim its keyword
 //     in STATIC_KEYWORDS below.
 //   • A page from the content build plan: when it ships, delete its row from
@@ -26,6 +26,8 @@
 import { BLOG_BASE_PATH, BLOG_POSTS } from "@/config/blog";
 import { CHINESE_CARS_PATH } from "@/config/chinese-cars";
 import { COUNTRY_BASE_PATH, SOURCE_COUNTRY_PAGES } from "@/config/countries";
+import { destinationPagePath } from "@/config/destination-page";
+import { DESTINATION_PAGES } from "@/config/destination-pages";
 import { TAG_BASE_PATH, TAG_COLLECTIONS } from "@/config/vehicle-tags";
 import { AUCTION_CARS_PATH, B2B_GALLERY_PATH } from "@/lib/listing-audience";
 import { STOCK_PUBLIC_PATH } from "@/lib/stock";
@@ -57,7 +59,6 @@ export const STATIC_KEYWORDS: Record<string, string> = {
   "/japanese-luxury-cars-lhd": "LHD luxury and sports cars from Japan",
   "/about-us": "about Providence Auto",
   "/contact": "contact Providence Auto",
-  "/import-cars-to-ireland": "import cars to Ireland",
   // Decided 2026-11-03: /import-cars-from/japan keeps "import cars from Japan"
   // and this page, the hub for the Japan routes, takes "Japanese import cars".
   "/import-japanese-cars": "Japanese import cars",
@@ -131,6 +132,10 @@ export function liveKeywords(): KeywordOwner[] {
     ...SOURCE_COUNTRY_PAGES.map((page) => ({
       path: `${COUNTRY_BASE_PATH}/${page.slug}`,
       keyword: `import cars from ${page.country}`,
+    })),
+    ...DESTINATION_PAGES.map((page) => ({
+      path: destinationPagePath(page),
+      keyword: page.keyword,
     })),
     ...TAG_COLLECTIONS.filter((tag) => !tag.redirectTo).map((tag) => ({
       path: `${TAG_BASE_PATH}/${tag.slug}`,
