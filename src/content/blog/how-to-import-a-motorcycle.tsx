@@ -273,7 +273,7 @@ export default function Body() {
         <Strong>
           electric motorcycles, e-mopeds included, are exempt from VRT until 31
           December 2028
-        </Strong>
+        </Strong>{" "}
         (Revenue, Electric vehicles, checked 29 December 2026). Customs duty and
         VAT are charged separately on a bike imported from outside the EU.
       </P>
