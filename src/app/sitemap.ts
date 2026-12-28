@@ -12,13 +12,13 @@ import { bikeSourcePath, bikeSources } from "@/config/bike-routes";
 import { BLOG_BASE_PATH, BLOG_POSTS } from "@/config/blog";
 import { CHINESE_CARS_PATH, CHINESE_CARS_TAG } from "@/config/chinese-cars";
 import { COUNTRY_BASE_PATH, SOURCE_COUNTRY_PAGES } from "@/config/countries";
-import { DEALER_SOURCING_PATH } from "@/config/dealer-sourcing";
 import {
   getPopulatedCategories,
   NEWS_ARTICLES,
   NEWS_BASE_PATH,
   NEWS_CATEGORY_BASE_PATH,
 } from "@/config/news";
+import { STATIC_INDEXABLE_ROUTES } from "@/config/static-routes";
 import {
   classPageIndexable,
   resolveTag,
@@ -75,37 +75,9 @@ function latest(dates: (string | Date | null | undefined)[]): Date | undefined {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.providenceauto.co.uk";
 
-  // 1. Static Routes
-  //
-  // Every entry here must be a URL that returns 200 and is meant to be indexed.
-  // "/dealer-dashboard" used to fail that (auth-gated, it answers 307), as did
-  // "/contact" before it existed. Google reported both under "Discovered -
-  // currently not indexed", which is what advertising a dead URL in your own
-  // sitemap looks like from the outside. /contact was built on 2026-11-03.
-  const staticRoutes = [
-    "",
-    "/b2c",
-    "/b2c/gallery",
-    "/b2b",
-    "/saas",
-    "/japanese-luxury-cars-lhd",
-    "/about-us",
-    "/contact",
-    "/import-cars-to-ireland",
-    "/import-japanese-cars",
-    "/import-japanese-cars/uk",
-    "/import-japanese-cars/uk/personal-buyer",
-    "/import-japanese-cars/dealership",
-    "/import-japanese-cars-to-ireland",
-    "/indian-manufactured-cars",
-    "/ireland-cost-calculator",
-    BIKES_BASE_PATH,
-    DEALER_SOURCING_PATH,
-    "/team",
-    BLOG_BASE_PATH,
-    NEWS_BASE_PATH,
-    COUNTRY_BASE_PATH,
-  ].map((route) => ({
+  // 1. Static Routes — listed in src/config/static-routes.ts, which the keyword
+  // registry reads too.
+  const staticRoutes = STATIC_INDEXABLE_ROUTES.map((route) => ({
     url: `${baseUrl}${route}`,
     // The two indexes change when something is published into them; the rest
     // have no recorded edit date, so they send none rather than a false one.
