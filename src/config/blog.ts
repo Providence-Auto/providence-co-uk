@@ -565,7 +565,7 @@ const MODEL_POSTS: BlogPost[] = [
     ],
     author: AUTHOR,
     publishDate: "2026-08-28",
-    updatedDate: "2026-08-28",
+    updatedDate: "2026-12-29",
     readingTimeMins: 11,
     heroImage: "/source-cars/blog/how-to-import-a-nissan-patrol.webp",
     ogImage: "/source-cars/blog/og/how-to-import-a-nissan-patrol.jpg",
@@ -582,7 +582,7 @@ const MODEL_POSTS: BlogPost[] = [
       },
       {
         q: "Which country is best to import a Nissan Patrol from?",
-        a: "It depends on which side of the road your country drives on. Australia and Japan supply right-hand-drive Patrols; the United Arab Emirates supplies left-hand drive. For a right-hand-drive destination the realistic choice is between Australia and Japan, and the deciding factors are usually freight frequency and what specification is available, not the purchase price.",
+        a: "It depends on which side of the road your country drives on. For a right-hand-drive destination, Australia is the first source of the current Y63. Japan has older cars, sold there as the Safari until 2007, and Nissan says the Y63 goes on sale in Japan in 2027. The United Arab Emirates supplies left-hand drive. After that, the deciding factors are usually freight frequency and what specification is available, not the purchase price.",
       },
       {
         q: "Is a Nissan Patrol expensive to import?",
@@ -636,7 +636,7 @@ const MODEL_POSTS: BlogPost[] = [
     ],
     author: AUTHOR,
     publishDate: "2026-08-28",
-    updatedDate: "2026-08-28",
+    updatedDate: "2026-12-29",
     readingTimeMins: 9,
     heroImage: "/source-cars/blog/nissan-patrol-y63-grades-explained.webp",
     ogImage: "/source-cars/blog/og/nissan-patrol-y63-grades-explained.jpg",
@@ -661,7 +661,7 @@ const MODEL_POSTS: BlogPost[] = [
       },
       {
         q: "Is the Ti-L Reserve worth the extra money?",
-        a: "Only if the second-row screens and the massage seats will genuinely be used. The Ti-L Reserve is the largest price step in the range for the narrowest benefit, and its 22-inch wheels are an active disadvantage in markets where the car will see gravel or poor roads — thinner sidewalls, more damage and slower tyre availability.",
+        a: "Only if the second-row screens and the massage seats will genuinely be used. The Ti-L Reserve costs A$11,300 more than the Ti-L+ in Australia, and its 22-inch wheels are an active disadvantage in markets where the car will see gravel or poor roads — thinner sidewalls, more damage and slower tyre availability.",
       },
       {
         q: "Does choosing a higher Patrol grade increase import tax?",

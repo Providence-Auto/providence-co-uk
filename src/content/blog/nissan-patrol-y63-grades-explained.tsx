@@ -206,8 +206,7 @@ export default function Body() {
         <CheckLI>
           <Strong>Chauffeur and executive use:</Strong> the Ti-L+ or the Ti-L
           Reserve, and the Reserve only if the second-row screens will actually
-          be used. They are the single largest price step for the narrowest
-          benefit.
+          be used. The Reserve costs A$11,300 more than the Ti-L+.
         </CheckLI>
         <CheckLI>
           <Strong>Resale in a market with no Y63 history:</Strong> the middle of
@@ -223,16 +222,18 @@ export default function Body() {
         The six grades above are the Australian range. Other markets get
         different names, different equipment and, in some cases, a different
         engine &mdash; a 3.8-litre naturally aspirated V6 is offered alongside
-        the 3.5-litre twin-turbo in parts of the world. New Zealand&rsquo;s
-        grade structure had not been published at the time of writing, and the
-        Gulf range is left-hand drive throughout.
+        the 3.5-litre twin-turbo in parts of the world. New Zealand has four
+        grades, not six: Ti at NZ$120,990, Ti-L at NZ$136,490, PRO-4X at
+        NZ$145,990 and Ti-L Reserve at NZ$150,490, before on-road costs, as
+        announced by Nissan New Zealand on 3 September 2026. The Gulf range is
+        left-hand drive throughout.
       </P>
 
       <P>
-        The practical rule is the same as for any import: import against a chassis
-        number and a specification document, not against a grade name. Two cars
-        badged Ti-L in two markets are not necessarily the same car. The wider
-        process is in our guide to{" "}
+        The practical rule is the same as for any import: import against a
+        chassis number and a specification document, not against a grade name.
+        Two cars badged Ti-L in two markets are not necessarily the same car.
+        The wider process is in our guide to{" "}
         <InlineLink href="/blog/how-to-import-a-nissan-patrol">
           importing a Nissan Patrol
         </InlineLink>

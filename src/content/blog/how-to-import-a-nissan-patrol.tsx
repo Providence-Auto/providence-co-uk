@@ -20,9 +20,9 @@ export default function Body() {
         The Nissan Patrol is one of the few vehicles where the hardest part of
         the import is not the shipping, the paperwork or the tax. It is deciding
         which Patrol, out of which country. The same nameplate is sold new in
-        left-hand drive in the Gulf, in right-hand drive in Australia and Japan,
-        and not at all in Ireland or the United Kingdom &mdash; and those four
-        facts, not the price, decide what your car costs to land.
+        left-hand drive in the Gulf, in right-hand drive in Australia, and not
+        at all in Ireland or the United Kingdom &mdash; and those facts, not the
+        price, decide what your car costs to land.
       </Lead>
 
       <KeyTakeaways
@@ -87,8 +87,9 @@ export default function Body() {
       <P>
         The mistake that costs money here is assuming the badge describes the
         car. A Y63 imported from the Gulf and a Y63 imported from Australia can
-        differ in engine, cooling, equipment and even seat count. Always import against a
-        chassis number and a specification document, never against a brochure.
+        differ in engine, cooling, equipment and even seat count. Always import
+        against a chassis number and a specification document, never against a
+        brochure.
       </P>
 
       <H2 id="corridors">The four corridors, and what each one gives you</H2>
@@ -103,9 +104,13 @@ export default function Body() {
         <CheckLI>
           <Strong>Japan.</Strong> Right-hand drive, the deepest auction system
           in the world, and an inspection culture that produces a genuinely
-          verifiable condition report. Historically the Patrol was sold there as
-          the Safari, and domestic supply of the current car is recent, so the
-          used pool is thin.
+          verifiable condition report. The Patrol was sold there as the Safari
+          until 2007, so what exists today is older stock. The current Y63 is
+          not on sale there yet: Nissan says it is{" "}
+          <InlineLink href="/latest-news/nissan-patrol-y63-right-hand-drive-markets">
+            scheduled to go on sale in Japan in 2027
+          </InlineLink>
+          .
         </CheckLI>
         <CheckLI>
           <Strong>United Arab Emirates.</Strong> Left-hand drive, the deepest
@@ -181,8 +186,8 @@ export default function Body() {
       <P>
         Two things about this stack catch importers out repeatedly. The first is
         that in several markets the tax base is the authority&rsquo;s own
-        assessed value rather than your invoice, so a low purchase price does not
-        reduce the tax proportionally. The second is that duty and tax are
+        assessed value rather than your invoice, so a low purchase price does
+        not reduce the tax proportionally. The second is that duty and tax are
         converted at your customs authority&rsquo;s published rate, which is
         usually fixed for a period rather than tracking the rate on your banking
         app. You can model an Irish landing end to end with the{" "}
@@ -253,8 +258,8 @@ export default function Body() {
         winches are common on Australian cars in particular, and every one of
         them is a registration question in the destination market. Some are
         accepted, some require engineering certification, and some must be
-        removed before shipment. Establish which before you import, not after the
-        car lands &mdash; our guide to{" "}
+        removed before shipment. Establish which before you import, not after
+        the car lands &mdash; our guide to{" "}
         <InlineLink href="/blog/importing-a-ute-or-4x4-from-australia">
           importing a ute or 4x4 from Australia
         </InlineLink>{" "}
