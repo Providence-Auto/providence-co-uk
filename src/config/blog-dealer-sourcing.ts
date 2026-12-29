@@ -61,14 +61,15 @@ type PostInput = Omit<
   | "heroAlt"
 >;
 
-function post(p: PostInput): BlogPost {
+// `updatedDate` is the cluster's publish date unless a post sets its own.
+function post(p: PostInput & { updatedDate?: string }): BlogPost {
   const key = heroKeys[p.slug];
   return {
     ...p,
     cluster: "Dealer Sourcing",
     author: AUTHOR,
     publishDate: PUBLISHED,
-    updatedDate: PUBLISHED,
+    updatedDate: p.updatedDate ?? PUBLISHED,
     heroImage: `/source-cars/blog/${p.slug}.webp`,
     ogImage: `/source-cars/blog/og/${p.slug}.jpg`,
     heroAlt: key ? photos[key].alt : REUSED_ALT[p.slug],
@@ -289,6 +290,7 @@ export const DEALER_SOURCING_POSTS: BlogPost[] = [
   // ── WHAT YOUR COUNTRY ALLOWS IN ───────────────────────────────────────────
   post({
     slug: "vehicle-import-age-limits-by-country",
+    updatedDate: "2026-12-29",
     title: "Vehicle Import Age Limits by Country",
     h1: "Vehicle Import Age Limits by Country, and How They Are Counted",
     seoTitle: "Vehicle Import Age Limits by Country (2026)",

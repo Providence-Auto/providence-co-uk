@@ -135,6 +135,7 @@ function MarketDetail({
                 </a>{" "}
                 — {s.publisher}
                 {s.secondary ? " (press report of the official notice)" : ""}
+                {s.checked ? `, re-checked ${formatChecked(s.checked)}` : ""}
               </li>
             );
           })}
