@@ -24,28 +24,41 @@ export default function NissanPatrolY63RightHandDriveMarkets() {
         The Y63 Patrol has been on sale in the Middle East since late 2024, and
         in North America as the Armada, but both of those are left-hand-drive
         markets. For the right-hand-drive world the car is only now arriving:{" "}
-        <Strong>Australia from early 2027</Strong>, with order books opened on
-        27 August 2026;{" "}
-        <Strong>New Zealand in the first quarter of 2027</Strong>; and{" "}
-        <Strong>Japan in the first half of fiscal 2027</Strong>, which returns
-        Nissan to the large-SUV segment at home for the first time since the
-        Safari ended production in 2007. If you are importing for Nairobi,
-        Kingston, Auckland or Hong Kong, that sequence decides your corridor and
-        your calendar.
+        <Strong>Australia from December 2026</Strong>, with order books opened
+        on 27 August 2026; <Strong>New Zealand in early 2027</Strong>; and{" "}
+        <Strong>Japan in 2027</Strong>, which returns Nissan to the large-SUV
+        segment at home for the first time since the Safari ended production in
+        2007. If you are importing for Nairobi, Kingston, Auckland or Hong Kong,
+        that sequence decides your corridor and your calendar.
       </Lead>
+
+      <Callout
+        title="Updated 29 December 2026: Australia, New Zealand and Japan"
+        tone="amber"
+      >
+        <p>
+          This report was published on 28 August 2026 with Australian deliveries
+          in early 2027, no New Zealand prices, and Japan in the first half of
+          fiscal 2027. Nissan Australia has since moved first deliveries to
+          December 2026 (19 November), Nissan New Zealand has opened orders with
+          four grades from NZ$120,990 (3 September), and Nissan says the
+          Japan-specification Patrol will be at Tokyo Auto Salon on 15 to 17
+          January and go on sale in 2027 (17 December). The dates below are
+          updated to match.
+        </p>
+      </Callout>
 
       <KeyTakeaways
         items={[
           <>
             <Strong>Australia is the first right-hand-drive source</Strong> for
-            the Y63 Patrol, with orders open since 27 August 2026 and deliveries
-            from early 2027.
+            the Y63 Patrol, with orders open since 27 August 2026 and first
+            deliveries scheduled from December 2026.
           </>,
           <>
-            <Strong>Japan follows in the first half of fiscal 2027</Strong>{" "}
-            &mdash; April to September 2027 on the Japanese fiscal calendar
-            &mdash; which opens a second right-hand-drive corridor from the
-            source market most of our clients already buy in.
+            <Strong>Japan follows in 2027</Strong>, with the car on show in
+            Tokyo in January, which opens a second right-hand-drive corridor
+            from the source market most of our clients already buy in.
           </>,
           <>
             <Strong>The Gulf cars are left-hand drive.</Strong> Plentiful UAE
@@ -71,22 +84,22 @@ export default function NissanPatrolY63RightHandDriveMarkets() {
       <H2 id="map">The right-hand-drive map, as it stands</H2>
 
       <Table
-        head={["Market", "Hand of drive", "Status as at 28 August 2026"]}
+        head={["Market", "Hand of drive", "Status as at 29 December 2026"]}
         rows={[
           [
             "Australia",
             "Right",
-            "Pricing announced 27 August 2026; orders open; first deliveries early 2027",
+            "Pricing announced 27 August 2026; orders open; first deliveries scheduled from December 2026",
           ],
           [
             "New Zealand",
             "Right",
-            "Arrival confirmed for Q1 2027; registrations of interest open; pricing and grades not yet published",
+            "Four grades priced from NZ$120,990 to NZ$150,490 before on-road costs, 3 September 2026; orders open; first deliveries early 2027",
           ],
           [
             "Japan",
             "Right",
-            "Confirmed for the first half of fiscal 2027 (April–September 2027); Nissan's first large SUV at home since the Safari ended in 2007",
+            "On show at Tokyo Auto Salon, 15 to 17 January 2027; scheduled to go on sale in 2027; Nissan's first large SUV at home since the Safari ended in 2007",
           ],
           ["Middle East / GCC", "Left", "On sale since late 2024"],
           ["North America", "Left", "On sale since late 2024, badged Armada"],
@@ -96,7 +109,7 @@ export default function NissanPatrolY63RightHandDriveMarkets() {
             "Not sold new; no EU or UK type approval to inherit",
           ],
         ]}
-        caption="Compiled from Nissan Australia's announcement of 27 August 2026, Nissan New Zealand's confirmation of a Q1 2027 arrival, and Nissan's Japan Mobility Show 2025 announcement of the Patrol's return to Japan. Not an exhaustive list of every market Nissan sells the Y63 in."
+        caption="Compiled from Nissan Australia's announcements of 27 August and 19 November 2026, Nissan New Zealand's of 3 September 2026, and Nissan's Tokyo Auto Salon release of 17 December 2026. Not an exhaustive list of every market Nissan sells the Y63 in."
       />
 
       <Timeline
@@ -112,14 +125,24 @@ export default function NissanPatrolY63RightHandDriveMarkets() {
             body: "Nissan Australia announces six grades from A$98,990 to A$145,990 before on-road costs, and opens orders.",
           },
           {
-            time: "Q1 2027",
-            title: "Australia and New Zealand deliveries",
-            body: "First customer deliveries in both markets. New Zealand pricing and grade structure still to be confirmed.",
+            time: "3 September 2026",
+            title: "New Zealand pricing and orders",
+            body: "Nissan New Zealand announces four grades from NZ$120,990 to NZ$150,490 before on-road costs, and opens orders.",
           },
           {
-            time: "H1 fiscal 2027",
+            time: "December 2026",
+            title: "First Australian deliveries",
+            body: "Nissan Australia schedules first customer deliveries from December, ahead of the first-quarter 2027 date it gave in August.",
+          },
+          {
+            time: "Early 2027",
+            title: "New Zealand deliveries",
+            body: "Nissan New Zealand's date for first customer deliveries.",
+          },
+          {
+            time: "2027",
             title: "Japan",
-            body: "April to September 2027. The Patrol enters the Japanese market, returning Nissan to the large-SUV segment at home for the first time since the Safari ended production in 2007.",
+            body: "On show at Tokyo Auto Salon on 15 to 17 January and scheduled to go on sale in 2027. The Patrol enters the Japanese market, returning Nissan to the large-SUV segment at home for the first time since the Safari ended production in 2007.",
           },
         ]}
       />
@@ -167,15 +190,15 @@ export default function NissanPatrolY63RightHandDriveMarkets() {
       <P>
         Japan is the source market most of our clients already buy in, with an
         auction system, an inspection culture and a documentation trail that a
-        first-time importer can actually verify. Adding the Patrol to it from
-        the first half of fiscal 2027 matters for three reasons.
+        first-time importer can actually verify. Adding the Patrol to it in 2027
+        matters for three reasons.
       </P>
 
       <UL>
         <CheckLI>
           <Strong>A second right-hand-drive corridor.</Strong> Until Japanese
-          cars exist, Australia is the only one, and a single-source corridor is
-          a price you accept rather than negotiate.
+          cars exist, there is little to compare an Australian price with, and
+          that is a price you accept rather than negotiate.
         </CheckLI>
         <CheckLI>
           <Strong>Freight advantage to East Africa and South Asia.</Strong>{" "}
@@ -193,10 +216,11 @@ export default function NissanPatrolY63RightHandDriveMarkets() {
       </UL>
 
       <P>
-        The caveat is timing. First-half fiscal 2027 means April to September
-        2027 for the domestic launch, and a Japanese-registered car cannot be
-        exported until it has been registered and traded. Anyone who needs a
-        Patrol on the ground in 2027 is importing an Australian one, and our{" "}
+        The caveat is timing. Nissan has named 2027 but not a month for the
+        domestic launch. In October 2025 it gave the first half of fiscal 2027,
+        April to September. A Japanese-registered car cannot be exported until
+        it has been registered and traded. For a Patrol on the ground early in
+        2027, Australia is the source to price first, and our{" "}
         <InlineLink href="/latest-news/nissan-patrol-y63-australia-pricing-confirmed">
           Australian pricing report
         </InlineLink>{" "}
@@ -230,16 +254,17 @@ export default function NissanPatrolY63RightHandDriveMarkets() {
 
       <UL>
         <CheckLI>
-          <Strong>Kenya, Uganda, Tanzania, Mauritius:</Strong> Australia is your
-          only right-hand-drive corridor until the Japanese cars appear. New
-          means the eight-year age rule is not your constraint &mdash; confirm
-          the current position with the Kenya Bureau of Standards and the Kenya
-          Revenue Authority, and budget the duty stack before the freight.
+          <Strong>Kenya, Uganda, Tanzania, Mauritius:</Strong> Australia is the
+          first right-hand-drive corridor open to you. Japan follows in 2027.
+          New means the eight-year age rule is not your constraint &mdash;
+          confirm the current position with the Kenya Bureau of Standards and
+          the Kenya Revenue Authority, and budget the duty stack before the
+          freight.
         </CheckLI>
         <CheckLI>
-          <Strong>New Zealand:</Strong> do nothing yet. Local cars arrive in the
-          same quarter as the Australian ones, and importing a car that your own
-          distributor is about to sell you is a trade that rarely pays.
+          <Strong>New Zealand:</Strong> start with your own distributor. Local
+          orders are open and first deliveries are early 2027, and importing a
+          car you can order at home is a trade that rarely pays.
         </CheckLI>
         <CheckLI>
           <Strong>Hong Kong, Malaysia, Singapore:</Strong> the constraint is
@@ -260,9 +285,9 @@ export default function NissanPatrolY63RightHandDriveMarkets() {
 
       <ConfirmedLedger
         confirmed={[
-          "Australian pricing announced and order books opened on 27 August 2026, with first deliveries early 2027.",
-          "Nissan New Zealand has confirmed a first-quarter 2027 arrival and opened registrations of interest, without publishing local pricing or grades.",
-          "Nissan announced at the 2025 Japan Mobility Show that the Patrol comes to Japan in the first half of fiscal 2027, returning Nissan to the large-SUV segment at home for the first time since the Safari ended production in 2007.",
+          "Australian pricing announced and order books opened on 27 August 2026, with first deliveries scheduled from December 2026.",
+          "Nissan New Zealand announced four grades on 3 September 2026 — Ti NZ$120,990, Ti-L NZ$136,490, PRO-4X NZ$145,990 and Ti-L Reserve NZ$150,490 before on-road costs — with orders open and first deliveries early 2027.",
+          "Nissan said on 17 December 2026 that the Japan-specification Patrol will be shown at Tokyo Auto Salon on 15 to 17 January and is scheduled to go on sale in 2027, returning Nissan to the large-SUV segment at home for the first time since the Safari ended production in 2007.",
           "The Y63 has been on sale in the Middle East and, as the Armada, in North America since late 2024.",
         ]}
         unconfirmed={[
@@ -273,13 +298,17 @@ export default function NissanPatrolY63RightHandDriveMarkets() {
             the car.
           </>,
           <>
+            <Strong>The month Japan goes on sale.</Strong> Nissan has said 2027
+            only.
+          </>,
+          <>
             <Strong>Japanese specification and grade names.</Strong> Not
             announced. Do not assume the Australian ladder transfers.
           </>,
           <>
             <Strong>When Japanese-market cars reach export.</Strong> A domestic
-            launch in the first half of fiscal 2027 does not put cars in an
-            auction hall on a date we can name.
+            launch in 2027 does not put cars in an auction hall on a date we can
+            name.
           </>,
         ]}
       />
@@ -288,8 +317,8 @@ export default function NissanPatrolY63RightHandDriveMarkets() {
 
       <P>
         A private importer or dealer in a right-hand-drive market should read
-        this because it names the only corridor that can deliver a Y63 Patrol
-        before 2028.
+        this because it names the first right-hand-drive corridor for a Y63
+        Patrol and the next one to open.
       </P>
 
       <Callout
@@ -297,8 +326,8 @@ export default function NissanPatrolY63RightHandDriveMarkets() {
         tone="emerald"
       >
         <p>
-          We export from both markets, which is the only reason this comparison is
-          worth anything &mdash; the{" "}
+          We export from both markets, which is the only reason this comparison
+          is worth anything &mdash; the{" "}
           <InlineLink href="/b2c/gallery/nissan-patrol-y63">
             Y63 Patrol page
           </InlineLink>{" "}
