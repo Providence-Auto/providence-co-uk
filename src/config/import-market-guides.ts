@@ -26,7 +26,7 @@
 //
 // 4. **Checked on CHECKED.** Every source below was opened, or read through a
 //    search of the authority's own domain, on that date. When you re-check one,
-//    move the date for the whole market or split the date per entry.
+//    move the date for the whole registry, or set `checked` on that source.
 //
 // This is deliberately separate from src/config/destinations.ts, which is the
 // car-page registry and speaks for our own service. This file never does.
@@ -70,6 +70,8 @@ export type MarketSource = {
   url: string;
   /** True for press reporting of an official act, not the act itself. */
   secondary?: boolean;
+  /** ISO date this source was re-opened, when later than the registry's. */
+  checked?: string;
 };
 
 export type MarketEntry = {
@@ -629,24 +631,28 @@ const kenya: ImportMarketGuide = {
       label: "Importation procedure for motor vehicles",
       publisher: "Kenya Revenue Authority",
       url: "https://www.kra.go.ke/individual/importing/learn-about-importation/procedures-for-motor-vehicle",
+      checked: "2026-12-29",
     },
     kraBlog: {
       label: "What you need to know when importing a motor vehicle",
       publisher: "Kenya Revenue Authority",
       url: "https://www.kra.go.ke/news-center/blog/1075-what-you-need-to-know-when-importing-a-motor-vehicle",
+      checked: "2026-12-29",
     },
     kebsNotice: {
       label:
-        "KEBS: only newer vehicles to be allowed (report of the KEBS notice of 17 November 2025)",
-      publisher: "Business Today",
-      url: "https://businesstoday.co.ke/kebs-only-newer-vehicles-to-be-allowed",
+        "KEBS bans importation of second-hand vehicles registered before 2020 from January (quotes the KEBS notice of 24 November 2026)",
+      publisher: "The Eastleigh Voice",
+      url: "https://eastleighvoice.co.ke/business/427147/kebs-bans-importation-of-second-hand-vehicles-registered-before-2020-from-january",
       secondary: true,
+      checked: "2026-12-29",
     },
     dutyReport: {
       label: "A breakdown of vehicle importing charges and taxes",
       publisher: "The Standard",
       url: "https://www.standardmedia.co.ke/entertainment/motors/article/2001491534/motoring-a-breakdown-of-vehicle-importing-charges-and-taxes",
       secondary: true,
+      checked: "2026-12-29",
     },
     kpa: {
       label: "Kenya Ports Authority",
@@ -683,7 +689,9 @@ const kenya: ImportMarketGuide = {
         "A used vehicle must be less than eight years old, counted from the year of first registration.",
       points: [
         "KRA cites standard KS 1515 and Legal Notice No. 78 for the rule.",
-        "KEBS's notice of 17 November 2025, as reported by Business Today, admits from 1 January 2026 only vehicles first registered on or after 1 January 2019. Read the KEBS notice for the current cut-off before you buy.",
+        "From 1 January 2027, only used vehicles first registered on or after 1 January 2020 are allowed in, under the KEBS notice of 24 November 2026 as reported by The Eastleigh Voice. Until 31 December 2026 the line is 1 January 2019.",
+        "The same notice says a Certificate of Roadworthiness issued for a vehicle first registered in 2019 expires on 31 December 2026 and will not be accepted for registration after that date.",
+        "The cut-off moves forward every 1 January. Read the current KEBS notice before you buy.",
       ],
       src: ["kra", "kebsNotice"],
     },
