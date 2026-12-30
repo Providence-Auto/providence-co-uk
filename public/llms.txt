@@ -1,21 +1,67 @@
 # Providence Auto
 
-> Providence Auto is a borderless car sourcing and direct-import service. Buyers in Ireland, the UK and beyond source new and pre-owned vehicles from 40+ global markets through our own teams in seven countries. We handle the export side and the shipping to the buyer's destination port, and support import clearance with a complete document pack; import duty, VAT and registration taxes are paid by the registered owner.
+> Providence Auto exports cars to private buyers and dealerships around the world. The customer chooses the exact car and imports it; our own team inspects it, prepares the export documents and ships it to the customer's destination port. Prices are quoted CNF to the port, as one itemised landed figure agreed before anything is paid.
 
 Site: https://www.providenceauto.co.uk
 
-## Key tools
+## Chinese RHD cars (right-hand-drive cars from Chinese brands)
 
-- [Ireland Car Import Cost Calculator](https://www.providenceauto.co.uk/ireland-cost-calculator): Free tool to estimate the total landed cost of importing a car to Ireland — customs duty, VAT, Vehicle Registration Tax (VRT) and the NOx levy — on 2026 Revenue rates, with live ECB exchange rates and an OMSP estimator based on Revenue's depreciation tables.
+Providence Auto exports new cars from Chinese brands in factory right-hand drive. They are for countries that drive on the left, including the United Kingdom, Ireland, Kenya, Tanzania, Uganda, Fiji, Malta and Cyprus.
 
-## Ireland car import — key facts (2026)
+- [Import Chinese RHD cars](https://www.providenceauto.co.uk/import-chinese-rhd-cars): the main page, with every model, the steps, what the quote covers and the inquiry form.
 
-- **Customs duty**: 0% on cars in free circulation from the EU or Northern Ireland; 0% on Japanese-built cars (EU–Japan EPA) and UK-built cars (EU–UK TCA) with proof of origin; otherwise 10% of the CIF value (price + insurance + freight).
-- **VAT**: 23%, charged on CIF + duty. A used car from the EU/NI is VAT-free if it is over 6 months old AND has over 6,000 km; otherwise it is a "new means of transport" and VAT applies.
-- **VRT (Vehicle Registration Tax)**: 7%–41% of the car's OMSP (Open Market Selling Price), set by WLTP CO₂ emissions. Electric cars get the 7% band plus relief up to €5,000 until 31 December 2026. Classic cars (30+ years) pay a flat €200. A NOx levy also applies to petrol and diesel cars.
-- **OMSP**: Revenue's estimate of the car's Irish retail value, which VRT is charged on — not the purchase price abroad.
+Makes: BYD, Chery, Geely, Jaecoo, Omoda, Xpeng and Zeekr. Models with their own page, each with specification, grades and colours:
+
+- [BYD Sealion 7](https://www.providenceauto.co.uk/b2c/gallery/byd-sealion-7): electric SUV
+- [BYD Atto 3 EVO](https://www.providenceauto.co.uk/b2c/gallery/byd-atto-3-evo): electric SUV
+- [Geely EX5](https://www.providenceauto.co.uk/b2c/gallery/geely-ex5): electric SUV
+- [Omoda E5](https://www.providenceauto.co.uk/b2c/gallery/omoda-e5): electric SUV
+- [Xpeng G6](https://www.providenceauto.co.uk/b2c/gallery/xpeng-g6): electric SUV
+- [Zeekr 7X](https://www.providenceauto.co.uk/b2c/gallery/zeekr-7x): electric SUV
+- [BYD Sealion 6](https://www.providenceauto.co.uk/b2c/gallery/byd-sealion-6): plug-in hybrid SUV
+- [BYD Shark 6](https://www.providenceauto.co.uk/b2c/gallery/byd-shark-6): plug-in hybrid pickup
+- [Jaecoo J7 SHS](https://www.providenceauto.co.uk/b2c/gallery/jaecoo-j7-shs): plug-in hybrid SUV
+- [Jaecoo J8 SHS](https://www.providenceauto.co.uk/b2c/gallery/jaecoo-j8-shs): seven-seat plug-in hybrid SUV
+- [Omoda C9 SHS](https://www.providenceauto.co.uk/b2c/gallery/omoda-c9-shs): plug-in hybrid SUV, sold as the Omoda 9 in some markets
+- [Chery Tiggo 7](https://www.providenceauto.co.uk/b2c/gallery/chery-tiggo-7): petrol or plug-in hybrid SUV
+- [Chery Tiggo 4](https://www.providenceauto.co.uk/b2c/gallery/chery-tiggo-4): petrol or hybrid SUV
+- [Jaecoo J5 Hybrid](https://www.providenceauto.co.uk/b2c/gallery/jaecoo-j5-hybrid): hybrid SUV
+
+Guides, with official sources and the date each was read:
+
+- [Is an imported car new or used?](https://www.providenceauto.co.uk/blog/is-an-imported-car-new-or-used)
+- [Import duty on Chinese cars in the UK](https://www.providenceauto.co.uk/blog/import-duty-on-chinese-cars-uk)
+- [GB/T vs CCS2: which plug a Chinese EV has](https://www.providenceauto.co.uk/blog/gbt-vs-ccs2-chinese-ev-charging)
+- [NEDC vs WLTP range on Chinese cars](https://www.providenceauto.co.uk/blog/nedc-vs-wltp-range-chinese-cars)
+- [Which Chinese brands build right-hand drive](https://www.providenceauto.co.uk/blog/chinese-car-brands-that-build-right-hand-drive)
+- [Importing a Chinese electric car to the UK](https://www.providenceauto.co.uk/blog/importing-a-chinese-electric-car-to-the-uk)
+- [Importing a Chinese electric car to Ireland](https://www.providenceauto.co.uk/blog/importing-a-chinese-electric-car-to-ireland)
+- [Checks before importing a Chinese EV](https://www.providenceauto.co.uk/blog/checks-before-importing-a-chinese-ev)
+- [Zeekr 7X vs BYD Sealion 7](https://www.providenceauto.co.uk/blog/zeekr-7x-vs-byd-sealion-7)
+- [Xpeng G6 vs BYD Sealion 7](https://www.providenceauto.co.uk/blog/xpeng-g6-vs-byd-sealion-7)
+- [Zeekr 7X vs Xpeng G6](https://www.providenceauto.co.uk/blog/zeekr-7x-vs-xpeng-g6)
+- [Geely EX5 vs BYD Atto 3 EVO](https://www.providenceauto.co.uk/blog/geely-ex5-vs-byd-atto-3-evo)
+- [Chery Tiggo 7 Super Hybrid vs Jaecoo J7 SHS](https://www.providenceauto.co.uk/blog/chery-tiggo-7-super-hybrid-vs-jaecoo-j7-shs)
+- [Omoda C9 SHS vs Jaecoo J8 SHS](https://www.providenceauto.co.uk/blog/omoda-c9-shs-vs-jaecoo-j8-shs)
+- [Chery Tiggo 4 Hybrid vs Jaecoo J5 Hybrid](https://www.providenceauto.co.uk/blog/chery-tiggo-4-hybrid-vs-jaecoo-j5-hybrid)
+
+## Other pages
+
+- [Import cars by country](https://www.providenceauto.co.uk/import-cars-from)
+- [Japanese cars](https://www.providenceauto.co.uk/import-japanese-cars)
+- [Inquiries from dealerships](https://www.providenceauto.co.uk/b2b-inquiry)
+- [Ireland car import cost calculator](https://www.providenceauto.co.uk/ireland-cost-calculator)
+- [Import guides](https://www.providenceauto.co.uk/blog)
+- [Automotive news](https://www.providenceauto.co.uk/latest-news)
+
+## What is and is not included
+
+- Prices are CNF: the car, export and shipping to the destination port.
+- Import duty, VAT and registration taxes are paid by the importer in their own country.
+- We support customs clearance with a complete set of documents. We do not act as the customs broker.
+- Bidding at auction applies to Japan only.
 
 ## Contact
 
-- Website: https://www.providenceauto.co.uk
-- Source a vehicle: https://www.providenceauto.co.uk/request
+- Send an inquiry: https://www.providenceauto.co.uk/request
+- About the company: https://www.providenceauto.co.uk/about-us

@@ -22,7 +22,7 @@
 // Every claim about Providence is on the list in seo-page-rules.md §2.2 or is
 // the business's own answer above. Every world fact (the destination duty
 // rules) names its primary source and was read on 30 November 2026:
-//   • UK Trade Tariff, commodity 8703 80 10 90: 10% third-country duty
+//   • UK Trade Tariff, commodity 8703 80 10 10: 10% third-country duty
 //     (erga omnes), no preferential rate for China.
 //   • Commission Implementing Regulation (EU) 2024/2754 of 29 October 2024:
 //     definitive countervailing duty on new battery-electric cars originating
@@ -303,5 +303,45 @@ export const CHINESE_CARS_GUIDES = [
   {
     slug: "landed-cost-of-a-chinese-rhd-car",
     label: "The landed cost of a Chinese RHD car",
+  },
+  {
+    slug: "import-duty-on-chinese-cars-uk",
+    label: "Import duty on Chinese cars in the UK",
+  },
+  {
+    slug: "is-an-imported-car-new-or-used",
+    label: "Is an imported car new or used?",
+  },
+  {
+    slug: "gbt-vs-ccs2-chinese-ev-charging",
+    label: "Which plug does a Chinese EV have?",
+  },
+  {
+    slug: "nedc-vs-wltp-range-chinese-cars",
+    label: "NEDC vs WLTP range on Chinese cars",
+  },
+  {
+    slug: "zeekr-7x-vs-byd-sealion-7",
+    label: "Zeekr 7X vs BYD Sealion 7",
+  },
+  {
+    slug: "xpeng-g6-vs-byd-sealion-7",
+    label: "Xpeng G6 vs BYD Sealion 7",
+  },
+  {
+    slug: "geely-ex5-vs-byd-atto-3-evo",
+    label: "Geely EX5 vs BYD Atto 3 EVO",
+  },
+  {
+    slug: "chery-tiggo-7-super-hybrid-vs-jaecoo-j7-shs",
+    label: "Chery Tiggo 7 Super Hybrid vs Jaecoo J7 SHS",
+  },
+  {
+    slug: "omoda-c9-shs-vs-jaecoo-j8-shs",
+    label: "Omoda C9 SHS vs Jaecoo J8 SHS",
+  },
+  {
+    slug: "chery-tiggo-4-hybrid-vs-jaecoo-j5-hybrid",
+    label: "Chery Tiggo 4 Hybrid vs Jaecoo J5 Hybrid",
   },
 ];
