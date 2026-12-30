@@ -1,0 +1,200 @@
+{
+  "_comment": "BYD TiTAN 7 DM, exported NEW in right-hand drive. NAME: the badge on this car and its brochure is TiTAN 7 DM; BYD sells the same car as the Ti7 (also written Ti 7) in most export markets, and that is the name buyers search. BYD Indonesia's head of marketing confirmed on 26 November 2026 that TiTAN 7 is the renamed Ti7 (https://oto.detik.com/berita/d-8771176/byd-kok-ganti-nama-suv-ti-7-jadi-titan-7-di-indonesia), and BYD's own TiTAN 7 page serves its photographs under ti7 file names. One page carries both names; do not build a second one for Ti7. SPEC SOURCE: the brochure supplied by Rakeez, 'BYD TiTAN 7 DM', December 2026 version, read 31 December 2026; every figure here is from its specification table. DISCREPANCIES, brochure followed each time: BYD's TiTAN 7 web page says 12.5-inch instrument display where the brochure says 10.25-inch (twice); the Chinese-market car is quoted at 115 kW engine power where the brochure says 110 kW; one press report says 0-100 km/h in 4.9 s where the brochure and BYD's page say 4.8 s; the brochure headline says 12-way driver seat where its table says 6-way (Premium) and 8-way (Performance), so no seat-adjustment count is printed. LEFT OUT because the brochure does not publish them: combined engine-plus-motor output, combined range, CO2 emissions, towing capacity, a 360-degree camera, a crash rating. PRICING: none; the request gave no price. SOURCE COUNTRY: none named and countryOfOrigin blank on purpose (business instruction 22 December 2026). STEERING: right-hand drive confirmed by the brochure and by BYD's cabin photographs. IMAGES: official BYD website photography from https://www.byd.com/id/car/titan7dm (material/__APAC/byd-site/id/titan-7/...), downloaded 31 December 2026 and re-encoded to WebP. The account owner confirmed on 31 December 2026 that we have permission to use online stock imagery for this page, and on 22 December 2026 that commercial use of official BYD brand-site imagery is cleared. The photographs are illustrative, not of a specific car. Not used: the U-turn frame with a diagram over it, and the camping and people frames. PLATES: no country plate in any frame; the plate position shows BYD's own model placard, 'BYD TiTAN 7 DM'. DESTINATIONS: the business asked for the Caribbean, Kenya, Tanzania and Zimbabwe on 31 December 2026. No EU market is offered (Ireland, Malta, Cyprus, Germany): a Dutch court barred BYD from selling the Ti7 in the EU on 20 November 2026 in the design case brought by JLR (Reuters, https://www.reuters.com/world/china/chinas-byd-has-suv-that-infringes-jlr-defender-design-dutch-court-rules-2026-11-20/). Do not add one, and do not compare this car with the Land Rover Defender in copy, without asking. RUN: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/byd-titan-7-dm-ti7.json --env staging --publish (production is handed to Rakeez).",
+  "make": "BYD",
+  "model": "TiTAN 7 DM (Ti7)",
+  "year": "2026",
+  "trim": "",
+  "condition": "New",
+  "countryOfOrigin": "",
+  "slug": "byd-titan-7-dm-ti7",
+  "displacement": "1.5-litre",
+  "engineConfig": "turbo petrol engine (110 kW) with front and rear electric motors",
+  "maxPower": "360 kW total motor power",
+  "maxTorque": "630 Nm total motor torque",
+  "transmission": "DM-p plug-in hybrid, all-wheel drive",
+  "fuelSystem": "Plug-in hybrid (petrol)",
+  "upholstery": "Synthetic leather seats",
+  "infotainment": "15.6-inch touch screen with GPS and 4G, Apple CarPlay and Android Auto, 10.25-inch LCD instrument panel",
+  "steeringOptions": ["RHD"],
+  "_destinationsComment": "Order is the ranking. The first five take the buttons; Zimbabwe, Barbados, the Bahamas and Guyana are 'listed' markets (focusList false), so they always render as text links.",
+  "destinations": [
+    "kenya",
+    "tanzania",
+    "jamaica",
+    "trinidad-and-tobago",
+    "grenada",
+    "zimbabwe",
+    "barbados",
+    "bahamas",
+    "guyana"
+  ],
+  "tags": ["chinese-cars", "hybrid-cars", "suvs", "7-seater-cars"],
+  "searchTags": [
+    "byd",
+    "ti7",
+    "ti-7",
+    "byd-ti7",
+    "titan-7",
+    "byd-titan-7-dm",
+    "chinese",
+    "rhd",
+    "new",
+    "7-seater",
+    "plug-in-hybrid",
+    "suv",
+    "4x4"
+  ],
+  "isUpcoming": false,
+  "features": [
+    "Seven seats in three rows",
+    "Panoramic glass roof with electric sunshade",
+    "Ventilated electric front seats",
+    "Three-zone automatic air conditioning",
+    "Adaptive cruise control and lane-keeping",
+    "Automatic emergency braking and blind-spot monitoring",
+    "V2L vehicle-to-load power supply",
+    "Full-size spare tyre",
+    "Apple CarPlay and Android Auto",
+    "50 W wireless phone charging",
+    "Hill descent control",
+    "Roof rack",
+    "Keyless entry with NFC card or phone key",
+    "ISOFIX child-seat fixings"
+  ],
+  "grades": [
+    {
+      "name": "Performance",
+      "isDefault": true,
+      "imageIndex": 0,
+      "summary": "The all-wheel-drive TiTAN 7 DM, with the bigger battery and the off-road modes.",
+      "highlights": [
+        "All-wheel drive with Snow, Mud, Sand and Mountain modes",
+        "360 kW and 630 Nm from two motors, 0–100 km/h in 4.8 seconds",
+        "35.6 kWh battery, 155 km electric range (NEDC)",
+        "DiSus-C adjustable damping",
+        "Leopard U-turn (turns around in place) and creep mode",
+        "Built-in front refrigerator and windscreen head-up display",
+        "Massage and memory front seats, ventilated second row",
+        "18 speakers and 20-inch wheels",
+        "High-speed tyre burst assist"
+      ]
+    },
+    {
+      "name": "Premium",
+      "imageIndex": 3,
+      "summary": "The front-wheel-drive TiTAN 7 DM, with the same seven seats and safety systems.",
+      "engineConfig": "turbo petrol engine (110 kW) with a front electric motor",
+      "maxPower": "200 kW front motor",
+      "maxTorque": "315 Nm front motor",
+      "transmission": "DM-i plug-in hybrid, front-wheel drive",
+      "highlights": [
+        "Front-wheel drive with a 200 kW, 315 Nm motor",
+        "26.6 kWh battery, 110 km electric range (NEDC)",
+        "0–100 km/h in 8.4 seconds",
+        "14 speakers and 19-inch wheels",
+        "Snow mode"
+      ]
+    }
+  ],
+  "valuePoints": [
+    {
+      "title": "You import it new, in right-hand drive",
+      "description": "BYD builds the TiTAN 7 DM in right-hand drive. Our own team exports it new, in the grade and colour you choose, to your port of arrival, whether that is Mombasa, Dar es Salaam, Kingston or Port of Spain."
+    },
+    {
+      "title": "Seven seats, and ready for a rough road",
+      "description": "You get three rows, 205 mm of unladen ground clearance, a 600 mm fording depth and a full-size spare tyre on both grades. The Performance adds all-wheel drive with Snow, Mud, Sand and Mountain modes."
+    },
+    {
+      "title": "You see the landed figure first",
+      "description": "Tell us the grade, the colour and your country, and the landed figure is worked out for that car: the CNF price you pay us, and the duty and taxes on a plug-in hybrid you pay your own customs authority, itemised before you commit."
+    },
+    {
+      "title": "Electric for the daily drive, petrol for the distance",
+      "description": "The battery is rated for 155 km on the Performance and 110 km on the Premium (NEDC), and a 1.5-litre turbo petrol engine with a 60-litre tank takes over when it runs down."
+    },
+    {
+      "title": "Inspected before your money moves",
+      "description": "Our own team inspects the car, photographed, before your funds are released. Our own office clears it for export and ships it under marine cover, tracked by milestone, to your port."
+    }
+  ],
+  "customData": [
+    {
+      "label": "Electric range (NEDC)",
+      "value": "155 km (Performance); 110 km (Premium)"
+    },
+    { "label": "Seats", "value": "7" },
+    {
+      "label": "Ground clearance",
+      "value": "205 mm unladen; 180 mm fully loaded"
+    },
+    { "label": "Fording depth", "value": "600 mm" },
+    {
+      "label": "Battery",
+      "value": "35.6 kWh (Performance); 26.6 kWh (Premium), BYD Blade Battery"
+    },
+    {
+      "label": "0–100 km/h",
+      "value": "4.8 seconds (Performance); 8.4 seconds (Premium)"
+    },
+    { "label": "Fuel tank", "value": "60 litres" },
+    {
+      "label": "Luggage space",
+      "value": "127 litres; 970 with the third row down; 1,830 with the second and third rows down"
+    },
+    {
+      "label": "DC charging",
+      "value": "Up to 73 kW (Performance); 54 kW (Premium)"
+    },
+    { "label": "AC charging", "value": "6.6 kW" },
+    {
+      "label": "Length × width × height",
+      "value": "5,146 × 1,995 × 1,863 mm"
+    },
+    { "label": "Wheelbase", "value": "2,920 mm" },
+    { "label": "Approach and departure angles", "value": "24° and 25°" },
+    { "label": "Turning radius", "value": "5.7 m" },
+    {
+      "label": "Kerb weight",
+      "value": "2,510 kg (Performance); 2,325 kg (Premium)"
+    },
+    {
+      "label": "Tyres",
+      "value": "255/55 R20 (Performance); 255/60 R19 (Premium)"
+    },
+    { "label": "Also sold as", "value": "BYD Ti7" }
+  ],
+  "images": [
+    "/cars/byd-titan-7-dm-ti7/front-three-quarter.webp",
+    "/cars/byd-titan-7-dm-ti7/rhd-dashboard.webp",
+    "/cars/byd-titan-7-dm-ti7/rear-three-quarter-sand.webp",
+    "/cars/byd-titan-7-dm-ti7/front-nebula-silver.webp",
+    "/cars/byd-titan-7-dm-ti7/rhd-cabin.webp",
+    "/cars/byd-titan-7-dm-ti7/side-profile.webp",
+    "/cars/byd-titan-7-dm-ti7/front-hillside.webp",
+    "/cars/byd-titan-7-dm-ti7/front-seats.webp",
+    "/cars/byd-titan-7-dm-ti7/rows-folded.webp",
+    "/cars/byd-titan-7-dm-ti7/centre-refrigerator.webp",
+    "/cars/byd-titan-7-dm-ti7/studio-nebula-silver.webp",
+    "/cars/byd-titan-7-dm-ti7/studio-ti-grey.webp",
+    "/cars/byd-titan-7-dm-ti7/studio-cosmos-black.webp"
+  ],
+  "heroImageUrl": "/cars/byd-titan-7-dm-ti7/front-three-quarter.webp",
+  "_colorsComment": "Paint and trim names are the brochure's. The brochure prints the interior as 'Blue + Black'. Hex values are our approximation of its printed swatches.",
+  "exteriorColors": [
+    { "name": "Nebula Silver", "hex": "#c4c5c6", "imageIndex": 10 },
+    { "name": "Ti Grey", "hex": "#474447", "imageIndex": 11 },
+    { "name": "Cosmos Black", "hex": "#121213", "imageIndex": 12 }
+  ],
+  "interiorColors": [
+    {
+      "name": "Blue",
+      "hex": "#25344c",
+      "isDualTone": true,
+      "hex2": "#17181a",
+      "secondaryName": "Black",
+      "imageIndex": 4
+    }
+  ],
+  "notes": "You can import the BYD TiTAN 7 DM (Ti7), a 7-seat plug-in hybrid SUV, in right-hand drive to Kenya or the Caribbean. The car comes new. Our own team inspects it before your money moves and exports it to your port, and you see one landed figure, itemised, before you commit. BYD sells this car as the Ti7 in most markets and as the TiTAN 7 DM in others. The Performance grade has all-wheel drive, 360 kW of total motor power and 630 Nm, reaches 100 km/h in 4.8 seconds and is rated for 155 km on electricity (NEDC). The Premium is front-wheel drive, with a 200 kW motor and a 110 km rating. Both pair a 1.5-litre turbo petrol engine with a BYD Blade battery and a 60-litre tank. You can import a BYD Ti7 to Kenya, Tanzania, Zimbabwe, Jamaica, Trinidad & Tobago, Barbados, Grenada, Guyana and the Bahamas, with your country's import rules and its duty on a plug-in hybrid confirmed for your exact grade first. Colour swatches are our approximation of the factory paint, not a colour match."
+}

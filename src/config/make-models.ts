@@ -30,6 +30,7 @@ export const MAKE_MODELS: Readonly<Record<string, readonly string[]>> = {
     "Sealion 7",
     "Sealion 8",
     "Shark 6",
+    "TiTAN 7 DM (Ti7)",
   ],
   Chery: [
     "C5",
