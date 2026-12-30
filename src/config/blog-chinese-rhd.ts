@@ -2030,7 +2030,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
       "byd sealion 7 rhd",
     ],
     readingTimeMins: 4,
-    heroAlt: "A Geely EX5 electric SUV being driven",
+    heroAlt: "A Geely EX5 electric SUV, rear three-quarter view",
     related: [
       "geely-ex5-grades-explained",
       "byd-sealion-7-grades-explained",
@@ -2078,7 +2078,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
       "plug-in hybrid suv rhd",
     ],
     readingTimeMins: 4,
-    heroAlt: "A Chery Tiggo 7 Super Hybrid in turquoise blue",
+    heroAlt: "A blue Chery Tiggo 7 Super Hybrid",
     related: [
       "chery-tiggo-7-grades-explained",
       "byd-sealion-6-grades-explained",

@@ -17,9 +17,8 @@ export default function Body() {
   return (
     <>
       <Lead>
-        The Geely EX5 has two grades, and the usual rule applies backwards:
-        paying attention only to the equipment list leads you to the car that
-        travels less far. Here is what separates the Complete from the Inspire.
+        The Geely EX5 has two grades, and the better-equipped one travels less
+        far on a charge. Here is what separates the Complete from the Inspire.
       </Lead>
 
       <KeyTakeaways
@@ -70,9 +69,8 @@ export default function Body() {
       <P>
         Geely prints one acceleration time for the EX5, 7.4 seconds to 100 km/h,
         and one charging claim: 30% to 80% in about 20 minutes on a DC charger,
-        at up to 100 kW. The build page also lists the same portable charging
-        cable and the same dark Midnight interior for both. You are choosing
-        comfort, not performance.
+        at up to 100 kW. Both come with a portable charging cable. You are
+        choosing comfort, not performance.
       </P>
 
       <H2 id="british">Britain has four grades, not two</H2>
