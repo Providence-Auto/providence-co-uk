@@ -137,7 +137,7 @@ async function liveTypeRows(): Promise<VehicleTypeRow[]> {
 
   const chinese = row(
     CHINESE_CARS_TAG,
-    "Chinese cars",
+    "Chinese RHD cars",
     CHINESE_CARS_PATH,
     inTag(CHINESE_CARS_TAG),
   );

@@ -14,7 +14,8 @@
 //   • NZ Customs Working Tariff Document, Section XVII (effective 20 Oct 2026);
 //     IRD "Zero-rated supplies" (updated 22 Jun 2026); NZTA media release on
 //     road user charges for EVs and plug-in hybrids from 1 April 2024.
-//   • UK Trade Tariff, commodity 8703 80 10 90 (read through the API).
+//   • UK Trade Tariff, commodity 8703 80 10 10, new battery-electric cars
+//     (read through the API; 31 December 2026).
 //   • Commission Implementing Regulation (EU) 2024/2754 (EUR-Lex).
 //   • Model figures: the manufacturers' Australian and New Zealand sites and
 //     brochures, as recorded in each car's brief in scripts/briefs/.
@@ -35,6 +36,7 @@ import { ARTICLE_CTAS, blogCtaFields, importFromCta } from "./article-ctas";
 import type { BlogFAQ, BlogPost, BlogTocItem } from "./blog";
 
 const PUBLISHED = "2026-11-30";
+const WAVE_TWO = "2026-12-31";
 const HERO = (slug: string) => `/blog/chinese-rhd/${slug}.webp`;
 const OG = (slug: string) => `/blog/chinese-rhd/og/${slug}.jpg`;
 
@@ -54,6 +56,10 @@ type Entry = {
   faqs: BlogFAQ[];
   cta?: "chineseRhd" | "australia" | "new-zealand";
   isPillar?: boolean;
+  /** Publish date when it is not the cluster's launch date. */
+  published?: string;
+  /** Set when an existing post is revised after it was published. */
+  updated?: string;
 };
 
 function post(e: Entry): BlogPost {
@@ -74,8 +80,8 @@ function post(e: Entry): BlogPost {
     primaryKeyword: e.primaryKeyword,
     keywords: e.keywords,
     author: "Providence Auto",
-    publishDate: PUBLISHED,
-    updatedDate: PUBLISHED,
+    publishDate: e.published ?? PUBLISHED,
+    updatedDate: e.updated ?? e.published ?? PUBLISHED,
     readingTimeMins: e.readingTimeMins,
     heroImage: HERO(e.slug),
     ogImage: OG(e.slug),
@@ -284,6 +290,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
   }),
   post({
     slug: "chinese-car-brands-that-build-right-hand-drive",
+    updated: WAVE_TWO,
     title: "Chinese Car Brands That Build Right-Hand Drive",
     h1: "Which Chinese Car Brands Build Right-Hand Drive?",
     seoTitle: "Chinese Car Brands That Build Right-Hand Drive",
@@ -298,6 +305,8 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
       "byd right hand drive",
       "chery right hand drive",
       "jetour right hand drive",
+      "are chinese cars rhd or lhd",
+      "does china make right hand drive cars",
     ],
     readingTimeMins: 6,
     heroAlt: "A white Zeekr 7X electric SUV, rear three-quarter view",
@@ -309,11 +318,16 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
     ],
     toc: [
       { id: "short-answer", label: "The short answer" },
+      { id: "rhd-or-lhd", label: "Are Chinese cars RHD or LHD?" },
       { id: "brands", label: "The brands and their RHD models" },
       { id: "coming", label: "Brands not yet on sale in RHD there" },
       { id: "check", label: "How to check a model is RHD" },
     ],
     faqs: [
+      {
+        q: "Are Chinese cars RHD or LHD?",
+        a: "Both. Cars for mainland China are left-hand drive, because traffic there keeps to the right. BYD, Chery, Geely, Jaecoo, Omoda, Xpeng and Zeekr also build right-hand-drive versions of some models for countries that drive on the left. Check the exact car, because one model name can be sold in both forms.",
+      },
       {
         q: "Does BYD make right-hand-drive cars?",
         a: "Yes. BYD Australia sells the Shark 6, Sealion 7, Sealion 6 and Atto 3 EVO among others, all in right-hand drive for the Australian market.",
@@ -377,6 +391,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
   }),
   post({
     slug: "importing-a-chinese-electric-car-to-the-uk",
+    updated: WAVE_TWO,
     title: "Importing a Chinese Electric Car to the UK",
     h1: "Importing a Chinese Electric Car to the UK",
     seoTitle: "Importing a Chinese Electric Car to the UK",
@@ -879,6 +894,516 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
       {
         q: "How long does shipping from New Zealand take?",
         a: "Roughly 2–3 weeks to Australia and the Pacific and 5–8 weeks further afield, from Auckland, Tauranga or Lyttelton.",
+      },
+    ],
+  }),
+
+  // ── Second set, 31 December 2026: explainers and comparisons that name no
+  // source country (business decision 2026-12-22 for the landing page).
+  post({
+    slug: "is-an-imported-car-new-or-used",
+    published: WAVE_TWO,
+    title: "Is an Imported Car New or Used? How Each Country Decides",
+    h1: "Is an Imported Car New or Used? How Each Country Decides",
+    seoTitle: "Is an Imported Car New or Used? Rules by Country",
+    description:
+      "Is an imported car new or used at the border? What the UK, Kenya, Fiji and Mauritius look at, and why the first registration date usually decides it.",
+    excerpt:
+      "A car with delivery miles can still count as used. The first registration, not the odometer, is what most authorities look at.",
+    primaryKeyword: "is an imported car new or used",
+    keywords: [
+      "new or used imported car",
+      "v267 declaration of newness",
+      "date of first registration import",
+      "import brand new car rules",
+      "unregistered car import",
+      "nearly new car import age limit",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A Jaecoo J5 Hybrid SUV parked on a driveway",
+    related: [
+      "how-to-import-a-chinese-rhd-car",
+      "checks-before-importing-a-chinese-ev",
+      "import-duty-on-chinese-cars-uk",
+      "do-i-need-an-iva-test",
+    ],
+    toc: [
+      { id: "short-answer", label: "The short answer" },
+      { id: "by-country", label: "What each country looks at" },
+      { id: "uk", label: "The UK test has four parts" },
+      {
+        id: "short-registration",
+        label: "Why a few weeks on a number plate matters",
+      },
+      { id: "ask", label: "What to ask before the car ships" },
+    ],
+    faqs: [
+      {
+        q: "Does delivery mileage make a car used?",
+        a: "Not by itself in the UK. The DVLA accepts a car as new when it has reasonable delivery mileage, has never been permanently registered in another country, has not been sold at retail, and is a current model or one that ended production in the last two years. All four conditions have to be met.",
+      },
+      {
+        q: "Is an unregistered car always treated as new?",
+        a: "No. The DVLA's used-vehicle form, V55/5, covers older vehicles that have never been registered. A car that sat unregistered for years, or whose model ended production more than two years ago, does not meet the DVLA's test for a new vehicle even though it has never had a number plate.",
+      },
+      {
+        q: "Which date does Kenya use for the age limit?",
+        a: "Kenya counts from the year of first registration, not the year of manufacture, according to The Star's report of the Kenya Bureau of Standards notice of 24 November 2026. From 1 January 2027 a used vehicle must have been first registered on or after 1 January 2020.",
+      },
+      {
+        q: "What proves that an imported car is new?",
+        a: "For UK registration, the manufacturer's certificate of newness, or form V267 if you cannot get one. Keep the invoice, the export paperwork and anything that shows whether the car was ever registered abroad, because the registration history is what authorities ask about first.",
+      },
+    ],
+  }),
+  post({
+    slug: "import-duty-on-chinese-cars-uk",
+    published: WAVE_TWO,
+    title: "Import Duty on Chinese Cars in the UK",
+    h1: "Import Duty on Chinese Cars in the UK: Electric, Hybrid, Petrol and Pickup",
+    seoTitle: "Import Duty on Chinese Cars UK: 10% by Powertrain",
+    description:
+      "Import duty on Chinese cars in the UK is 10%, electric or petrol, with no extra China tariff. The codes, the VAT and the 0% line that misleads people.",
+    excerpt:
+      "The UK charges 10% on a Chinese-built car whatever powers it. The tariff also shows a 0% line, and it is only for ambulances.",
+    primaryKeyword: "import duty on chinese cars uk",
+    keywords: [
+      "chinese car import tax uk",
+      "uk tariff on chinese electric cars",
+      "8703 80 10",
+      "import duty byd uk",
+      "uk duty on chinese hybrid cars",
+      "chinese pickup import duty uk",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "An Omoda E5 electric SUV, front three-quarter view",
+    related: [
+      "importing-a-chinese-electric-car-to-the-uk",
+      "importing-a-chinese-electric-car-to-ireland",
+      "landed-cost-of-a-chinese-rhd-car",
+      "is-an-imported-car-new-or-used",
+    ],
+    toc: [
+      { id: "short-answer", label: "The short answer" },
+      { id: "rates", label: "The rate for each type of car" },
+      { id: "zero-line", label: "Why the tariff also says 0%" },
+      { id: "origin", label: "Duty follows the factory, not the badge" },
+      { id: "eu", label: "How Ireland and the EU differ" },
+      { id: "example", label: "What 10% means on a real entry" },
+    ],
+    faqs: [
+      {
+        q: "Does the UK charge extra tariffs on Chinese electric cars?",
+        a: "No, not when the UK Trade Tariff was read on 31 December 2026. A new battery-electric car pays the standard 10% third-country duty, the same as one built in any country without a trade preference. The European Union does charge an extra countervailing duty on battery-electric cars built in China, which is why Ireland is different.",
+      },
+      {
+        q: "Is there a 0% duty rate for Chinese cars in the UK?",
+        a: "No. The tariff shows a 0% suspension beside the 10% rate on passenger-car codes, but its footnote limits it to ambulances. It does not apply to an ordinary car. A car built in China pays 10%, because the tariff lists no preferential rate for China.",
+      },
+      {
+        q: "Does a Chinese-brand car built in Thailand pay the same duty?",
+        a: "Duty follows the country where the car was made, not the badge, so a car built outside China is treated by its own origin. The 10% rate still applies unless the UK has a preference for that country and the car qualifies for it with proof of origin.",
+      },
+      {
+        q: "Is VAT charged as well as import duty?",
+        a: "Yes. The UK Trade Tariff shows import VAT at 20% on these cars, and it is charged on top of the duty. Vehicle approval, the first registration fee and road tax are separate again, and all of them are paid by the importer in their own name.",
+      },
+    ],
+  }),
+  post({
+    slug: "nedc-vs-wltp-range-chinese-cars",
+    published: WAVE_TWO,
+    title: "NEDC vs WLTP Range on Chinese Cars",
+    h1: "NEDC vs WLTP Range: How Big Is the Gap on Chinese Cars?",
+    seoTitle: "NEDC vs WLTP Range on Chinese Cars: The Real Gap",
+    description:
+      "NEDC vs WLTP range compared on six Chinese cars using the makers' own figures. WLTP came out 12% to 16% lower, so check the test name before the number.",
+    excerpt:
+      "The same car can be sold with two range figures. On six versions with both published, WLTP was 12% to 16% lower than NEDC.",
+    primaryKeyword: "nedc vs wltp range",
+    keywords: [
+      "nedc to wltp",
+      "byd sealion 7 real range",
+      "nedc range explained",
+      "cltc vs wltp",
+      "chinese ev range figures",
+      "jaecoo j7 electric range",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A BYD Sealion 7 electric SUV in side profile",
+    related: [
+      "checks-before-importing-a-chinese-ev",
+      "gbt-vs-ccs2-chinese-ev-charging",
+      "zeekr-7x-vs-byd-sealion-7",
+      "chinese-plug-in-hybrids-in-right-hand-drive",
+    ],
+    toc: [
+      { id: "short-answer", label: "The short answer" },
+      { id: "table", label: "The gap on six versions" },
+      { id: "why", label: "Why the two tests disagree" },
+      { id: "compare", label: "How to compare two cars fairly" },
+    ],
+    faqs: [
+      {
+        q: "Is WLTP range closer to real driving than NEDC?",
+        a: "WLTP is the more demanding test. Kia's comparison gives it an average speed of 46.6 km/h against 34 km/h for NEDC, and a higher top speed. Both are laboratory figures, so motorway speeds, cold weather, heating and a full load can still bring real range below the WLTP number.",
+      },
+      {
+        q: "Can I convert NEDC range to WLTP?",
+        a: "Only roughly. On the six car versions compared here, WLTP was between 11.8% and 15.9% lower than NEDC. That is a spread, not a rule. If a maker publishes only an NEDC figure, treat it as optimistic and ask whether a WLTP figure exists for the same grade.",
+      },
+      {
+        q: "What is CLTC range?",
+        a: "CLTC is the test cycle China uses for cars sold there. It is a different test from both NEDC and WLTP, so a CLTC figure should not be set beside a WLTP one. If an advert quotes a long range and does not name the test, ask which cycle it is.",
+      },
+      {
+        q: "Why do two adverts show different ranges for the same car?",
+        a: "Usually because they quote different tests, different grades or different charge windows. BYD's Sealion 7 page prints 567 km and 482 km for the same grade, one on NEDC and one on WLTP. Match the test, the grade and the battery before comparing anything.",
+      },
+    ],
+  }),
+  post({
+    slug: "gbt-vs-ccs2-chinese-ev-charging",
+    published: WAVE_TWO,
+    title: "GB/T vs CCS2: Which Plug Does a Chinese EV Have?",
+    h1: "GB/T vs CCS2: Which Charging Plug Does a Chinese EV Have?",
+    seoTitle: "GB/T vs CCS2: Which Plug Does a Chinese EV Have?",
+    description:
+      "GB/T vs CCS2 explained: cars built for China use GB/T plugs, which do not fit UK or EU chargers. How to check the socket before you import a Chinese EV.",
+    excerpt:
+      "The same model can leave the factory with two different sockets. One fits chargers in Britain, Ireland and Hong Kong. The other does not.",
+    primaryKeyword: "gb/t vs ccs2",
+    keywords: [
+      "gbt charging port",
+      "chinese ev charger type",
+      "byd ccs2 or gbt",
+      "type 2 charging chinese car",
+      "gb/t adapter uk",
+      "chinese ev charging abroad",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "An Xpeng G6 electric SUV, rear three-quarter view",
+    related: [
+      "checks-before-importing-a-chinese-ev",
+      "nedc-vs-wltp-range-chinese-cars",
+      "importing-a-byd-in-right-hand-drive",
+      "importing-a-chinese-electric-car-to-the-uk",
+    ],
+    toc: [
+      { id: "short-answer", label: "The short answer" },
+      { id: "standards", label: "Which plug is used where" },
+      { id: "cars", label: "What the makers list on right-hand-drive cars" },
+      { id: "adapters", label: "What an adapter can and cannot do" },
+      { id: "check", label: "Four checks before you commit" },
+    ],
+    faqs: [
+      {
+        q: "Can a GB/T car charge at a UK charger?",
+        a: "Not directly. UK public chargers have to offer Type 2 or CCS2 connectors, and Hong Kong's Transport Department says those are not compatible with equipment built to China's GB/T 20234 standard unless a suitable device such as an adapter is used. A car with CCS2 and Type 2 sockets avoids the problem.",
+      },
+      {
+        q: "Do right-hand-drive BYDs have CCS2?",
+        a: "BYD's right-hand-drive brochures list CCS2 for fast charging on the Sealion 7, Sealion 6 and Shark 6, and Type 2 for home charging on the Sealion 7 and Sealion 6. Check the brochure for the exact grade and market of the car you are looking at.",
+      },
+      {
+        q: "Is a GB/T to CCS2 adapter a good answer?",
+        a: "Treat it as a fallback, not a plan. The two systems differ in how the car and the charger communicate as well as in the shape of the plug, so an adapter has to suit the car, the charger and the power level. Ask the charger operator whether adapters are allowed.",
+      },
+      {
+        q: "How do I tell GB/T and Type 2 apart?",
+        a: "They look alike, so do not judge from a photo of a closed flap. Ask for a clear picture of the open sockets and the name of each standard in writing. A car built for China has separate sockets for slow and fast charging, while CCS2 combines them in one.",
+      },
+    ],
+  }),
+  post({
+    slug: "zeekr-7x-vs-byd-sealion-7",
+    published: WAVE_TWO,
+    title: "Zeekr 7X vs BYD Sealion 7",
+    h1: "Zeekr 7X vs BYD Sealion 7: Range, Charging and Power Compared",
+    seoTitle: "Zeekr 7X vs BYD Sealion 7 (RHD Compared)",
+    description:
+      "Zeekr 7X vs BYD Sealion 7 in right-hand drive: WLTP range, charging speed, power and space from the makers' figures, and which one suits which buyer.",
+    excerpt:
+      "Near-identical wheelbases, very different charging. The Zeekr goes further and charges faster; the BYD keeps the choice simple.",
+    primaryKeyword: "zeekr 7x vs byd sealion 7",
+    keywords: [
+      "byd sealion 7 vs zeekr 7x",
+      "zeekr 7x range",
+      "byd sealion 7 range",
+      "zeekr 7x rhd",
+      "byd sealion 7 right hand drive",
+      "chinese electric suv comparison",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A BYD Sealion 7 electric SUV, front three-quarter view",
+    related: [
+      "zeekr-7x-vs-xpeng-g6",
+      "xpeng-g6-vs-byd-sealion-7",
+      "nedc-vs-wltp-range-chinese-cars",
+      "gbt-vs-ccs2-chinese-ev-charging",
+    ],
+    toc: [
+      { id: "short-answer", label: "The verdict" },
+      { id: "table", label: "Side by side" },
+      { id: "charging", label: "What the charging gap means in practice" },
+      { id: "who", label: "Which one suits you" },
+    ],
+    faqs: [
+      {
+        q: "Which has the longer range, the Zeekr 7X or the BYD Sealion 7?",
+        a: "The Zeekr 7X. Its Long Range version has a 615 km WLTP target from a 100 kWh battery. The longest-range Sealion 7, the Premium, is rated at 482 km WLTP from 82.56 kWh. The entry Zeekr, with a 75 kWh battery, is level with the BYD at 480 km.",
+      },
+      {
+        q: "Which charges faster, the Zeekr 7X or the BYD Sealion 7?",
+        a: "The Zeekr 7X, by a wide margin at a powerful enough charger. Its maker lists peak DC rates of 420 to 450 kW, against 150 kW for the Sealion 7. At a 50 kW or 150 kW public charger most of that advantage disappears, because the charger sets the limit.",
+      },
+      {
+        q: "Do both cars come in all-wheel drive?",
+        a: "Yes, in their top versions. The Zeekr 7X Performance AWD makes 475 kW and the BYD Sealion 7 Performance AWD makes 390 kW. The other versions of both cars are rear-wheel drive. Choosing all-wheel drive costs range on both, compared with the longest-range rear-drive version.",
+      },
+    ],
+  }),
+  post({
+    slug: "xpeng-g6-vs-byd-sealion-7",
+    published: WAVE_TWO,
+    title: "Xpeng G6 vs BYD Sealion 7",
+    h1: "Xpeng G6 vs BYD Sealion 7: Which Electric SUV to Import?",
+    seoTitle: "Xpeng G6 vs BYD Sealion 7 (RHD Compared)",
+    description:
+      "Xpeng G6 vs BYD Sealion 7 in right-hand drive: range, charging, power and boot space from the makers' figures, and which electric SUV suits your driving.",
+    excerpt:
+      "Similar range, but the Xpeng charges far faster and holds more in the boot. The BYD has more power in its entry version.",
+    primaryKeyword: "xpeng g6 vs byd sealion 7",
+    keywords: [
+      "byd sealion 7 vs xpeng g6",
+      "xpeng g6 range",
+      "xpeng g6 rhd",
+      "xpeng g6 charging speed",
+      "byd sealion 7 boot space",
+      "xpeng vs byd",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "An Xpeng G6 electric SUV, front three-quarter view",
+    related: [
+      "zeekr-7x-vs-xpeng-g6",
+      "zeekr-7x-vs-byd-sealion-7",
+      "nedc-vs-wltp-range-chinese-cars",
+      "checks-before-importing-a-chinese-ev",
+    ],
+    toc: [
+      { id: "short-answer", label: "The verdict" },
+      { id: "table", label: "Side by side" },
+      { id: "efficiency", label: "The Xpeng does more with a smaller battery" },
+      { id: "who", label: "Which one suits you" },
+    ],
+    faqs: [
+      {
+        q: "Which has more range, the Xpeng G6 or the BYD Sealion 7?",
+        a: "The Xpeng G6 Long Range, at 525 km WLTP against 482 km for the BYD Sealion 7 Premium. The entry Xpeng, with a 68.5 kWh battery, is rated at 480 km, so it nearly matches the BYD from a battery about 14 kWh smaller.",
+      },
+      {
+        q: "How fast does the Xpeng G6 charge?",
+        a: "Its maker quotes 10% to 80% in 12 minutes, with a peak of 382 kW on the Standard Range and 451 kW on the other two versions. That needs a very powerful charger. At a 150 kW unit the G6 charges at the charger's speed, much like the Sealion 7.",
+      },
+      {
+        q: "Which has the bigger boot?",
+        a: "The Xpeng G6 lists 571 litres behind the rear seats and 1,374 litres with them folded. BYD lists 500 litres for the Sealion 7, plus a 58-litre front boot. Makers do not always measure luggage space the same way, so take your largest item along if you can see the car.",
+      },
+    ],
+  }),
+  post({
+    slug: "chery-tiggo-7-super-hybrid-vs-jaecoo-j7-shs",
+    published: WAVE_TWO,
+    title: "Chery Tiggo 7 Super Hybrid vs Jaecoo J7 SHS",
+    h1: "Chery Tiggo 7 Super Hybrid vs Jaecoo J7 SHS: What Is the Difference?",
+    seoTitle: "Chery Tiggo 7 vs Jaecoo J7: Plug-in Hybrids Compared",
+    description:
+      "Chery Tiggo 7 vs Jaecoo J7 plug-in hybrids in right-hand drive: electric range, battery, drive and equipment compared on the makers' own figures.",
+    excerpt:
+      "Two plug-in hybrids with near-identical batteries and very different characters. All-wheel drive is the deciding line.",
+    primaryKeyword: "chery tiggo 7 vs jaecoo j7",
+    keywords: [
+      "tiggo 7 super hybrid vs jaecoo j7 shs",
+      "jaecoo j7 vs chery tiggo 7",
+      "chery super hybrid electric range",
+      "jaecoo j7 shs awd",
+      "chinese phev suv rhd",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A Chery Tiggo 7 Super Hybrid SUV in turquoise blue",
+    related: [
+      "jaecoo-j7-shs-vs-byd-sealion-6",
+      "chinese-plug-in-hybrids-in-right-hand-drive",
+      "omoda-c9-shs-vs-jaecoo-j8-shs",
+      "nedc-vs-wltp-range-chinese-cars",
+    ],
+    toc: [
+      { id: "short-answer", label: "The verdict" },
+      { id: "table", label: "Side by side" },
+      { id: "fuel", label: "Read the fuel figure with care" },
+      { id: "petrol", label: "Do not confuse it with the petrol Tiggo 7" },
+      { id: "who", label: "Which one suits you" },
+    ],
+    faqs: [
+      {
+        q: "Are the Chery Tiggo 7 and the Jaecoo J7 the same car?",
+        a: "No. Jaecoo is a brand of the Chery group, and the plug-in versions have near-identical battery sizes, 18.4 kWh and 18.3 kWh. The bodies are different, the Jaecoo is 40 mm shorter than the petrol Tiggo 7, and only the Jaecoo is listed with an all-wheel-drive version.",
+      },
+      {
+        q: "Which has the longer electric range?",
+        a: "The Jaecoo J7 SHS in two-wheel drive, at 106 km NEDC against 93 km NEDC for the Tiggo 7 Super Hybrid. On the stricter WLTP test the Jaecoo is rated at 90 km. We found no WLTP figure for the Chery, so compare the two on NEDC only.",
+      },
+      {
+        q: "Does the Chery Tiggo 7 Super Hybrid come with all-wheel drive?",
+        a: "Its right-hand-drive model page lists the Super Hybrid in two versions, Urban and Ultimate, and neither is described as all-wheel drive. The Jaecoo J7 SHS is listed with all-wheel drive, using a second motor on the rear axle. If you need drive to all four wheels, that settles it.",
+      },
+    ],
+  }),
+  post({
+    slug: "geely-ex5-vs-byd-atto-3-evo",
+    published: WAVE_TWO,
+    title: "Geely EX5 vs BYD Atto 3 EVO",
+    h1: "Geely EX5 vs BYD Atto 3 EVO: Two Compact Electric SUVs Compared",
+    seoTitle: "Geely EX5 vs BYD Atto 3 EVO (RHD Compared)",
+    description:
+      "Geely EX5 vs BYD Atto 3 EVO in right-hand drive: WLTP range, charging, acceleration and boot space, with the figures each maker does not publish.",
+    excerpt:
+      "The Atto 3 EVO's two versions are almost different cars. The Geely sits between them on range.",
+    primaryKeyword: "geely ex5 vs byd atto 3",
+    keywords: [
+      "geely ex5 vs byd atto 3 evo",
+      "byd atto 3 evo range",
+      "geely ex5 range",
+      "geely ex5 rhd",
+      "compact chinese electric suv",
+      "byd atto 3 evo premium vs dynamic",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A Geely EX5 electric SUV, front three-quarter view",
+    related: [
+      "checks-before-importing-a-chinese-ev",
+      "nedc-vs-wltp-range-chinese-cars",
+      "importing-a-byd-in-right-hand-drive",
+      "chinese-car-brands-that-build-right-hand-drive",
+    ],
+    toc: [
+      { id: "short-answer", label: "The verdict" },
+      { id: "table", label: "Side by side" },
+      { id: "gaps", label: "What Geely does not publish" },
+      { id: "who", label: "Which one suits you" },
+    ],
+    faqs: [
+      {
+        q: "Which goes further, the Geely EX5 or the BYD Atto 3 EVO?",
+        a: "The BYD Atto 3 EVO Premium, at up to 510 km WLTP. The Geely EX5 is rated at 475 km for the Complete and 450 km for the Inspire. The Atto 3 EVO Dynamic is the shortest of the four at 420 km, so the answer depends on the version.",
+      },
+      {
+        q: "What is the difference between the Atto 3 EVO Dynamic and Premium?",
+        a: "Almost everything that matters for driving. The Dynamic has a 60.48 kWh battery, 150 kW and front-wheel drive. The Premium has 74.88 kWh, 230 kW and rear-wheel drive, and it charges at up to 220 kW. It also has a larger boot and a 101-litre front boot.",
+      },
+      {
+        q: "How fast does the Geely EX5 charge?",
+        a: "Geely lists up to 100 kW on a DC charger, with 30% to 80% in about 20 minutes, and 11 kW on AC. That suits home charging and occasional public stops. The BYD Atto 3 EVO Premium accepts up to 220 kW, which only helps where chargers that powerful exist.",
+      },
+    ],
+  }),
+  post({
+    slug: "omoda-c9-shs-vs-jaecoo-j8-shs",
+    published: WAVE_TWO,
+    title: "Omoda C9 SHS vs Jaecoo J8 SHS",
+    h1: "Omoda C9 SHS vs Jaecoo J8 SHS: Five Seats or Seven?",
+    seoTitle: "Omoda C9 vs Jaecoo J8 SHS: Plug-in Hybrids Compared",
+    description:
+      "Omoda C9 SHS vs Jaecoo J8 SHS plug-in hybrids in right-hand drive: seats, electric range, power and boot space on the makers' figures, and which to pick.",
+    excerpt:
+      "Both list 169 km of electric range on the same test. The number of seats decides it for most families.",
+    primaryKeyword: "omoda c9 vs jaecoo j8",
+    keywords: [
+      "jaecoo j8 shs vs omoda c9 shs",
+      "omoda 9 vs jaecoo 8",
+      "jaecoo j8 7 seater",
+      "omoda c9 electric range",
+      "chinese 7 seater hybrid suv",
+      "large chinese phev rhd",
+    ],
+    readingTimeMins: 4,
+    heroAlt:
+      "An Omoda C9 SHS plug-in hybrid SUV wearing its Omoda 9 name plate",
+    related: [
+      "jaecoo-j7-shs-vs-byd-sealion-6",
+      "chinese-plug-in-hybrids-in-right-hand-drive",
+      "chery-tiggo-7-super-hybrid-vs-jaecoo-j7-shs",
+      "nedc-vs-wltp-range-chinese-cars",
+    ],
+    toc: [
+      { id: "short-answer", label: "The verdict" },
+      { id: "table", label: "Side by side" },
+      { id: "electric", label: "What 149 km of electric driving is worth" },
+      { id: "who", label: "Which one suits you" },
+    ],
+    faqs: [
+      {
+        q: "Is the Omoda C9 the same as the Omoda 9?",
+        a: "Yes. The Omoda C9 SHS is sold as the Omoda 9 in some markets, so reviews under either name can describe the same car. Check the powertrain as well as the name, because the badge has also been used on petrol versions in some countries.",
+      },
+      {
+        q: "Does the Jaecoo J8 SHS have seven seats?",
+        a: "Yes. Its maker lists seven seats and 738 litres of cargo space with the third row folded. Ask to see the space behind the third row when it is in use, because the page we read does not publish that figure and it is the one a large family needs.",
+      },
+      {
+        q: "Which has the longer electric range?",
+        a: "They are level on the figures available. The Jaecoo J8 SHS is listed at up to 169 km NEDC and the Omoda C9 SHS at 169 km NEDC. The Omoda also has a WLTP figure of 149 km. We found no WLTP figure for the Jaecoo.",
+      },
+    ],
+  }),
+  post({
+    slug: "chery-tiggo-4-hybrid-vs-jaecoo-j5-hybrid",
+    published: WAVE_TWO,
+    title: "Chery Tiggo 4 Hybrid vs Jaecoo J5 Hybrid",
+    h1: "Chery Tiggo 4 Hybrid vs Jaecoo J5 Hybrid: Small Hybrids With No Plug",
+    seoTitle: "Chery Tiggo 4 Hybrid vs Jaecoo J5 Hybrid Compared",
+    description:
+      "Chery Tiggo 4 Hybrid vs Jaecoo J5 Hybrid in right-hand drive: fuel use, power, size and boot space for two small Chinese hybrids that need no charger.",
+    excerpt:
+      "Near-identical fuel use and size. The Jaecoo publishes more power; the Chery offers two trim levels.",
+    primaryKeyword: "chery tiggo 4 hybrid vs jaecoo j5",
+    keywords: [
+      "jaecoo j5 hybrid vs chery tiggo 4",
+      "chery tiggo 4 hybrid fuel consumption",
+      "jaecoo j5 hybrid rhd",
+      "small chinese hybrid suv",
+      "chinese hybrid no plug",
+      "tiggo 4 hybrid boot space",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A Chery Tiggo 4 Hybrid SUV, front three-quarter view",
+    related: [
+      "chinese-plug-in-hybrids-in-right-hand-drive",
+      "chery-tiggo-7-super-hybrid-vs-jaecoo-j7-shs",
+      "how-to-import-a-chinese-rhd-car",
+      "chinese-car-brands-that-build-right-hand-drive",
+    ],
+    toc: [
+      { id: "short-answer", label: "The verdict" },
+      { id: "table", label: "Side by side" },
+      {
+        id: "power",
+        label: "Why we do not print one power figure for the Chery",
+      },
+      { id: "who", label: "Which one suits you" },
+    ],
+    faqs: [
+      {
+        q: "Do these hybrids need to be plugged in?",
+        a: "No. Both are full hybrids that charge their own small battery while you drive and brake. You fill them with petrol like any other car. They cannot cover long distances on electricity alone, which is what a plug-in hybrid with a much larger battery is for.",
+      },
+      {
+        q: "Which uses less fuel?",
+        a: "They are practically level: 5.3 L/100 km for the Jaecoo J5 Hybrid and 5.4 L/100 km for the Chery Tiggo 4 Hybrid, on the makers' combined figures. A tenth of a litre is well inside the difference that driving style, tyres and traffic make, so choose on something else.",
+      },
+      {
+        q: "Is the Chery Tiggo 4 also sold as a petrol car?",
+        a: "Yes. The petrol Tiggo 4 has a 1.5-litre turbo engine with 108 kW, a continuously variable gearbox and a combined figure of 7.4 L/100 km. That is two litres more than the hybrid, so make sure the word hybrid is on the paperwork if that is what you want.",
       },
     ],
   }),
