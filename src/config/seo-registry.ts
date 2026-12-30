@@ -72,7 +72,7 @@ export const STATIC_KEYWORDS: Record<string, string> = {
   // Framed on the inquiry, never "dealer car sourcing" — /b2b keeps that phrase
   // (business instruction 2026-09-30).
   "/b2b-inquiry": "B2B inquiry",
-  "/team": "Providence Auto sales team",
+  "/team": "car import consultant",
   "/blog": "car import guides",
   "/latest-news": "car import news",
   "/import-cars-from": "import cars from 7 countries",

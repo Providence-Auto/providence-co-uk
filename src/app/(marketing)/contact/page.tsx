@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 import JsonLd from "@/components/JsonLd";
 import MinimalHeader from "@/components/MinimalHeader";
 import {
@@ -119,17 +120,27 @@ export default function ContactPage() {
               <tr key={channel.label}>
                 <th
                   scope="row"
-                  className="py-4 pr-6 align-top font-semibold text-zinc-900"
+                  className="py-4 pr-3 align-top font-semibold text-zinc-900 sm:pr-6"
                 >
                   {channel.label}
                 </th>
-                <td className="py-4 text-zinc-600">
+                <td className="wrap-anywhere py-4 text-zinc-600">
                   {channel.href ? (
                     <a
                       href={channel.href}
                       className="text-black underline decoration-zinc-300 underline-offset-4 hover:decoration-black"
                     >
-                      {channel.value}
+                      {/* On the narrowest phones the email wraps after the "@". */}
+                      {channel.value.split("@").map((part, i) => (
+                        <Fragment key={part}>
+                          {i > 0 && (
+                            <>
+                              @<wbr />
+                            </>
+                          )}
+                          {part}
+                        </Fragment>
+                      ))}
                     </a>
                   ) : (
                     channel.value
