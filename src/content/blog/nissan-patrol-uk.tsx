@@ -155,12 +155,12 @@ export default function Body() {
           ],
           ["Import VAT", "20%", "The car, delivery and the customs duty"],
           [
-            "Road tax, registered without a CO₂ certificate",
+            "Road tax, general rate",
             "£375 a year",
-            "Any engine over 1,549cc, at 2026/27 rates",
+            "A car with an engine over 1,549cc that is registered without a CO₂ certificate",
           ],
         ]}
-        caption="Duty: UK Trade Tariff, heading 8703 24, petrol cars over 3,000cc, new and used. VAT: GOV.UK, importing vehicles into the UK. Read 31 December 2026. Road tax: Vehicle Excise and Registration Act 1994, checked 7 October 2026."
+        caption="Duty: UK Trade Tariff, heading 8703 24, petrol cars over 3,000cc, new and used. VAT: GOV.UK, importing vehicles into the UK. Road tax: Vehicle Excise and Registration Act 1994, Schedule 1. All read 31 December 2026."
       />
       <Callout
         title="Don't count on 0% duty for a Japan-built Patrol"
@@ -180,7 +180,10 @@ export default function Body() {
         <InlineLink href="/blog/japanese-import-road-tax-uk">
           guide to road tax on imports
         </InlineLink>{" "}
-        explains the case that the DVLA has not published an answer to.
+        explains the case that the DVLA has not published an answer to. Weight
+        is a second question for a Y63: motorhomes over 3,500 kg are taxed in a
+        different class, and we found no equivalent rule for cars, so ask the
+        DVLA which class it will use.
       </P>
 
       <H2 id="steps">The steps after the car lands</H2>
@@ -270,6 +273,12 @@ export default function Body() {
             Nissan Australia, full specifications for the all-new Patrol
           </InlineLink>
           , 19 November 2026
+        </CheckLI>
+        <CheckLI>
+          <InlineLink href="https://torquecafe.com/car-news-y62-nissan-patrol-running-out-australia/">
+            TorqueCafe, on the first Y63 deliveries in Australia
+          </InlineLink>
+          , 11 December 2026
         </CheckLI>
       </UL>
 

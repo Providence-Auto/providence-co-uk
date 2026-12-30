@@ -76,7 +76,7 @@ export default function Body() {
           [
             "Y63, the current model",
             "Yes, right-hand drive",
-            "On the road in Australia since December 2026",
+            "First customer deliveries in Australia began in December 2026",
           ],
         ]}
         caption="Age and steering: KRA, procedures for motor vehicle importation (less than eight years from first registration, right-hand drive). The 2020 date: KEBS notice of 24 November 2026, as quoted by The Star and The Eastleigh Voice."
@@ -239,6 +239,12 @@ export default function Body() {
             The Eastleigh Voice, quoting the KEBS notice
           </InlineLink>
           , 24 November 2026
+        </CheckLI>
+        <CheckLI>
+          <InlineLink href="https://torquecafe.com/car-news-y62-nissan-patrol-running-out-australia/">
+            TorqueCafe, on the first Y63 deliveries in Australia
+          </InlineLink>
+          , 11 December 2026
         </CheckLI>
       </UL>
 

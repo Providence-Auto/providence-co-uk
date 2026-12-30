@@ -707,7 +707,7 @@ const MODEL_POSTS: BlogPost[] = [
     faqs: [
       {
         q: "Can you buy a new Nissan Patrol in the UK?",
-        a: "Not from Nissan UK. The Patrol is not among the new cars on its website, checked on 31 December 2026. You can import one: Australia has sold the current Y63 in right-hand drive since December 2026.",
+        a: "Not from Nissan UK. The Patrol is not among the new cars on its website, checked on 31 December 2026. You can import one: right-hand-drive deliveries of the current Y63 began in Australia in December 2026.",
       },
       {
         q: "Does a Nissan Patrol need an IVA test in the UK?",
@@ -772,7 +772,7 @@ const MODEL_POSTS: BlogPost[] = [
       },
       {
         q: "Can you drive a Nissan Patrol Y62 on a normal UK licence?",
-        a: "It depends on the car's plate. Nissan has published both 3,500 kg and 3,505 kg for the Y62 in Australia, and a UK car licence from 1997 onwards stops at 3,500 kg. The Y62 Warrior, at 3,620 kg, is over the limit.",
+        a: "It depends on the car's plate. Published figures for the Y62 in Australia say both 3,500 kg and 3,505 kg, and a UK car licence from 1997 onwards stops at 3,500 kg. The Y62 Warrior, at 3,620 kg, is over the limit.",
       },
       {
         q: "Do you need a medical to add C1 to your licence?",

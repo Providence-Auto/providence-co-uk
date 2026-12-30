@@ -13,8 +13,8 @@ import {
 } from "@/components/blog/prose";
 
 // The UK category B weight limit applied to each Patrol. The rule is GOV.UK's,
-// read 31 December 2026. Nissan Australia gives two figures for the last Y62
-// (3,505 kg on the May 2025 specification sheet, 3,500 kg elsewhere), so the
+// read 31 December 2026. Two figures are published for the last Y62
+// (3,505 kg on carsales for the 2025 car, 3,500 kg on CarExpert), so the
 // page reports both and sends the reader to the car's own plate.
 
 export default function Body() {
@@ -38,8 +38,8 @@ export default function Body() {
             no difference.
           </>,
           <>
-            <Strong>The Y62 sits on the line.</Strong> Nissan has published both
-            3,500 kg and 3,505 kg, so check the plate on the car.
+            <Strong>The Y62 sits on the line.</Strong> Published figures say
+            both 3,500 kg and 3,505 kg, so check the plate on the car.
           </>,
           <>
             Adding C1 takes a <Strong>medical form signed by a doctor</Strong>{" "}
@@ -72,21 +72,20 @@ export default function Body() {
           ],
           [
             "Y62 Ti and Ti-L",
-            "3,500 kg or 3,505 kg, depending on the Nissan document",
+            "3,500 kg or 3,505 kg, depending on the source",
             "Only if the plate says 3,500 kg or less",
           ],
           ["Y62 Warrior", "3,620 kg", "No"],
           [<Strong key="y63">Y63, all six grades</Strong>, "3,550 kg", "No"],
         ]}
-        caption="Y63: Nissan Australia, 19 November 2026. Y62: Nissan Australia specification sheet, May 2025 (3,505 kg), and CarExpert, 23 November 2026 (3,500 kg, and 3,620 kg for the Warrior)."
+        caption="Y63: Nissan Australia, 19 November 2026. Y62: carsales, 2025 Ti-L (3,505 kg), and CarExpert, 23 November 2026 (3,500 kg, and 3,620 kg for the Warrior)."
       />
       <Callout title="Five kilograms can decide it" tone="amber">
         <p>
-          Nissan Australia&rsquo;s May 2025 specification sheet lists the Y62 at
-          3,505 kg. Other Nissan figures say 3,500 kg. On a car licence from
-          1997 onwards the first is over the limit and the second is not. Ask
-          for a photograph of the plate on the actual car before you commit to
-          one.
+          Carsales lists the 2025 Y62 Ti-L at 3,505 kg and CarExpert gives 3,500
+          kg. On a car licence from 1997 onwards the first is over the limit and
+          the second is not. Ask for a photograph of the plate on the actual car
+          before you commit to one.
         </p>
       </Callout>
 
@@ -176,6 +175,12 @@ export default function Body() {
             CarExpert, on the Patrol&rsquo;s rated weight
           </InlineLink>
           , 23 November 2026
+        </CheckLI>
+        <CheckLI>
+          <InlineLink href="https://www.carsales.com.au/research/nissan/patrol/2025/ti-l/">
+            carsales, 2025 Nissan Patrol Ti-L specifications
+          </InlineLink>
+          , read 31 December 2026
         </CheckLI>
       </UL>
 

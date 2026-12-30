@@ -331,10 +331,9 @@ export default function NissanPatrolY63RightHandDriveMarkets() {
           <InlineLink href="/b2c/gallery/nissan-patrol-y63">
             Y63 Patrol page
           </InlineLink>{" "}
-          carries the grades and colours currently confirmed.{" "}
-          <InlineLink href="/request">Tell us your destination</InlineLink> and
-          we will price both corridors side by side, including the one where the
-          answer is to wait.
+          carries the grades and colours currently confirmed. Tell us your
+          destination and we will price both markets side by side, including the
+          one where the answer is to wait.
         </p>
       </Callout>
     </>
