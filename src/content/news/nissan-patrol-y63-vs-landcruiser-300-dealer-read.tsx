@@ -27,6 +27,21 @@ export default function NissanPatrolY63VsLandcruiser300DealerRead() {
         not fix, and which grade we would and would not put capital into.
       </Lead>
 
+      <Callout
+        title="Updated 29 December 2026: deliveries, dimensions and the emissions scheme"
+        tone="amber"
+      >
+        <p>
+          This report was published on 28 August 2026. Since then Nissan
+          Australia has moved first deliveries from early 2027 to December 2026
+          and published dimensions and fuel use (19 November). We also said the
+          Y63 would consume credits under Australia&rsquo;s New Vehicle
+          Efficiency Standard. CarExpert has since reported that, at 3,550 kg
+          gross vehicle mass, it sits outside the scheme until 1 July 2027.
+          Those sections are corrected below.
+        </p>
+      </Callout>
+
       <KeyTakeaways
         items={[
           <>
@@ -53,8 +68,9 @@ export default function NissanPatrolY63VsLandcruiser300DealerRead() {
             promise they do not own.
           </>,
           <>
-            <Strong>Deliveries start early 2027.</Strong> Committing now is
-            committing capital across a quarter you cannot yet price freight in.
+            <Strong>First deliveries are scheduled from December 2026.</Strong>{" "}
+            A car ordered now ships later, so you are committing capital before
+            you can fix the freight rate.
           </>,
         ]}
       />
@@ -182,17 +198,18 @@ export default function NissanPatrolY63VsLandcruiser300DealerRead() {
 
       <UL>
         <CheckLI>
-          <Strong>Cubic volume.</Strong> The Y63 is a shade over five metres
-          long and around two metres wide. On containerised freight that is two
-          units to a 40-foot high-cube and effectively nothing else in the box,
-          so the per-unit freight line is fixed and unforgiving. On RoRo it is
-          priced by cubic metre, which is the same disadvantage stated
-          differently.
+          <Strong>Cubic volume.</Strong> The Y63 is 5,325 mm long, 2,040 mm wide
+          (2,065 mm for the PRO-4X) and 1,945 to 1,950 mm high, per Nissan
+          Australia. That is about 21 cubic metres. On containerised freight
+          that is two units to a 40-foot high-cube and effectively nothing else
+          in the box, so the per-unit freight line is fixed and unforgiving. On
+          RoRo it is priced by cubic metre, which is the same disadvantage
+          stated differently.
         </CheckLI>
         <CheckLI>
-          <Strong>Timing.</Strong> First Australian deliveries are early 2027.
-          Anything you commit to now is capital allocated across a quarter in
-          which you cannot yet fix a freight rate or a customs conversion rate.
+          <Strong>Timing.</Strong> First Australian deliveries are scheduled
+          from December 2026. Anything you order now is capital allocated before
+          you can fix a freight rate or a customs conversion rate.
         </CheckLI>
         <CheckLI>
           <Strong>Currency.</Strong> The car is priced in Australian dollars and
@@ -212,17 +229,21 @@ export default function NissanPatrolY63VsLandcruiser300DealerRead() {
         targets across each supplier&rsquo;s new-vehicle sales since 1 July
         2025, with credits for beating the target and a penalty exposure for
         missing it, and a two-year window to trade or generate units before a
-        penalty becomes payable. A large petrol V6 four-wheel drive consumes
-        credits rather than generating them.
+        penalty becomes payable. The Y63 is outside that for now. CarExpert
+        reported on 23 November 2026 that vehicles above 3,500 kg gross vehicle
+        mass are currently exempt, and the Y63 is rated at 3,550 kg. From 1 July
+        2027, it reports, vehicles up to 3,855 kg will count when they are first
+        entered on the Register of Approved Vehicles, which covers all six
+        Patrol grades. Cars entered before that date stay exempt.
       </P>
 
       <P>
-        That is a manufacturer cost, not a buyer tax, and it does not appear on
-        an invoice. It does, however, shape how many of these cars a
-        manufacturer wants to sell and at what price &mdash; which is a supply
-        risk for anyone planning volume out of Australia in 2027 and 2028.
-        Nissan Australia has not published a CO&#8322; figure for the Y63, so
-        the size of that exposure cannot be calculated from outside.
+        The scheme is a manufacturer cost, not a buyer tax, and it does not
+        appear on an invoice. Once it applies, it can shape how many of these
+        cars a manufacturer wants to sell and at what price &mdash; a supply
+        risk for anyone planning volume out of Australia from the second half of
+        2027. We have found no CO&#8322; figure from Nissan Australia for the
+        Y63, so the size of that exposure cannot be calculated from outside.
       </P>
 
       <H2 id="verdict">What we would commit to, and what we would not</H2>
@@ -266,6 +287,7 @@ export default function NissanPatrolY63VsLandcruiser300DealerRead() {
           </>,
           "LandCruiser 300 range anchors of A$99,270 (GX) and A$156,990 (Performance Hybrid GR Sport), as listed by carsales on 27 August 2026, and the 200 kg towing advantage as reported by CarExpert on the same date.",
           "The New Vehicle Efficiency Standard has applied to new passenger and light commercial vehicles supplied in Australia since 1 July 2025, with a credit-and-penalty mechanism and a two-year window to trade units.",
+          "First Australian deliveries from December 2026, a 3,550 kg gross vehicle mass, dimensions of 5,325 by 2,040 by 1,945 mm (Ti) and combined fuel use of 12.0 to 12.2 L/100 km, from Nissan Australia on 19 November 2026.",
         ]}
         unconfirmed={[
           <>
@@ -274,15 +296,14 @@ export default function NissanPatrolY63VsLandcruiser300DealerRead() {
             Australia. Not confirmed by Nissan, and not assumed here.
           </>,
           <>
-            <Strong>Exact dimensions in Australian specification.</Strong>{" "}
-            Published figures vary by market, so the freight arithmetic above is
-            a planning rule rather than a measured one. Get the shipping
-            dimensions from the invoice, not from a specification page.
+            <Strong>CO&#8322;.</Strong> We have found no figure from Nissan
+            Australia, which is why no CO&#8322;-banded tax figure appears
+            above.
           </>,
           <>
-            <Strong>CO&#8322; and fuel consumption.</Strong> Not published by
-            Nissan Australia, which is why no NVES exposure or CO&#8322;-banded
-            tax figure appears above.
+            <Strong>The emissions-scheme exemption.</Strong> The 3,500 kg and 1
+            July 2027 lines are as reported by CarExpert. We have not found them
+            on the regulator&rsquo;s own pages.
           </>,
           <>
             <Strong>Residual performance.</Strong> No depreciation history
@@ -302,8 +323,8 @@ export default function NissanPatrolY63VsLandcruiser300DealerRead() {
 
       <Callout title="Pricing a Y63 order for your market" tone="emerald">
         <p>
-          We export from franchised dealers and fleet disposals in Australia every week,
-          and the{" "}
+          We export from franchised dealers and fleet disposals in Australia
+          every week, and the{" "}
           <InlineLink href="/b2c/gallery/nissan-patrol-y63">
             Y63 Patrol page
           </InlineLink>{" "}
