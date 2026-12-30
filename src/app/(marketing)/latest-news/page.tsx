@@ -19,6 +19,7 @@ import {
   NEWS_BASE_PATH,
   NEWS_CATEGORY_BASE_PATH,
 } from "@/config/news";
+import { ogImage } from "@/lib/og-image";
 
 const SITE = "https://www.providenceauto.co.uk";
 
@@ -35,53 +36,56 @@ const TITLE = "Car Import News and New Releases | Providence Auto";
 const DESCRIPTION =
   "New car releases, industry moves, auction results, market data and the tax changes that move what an imported car costs. Sourced, dated, checked.";
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  keywords: [
-    "automotive news",
-    "car industry news",
-    "new car releases 2026",
-    "car market news",
-    "car auction news",
-    "car tax and policy news",
-    "latest car news",
-  ],
-  alternates: {
-    canonical: NEWS_BASE_PATH,
-    types: {
-      "application/rss+xml": [
-        { url: `${SITE}${NEWS_BASE_PATH}/rss.xml`, title: TITLE },
-      ],
+export async function generateMetadata(): Promise<Metadata> {
+  const image = LEAD ? await ogImage(LEAD.heroImage, LEAD.heroAlt) : null;
+  return {
+    title: { absolute: TITLE },
+    description: DESCRIPTION,
+    keywords: [
+      "automotive news",
+      "car industry news",
+      "new car releases 2026",
+      "car market news",
+      "car auction news",
+      "car tax and policy news",
+      "latest car news",
+    ],
+    alternates: {
+      canonical: NEWS_BASE_PATH,
+      types: {
+        "application/rss+xml": [
+          { url: `${SITE}${NEWS_BASE_PATH}/rss.xml`, title: TITLE },
+        ],
+      },
     },
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_IE",
-    url: `${SITE}${NEWS_BASE_PATH}`,
-    siteName: "Providence Auto",
-    title: TITLE,
-    description: DESCRIPTION,
-    ...(LEAD ? { images: [{ url: LEAD.heroImage, alt: LEAD.heroAlt }] } : {}),
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    ...(LEAD ? { images: [LEAD.heroImage] } : {}),
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+    openGraph: {
+      type: "website",
+      locale: "en_IE",
+      url: `${SITE}${NEWS_BASE_PATH}`,
+      siteName: "Providence Auto",
+      title: TITLE,
+      description: DESCRIPTION,
+      ...(image ? { images: [image] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: TITLE,
+      description: DESCRIPTION,
+      ...(image ? { images: [image.url] } : {}),
+    },
+    robots: {
       index: true,
       follow: true,
-      "max-snippet": -1,
-      "max-image-preview": "large",
-      "max-video-preview": -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
+      },
     },
-  },
-};
+  };
+}
 
 function formatDate(iso: string) {
   return new Intl.DateTimeFormat("en-IE", {

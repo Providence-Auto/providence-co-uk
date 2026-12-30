@@ -388,6 +388,8 @@ The short version:
 /campaigns/[slug]          Dynamic campaign pages
 /auth/*                    Sign-in, sign-up, password reset
 /request                   Customer car request form
+/team                      Owns "car import consultant" (free consultation, by destination, source country and car type; copy in src/config/team-page.ts)
+/team/[slug]               One consultant's page
 /track/[id]                Request tracking by ID
 /dealer-dashboard          Dealer interface
 /ireland-cost-calculator   Landed cost calculator tool
