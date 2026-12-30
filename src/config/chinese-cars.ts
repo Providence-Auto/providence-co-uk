@@ -121,6 +121,13 @@ export const CHINESE_MODELS: ChineseModel[] = [
     line: "Plug-in hybrid dual-cab ute, 321–350 kW, up to 3,500 kg braked towing",
   },
   {
+    // BYD sells it as the Ti7 in most markets; the page carries both names.
+    slug: "byd-titan-7-dm-ti7",
+    make: "BYD",
+    model: "TiTAN 7 DM (Ti7)",
+    line: "Seven-seat plug-in hybrid SUV, front- or all-wheel drive, up to 155 km electric range (NEDC)",
+  },
+  {
     slug: "byd-sealion-7",
     make: "BYD",
     model: "Sealion 7",
@@ -215,7 +222,8 @@ export const CHINESE_CARS_DESTINATIONS: { market: string; rule: string }[] = [
     rule: "A new battery-electric car made in China pays an EU countervailing duty on top of customs duty and VAT: 17.0% for BYD, 18.8% for Geely group makers, 20.7% for other cooperating makers and 35.3% for all others (Regulation (EU) 2024/2754). VRT is then charged at registration.",
   },
   {
-    market: "Kenya, Tanzania, Uganda, Fiji and Sri Lanka",
+    market:
+      "Kenya, Tanzania, Zimbabwe, Uganda, Jamaica, Trinidad & Tobago, Barbados, Fiji and Sri Lanka",
     rule: "Duty and local taxes for your exact car, by its origin and powertrain, are confirmed by your consultant before you commit.",
   },
 ];
