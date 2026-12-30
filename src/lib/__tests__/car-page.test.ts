@@ -9,6 +9,7 @@ import {
   clampDescription,
   META_DESCRIPTION_LIMIT,
   pickTitle,
+  titleSaysRhd,
 } from "@/lib/car-page";
 
 const CAR = {
@@ -287,5 +288,43 @@ describe("buildCarJsonLd", () => {
       // biome-ignore lint/suspicious/noExplicitAny: schema.org graph
     ] as any[];
     expect(graph.find((n) => n["@type"] === "Car").image).toBeUndefined();
+  });
+});
+
+describe("RHD in a Chinese-brand car's title", () => {
+  const ZEEKR = {
+    ...CAR,
+    make: "Zeekr",
+    model: "7X",
+    year: "2026",
+    slug: "zeekr-7x",
+    tags: ["chinese-cars"],
+    steeringOptions: ["RHD"],
+  };
+
+  it("says RHD on a right-hand-drive-only Chinese-brand car", () => {
+    expect(buildCarMetadata(ZEEKR, "x").title).toBe(
+      "Import a 2026 Zeekr 7X RHD",
+    );
+  });
+
+  it("keeps RHD on the per-country page, inside the title limit", () => {
+    const kenya = getDestination("kenya");
+    const title = String(buildCarMetadata(ZEEKR, "x", kenya).title);
+    expect(title).toContain("RHD to Kenya");
+    expect(title.length).toBeLessThan(42);
+  });
+
+  it("leaves every other car's title alone", () => {
+    expect(titleSaysRhd(CAR)).toBe(false);
+    expect(buildCarMetadata(CAR, "x").title).toBe(
+      "Import a 2027 Nissan Patrol",
+    );
+  });
+
+  it("does not claim RHD on a car sold in both hands", () => {
+    expect(titleSaysRhd({ ...ZEEKR, steeringOptions: ["RHD", "LHD"] })).toBe(
+      false,
+    );
   });
 });

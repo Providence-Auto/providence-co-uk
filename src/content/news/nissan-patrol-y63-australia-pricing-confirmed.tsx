@@ -24,11 +24,27 @@ export default function NissanPatrolY63AustraliaPricingConfirmed() {
         the Ti-L Reserve, all before on-road costs. Every one of them uses the
         same 3.5-litre twin-turbo V6 &mdash; 317 kW and 700 Nm &mdash; through a
         nine-speed automatic, with a braked towing capacity of 3,700 kg. Orders
-        are open now and first customer deliveries are early 2027. For anyone
-        importing from Australia, the interesting number is not A$98,990. It is
-        what is left of that figure once the Australian taxes inside it come
-        out.
+        are open and first customer deliveries are scheduled from December 2026.
+        For anyone importing from Australia, the interesting number is not
+        A$98,990. It is what is left of that figure once the Australian taxes
+        inside it come out.
       </Lead>
+
+      <Callout
+        title="Updated 29 December 2026: deliveries, fuel use and New Zealand prices"
+        tone="amber"
+      >
+        <p>
+          This report was published on 28 August 2026, when Nissan Australia
+          gave first deliveries as early 2027 and had not published fuel
+          consumption, and Nissan New Zealand had not published prices. On 19
+          November Nissan Australia moved first deliveries to December 2026 and
+          published combined fuel use of 12.0 to 12.2 L/100 km. Nissan New
+          Zealand announced four grades on 3 September, from NZ$120,990. The
+          text below now carries those facts. Nissan has still not published a
+          CO&#8322; figure that we can find.
+        </p>
+      </Callout>
 
       <KeyTakeaways
         items={[
@@ -57,10 +73,10 @@ export default function NissanPatrolY63AustraliaPricingConfirmed() {
           </>,
           <>
             <Strong>
-              Nissan Australia has not published fuel consumption or CO&#8322;
-              for the Y63.
+              Nissan Australia has published fuel use, 12.0 to 12.2 L/100 km
+              combined, but no CO&#8322; figure that we can find.
             </Strong>{" "}
-            Until it does, nobody can calculate registration tax in a
+            Without one, nobody can calculate registration tax in a
             CO&#8322;-banded market such as Ireland &mdash; so nobody should be
             quoting you one.
           </>,
@@ -96,7 +112,7 @@ export default function NissanPatrolY63AustraliaPricingConfirmed() {
           { value: "3,700 kg", label: "Braked towing capacity" },
           { value: "9-speed", label: "Automatic transmission" },
           { value: "A$98,990", label: "Ti, before on-road costs" },
-          { value: "Early 2027", label: "First customer deliveries" },
+          { value: "Dec 2026", label: "First customer deliveries" },
         ]}
       />
 
@@ -195,28 +211,30 @@ export default function NissanPatrolY63AustraliaPricingConfirmed() {
         is the place to do it.
       </P>
 
-      <H2 id="co2">The number Nissan has not published yet</H2>
+      <H2 id="co2">Nissan has published fuel use, but not CO&#8322;</H2>
 
       <P>
-        Nissan Australia announced pricing and key specifications without
-        publishing ADR fuel consumption or a CO&#8322; figure for the Y63. That
-        gap is not a detail. In Ireland, Vehicle Registration Tax is charged as
-        a CO&#8322;-banded percentage of Revenue&rsquo;s own valuation, with a
-        NOx levy on top &mdash; the mechanism our{" "}
+        Nissan Australia&rsquo;s full specifications of 19 November 2026 give
+        combined fuel use of 12.0 L/100 km for the Ti and Ti+ and 12.2 L/100 km
+        for the other four grades, measured on the ECE R101 cycle. At a 3,550 kg
+        gross vehicle mass the Y63 is above the 3,500 kg threshold for mandatory
+        fuel labelling in Australia, and the release gives no CO&#8322; figure.
+        That gap is not a detail. In Ireland, Vehicle Registration Tax is
+        charged as a CO&#8322;-banded percentage of Revenue&rsquo;s own
+        valuation, with a NOx levy on top &mdash; the mechanism our{" "}
         <InlineLink href="/blog/vrt-explained-ireland">VRT guide</InlineLink>{" "}
         sets out in full. Without a CO&#8322; figure on a Certificate of
         Conformity, the band is unknown, and so is the tax.
       </P>
 
       <P>
-        Chasing Cars, extrapolating from United States data rather than from an
-        Australian Design Rules test, puts the likely consumption at around 12.7
-        L/100 km and CO&#8322; at roughly 290 g/km, and states plainly that
-        Nissan has not announced consumption and emissions. We are repeating
-        those figures as someone else&rsquo;s estimate and we would not budget a
-        tax bill from them. A large petrol V6 will land in the top CO&#8322;
-        band in every regime that has one; exactly how much that costs depends
-        on a number nobody has published.
+        In August, before Nissan published fuel use, Chasing Cars extrapolated
+        from United States data to around 12.7 L/100 km and roughly 290 g/km of
+        CO&#8322;. Nissan&rsquo;s own fuel figure has replaced the first of
+        those. The second is still someone else&rsquo;s estimate, and we would
+        not budget a tax bill from it. A large petrol V6 will land in the top
+        CO&#8322; band in every regime that has one; exactly how much that costs
+        depends on a number nobody has published.
       </P>
 
       <PullQuote>
@@ -230,22 +248,24 @@ export default function NissanPatrolY63AustraliaPricingConfirmed() {
       <P>
         The Y63 is already on sale in the Middle East and in North America,
         where it wears the Armada badge. Australia is one of the first
-        right-hand-drive markets to get it, with deliveries from early 2027.
-        Nissan New Zealand has confirmed a first-quarter 2027 arrival and has
-        opened registrations of interest, but had not published New Zealand
-        pricing or grades as at 28 August 2026. Japan gets the Patrol in the
-        first half of fiscal 2027 &mdash; April to September 2027 on
-        Japan&rsquo;s fiscal calendar &mdash; which returns Nissan to the
-        large-SUV segment at home, last contested by the Safari until production
-        ended in 2007.
+        right-hand-drive markets to get it, with deliveries scheduled from
+        December 2026. Nissan New Zealand opened orders on 3 September 2026 with
+        four grades &mdash; Ti at NZ$120,990, Ti-L at NZ$136,490, PRO-4X at
+        NZ$145,990 and Ti-L Reserve at NZ$150,490, all before on-road costs
+        &mdash; and first deliveries in early 2027. Japan follows in 2027:
+        Nissan will show the Japan-specification Patrol at Tokyo Auto Salon on
+        15 to 17 January and says it is scheduled to go on sale that year. In
+        October 2025 it had given the first half of fiscal 2027, April to
+        September. The launch returns Nissan to the large-SUV segment at home,
+        last contested by the Safari until production ended in 2007.
       </P>
 
       <P>
         For a buyer in Kenya, Mauritius, Hong Kong or the Caribbean, that
-        sequence is the whole story: for most of 2027 the realistic
-        right-hand-drive sources are Australia and, later, Japan, while the Gulf
-        cars are left-hand drive. We have set out the full corridor map, and
-        what each one does to freight and lead time, in{" "}
+        sequence is the whole story: Australia is the first right-hand-drive
+        source and Japan follows in 2027, while the Gulf cars are left-hand
+        drive. We have set out the full corridor map, and what each one does to
+        freight and lead time, in{" "}
         <InlineLink href="/latest-news/nissan-patrol-y63-right-hand-drive-markets">
           our piece on which markets get the Y63 and when
         </InlineLink>
@@ -282,17 +302,16 @@ export default function NissanPatrolY63AustraliaPricingConfirmed() {
 
       <UL>
         <CheckLI>
-          <Strong>Australian buyers:</Strong> order books are open now and
-          deliveries start early 2027. Y62 V8 production was due to conclude in
-          August 2026, with final shipments reaching Australia by September, so
-          the run-out stock that was listed at A$95,500 for the Ti in June 2026
-          is finite and shrinking.
+          <Strong>Australian buyers:</Strong> order books are open and first
+          deliveries are scheduled from December 2026. Y62 V8 production was due
+          to conclude in August 2026, with final shipments reaching Australia by
+          September, so the run-out stock that was listed at A$95,500 for the Ti
+          in June 2026 is finite and shrinking.
         </CheckLI>
         <CheckLI>
-          <Strong>New Zealand buyers:</Strong> wait. Registering interest costs
-          nothing, but committing to a grade before Nissan New Zealand publishes
-          local pricing and specification means committing to an Australian
-          ladder that may not be the one you are offered.
+          <Strong>New Zealand buyers:</Strong> compare your own ladder first.
+          Nissan New Zealand sells four grades, not six: there is no Ti+ or
+          Ti-L+. Orders are open and first deliveries are early 2027.
         </CheckLI>
         <CheckLI>
           <Strong>Irish and UK buyers:</Strong> wait, and possibly wait
@@ -315,14 +334,16 @@ export default function NissanPatrolY63AustraliaPricingConfirmed() {
             automatic and the 3,700 kg braked towing capacity, from the same
             Nissan Australia announcement.
           </>,
-          "Orders open from 27 August 2026, first Australian customer deliveries early 2027, and a New Zealand arrival confirmed by Nissan New Zealand for the first quarter of 2027.",
+          "Orders open from 27 August 2026 and first Australian customer deliveries from December 2026, confirmed by Nissan Australia on 19 November 2026.",
+          "Combined fuel use of 12.0 L/100 km (Ti, Ti+) and 12.2 L/100 km (Ti-L, Ti-L+, PRO-4X, Ti-L Reserve) on the ECE R101 cycle, from the same Nissan Australia release.",
+          "New Zealand prices for four grades: Ti NZ$120,990, Ti-L NZ$136,490, PRO-4X NZ$145,990 and Ti-L Reserve NZ$150,490, before on-road costs, with first deliveries early 2027. Announced by Nissan New Zealand on 3 September 2026.",
         ]}
         unconfirmed={[
           <>
-            <Strong>Fuel consumption and CO&#8322;.</Strong> Nissan Australia
-            has published neither. The 12.7 L/100 km and 290 g/km figures in
-            circulation are Chasing Cars&rsquo; extrapolation from United States
-            data, not an ADR result.
+            <Strong>CO&#8322;.</Strong> We have found no CO&#8322; figure from
+            Nissan Australia. The 290 g/km figure in circulation is Chasing
+            Cars&rsquo; extrapolation from United States data, not a test result
+            for this car.
           </>,
           <>
             <Strong>The size of the increase over the Y62.</Strong> Nissan puts
@@ -336,10 +357,6 @@ export default function NissanPatrolY63AustraliaPricingConfirmed() {
             <Strong>Luxury Car Tax on an export sale.</Strong> Not verified
             against the ATO for this model, and not assumed away in any figure
             above.
-          </>,
-          <>
-            <Strong>New Zealand pricing and grades.</Strong> Not published as at
-            28 August 2026.
           </>,
         ]}
       />

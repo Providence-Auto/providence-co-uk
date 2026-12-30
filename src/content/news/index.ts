@@ -22,6 +22,7 @@ import JapanUsedCarExportsRecordWeakYen2026 from "./japan-used-car-exports-recor
 import Jlr4000JobCuts2026UkSourcingRead from "./jlr-4000-job-cuts-2026-uk-sourcing-read";
 import KenyaCrspUsedCarValuationUncertainty2026 from "./kenya-crsp-used-car-valuation-uncertainty-2026";
 import KiaSorentoIndiaLaunchPriceAnantapurExport from "./kia-sorento-india-launch-price-anantapur-export";
+import LiAutoMegaRightHandDriveHongKong from "./li-auto-mega-right-hand-drive-hong-kong";
 import MalaysiaCbuEvImportRulesCifPowerFloor from "./malaysia-cbu-ev-import-rules-cif-power-floor";
 import MarutiBalenoFacelift2026PriceIndiaExport from "./maruti-baleno-facelift-2026-price-india-export";
 import MercedesMaybachS580EFirstClassUkSpec from "./mercedes-maybach-s-580-e-first-class-uk-spec";
@@ -51,6 +52,7 @@ import YenIntervention2026JapanCarImportCost from "./yen-intervention-2026-japan
 // Maps a news slug to its body component. Keep keys in sync with NEWS_ARTICLES
 // in src/config/news.ts.
 export const NEWS_BODIES: Record<string, ComponentType> = {
+  "li-auto-mega-right-hand-drive-hong-kong": LiAutoMegaRightHandDriveHongKong,
   "australia-eu-free-trade-agreement-car-tariff":
     AustraliaEuFreeTradeAgreementCarTariff,
   "new-zealand-used-imports-september-2026-yen":
