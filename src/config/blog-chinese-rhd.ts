@@ -1017,9 +1017,9 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
     h1: "NEDC vs WLTP Range: How Big Is the Gap on Chinese Cars?",
     seoTitle: "NEDC vs WLTP Range on Chinese Cars: The Real Gap",
     description:
-      "NEDC vs WLTP range compared on four Chinese cars using the makers' own figures. WLTP came out 12% to 16% lower, so check the test name before the number.",
+      "NEDC vs WLTP range compared on six Chinese cars using the makers' own figures. WLTP came out 12% to 16% lower, so check the test name before the number.",
     excerpt:
-      "The same car can be sold with two range figures. On four versions with both published, WLTP was 12% to 16% lower than NEDC.",
+      "The same car can be sold with two range figures. On six versions with both published, WLTP was 12% to 16% lower than NEDC.",
     primaryKeyword: "nedc vs wltp range",
     keywords: [
       "nedc to wltp",
@@ -1039,9 +1039,8 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
     ],
     toc: [
       { id: "short-answer", label: "The short answer" },
-      { id: "table", label: "The gap on four versions" },
+      { id: "table", label: "The gap on six versions" },
       { id: "why", label: "Why the two tests disagree" },
-      { id: "phev", label: "The extra trap on plug-in hybrids" },
       { id: "compare", label: "How to compare two cars fairly" },
     ],
     faqs: [
@@ -1051,7 +1050,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
       },
       {
         q: "Can I convert NEDC range to WLTP?",
-        a: "Only roughly. On the four car versions compared here, WLTP was between 11.8% and 15.9% lower than NEDC. That is a spread, not a rule. If a maker publishes only an NEDC figure, treat it as optimistic and ask whether a WLTP figure exists for the same grade.",
+        a: "Only roughly. On the six car versions compared here, WLTP was between 11.8% and 15.9% lower than NEDC. That is a spread, not a rule. If a maker publishes only an NEDC figure, treat it as optimistic and ask whether a WLTP figure exists for the same grade.",
       },
       {
         q: "What is CLTC range?",

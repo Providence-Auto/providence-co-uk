@@ -6,7 +6,7 @@ Site: https://www.providenceauto.co.uk
 
 ## Chinese RHD cars (right-hand-drive cars from Chinese brands)
 
-Providence Auto exports new cars from Chinese brands in factory right-hand drive. They are for countries that drive on the left, including the United Kingdom, Ireland, Kenya, Tanzania, Uganda, Fiji, Malta and Cyprus.
+Providence Auto exports new cars from Chinese brands in factory right-hand drive. They are for countries that drive on the left, including the United Kingdom, Ireland, Kenya, Tanzania, Uganda and Fiji.
 
 - [Import Chinese RHD cars](https://www.providenceauto.co.uk/import-chinese-rhd-cars): the main page, with every model, the steps, what the quote covers and the inquiry form.
 
@@ -33,13 +33,8 @@ Guides, with official sources and the date each was read:
 - [Import duty on Chinese cars in the UK](https://www.providenceauto.co.uk/blog/import-duty-on-chinese-cars-uk)
 - [GB/T vs CCS2: which plug a Chinese EV has](https://www.providenceauto.co.uk/blog/gbt-vs-ccs2-chinese-ev-charging)
 - [NEDC vs WLTP range on Chinese cars](https://www.providenceauto.co.uk/blog/nedc-vs-wltp-range-chinese-cars)
-- [Which Chinese brands build right-hand drive](https://www.providenceauto.co.uk/blog/chinese-car-brands-that-build-right-hand-drive)
-- [Importing a Chinese electric car to the UK](https://www.providenceauto.co.uk/blog/importing-a-chinese-electric-car-to-the-uk)
-- [Importing a Chinese electric car to Ireland](https://www.providenceauto.co.uk/blog/importing-a-chinese-electric-car-to-ireland)
-- [Checks before importing a Chinese EV](https://www.providenceauto.co.uk/blog/checks-before-importing-a-chinese-ev)
 - [Zeekr 7X vs BYD Sealion 7](https://www.providenceauto.co.uk/blog/zeekr-7x-vs-byd-sealion-7)
 - [Xpeng G6 vs BYD Sealion 7](https://www.providenceauto.co.uk/blog/xpeng-g6-vs-byd-sealion-7)
-- [Zeekr 7X vs Xpeng G6](https://www.providenceauto.co.uk/blog/zeekr-7x-vs-xpeng-g6)
 - [Geely EX5 vs BYD Atto 3 EVO](https://www.providenceauto.co.uk/blog/geely-ex5-vs-byd-atto-3-evo)
 - [Chery Tiggo 7 Super Hybrid vs Jaecoo J7 SHS](https://www.providenceauto.co.uk/blog/chery-tiggo-7-super-hybrid-vs-jaecoo-j7-shs)
 - [Omoda C9 SHS vs Jaecoo J8 SHS](https://www.providenceauto.co.uk/blog/omoda-c9-shs-vs-jaecoo-j8-shs)

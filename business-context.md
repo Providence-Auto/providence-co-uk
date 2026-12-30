@@ -279,7 +279,7 @@ outsourcing. Full treatment in `brand-position.md` §5.
 | **Source-country campaigns** | `/import-japanese-cars`, `/indian-manufactured-cars`, `/japanese-luxury-cars-lhd` | Destination-picker landing pages, one per major source proposition, config in `src/config/landing-pages.ts`. |
 | **Japan → UK route** | `/import-japanese-cars/uk` (main), `/import-japanese-cars/uk/personal-buyer` (B2C), `/import-japanese-cars/dealership` (B2B, UK dealerships only) | Japanese cars imported into the UK — the corridor most UK volume comes from. CNF to a UK port, with the NOVA and DVLA paperwork prepared; the duty, VAT and registration are the buyer's (§4). **The landing pages make no duty-rate claim** (decided 2026-10-07): the Japan preference is 0% only on an evidenced origin claim, which the guides explain. Pillar guide: `/blog/import-japanese-cars-to-uk`. |
 | **Ireland-specific route** | `/import-cars-to-ireland`, `/import-japanese-cars-to-ireland`, `/ireland-cost-calculator` | Ireland gets dedicated pages because of its live VRT calculator and the depth of its registration process (VRT, NCTS). It is CNF to an Irish port with clearance support, like every other market — see §4.1. |
-| **Chinese-brand cars in right-hand drive** | `/import-chinese-rhd-cars` | Private buyers and dealers importing a new BYD, Chery, Geely, Jaecoo, Omoda, Xpeng or Zeekr in factory right-hand drive (recorded 2026-12-31). **No landing page or car page names the country we export them from, or China as a source** — see §14.3. |
+| **Chinese-brand cars in right-hand drive** | `/import-chinese-rhd-cars` | Private buyers and dealers importing a new BYD, Chery, Geely, Jaecoo, Omoda, Xpeng or Zeekr in factory right-hand drive (recorded 2026-12-31). **No landing page or car page names the country we export them from, or China as a source** — see §14.4. |
 | **Motorcycles** | `/import-bikes`, `/import-bikes/[slug]` | Private buyers and dealers importing a motorcycle (recorded 2026-11-03). **Which source countries we export bikes from is not yet stated** (`brand-position.md` §11.3), so no page names a source country for a bike, and none states an inspection standard or a grade — the 4.0 rule in §2 is a car rule. |
 | **Sales-profile pages** | `/team`, `/team/[slug]` | The **sales team** (renamed from "sourcing team" on 2026-09-23); each page is a named sales consultant's personal landing page; leads assigned directly to them, bypassing round-robin. Spec: `sales-profile-spec.md`. |
 | **Sourcing & Profit Analyzer** | `/admin/sourcing-calculator` | Internal tool, not customer-facing: landed cost → UK market comparables → buy/avoid verdict, used by the desk to price auction bids. Methodology: `sourcing-analyzer-methodology.md`. |
@@ -411,7 +411,7 @@ Below, the two informational systems, which are deliberately separate
   destination selector on every guide (`src/config/import-market-guides.ts`,
   each rule citing its official source) and every post's CTA on
   `/b2b-inquiry`; and **Chinese RHD Cars** — importing Chinese-brand cars in
-  right-hand drive, posts written from 2026-12-31 naming no source country. Gets updated, does not age.
+  right-hand drive, posts written from 2026-12-31 naming no source country in their own text. Gets updated, does not age.
 - **`/latest-news`** — dated reporting: new-model releases, industry moves,
   auction results, market data, tax/policy changes. Categories: Releases,
   Industry, Auctions, Market, Policy & Tax, Providence. Ages, feeds Google
@@ -523,7 +523,7 @@ don't just fix the copy silently.
 | 2026-11-03 | **`motion-interaction-rulebook.md` listed in §13**, ranked beside CLAUDE.md and above `landing-page-playbook.md` for anything that moves; kept out of the source-of-truth set. | Business answer to the question raised on 2026-10-27. The rule book supersedes the playbook's §10.3 motion tokens for anything a person causes, and nothing said so. |
 | 2026-11-03 | **SEO audit decisions** (`seo-audit-plan-2026-11-03.md` §6, all accepted as recommended): `/import-cars-from/japan` owns "import cars from Japan" and `/import-japanese-cars` is re-aimed at "Japanese import cars" as the Japan routes hub; `/b2b` takes technical fixes, the dealer FAQ and a button to `/b2b-inquiry`; the home H1 becomes "Import Any Car. From Any Country. To Any Port."; class pages take the P-11 sections and stay `noindex` below eight models; trucks are a vehicle type, with buses and vans as sections of one trucks page; duplicate car dossiers are merged into one page per model; the two remaining `/campaigns/*` URLs 308 to their pages and every other campaign URL 404s; `/request` is `noindex`; new destination pages live at `/import-cars-to/<country>` and routes at `/import-cars-from/<source>/<destination>`, Ireland keeping `/import-cars-to-ireland`; the Ireland explainer moves to the blog; sample auction sheets, inspection reports and document packs may be published with personal data removed; the calculator's FAQ is shown only once its figures are re-verified against Revenue. | Business answers to the 2026-11-03 SEO audit. Recorded so the reasoning survives the edits: each one closes a rule failure in `seo-page-rules.md` (L-2, T-11, T-13, T-43, L-4) rather than being a copy preference. Broker transaction structure and motorcycle source countries remain unanswered, so no page states either. |
 | 2026-11-12 | **For UK dealerships, Providence arranges the UK conversion (speedometer, rear fog light), the MOT and the DVLA registration** once the car lands, in the dealership's name. Recorded as the one exception in §4.3; `/import-japanese-cars/dealership` says so. Every inquiry from that page goes to Ishak (`PAGE_LEAD_OWNERS`, ahead of the all-leads rule). | Business answer to Q13, raised from Ishak's dealer video, which says we manage "conversion … MOT and registration" while §4.3 said registration is always the buyer's. The UK desk already arranges these for its own stock (the analyzer's cost base carries each line), so the claim is real; it is bounded to UK dealerships, and to *arranged*, because the import entry, duty and VAT stay in the dealership's name and the CNF rule is otherwise unchanged. Flexible payment terms (Q14) remain unanswered, so the page quotes no figure for them. |
-| 2026-12-31 | **Chinese-brand cars in right-hand drive recorded as an offer** (§6), the Chinese RHD Cars blog cluster added to §9, and the landing page added to `page-types.md` §8. The rule that public pages name no source country for these cars is recorded in §14.3. | Business answers to Q20 and Q21. On Q19 (are these cars exported registered or unregistered?) the instruction is to leave what Providence does out: guides explain each country's own test for a new car, and no page or document states our practice. |
+| 2026-12-31 | **Chinese-brand cars in right-hand drive recorded as an offer** (§6), the Chinese RHD Cars blog cluster added to §9, and the landing page added to `page-types.md` §8. The rule that public pages name no source country for these cars is recorded in §14.4. | Business answers to Q20 and Q21. On Q19 (are these cars exported registered or unregistered?) the instruction is to leave what Providence does out: guides explain each country's own test for a new car, and no page or document states our practice. |
 | 2026-11-26 | **Japanese auction cars**: a car coming up at a Japanese auction can be listed from `/admin/specs` ("Listing for → Auction") and is shown on `/import-cars-from/japan/auction-cars` until its auction day, with the auction date, its grade, its **starting price — the bid the auction opens at** — and its auction sheet translated into English. Only cars graded 4.0 and above go live. The auction house is shown; the lot number is not; the original sheet is shown only when staff choose to. Each car's page is indexed until its auction day, titled as an auction car. Recorded in `page-types.md` §8. | Business request 2026-11-25 and answers 2026-11-26. The translation is drafted by Gemini and published only once staff tick that they checked it against the sheet: on a real sheet the model listed equipment that was not circled. The starting price is never read from the sheet. Indexing the car pages was the business's call over the proposed `noindex`, on condition that the title and description make an auction car distinguishable from the model's own page in search results. |
 
 ## 12. Known documentation to reconcile
@@ -638,18 +638,18 @@ flag strip and the `/about-us` destination grid (both complete lists).
 sentence that we would not say to their face?** If yes, it stays in this
 section and off the website.
 
+### 14.4 Chinese-brand cars: the source country stays internal
+
+Business instruction 2026-12-22, recorded here 2026-12-31. Public landing pages
+and car pages for Chinese-brand cars in right-hand drive say that we export them
+new, and do not say from where. They never name China as a source either: we do
+not import from China. Guides may cite a manufacturer's national website as the
+source of a specification, which is a fact about the car and not about our
+supply.
+
 ---
 
 **Maintaining this document.** Update §3 and §11 whenever a geography or
 service claim changes — those are the two sections that have drifted before.
 When CLAUDE.md gains a new "before you do X, read Y" rule for a business
 (not code) reason, add a pointer here too, in §13.
-
-### 14.3 Chinese-brand cars: the source country stays internal
-
-Business instruction 2026-12-22, recorded here 2026-12-31. Public landing pages
-and car pages for Chinese-brand cars in right-hand drive say that we export them
-new, and do not say from where. They never name China as a source either: we do
-not import from China. The same goes for ads, emails and chat replies. Guides
-may cite a manufacturer's national website as the source of a specification,
-which is a fact about the car and not about our supply.

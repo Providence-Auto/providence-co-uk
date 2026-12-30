@@ -171,7 +171,8 @@ export default function Body() {
         <InlineLink href="/import-chinese-rhd-cars">
           import Chinese RHD cars
         </InlineLink>{" "}
-        new, with your country's rules confirmed for that car before you commit.
+        new. Ask your own authority the four questions above about that exact
+        car before you commit.
       </P>
 
       <Disclaimer>
