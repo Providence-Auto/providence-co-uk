@@ -208,7 +208,12 @@ export const specDossiers = pgTable("specdossier", {
   trim: text("trim").default("").notNull(),
   condition: text("condition").default("New").notNull(),
   mileage: text("mileage").default("").notNull(),
+  /** The country we export the car from; drives the duty and guide copy. */
   countryOfOrigin: text("countryOfOrigin").default("Japan").notNull(),
+  /** Where it was built, when that differs (drizzle/0021). "" = not stated. */
+  builtIn: text("builtIn").default("").notNull(),
+  /** Rated weight fully loaded, in kg — see src/lib/uk-licence.ts. */
+  grossWeightKg: integer("grossWeightKg"),
   engineConfig: text("engineConfig").default("").notNull(),
   displacement: text("displacement").default("").notNull(),
   maxPower: text("maxPower").default("").notNull(),

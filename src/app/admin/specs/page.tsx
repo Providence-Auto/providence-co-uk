@@ -324,6 +324,9 @@ interface SpecDataType {
   condition: string;
   mileage: string;
   countryOfOrigin: string;
+  builtIn: string;
+  /** Typed as text; the save action turns it into whole kilograms. */
+  grossWeightKg: string;
   engineConfig: string;
   displacement: string;
   pricing: PriceEntry[];
@@ -362,6 +365,8 @@ const initialSpecData: SpecDataType = {
   condition: "New",
   mileage: "",
   countryOfOrigin: "Japan",
+  builtIn: "",
+  grossWeightKg: "",
   engineConfig: "",
   heroImageUrl: "",
   displacement: "",
@@ -688,6 +693,10 @@ function SpecBuilderContent() {
               slug: res.data.slug || autoSlug(res.data.make, res.data.model),
               condition: res.data.condition || "New",
               mileage: res.data.mileage || "",
+              builtIn: res.data.builtIn || "",
+              grossWeightKg: res.data.grossWeightKg
+                ? String(res.data.grossWeightKg)
+                : "",
               customData: res.data.customData || [],
               valuePoints: res.data.valuePoints || [],
               isUpcoming: res.data.isUpcoming === true,
@@ -1033,7 +1042,13 @@ function SpecBuilderContent() {
       let finalAuction = auction;
       if (sheetFile && isAuctionListing(specData.audience)) {
         const { success, uploadData, message } = await getPresignedUrls(
-          [{ name: sheetFile.name, type: sheetFile.type, size: sheetFile.size }],
+          [
+            {
+              name: sheetFile.name,
+              type: sheetFile.type,
+              size: sheetFile.size,
+            },
+          ],
           "auction-sheets",
         );
         if (!success || !uploadData)
@@ -1043,7 +1058,8 @@ function SpecBuilderContent() {
           body: sheetFile,
           headers: { "Content-Type": sheetFile.type },
         });
-        if (!uploadRes.ok) throw new Error("Failed to upload the auction sheet.");
+        if (!uploadRes.ok)
+          throw new Error("Failed to upload the auction sheet.");
         finalAuction = { ...auction, sheetUrl: uploadData[0].fileUrl };
         setAuction(finalAuction);
         setSheetFile(null);
@@ -1238,22 +1254,22 @@ function SpecBuilderContent() {
                         option.value === "b2c",
                     )
                     .map((option) => (
-                    <button
-                      key={option.value}
-                      type="button"
-                      aria-pressed={specData.audience === option.value}
-                      onClick={() =>
-                        handleInputChange("audience", option.value)
-                      }
-                      className={`h-11 rounded-xl text-sm font-bold border transition-colors ${
-                        specData.audience === option.value
-                          ? "bg-black text-white border-black"
-                          : "bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400"
-                      }`}
-                    >
-                      {option.label}
-                    </button>
-                  ))}
+                      <button
+                        key={option.value}
+                        type="button"
+                        aria-pressed={specData.audience === option.value}
+                        onClick={() =>
+                          handleInputChange("audience", option.value)
+                        }
+                        className={`h-11 rounded-xl text-sm font-bold border transition-colors ${
+                          specData.audience === option.value
+                            ? "bg-black text-white border-black"
+                            : "bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400"
+                        }`}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
                 </div>
                 {specData.vehicleType === "motorcycle" ? (
                   <p className="text-xs text-zinc-500">
@@ -1323,7 +1339,7 @@ function SpecBuilderContent() {
               </div>
               <div className="space-y-2">
                 <Label className="text-[10px] font-black uppercase text-zinc-400">
-                  Spec / Country of Origin
+                  Exported From / Country Spec
                 </Label>
                 <Input
                   list="country-list"
@@ -1339,6 +1355,32 @@ function SpecBuilderContent() {
                     <option key={country} value={country} />
                   ))}
                 </datalist>
+              </div>
+              <div className="space-y-2">
+                <Label className="text-[10px] font-black uppercase text-zinc-400">
+                  Built In (only if different)
+                </Label>
+                <Input
+                  list="country-list"
+                  value={specData.builtIn}
+                  onChange={(e) => handleInputChange("builtIn", e.target.value)}
+                  className="h-11 rounded-xl"
+                  placeholder="e.g. Japan"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label className="text-[10px] font-black uppercase text-zinc-400">
+                  Rated Weight, Fully Loaded (kg)
+                </Label>
+                <Input
+                  inputMode="numeric"
+                  value={specData.grossWeightKg}
+                  onChange={(e) =>
+                    handleInputChange("grossWeightKg", e.target.value)
+                  }
+                  className="h-11 rounded-xl"
+                  placeholder="e.g. 3550"
+                />
               </div>
             </div>
           </SpecSection>

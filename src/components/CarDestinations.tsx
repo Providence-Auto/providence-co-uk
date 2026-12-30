@@ -35,6 +35,7 @@ import {
   FEATURED_DESTINATION_LIMIT,
 } from "@/config/destinations";
 import type { GuideLink } from "@/lib/destination-guides";
+import { UK_LICENCE_SOURCE } from "@/lib/uk-licence";
 
 export type ResolvedDestinationCopy = DestinationCopy & {
   landing?: DestinationLink;
@@ -247,6 +248,7 @@ export function DestinationBrief({
   copy,
   vehicle,
   isUsed = false,
+  licenceNote = null,
   id = "destination",
   inquiryHref = "#inquiry",
 }: {
@@ -255,6 +257,8 @@ export function DestinationBrief({
   /** Make and model, de-duped — "Nissan Patrol", not "2025 Nissan Patrol". */
   vehicle: string;
   isUsed?: boolean;
+  /** From ukLicenceNote — set only for a UK selection and a car over the limit. */
+  licenceNote?: string | null;
   id?: string;
   inquiryHref?: string;
 }) {
@@ -295,6 +299,21 @@ export function DestinationBrief({
           </div>
         ))}
       </div>
+
+      {licenceNote && (
+        <p className="mb-5 rounded-xl border border-amber-200/70 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-zinc-700">
+          {licenceNote}{" "}
+          <a
+            href={UK_LICENCE_SOURCE}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium underline underline-offset-2 hover:text-black"
+          >
+            Check your licence on GOV.UK
+          </a>
+          .
+        </p>
+      )}
 
       <div className="flex flex-wrap items-center gap-3">
         <a

@@ -22,6 +22,7 @@ import {
   splitDestinations,
 } from "@/config/destinations";
 import type { GuideLink } from "@/lib/destination-guides";
+import { ukLicenceNote } from "@/lib/uk-licence";
 
 function resolve(slug: string): DestinationConfig {
   const destination = getDestination(slug);
@@ -177,6 +178,22 @@ describe("DestinationBrief", () => {
       "Import this car to Ireland with less friction.",
     );
     expect(briefBody("", "Ireland")).toContain("Before you import the car,");
+  });
+
+  it("shows the licence note only when the car needs one", () => {
+    const uk = resolve("united-kingdom");
+    const render = (licenceNote: string | null) =>
+      renderToStaticMarkup(
+        <DestinationBrief
+          destination={uk}
+          copy={destinationCopy(uk, "Australia")}
+          vehicle="Nissan Patrol"
+          licenceNote={licenceNote}
+        />,
+      );
+
+    expect(render(ukLicenceNote(3550, "Petrol"))).toContain("category C1");
+    expect(render(ukLicenceNote(2500, "Petrol"))).not.toContain("GOV.UK");
   });
 
   it("keeps the market's own facts, origin overrides included", () => {

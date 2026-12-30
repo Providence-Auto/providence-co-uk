@@ -401,11 +401,13 @@ export function buildCarJsonLd(
           ? destinationCopy(destination, car.countryOfOrigin ?? "").headline
           : car.notes?.trim() ||
             `Specifications, gallery and sourcing details for the ${vehicle}.`,
-        ...(car.countryOfOrigin
+        // schema.org's countryOfOrigin is where the product was made, so the
+        // factory's country wins when the dossier states one.
+        ...(car.builtIn || car.countryOfOrigin
           ? {
               countryOfOrigin: {
                 "@type": "Country",
-                name: car.countryOfOrigin,
+                name: car.builtIn || car.countryOfOrigin,
               },
             }
           : {}),

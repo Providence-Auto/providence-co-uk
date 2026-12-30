@@ -24,6 +24,7 @@ import {
   parseListingAudience,
   RETAIL_AUDIENCES,
 } from "@/lib/listing-audience";
+import { parseGrossWeightKg } from "@/lib/uk-licence";
 import { isDossierStatus, isLiveStatus } from "@/lib/vehicle";
 import { parseVehicleType, type VehicleType } from "@/lib/vehicle-type";
 import { auth } from "@/utils/auth";
@@ -135,6 +136,8 @@ export async function saveSpecDossier(payload: any) {
       "condition",
       "mileage",
       "countryOfOrigin",
+      "builtIn",
+      "grossWeightKg",
       "engineConfig",
       "displacement",
       "maxPower",
@@ -177,6 +180,12 @@ export async function saveSpecDossier(payload: any) {
     // the slug its page is served at, and a type is only ever car/motorcycle.
     if (dataToSave.tags !== undefined) {
       dataToSave.tags = parseTags(dataToSave.tags);
+    }
+    if (dataToSave.builtIn !== undefined) {
+      dataToSave.builtIn = String(dataToSave.builtIn).trim();
+    }
+    if (dataToSave.grossWeightKg !== undefined) {
+      dataToSave.grossWeightKg = parseGrossWeightKg(dataToSave.grossWeightKg);
     }
     if (dataToSave.vehicleType !== undefined) {
       dataToSave.vehicleType = parseVehicleType(dataToSave.vehicleType);
@@ -224,6 +233,8 @@ export async function saveSpecDossier(payload: any) {
           condition: dataToSave.condition ?? "New",
           mileage: dataToSave.mileage ?? "",
           countryOfOrigin: dataToSave.countryOfOrigin ?? "Japan",
+          builtIn: dataToSave.builtIn ?? "",
+          grossWeightKg: dataToSave.grossWeightKg ?? null,
           engineConfig: dataToSave.engineConfig ?? "",
           displacement: dataToSave.displacement ?? "",
           maxPower: dataToSave.maxPower ?? "",

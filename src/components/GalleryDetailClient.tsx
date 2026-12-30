@@ -37,14 +37,15 @@ import {
 } from "@/config/destinations";
 import { carSpecRows } from "@/lib/car-spec-rows";
 import type { GuideLink } from "@/lib/destination-guides";
+import { scrollBehavior } from "@/lib/fluid";
 import {
   type AudienceSide,
   B2B_GALLERY_PATH,
   dealerCarPath,
 } from "@/lib/listing-audience";
-import { scrollBehavior } from "@/lib/fluid";
 import { getLogoFilename } from "@/lib/logo-utils";
 import { repSearch } from "@/lib/rep-link";
+import { ukLicenceNote } from "@/lib/uk-licence";
 import {
   formatVehicleTitle,
   parseSteeringOptions,
@@ -94,6 +95,8 @@ type Dossier = {
   condition?: string;
   mileage?: string;
   countryOfOrigin: string;
+  builtIn?: string;
+  grossWeightKg?: number | null;
   engineConfig: string;
   displacement: string;
   heroImageUrl?: string;
@@ -460,7 +463,11 @@ export default function GalleryDetailClient({
         <section className="pt-28 px-6 max-w-[1400px] mx-auto">
           <Link
             href={
-              bike ? BIKES_BASE_PATH : dealer ? B2B_GALLERY_PATH : "/b2c/gallery"
+              bike
+                ? BIKES_BASE_PATH
+                : dealer
+                  ? B2B_GALLERY_PATH
+                  : "/b2c/gallery"
             }
             className="inline-flex items-center gap-2 text-sm font-medium text-zinc-500 hover:text-black transition-colors mb-6"
           >
@@ -622,6 +629,11 @@ export default function GalleryDetailClient({
                           copy={destinationBrief}
                           vehicle={formatVehicleTitle(car.make, car.model)}
                           isUsed={isUsed}
+                          licenceNote={
+                            selectedDestination.slug === "united-kingdom"
+                              ? ukLicenceNote(car.grossWeightKg, car.fuelSystem)
+                              : null
+                          }
                         />
                       )}
                     </div>
@@ -1014,43 +1026,43 @@ export default function GalleryDetailClient({
               <div className="lg:col-span-8">{dealerInquiry}</div>
             </div>
           ) : (
-          <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-4">
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter uppercase leading-[0.85] mb-4">
-                {car.isUpcoming ? (
-                  <>
-                    Register <br />{" "}
-                    <span className="text-[#4da8da]">Interest</span>
-                  </>
-                ) : (
-                  <>
-                    Start Your <br />{" "}
-                    <span className="text-[#4da8da]">Purchase</span>
-                  </>
-                )}
-              </h2>
-              <p className="text-zinc-500 text-base font-light leading-relaxed">
-                {car.isUpcoming
-                  ? `We'll hold your specification for this ${car.model} and come back with a landed cost for your country as soon as it's confirmed for release.`
-                  : selectedDestination
-                    ? `Our team will verify the availability of this ${car.model} and come back with a landed cost into ${selectedDestination.name}, itemised, before you commit to anything.`
-                    : `Our team will verify the availability of this ${car.model} and provide a landed cost estimate for your destination country.`}
-              </p>
+            <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
+              <div className="lg:col-span-4">
+                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter uppercase leading-[0.85] mb-4">
+                  {car.isUpcoming ? (
+                    <>
+                      Register <br />{" "}
+                      <span className="text-[#4da8da]">Interest</span>
+                    </>
+                  ) : (
+                    <>
+                      Start Your <br />{" "}
+                      <span className="text-[#4da8da]">Purchase</span>
+                    </>
+                  )}
+                </h2>
+                <p className="text-zinc-500 text-base font-light leading-relaxed">
+                  {car.isUpcoming
+                    ? `We'll hold your specification for this ${car.model} and come back with a landed cost for your country as soon as it's confirmed for release.`
+                    : selectedDestination
+                      ? `Our team will verify the availability of this ${car.model} and come back with a landed cost into ${selectedDestination.name}, itemised, before you commit to anything.`
+                      : `Our team will verify the availability of this ${car.model} and provide a landed cost estimate for your destination country.`}
+                </p>
+              </div>
+              <div className="lg:col-span-8">
+                <RequestForm
+                  prefill={prefillData}
+                  vehicleType={bike ? "motorcycle" : "car"}
+                  exteriorColorOptions={exteriorColors}
+                  interiorColorOptions={interiorColors}
+                  gradeOptions={grades.map((g) => g.name)}
+                  selectedGrade={selectedGrade?.name ?? ""}
+                  steeringOptions={steeringOptions}
+                  selectedSteering={activeSteering}
+                  selectedDestination={selectedDestination?.formCountry}
+                />
+              </div>
             </div>
-            <div className="lg:col-span-8">
-              <RequestForm
-                prefill={prefillData}
-                vehicleType={bike ? "motorcycle" : "car"}
-                exteriorColorOptions={exteriorColors}
-                interiorColorOptions={interiorColors}
-                gradeOptions={grades.map((g) => g.name)}
-                selectedGrade={selectedGrade?.name ?? ""}
-                steeringOptions={steeringOptions}
-                selectedSteering={activeSteering}
-                selectedDestination={selectedDestination?.formCountry}
-              />
-            </div>
-          </div>
           )}
         </section>
 

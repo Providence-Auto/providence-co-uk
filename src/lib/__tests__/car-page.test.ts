@@ -250,6 +250,26 @@ describe("buildCarJsonLd", () => {
     );
   });
 
+  // A Patrol is built in Japan and exported from Australia. The structured data
+  // names the factory's country; the duty copy must keep following the export
+  // country, or the page would promise Japan's zero duty to an Irish buyer.
+  it("states where the car was built without borrowing that country's duty", () => {
+    const ireland = getDestination("ireland");
+    if (!ireland) throw new Error("ireland missing");
+    const built = { ...CAR, builtIn: "Japan" };
+    const graph = buildCarJsonLd(built, CAR.slug, ireland)[
+      "@graph"
+      // biome-ignore lint/suspicious/noExplicitAny: schema.org graph
+    ] as any[];
+    const product = graph.find((n) => n["@type"] === "Car");
+
+    expect(product.countryOfOrigin.name).toBe("Japan");
+    expect(JSON.stringify(graph)).not.toContain("zero customs duty");
+    expect(
+      String(buildCarMetadata(built, CAR.slug, ireland).description),
+    ).not.toContain("zero customs duty");
+  });
+
   it("adds a fourth breadcrumb for a destination", () => {
     const graph = buildCarJsonLd(CAR, CAR.slug, getDestination("kenya"))[
       "@graph"
