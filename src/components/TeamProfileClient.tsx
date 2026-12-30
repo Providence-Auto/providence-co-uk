@@ -117,23 +117,21 @@ export default function TeamProfileClient({
         <section className="pt-32 pb-20 px-4 max-w-6xl mx-auto w-full">
           <div className="grid md:grid-cols-[minmax(0,1fr)_360px] gap-12 items-center">
             <div>
-              <Reveal
-                immediate
-                as="span"
-                y={16}
-                className="inline-flex items-center gap-2 text-zinc-500 font-bold tracking-[0.18em] uppercase text-xs mb-5"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-sky-500" />
-                Providence Auto · Sales Consultant
-              </Reveal>
-              <Reveal
-                immediate
-                as="h1"
-                y={20}
-                delay={0.05}
-                className="text-4xl md:text-6xl font-bold tracking-tighter mb-5 whitespace-pre-line"
-              >
-                {profile.headline || `Imported with ${firstName}.`}
+              {/* One heading that names the person: most headlines are a job
+                  title ("Automotive Consultant."), which on its own left the
+                  page's H1 without the name people search for. */}
+              <Reveal immediate as="h1" y={20} delay={0.05} className="mb-5">
+                <span className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-zinc-500">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-sky-500"
+                  />
+                  {profile.displayName?.trim() || "Providence Auto"} · Sales
+                  Consultant
+                </span>{" "}
+                <span className="block whitespace-pre-line text-4xl font-bold tracking-tighter md:text-6xl">
+                  {profile.headline || `Imported with ${firstName}.`}
+                </span>
               </Reveal>
               <Reveal
                 immediate

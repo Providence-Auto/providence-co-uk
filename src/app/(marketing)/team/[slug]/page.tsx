@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getPublishedProfileBySlug } from "@/actions/sales-profile-actions";
+import JsonLd from "@/components/JsonLd";
 import TeamProfileClient from "@/components/TeamProfileClient";
+import { consultantDescription, namedCountries } from "@/config/team-page";
+import { ogImage } from "@/lib/og-image";
+import { breadcrumbJsonLd, DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 const SITE = "https://www.providenceauto.co.uk";
 
@@ -21,20 +23,17 @@ export async function generateMetadata({
     return {
       title: "Consultant Not Found | Providence Auto",
       description: "The requested sales consultant page could not be located.",
+      robots: { index: false, follow: true },
     };
   }
 
   const p = res.data.profile;
-  const name = p.displayName || "Sales Consultant";
-  const countries = (p.sourcingCountries || [])
-    .map((c: any) => c.country)
-    .filter(Boolean);
+  const name = p.displayName?.trim() || "Sales Consultant";
   const title = `${name} — Sales Consultant | Providence Auto`;
-  const description =
-    p.tagline ||
-    `Work directly with ${name}, a Providence Auto sales consultant${
-      countries.length ? ` for ${countries.join(", ")}` : ""
-    }. Inspected cars, one honest landed price, one person from your first message to your port.`;
+  const description = consultantDescription(p);
+  const image = p.photoUrl
+    ? await ogImage(p.photoUrl, `${name}, sales consultant at Providence Auto`)
+    : DEFAULT_OG_IMAGE;
   const url = `${SITE}/team/${p.slug}`;
 
   return {
@@ -47,14 +46,15 @@ export async function generateMetadata({
       siteName: "Providence Auto",
       title,
       description,
-      images: p.photoUrl ? [{ url: p.photoUrl, alt: name }] : undefined,
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: p.photoUrl ? [p.photoUrl] : undefined,
+      images: [image.url],
     },
+    robots: { index: true, follow: true },
   };
 }
 
@@ -75,7 +75,7 @@ export default async function TeamProfilePage({
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: profile.displayName || "Sales Consultant",
+    name: profile.displayName?.trim() || "Sales Consultant",
     jobTitle: "Sales Consultant",
     worksFor: {
       "@type": "Organization",
@@ -101,12 +101,19 @@ export default async function TeamProfilePage({
         data={breadcrumbJsonLd([
           { name: "Our Sales Team", path: "/team" },
           {
-            name: profile.displayName || "Sales Consultant",
+            name: profile.displayName?.trim() || "Sales Consultant",
             path: `/team/${profile.slug}`,
           },
         ])}
       />
-      <TeamProfileClient profile={profile} vehicles={featuredVehicles} />
+      <TeamProfileClient
+        profile={{
+          ...profile,
+          // A blank row left in the editor would render as an empty badge.
+          sourcingCountries: namedCountries(profile.sourcingCountries),
+        }}
+        vehicles={featuredVehicles}
+      />
     </>
   );
 }
