@@ -52,6 +52,23 @@ export default function Body() {
         range.
       </P>
 
+      <H2 id="rhd-or-lhd">Are Chinese cars right-hand or left-hand drive?</H2>
+      <P>
+        Both. Cars sold in mainland China are left-hand drive, because traffic
+        there keeps to the right. For countries that keep to the left, several
+        Chinese brands build separate right-hand-drive versions of some models.
+        The same model name can therefore exist in both forms, so check the
+        exact car and not only the name.
+      </P>
+      <P>
+        A factory right-hand-drive car also differs in ways a photo may not
+        show. Its headlamps, approval papers and, on an electric car, its{" "}
+        <InlineLink href="/blog/gbt-vs-ccs2-chinese-ev-charging">
+          charging sockets
+        </InlineLink>{" "}
+        are set up for the markets it was built for.
+      </P>
+
       <H2 id="brands">The brands and their RHD models</H2>
       <Table
         head={["Brand", "Models listed", "Where", "Site"]}
