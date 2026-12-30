@@ -21,6 +21,7 @@ import {
   fmtPct,
   MONTH_NAMES,
 } from "@/lib/ireland-cost";
+import { EV_VRT_RELIEF_END } from "@/lib/ireland-vrt";
 
 // ─── Brand logo as a data URI (read from /public for @react-pdf) ─────────────
 function getLogoDataUri(): string | null {
@@ -183,7 +184,7 @@ const BreakdownPDF = ({
           </Text>
         </View>
         <Text style={styles.eyebrow}>
-          Ireland Import Tool · 2026 Revenue Rates
+          Ireland Import Tool · {data.vrtRatesYear} VRT Rates
         </Text>
         <Text style={styles.title}>Landed Cost Breakdown</Text>
         <View style={styles.totalRow}>
@@ -272,7 +273,11 @@ const BreakdownPDF = ({
           />
         ) : (
           <Row
-            label={`VRT (${fmtPct(data.vrtRate)} of OMSP)`}
+            label={
+              data.vrtMinimumApplied
+                ? "VRT (minimum charge)"
+                : `VRT (${fmtPct(data.vrtRate)} of OMSP)`
+            }
             value={fmtEUR(data.vrtAmount)}
             sub={`${data.effectiveCO2.toFixed(0)} g/km · OMSP ${fmtEUR(data.omsp)}`}
           />
@@ -288,7 +293,7 @@ const BreakdownPDF = ({
           <Row
             label="BEV VRT relief"
             value={`– ${fmtEUR(data.evRelief)}`}
-            sub="Expires 31 December 2026"
+            sub={`Expires ${EV_VRT_RELIEF_END}`}
           />
         ) : null}
         <Row label="Total import taxes" value={fmtEUR(data.totalTaxes)} />
@@ -300,13 +305,13 @@ const BreakdownPDF = ({
         </View>
 
         <Text style={styles.disclaimer}>
-          Disclaimer: This breakdown provides indicative estimates based on 2026
-          Revenue rates and current EU trade agreements. VRT is charged on
-          Revenue's OMSP, confirmed only at NCTS inspection. Exchange rates are
-          indicative mid-market figures. Tax rates, VRT bands and reliefs change
-          with each Budget. This is not legal, financial or tax advice. Always
-          verify with revenue.ie, the NCTS and a licensed customs agent before
-          committing to a purchase. Generated {data.generatedAt}.
+          Disclaimer: This breakdown provides indicative estimates based on{" "}
+          {data.vrtRatesYear} VRT rates and current EU trade agreements. VRT is
+          charged on Revenue's OMSP, confirmed only at NCTS inspection. Exchange
+          rates are indicative mid-market figures. Tax rates, VRT bands and
+          reliefs change with each Budget. This is not legal, financial or tax
+          advice. Always verify with revenue.ie, the NCTS and a licensed customs
+          agent before committing to a purchase. Generated {data.generatedAt}.
         </Text>
 
         <View style={styles.footer}>

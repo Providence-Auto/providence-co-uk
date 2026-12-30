@@ -118,7 +118,8 @@ const TRUST_BADGES = [
 // exist so the card can never be read as though Providence pays the tax side,
 // and so the CNF figure (what the buyer pays us) is never mistaken for the
 // landed cost (what the car costs them in total).
-// VAT is 23% of vehicle + freight + duty; VRT 12% of an assumed €20,000 OMSP;
+// VAT is 23% of vehicle + freight + duty; VRT 13% of an assumed €20,000 OMSP
+// (96–100 g/km, the rate from 1 January 2027);
 // NOx at the calculator's default hybrid reading (10 mg/km × €5).
 const COST_GROUPS = [
   {
@@ -134,7 +135,7 @@ const COST_GROUPS = [
     rows: [
       { label: "Customs Duty — 0% (Japan-built)", value: "€0", green: true },
       { label: "Import VAT at 23%", value: "~€2,875", green: false },
-      { label: "VRT at ~12% of OMSP", value: "~€2,400", green: false },
+      { label: "VRT at ~13% of OMSP", value: "~€2,600", green: false },
       { label: "NOx levy", value: "~€50", green: false },
     ],
   },
@@ -496,7 +497,7 @@ export default function ImportJapaneseCarsIreland() {
                       Landed cost — your total
                     </span>
                     <span className="font-bold text-2xl text-black">
-                      ~€17,825
+                      ~€18,025
                     </span>
                   </div>
                 </div>
