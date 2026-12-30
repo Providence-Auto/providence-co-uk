@@ -216,6 +216,90 @@ const AUTHOR = "Providence Auto";
 
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
+    slug: "li-auto-mega-right-hand-drive-hong-kong",
+    cta: ARTICLE_CTAS.neutral,
+    title: "Li Auto launches its first right-hand-drive car in Hong Kong",
+    h1: "Li Auto Launches Its First Right-Hand-Drive Car, the MEGA, in Hong Kong",
+    seoTitle: "Li Auto Right-Hand Drive: MEGA Launches in Hong Kong",
+    description:
+      "Li Auto's first right-hand-drive car, the electric MEGA, launched in Hong Kong at HK$1,048,800. Which countries are next, and what is still not known.",
+    excerpt:
+      "The company had only built left-hand-drive cars since 2015. Singapore, Australia and New Zealand are named as later markets, and the battery and range are still unpublished.",
+    category: "Releases",
+    dateline: "Hong Kong",
+    keywords: [
+      "li auto right hand drive",
+      "li auto mega rhd",
+      "li auto hong kong price",
+      "li i6 right hand drive",
+      "is li auto available in right hand drive",
+      "when is li auto coming to australia",
+    ],
+    author: AUTHOR,
+    publishDate: "2026-12-31",
+    updatedDate: "2026-12-31",
+    readingTimeMins: 5,
+    heroImage: "/news/li-auto-mega-right-hand-drive-hong-kong.jpg",
+    heroAlt: "The right-hand-drive cabin of an Omoda C9 SHS, a Chinese SUV",
+    heroCaption:
+      "Illustrative image: the right-hand-drive cabin of an Omoda C9 SHS. Not the Li Auto MEGA.",
+    toc: [
+      { id: "what-happened", label: "What Li Auto launched" },
+      { id: "next", label: "Which countries come next?" },
+      { id: "cost", label: "What does it do to a landed cost?" },
+      { id: "applies", label: "Does this apply to you?" },
+      { id: "timing", label: "Move now or wait?" },
+      { id: "selling", label: "Is someone selling you something?" },
+    ],
+    faqs: [
+      {
+        q: "Does Li Auto make right-hand-drive cars?",
+        a: "Yes, since December 2026. The MEGA, an electric people carrier, launched in right-hand drive in Hong Kong on 9 December 2026. A right-hand-drive version of the Li i6 electric SUV is due to follow. Until then the company had built only left-hand-drive cars.",
+      },
+      {
+        q: "How much is the right-hand-drive Li MEGA?",
+        a: "Li Auto priced it at HK$1,048,800 in Hong Kong. That is a local retail price, and the release does not say how much tax it includes, so it does not tell you what the car would cost landed in another country.",
+      },
+      {
+        q: "Which countries will get right-hand-drive Li Auto cars?",
+        a: "Hong Kong first. Li Auto's release names Singapore, Australia and New Zealand as further right-hand-drive markets without dates. The motoring site paultan.org reports that sales in Singapore start in the first quarter of 2027, with Thailand expected in the same quarter.",
+      },
+      {
+        q: "What charging port does the right-hand-drive MEGA use?",
+        a: "A CCS Type 2 port with 11 kW charging, according to paultan.org's report of November 2026. That differs from the GB/T sockets on cars built for mainland China, so check the port on the exact car before planning home or public charging.",
+      },
+    ],
+    sources: [
+      {
+        label:
+          "Li Auto Launches RHD MEGA and Opens its First Showroom in Hong Kong",
+        href: "https://www.prnewswire.com/news-releases/li-auto-launches-rhd-mega-and-opens-its-first-showroom-in-hong-kong-302961849.html",
+        publisher: "Li Auto, via PR Newswire",
+      },
+      {
+        label:
+          "Li Auto picks Wearnes for Singapore, Zung Fu for Hong Kong; Thailand, Vietnam, Philippines partners named",
+        href: "https://paultan.org/2026/11/10/li-auto-asia-pacific-distributors-singapore-hong-kong-thailand-vietnam-philippines/",
+        publisher: "paultan.org",
+      },
+      {
+        label: "Li Auto expands right-hand drive plans",
+        href: "https://www.goauto.com.au/news/li-auto/2026-09-08/100357.html",
+        publisher: "GoAuto",
+      },
+      {
+        label: "Linked Exchange Rate System",
+        href: "https://www.hkma.gov.hk/eng/key-functions/money/linked-exchange-rate-system/",
+        publisher: "Hong Kong Monetary Authority",
+      },
+    ],
+    relatedGuides: [
+      "chinese-car-brands-that-build-right-hand-drive",
+      "gbt-vs-ccs2-chinese-ev-charging",
+      "checks-before-importing-a-chinese-ev",
+    ],
+  },
+  {
     slug: "australia-eu-free-trade-agreement-car-tariff",
     cta: ARTICLE_CTAS.neutral,
     title: "Australia's 5% duty on European cars is going — but not yet",

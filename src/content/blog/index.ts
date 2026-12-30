@@ -22,6 +22,8 @@ import BestCarsToImportToIreland from "./cheapest-cars-to-import-to-ireland";
 import CheapestWayToImportACarToIreland from "./cheapest-way-to-import-a-car-to-ireland";
 import CheckingMileageOnImportedCars from "./checking-mileage-on-imported-cars";
 import ChineseRhd_ChecksBeforeImportingAChineseEv from "./checks-before-importing-a-chinese-ev";
+import ChineseRhd_CheryTiggo4HybridVsJaecooJ5Hybrid from "./chery-tiggo-4-hybrid-vs-jaecoo-j5-hybrid";
+import ChineseRhd_CheryTiggo7SuperHybridVsJaecooJ7Shs from "./chery-tiggo-7-super-hybrid-vs-jaecoo-j7-shs";
 import ChineseRhd_ChineseCarBrandsThatBuildRightHandDrive from "./chinese-car-brands-that-build-right-hand-drive";
 import ChineseRhd_ChinesePlugInHybridsInRightHandDrive from "./chinese-plug-in-hybrids-in-right-hand-drive";
 import ChoosingAShippingLineForCarImports from "./choosing-a-shipping-line-for-car-imports";
@@ -37,7 +39,9 @@ import CurrencyRiskForCarImporters from "./currency-risk-for-car-importers";
 import CustomsClearingAgentForCarImports from "./customs-clearing-agent-for-car-imports";
 import CustomsValuationOfImportedCars from "./customs-valuation-of-imported-cars";
 import DoINeedAnIvaTest from "./do-i-need-an-iva-test";
+import ChineseRhd_GbtVsCcs2ChineseEvCharging from "./gbt-vs-ccs2-chinese-ev-charging";
 import GccSpecCarsExplained from "./gcc-spec-cars-explained";
+import ChineseRhd_GeelyEx5VsBydAtto3Evo from "./geely-ex5-vs-byd-atto-3-evo";
 import HowToBuyACarAtJapaneseAuction from "./how-to-buy-a-car-at-japanese-auction";
 import HowToImportACarFromAustralia from "./how-to-import-a-car-from-australia";
 import HowToImportACarFromIndia from "./how-to-import-a-car-from-india";
@@ -51,6 +55,7 @@ import HowToImportANissanPatrol from "./how-to-import-a-nissan-patrol";
 import HowToImportASuzukiJimny from "./how-to-import-a-suzuki-jimny";
 import HowToSourceCarsOverseas from "./how-to-source-cars-overseas";
 import ImportCarFromJapanOrUkToIreland from "./import-car-from-japan-or-uk-to-ireland";
+import ChineseRhd_ImportDutyOnChineseCarsUk from "./import-duty-on-chinese-cars-uk";
 import ImportJapaneseCarsToUk from "./import-japanese-cars-to-uk";
 import ChineseRhd_ImportingABydInRightHandDrive from "./importing-a-byd-in-right-hand-drive";
 import ImportingACarToSriLanka from "./importing-a-car-to-sri-lanka";
@@ -75,6 +80,7 @@ import ImportingJapaneseCarsForUkDealers from "./importing-japanese-cars-for-uk-
 import IncotermsForCarImports from "./incoterms-for-car-imports";
 import IndiaCarExportDocumentsExplained from "./india-car-export-documents-explained";
 import InsuringAJapaneseImportUk from "./insuring-a-japanese-import-uk";
+import ChineseRhd_IsAnImportedCarNewOrUsed from "./is-an-imported-car-new-or-used";
 import IvaTestCentresUk from "./iva-test-centres-uk";
 import IvaTestCost from "./iva-test-cost";
 import IvaTestExplained from "./iva-test-explained";
@@ -90,11 +96,13 @@ import JapaneseImportRoadTaxUk from "./japanese-import-road-tax-uk";
 import ChineseRhd_LandedCostOfAChineseRhdCar from "./landed-cost-of-a-chinese-rhd-car";
 import LandedCostOfAnImportedCar from "./landed-cost-of-an-imported-car";
 import MarineInsuranceForImportedCars from "./marine-insurance-for-imported-cars";
+import ChineseRhd_NedcVsWltpRangeChineseCars from "./nedc-vs-wltp-range-chinese-cars";
 import NewZealandVsJapanForUsedImports from "./new-zealand-vs-japan-for-used-imports";
 import NissanPatrolCarLicenceWeight from "./nissan-patrol-car-licence-weight";
 import NissanPatrolPriceInKenya from "./nissan-patrol-price-in-kenya";
 import NissanPatrolUk from "./nissan-patrol-uk";
 import NissanPatrolY63GradesExplained from "./nissan-patrol-y63-grades-explained";
+import ChineseRhd_OmodaC9ShsVsJaecooJ8Shs from "./omoda-c9-shs-vs-jaecoo-j8-shs";
 import PayingForACarFromJapan from "./paying-for-a-car-from-japan";
 import PayingOverseasCarSuppliers from "./paying-overseas-car-suppliers";
 import PreShipmentInspectionForUsedCars from "./pre-shipment-inspection-for-used-cars";
@@ -121,6 +129,8 @@ import ChineseRhd_WhyChineseCarsAreCheaperInAustralia from "./why-chinese-cars-a
 import ChineseRhd_WhyChineseCarsAreCheaperInNewZealand from "./why-chinese-cars-are-cheaper-in-new-zealand";
 import ChineseRhd_WhyImportACarFromAustralia from "./why-import-a-car-from-australia";
 import ChineseRhd_WhyImportACarFromNewZealand from "./why-import-a-car-from-new-zealand";
+import ChineseRhd_XpengG6VsBydSealion7 from "./xpeng-g6-vs-byd-sealion-7";
+import ChineseRhd_Zeekr7xVsBydSealion7 from "./zeekr-7x-vs-byd-sealion-7";
 import ChineseRhd_Zeekr7xVsXpengG6 from "./zeekr-7x-vs-xpeng-g6";
 
 // Maps a post slug to its body component. Keep keys in sync with BLOG_POSTS
@@ -128,6 +138,18 @@ import ChineseRhd_Zeekr7xVsXpengG6 from "./zeekr-7x-vs-xpeng-g6";
 // (per-source-country clusters).
 export const BLOG_BODIES: Record<string, ComponentType> = {
   // ── Chinese RHD Cars (src/config/blog-chinese-rhd.ts) ─────────────────────
+  "is-an-imported-car-new-or-used": ChineseRhd_IsAnImportedCarNewOrUsed,
+  "import-duty-on-chinese-cars-uk": ChineseRhd_ImportDutyOnChineseCarsUk,
+  "nedc-vs-wltp-range-chinese-cars": ChineseRhd_NedcVsWltpRangeChineseCars,
+  "gbt-vs-ccs2-chinese-ev-charging": ChineseRhd_GbtVsCcs2ChineseEvCharging,
+  "zeekr-7x-vs-byd-sealion-7": ChineseRhd_Zeekr7xVsBydSealion7,
+  "xpeng-g6-vs-byd-sealion-7": ChineseRhd_XpengG6VsBydSealion7,
+  "chery-tiggo-7-super-hybrid-vs-jaecoo-j7-shs":
+    ChineseRhd_CheryTiggo7SuperHybridVsJaecooJ7Shs,
+  "geely-ex5-vs-byd-atto-3-evo": ChineseRhd_GeelyEx5VsBydAtto3Evo,
+  "omoda-c9-shs-vs-jaecoo-j8-shs": ChineseRhd_OmodaC9ShsVsJaecooJ8Shs,
+  "chery-tiggo-4-hybrid-vs-jaecoo-j5-hybrid":
+    ChineseRhd_CheryTiggo4HybridVsJaecooJ5Hybrid,
   "how-to-import-a-chinese-rhd-car": ChineseRhd_HowToImportAChineseRhdCar,
   "where-chinese-rhd-cars-are-cheapest":
     ChineseRhd_WhereChineseRhdCarsAreCheapest,

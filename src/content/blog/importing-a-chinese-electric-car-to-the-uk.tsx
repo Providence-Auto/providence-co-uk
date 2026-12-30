@@ -10,8 +10,9 @@ import {
   UL,
 } from "@/components/blog/prose";
 
-// The duty was read through the UK Trade Tariff API (commodity 8703 80 10 90)
-// on 30 November 2026.
+// The duty was read through the UK Trade Tariff API on 30 November 2026 and
+// again on 31 December 2026. Correction, 31 December 2026: a new electric car
+// is commodity 8703 80 10 10; the page cited 8703 80 10 90 (same 10% rate).
 
 export default function Body() {
   return (
@@ -103,9 +104,10 @@ export default function Body() {
       </P>
 
       <Disclaimer>
-        The duty was read on the UK Trade Tariff (commodity 8703 80 10 90) on 30
-        November 2026. Approval rules are set by the DVSA and DVLA; confirm the
-        route for your exact car, and the import VAT on it, before you commit.
+        The duty was read on the UK Trade Tariff (commodity 8703 80 10 10, new
+        battery-electric cars) on 31 December 2026. Approval rules are set by
+        the DVSA and DVLA; confirm the route for your exact car, and the import
+        VAT on it, before you commit.
       </Disclaimer>
     </>
   );
