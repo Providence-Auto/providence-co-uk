@@ -15,7 +15,7 @@ const slugs = new Set(BLOG_POSTS.map((p) => p.slug));
 
 describe("Chinese RHD Cars cluster", () => {
   it("has the fifteen guides and the two source-market articles", () => {
-    expect(CHINESE_RHD_POSTS).toHaveLength(17);
+    expect(CHINESE_RHD_POSTS).toHaveLength(27);
   });
 
   it("registers a body for every post", () => {
