@@ -709,7 +709,7 @@ classic, Jaguar E-Type, Rolls-Royce Silver Shadow, Mercedes W123/W124, Porsche
 - `[I]` historic vehicle import relief <destination> · classic car age exemption · classic car shipping container
 - `[N]` collector car auction results · classic market index
 
-**Site mapping:** news on collector auctions (Monterey, Goodwood, Ferrari Luce). **Gap:** a classic-car class page and guides. How the inspection and grade rule applies to a classic is asked first.
+**Site mapping:** news on collector auctions (Monterey, Goodwood, Ferrari Luce). **Gap:** a classic-car class page and guides. The inspection and grade rule for a classic is in `business-context.md` §6.3 (2026-12-31); `/team` answers the consultation search.
 
 ---
 

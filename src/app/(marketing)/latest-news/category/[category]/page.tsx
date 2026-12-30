@@ -15,6 +15,7 @@ import {
   NEWS_BASE_PATH,
   NEWS_CATEGORY_BASE_PATH,
 } from "@/config/news";
+import { ogImage } from "@/lib/og-image";
 
 const SITE = "https://www.providenceauto.co.uk";
 
@@ -35,6 +36,7 @@ export async function generateMetadata({
 
   const path = `${NEWS_CATEGORY_BASE_PATH}/${meta.slug}`;
   const lead = getNewsByCategory(meta.label)[0];
+  const image = lead ? await ogImage(lead.heroImage, lead.heroAlt) : null;
 
   return {
     title: { absolute: meta.seoTitle },
@@ -48,13 +50,13 @@ export async function generateMetadata({
       siteName: "Providence Auto",
       title: meta.seoTitle,
       description: meta.description,
-      ...(lead ? { images: [{ url: lead.heroImage, alt: lead.heroAlt }] } : {}),
+      ...(image ? { images: [image] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: meta.seoTitle,
       description: meta.description,
-      ...(lead ? { images: [lead.heroImage] } : {}),
+      ...(image ? { images: [image.url] } : {}),
     },
     robots: {
       index: true,

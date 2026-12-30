@@ -11,6 +11,7 @@ import {
   NEWS_CATEGORY_BASE_PATH,
 } from "@/config/news";
 import { getNewsBody } from "@/content/news";
+import { ogImage } from "@/lib/og-image";
 
 const SITE = "https://www.providenceauto.co.uk";
 
@@ -34,6 +35,7 @@ export async function generateMetadata({
 
   const path = `${NEWS_BASE_PATH}/${article.slug}`;
   const url = `${SITE}${path}`;
+  const image = await ogImage(article.heroImage, article.heroAlt);
 
   return {
     title: { absolute: article.seoTitle },
@@ -50,13 +52,13 @@ export async function generateMetadata({
       publishedTime: article.publishDate,
       modifiedTime: article.updatedDate,
       authors: [article.author],
-      images: [{ url: article.heroImage, alt: article.heroAlt }],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: article.seoTitle,
       description: article.description,
-      images: [article.heroImage],
+      images: [image.url],
     },
     robots: {
       index: true,
