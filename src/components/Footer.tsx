@@ -249,8 +249,10 @@ export default function Footer() {
           </nav>
         </div>
 
-        {/* Contact: head office details + social */}
-        <div className="flex flex-col gap-4">
+        {/* Contact: head office details + social. Full width in the two-column
+            phone grid: half of a 320px screen is narrower than the email
+            address, and the overflow made every page scroll sideways. */}
+        <div className="col-span-2 flex min-w-0 flex-col gap-4 sm:col-span-1">
           <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400">
             Group Head Office
           </h2>
@@ -268,9 +270,11 @@ export default function Footer() {
             </a>
             <a
               href="mailto:info@providenceauto.uk.com"
-              className="hover:text-white transition-colors"
+              className="wrap-anywhere hover:text-white transition-colors"
             >
-              info@providenceauto.uk.com
+              info@
+              <wbr />
+              providenceauto.uk.com
             </a>
           </address>
 

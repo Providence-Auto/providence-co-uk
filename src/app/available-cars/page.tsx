@@ -2,8 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { after } from "next/server";
 import { getPublicStock } from "@/actions/stock-actions";
+import JsonLd from "@/components/JsonLd";
 import AvailableCarsClient from "@/components/stock/AvailableCarsClient";
 import { buildMarketOptions } from "@/lib/dealer-markets";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import {
   STOCK_ANSWER,
   STOCK_H1,
@@ -46,6 +48,9 @@ export default async function AvailableCarsPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([{ name: STOCK_H1, path: STOCK_PUBLIC_PATH }])}
       />
       <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-6 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
