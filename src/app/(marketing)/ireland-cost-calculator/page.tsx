@@ -38,6 +38,14 @@ import {
   SOURCE_LABELS,
   type VehicleCondition,
 } from "@/lib/ireland-cost";
+import {
+  EV_VRT_RELIEF_END,
+  registrationDateForMonth,
+  VRT_TABLE_2027,
+  vrtBandGroups,
+  vrtCharge,
+  vrtTableFor,
+} from "@/lib/ireland-vrt";
 
 // ─── Typical shipping to Ireland (EUR, midpoint of range) ───────────────────
 const SHIPPING_ESTIMATES: Record<string, number> = {
@@ -57,30 +65,6 @@ const DEFAULT_NOX: Record<string, number> = {
   petrol: 40,
   diesel: 80,
 };
-
-// ─── 2026 CO₂ → VRT rate (20 official Revenue bands, condensed) ─────────────
-function getVRTRate(co2: number): number {
-  if (co2 <= 50) return 0.07;
-  if (co2 <= 80) return 0.09;
-  if (co2 <= 85) return 0.0975;
-  if (co2 <= 90) return 0.105;
-  if (co2 <= 95) return 0.1125;
-  if (co2 <= 100) return 0.12;
-  if (co2 <= 105) return 0.1275;
-  if (co2 <= 110) return 0.135;
-  if (co2 <= 115) return 0.1525;
-  if (co2 <= 120) return 0.16;
-  if (co2 <= 125) return 0.1675;
-  if (co2 <= 130) return 0.175;
-  if (co2 <= 135) return 0.1925;
-  if (co2 <= 140) return 0.2;
-  if (co2 <= 145) return 0.215;
-  if (co2 <= 150) return 0.25;
-  if (co2 <= 155) return 0.275;
-  if (co2 <= 170) return 0.3;
-  if (co2 <= 190) return 0.35;
-  return 0.41;
-}
 
 // ─── NOx levy (with caps) ───────────────────────────────────────────────────
 function getNOxLevy(nox: number, fuelType: string): number {
@@ -235,10 +219,12 @@ export default function IrelandCostCalculator() {
 
   // Reference "today". Seeded with a deterministic constant so server and
   // client render identically (no hydration mismatch), then corrected to the
-  // real current month after mount.
+  // real current month after mount. It is also the registration month, which
+  // picks the VRT table, so the constant must sit inside the newest table or
+  // the served page would show superseded rates.
   const [now, setNow] = useState<{ year: number; month: number }>({
-    year: 2026,
-    month: 6,
+    year: 2027,
+    month: 1,
   });
   useEffect(() => {
     const d = new Date();
@@ -309,9 +295,12 @@ export default function IrelandCostCalculator() {
       : null;
     const omsp = omspEstimate ? omspEstimate.omsp : form.omsp;
 
-    // VRT
-    const vrtRate = isClassic ? 0 : getVRTRate(effectiveCO2);
-    const vrtAmount = isClassic ? 200 : omsp * vrtRate;
+    // VRT — on the rates in force in the month of registration
+    const vrtTable = vrtTableFor(registrationDateForMonth(now.year, now.month));
+    const vrt = vrtCharge(omsp, effectiveCO2, vrtTable);
+    const vrtRate = isClassic ? 0 : vrt.rate;
+    const vrtAmount = isClassic ? 200 : vrt.amount;
+    const vrtMinimumApplied = !isClassic && vrt.minimumApplied;
 
     // NOx
     const noxValue = form.hasNoxData ? form.nox : DEFAULT_NOX[form.fuelType];
@@ -341,8 +330,10 @@ export default function IrelandCostCalculator() {
       vatNeeded,
       vatAmount,
       effectiveCO2,
+      vrtRatesYear: vrtTable.year,
       vrtRate,
       vrtAmount,
+      vrtMinimumApplied,
       noxValue,
       noxLevy,
       evRelief,
@@ -393,8 +384,10 @@ export default function IrelandCostCalculator() {
     vatAmount: calc.vatAmount,
     isClassic: calc.isClassic,
     isEV: calc.isEV,
+    vrtRatesYear: calc.vrtRatesYear,
     vrtRate: calc.vrtRate,
     vrtAmount: calc.vrtAmount,
+    vrtMinimumApplied: calc.vrtMinimumApplied,
     noxLevy: calc.noxLevy,
     evRelief: calc.evRelief,
     omsp: calc.omsp,
@@ -702,8 +695,8 @@ export default function IrelandCostCalculator() {
               </h1>
               <p className="text-xl text-zinc-500 font-light max-w-2xl mx-auto leading-relaxed">
                 Calculate the exact customs duty, VAT and VRT you'll pay to
-                import any car into Ireland — based on 2026 Revenue rates and
-                current EU trade agreements.
+                import any car into Ireland — based on {calc.vrtRatesYear} VRT
+                rates and current EU trade agreements.
               </p>
             </Reveal>
 
@@ -872,7 +865,7 @@ export default function IrelandCostCalculator() {
 
                   {/* EV deadline toggle */}
                   {calc.isEV && (
-                    <Field label="Registering by 31 December 2028?">
+                    <Field label={`Registering by ${EV_VRT_RELIEF_END}?`}>
                       <div className="grid grid-cols-2 gap-2">
                         {[true, false].map((v) => (
                           <button
@@ -1288,7 +1281,7 @@ export default function IrelandCostCalculator() {
                         Cost Breakdown
                       </h2>
                       <p className="text-xs text-zinc-400">
-                        Indicative 2026 figures
+                        Indicative figures on {calc.vrtRatesYear} VRT rates
                       </p>
                     </div>
                   </div>
@@ -1362,7 +1355,11 @@ export default function IrelandCostCalculator() {
                         />
                       ) : (
                         <CostLine
-                          label={`VRT (${pct(calc.vrtRate)} of OMSP)`}
+                          label={
+                            calc.vrtMinimumApplied
+                              ? "VRT (minimum charge)"
+                              : `VRT (${pct(calc.vrtRate)} of OMSP)`
+                          }
                           value={fmt(calc.vrtAmount)}
                           sub={`${calc.effectiveCO2.toFixed(0)} g/km WLTP · OMSP ${fmt(calc.omsp)}`}
                         />
@@ -1386,7 +1383,7 @@ export default function IrelandCostCalculator() {
                           label="BEV VRT Relief (–)"
                           value={`–${fmt(calc.evRelief)}`}
                           accent="green"
-                          sub="Expires 31 December 2028"
+                          sub={`Expires ${EV_VRT_RELIEF_END}`}
                         />
                       )}
                     </div>
@@ -1587,7 +1584,7 @@ export default function IrelandCostCalculator() {
                   dot: "bg-amber-500",
                   numColor: "text-amber-300",
                   items: [
-                    "7% to 41% of Revenue's OMSP (Irish retail value)",
+                    "7% to 42% of Revenue's OMSP (Irish retail value), from 1 January 2027",
                     "Calculated on CO₂ emissions band (WLTP figure required)",
                     "Plus a NOx levy on petrol and diesel cars",
                     "EVs pay 7% band + zero NOx levy",
@@ -1655,11 +1652,14 @@ export default function IrelandCostCalculator() {
           <div className="max-w-4xl mx-auto">
             <Reveal y={30} duration={0.8} className="mb-12 text-center">
               <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-black mb-3">
-                2026 VRT CO₂ Band Reference
+                VRT CO₂ bands from 1 January 2027
               </h2>
               <p className="text-zinc-500 font-light">
                 VRT is a percentage of Irish OMSP. Lower emissions =
-                dramatically less tax.
+                dramatically less tax. Rates checked 29 December 2026 against
+                the Finance (No. 2) Act 2026, section 53. A car registered on or
+                before 31 December 2026 pays one point less in every band above
+                80 g/km.
               </p>
             </Reveal>
 
@@ -1687,39 +1687,7 @@ export default function IrelandCostCalculator() {
                   </tr>
                 </thead>
                 <tbody>
-                  {[
-                    ["0 – 50", "7%", "Battery EV, plug-in hybrid", "€1,400"],
-                    ["51 – 80", "9%", "Efficient full hybrid", "€1,800"],
-                    [
-                      "81 – 90",
-                      "9.75–10.5%",
-                      "Hybrid / small petrol",
-                      "~€2,025",
-                    ],
-                    ["91 – 100", "11.25–12%", "Small modern petrol", "~€2,325"],
-                    ["101 – 110", "12.75–13.5%", "Mid-size petrol", "~€2,625"],
-                    [
-                      "111 – 120",
-                      "15.25–16%",
-                      "Larger petrol / small diesel",
-                      "~€3,125",
-                    ],
-                    [
-                      "121 – 135",
-                      "16.75–19.25%",
-                      "Diesel saloon / compact SUV",
-                      "~€3,600",
-                    ],
-                    ["136 – 150", "20–25%", "Mid-size SUV", "~€4,500"],
-                    [
-                      "151 – 170",
-                      "27.5–30%",
-                      "Large SUV / large diesel",
-                      "~€5,750",
-                    ],
-                    ["171 – 190", "35%", "Large premium SUV / V6", "€7,000"],
-                    ["Over 190", "41%", "Performance / luxury / 4x4", "€8,200"],
-                  ].map(([co2, rate, vehicle, cost], i) => (
+                  {vrtBandGroups(VRT_TABLE_2027).map((row, i) => (
                     <tr
                       key={i}
                       className={`border-b border-black/5 last:border-0 transition-colors hover:bg-zinc-50 ${
@@ -1731,14 +1699,14 @@ export default function IrelandCostCalculator() {
                       }`}
                     >
                       <td className="px-6 py-3.5 font-mono text-xs font-medium">
-                        {co2}
+                        {row.co2}
                       </td>
-                      <td className="px-6 py-3.5 font-bold">{rate}</td>
+                      <td className="px-6 py-3.5 font-bold">{row.rate}</td>
                       <td className="px-6 py-3.5 text-zinc-500 hidden sm:table-cell">
-                        {vehicle}
+                        {row.typical}
                       </td>
                       <td className="px-6 py-3.5 font-bold text-right">
-                        {cost}
+                        {row.onTwentyK}
                       </td>
                     </tr>
                   ))}
@@ -1787,7 +1755,7 @@ export default function IrelandCostCalculator() {
                 {
                   href: "/blog/cost-of-importing-a-car-to-ireland",
                   title: "How much does it cost to import a car?",
-                  desc: "The full 2026 cost breakdown, line by line.",
+                  desc: "The full 2027 cost breakdown, line by line.",
                 },
                 {
                   href: "/blog/cheapest-cars-to-import-to-ireland",
@@ -1838,13 +1806,14 @@ export default function IrelandCostCalculator() {
               <Info className="h-5 w-5 text-zinc-400 flex-shrink-0 mt-0.5" />
               <p className="text-sm text-zinc-500 leading-relaxed">
                 <strong className="text-zinc-700">Disclaimer:</strong> This
-                calculator provides indicative estimates based on 2026 Revenue
-                rates and current EU trade agreements. VRT is charged on
-                Revenue's OMSP, confirmed only at NCTS inspection. Exchange
-                rates are indicative mid-market figures. Tax rates, VRT bands,
-                trade-agreement tariff schedules and reliefs change — the BEV
-                relief and VRT bands are reviewed each Budget. This is not
-                legal, financial or tax advice. Always verify with{" "}
+                calculator provides indicative estimates based on{" "}
+                {calc.vrtRatesYear} VRT rates and current EU trade agreements.
+                VRT is charged on Revenue's OMSP, confirmed only at NCTS
+                inspection. Exchange rates are indicative mid-market figures.
+                Tax rates, VRT bands, trade-agreement tariff schedules and
+                reliefs change — the BEV relief and VRT bands are reviewed each
+                Budget. This is not legal, financial or tax advice. Always
+                verify with{" "}
                 <span className="text-zinc-700 font-medium">revenue.ie</span>,
                 the NCTS and a licensed customs agent before committing to a
                 purchase.

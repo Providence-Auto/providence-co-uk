@@ -47,7 +47,7 @@ export default function Body() {
           <>
             Ireland charges VRT on a motorcycle by engine size:{" "}
             <Strong>€2 per cc up to 350cc, €1 per cc after</Strong>, reduced
-            with age. Electric motorcycles are exempt until 31 December 2026.
+            with age. Electric motorcycles are exempt until 31 December 2028.
           </>,
           <>
             Australia needs an{" "}
@@ -272,10 +272,10 @@ export default function Body() {
         100% for one over 30 years old. Series-production{" "}
         <Strong>
           electric motorcycles, e-mopeds included, are exempt from VRT until 31
-          December 2026
-        </Strong>
-        . Customs duty and VAT are charged separately on a bike imported from
-        outside the EU.
+          December 2028
+        </Strong>{" "}
+        (Revenue, Electric vehicles, checked 29 December 2026). Customs duty and
+        VAT are charged separately on a bike imported from outside the EU.
       </P>
 
       <H2 id="australia">Importing a motorcycle to Australia</H2>

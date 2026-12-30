@@ -484,6 +484,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
   }),
   post({
     slug: "chinese-plug-in-hybrids-in-right-hand-drive",
+    updated: WAVE_TWO,
     title: "Chinese Plug-In Hybrids in Right-Hand Drive",
     h1: "Chinese Plug-In Hybrids in Right-Hand Drive: The Models to Know",
     seoTitle: "Chinese Plug-In Hybrids in Right-Hand Drive",
@@ -1251,7 +1252,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
       },
       {
         q: "Which has the longer electric range?",
-        a: "The Jaecoo J7 SHS in two-wheel drive, at 106 km NEDC against 93 km NEDC for the Tiggo 7 Super Hybrid. On the stricter WLTP test the Jaecoo is rated at 90 km. We found no WLTP figure for the Chery, so compare the two on NEDC only.",
+        a: "The Jaecoo J7 SHS in two-wheel drive, at 100 to 106 km NEDC, depending on which Jaecoo document you read, against 93 km for the Tiggo 7 Super Hybrid. On the stricter WLTP test the Jaecoo is rated at 90 km. We found no WLTP figure for the Chery, so compare the two on NEDC only.",
       },
       {
         q: "Does the Chery Tiggo 7 Super Hybrid come with all-wheel drive?",
@@ -1348,11 +1349,11 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
       },
       {
         q: "Does the Jaecoo J8 SHS have seven seats?",
-        a: "Yes. Its maker lists seven seats and 738 litres of cargo space with the third row folded. Ask to see the space behind the third row when it is in use, because the page we read does not publish that figure and it is the one a large family needs.",
+        a: "Yes. Its maker lists seven seats and 738 litres of cargo space with the third row folded. With all three rows in use, its specification sheet leaves 200 litres measured to the roof, which is enough for a few bags. A large family should plan its luggage around that second figure.",
       },
       {
         q: "Which has the longer electric range?",
-        a: "They are level on the figures available. The Jaecoo J8 SHS is listed at up to 169 km NEDC and the Omoda C9 SHS at 169 km NEDC. The Omoda also has a WLTP figure of 149 km. We found no WLTP figure for the Jaecoo.",
+        a: "The Omoda C9 SHS, on the stricter test. It is rated at 149 km WLTP and the Jaecoo J8 SHS at 134 km. On the older NEDC test both are listed at 169 km. They carry the same 34 kWh battery, and the Jaecoo is the larger car with seven seats.",
       },
     ],
   }),
@@ -1404,6 +1405,1104 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
       {
         q: "Is the Chery Tiggo 4 also sold as a petrol car?",
         a: "Yes. The petrol Tiggo 4 has a 1.5-litre turbo engine with 108 kW, a continuously variable gearbox and a combined figure of 7.4 L/100 km. That is two litres more than the hybrid, so make sure the word hybrid is on the paperwork if that is what you want.",
+      },
+    ],
+  }),
+
+  // ── January set, 31 December 2026: grade guides and comparisons that name no
+  // source country (business decision 2026-12-22 for the landing page).
+  post({
+    slug: "byd-sealion-7-grades-explained",
+    published: WAVE_TWO,
+    title: "BYD Sealion 7 Grades Explained",
+    h1: "BYD Sealion 7 Grades Explained: Premium or Performance?",
+    seoTitle: "BYD Sealion 7 Grades: Premium vs Performance",
+    description:
+      "BYD Sealion 7 grades compared in right-hand drive: what the Performance adds over the Premium in power, range, weight and equipment, and which to import.",
+    excerpt:
+      "One battery, two characters. The Performance trades 26 km of range for all-wheel drive and 160 kW more.",
+    primaryKeyword: "byd sealion 7 grades",
+    keywords: [
+      "byd sealion 7 premium vs performance",
+      "byd sealion 7 performance",
+      "byd sealion 7 premium",
+      "byd sealion 7 awd",
+      "byd sealion 7 range",
+      "byd sealion 7 right hand drive",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A BYD Sealion 7 electric SUV seen from the side",
+    related: [
+      "byd-sealion-6-vs-byd-sealion-7",
+      "zeekr-7x-vs-byd-sealion-7",
+      "byd-atto-3-evo-vs-byd-sealion-7",
+      "importing-a-byd-in-right-hand-drive",
+    ],
+    toc: [
+      { id: "short-answer", label: "Which grade to choose" },
+      { id: "table", label: "The two grades side by side" },
+      { id: "range", label: "Why the faster car goes less far" },
+      { id: "equipment", label: "What the Performance adds inside" },
+      { id: "british", label: "British grades add a bigger battery" },
+      { id: "tyres", label: "Check the tyre sizes too" },
+    ],
+    faqs: [
+      {
+        q: "What is the difference between the Sealion 7 Premium and Performance?",
+        a: "The motors. The Premium has one rear motor making 230 kW. The Performance adds a front motor for all-wheel drive and 390 kW. Both use the same 82.56 kWh battery, so the more powerful car covers less distance: 456 km WLTP against 482 km.",
+      },
+      {
+        q: "Do both Sealion 7 grades charge at the same speed?",
+        a: "Yes. BYD lists up to 150 kW on a DC charger and 11 kW on AC for both grades, and the battery is the same size. The charging stop is therefore the same length. The Performance simply uses the energy a little faster once you are driving.",
+      },
+      {
+        q: "Is the Sealion 7 Performance worth choosing for the equipment?",
+        a: "Rarely for equipment alone. The Premium already has the leather-wrapped seats, 12-speaker Dynaudio sound, panoramic glass roof and 360-degree camera. The Performance adds a heated steering wheel, heated rear seats, larger wheels and painted front brake calipers. The real difference is the second motor.",
+      },
+    ],
+  }),
+  post({
+    slug: "byd-sealion-6-grades-explained",
+    published: WAVE_TWO,
+    title: "BYD Sealion 6 Grades Explained",
+    h1: "BYD Sealion 6 Grades Explained: Essential, Dynamic or Premium?",
+    seoTitle: "BYD Sealion 6 Grades: All Three Compared",
+    description:
+      "BYD Sealion 6 grades in right-hand drive: Essential, Dynamic Extended and Premium Extended compared on battery, electric range, power and equipment.",
+    excerpt:
+      "The middle grade has the longest electric range and the lowest fuel figure. The top one has the turbo and all-wheel drive.",
+    primaryKeyword: "byd sealion 6 grades",
+    keywords: [
+      "byd sealion 6 essential vs premium",
+      "byd sealion 6 dynamic extended",
+      "byd sealion 6 premium extended",
+      "byd sealion 6 electric range",
+      "byd sealion 6 awd",
+      "byd sealion 6 right hand drive",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "The front of a BYD Sealion 6 plug-in hybrid SUV",
+    related: [
+      "byd-sealion-6-vs-byd-sealion-7",
+      "jaecoo-j7-shs-vs-byd-sealion-6",
+      "chery-tiggo-7-super-hybrid-vs-byd-sealion-6",
+      "chinese-plug-in-hybrids-in-right-hand-drive",
+    ],
+    toc: [
+      { id: "short-answer", label: "Which grade to choose" },
+      { id: "table", label: "The three grades side by side" },
+      { id: "equipment", label: "What the middle grade adds" },
+      { id: "british", label: "In Britain it has another name" },
+      { id: "names", label: "Watch for the grade that is no longer listed" },
+    ],
+    faqs: [
+      {
+        q: "Which Sealion 6 has the longest electric range?",
+        a: "The Dynamic Extended, at 140 km NEDC. The Premium Extended uses the same 26.6 kWh battery but drives all four wheels, so it covers 128 km. The Essential has an 18.3 kWh battery and a 92 km rating. All three figures come from the older NEDC laboratory test, so expect less on the road.",
+      },
+      {
+        q: "Which Sealion 6 has all-wheel drive?",
+        a: "Only the Premium Extended in the current line-up. It pairs a 1.5-litre turbo engine with front and rear motors for 253 kW, and has mud, sand and snow modes. The Essential and the Dynamic Extended are front-wheel drive with 160 kW and a snow mode only.",
+      },
+      {
+        q: "What does Extended mean on a Sealion 6?",
+        a: "It means the larger battery, 26.6 kWh against 18.3 kWh. It matters when you read older listings, because BYD has also shown a Premium without the word Extended. That car had the smaller battery, 238 kW and 81 km of electric range, so check the battery size as well as the name.",
+      },
+    ],
+  }),
+  post({
+    slug: "byd-atto-3-evo-grades-explained",
+    published: WAVE_TWO,
+    title: "BYD Atto 3 EVO Grades Explained",
+    h1: "BYD Atto 3 EVO Grades Explained: Dynamic or Premium?",
+    seoTitle: "BYD Atto 3 EVO Grades: Dynamic vs Premium",
+    description:
+      "BYD Atto 3 EVO grades in right-hand drive: how the Dynamic and Premium differ in battery, range, driven wheels, charging and boot, and which to import.",
+    excerpt:
+      "Same body, different car underneath. The Premium drives the rear wheels, has a bigger battery and gains a front boot.",
+    primaryKeyword: "byd atto 3 evo grades",
+    keywords: [
+      "byd atto 3 evo dynamic vs premium",
+      "byd atto 3 evo premium",
+      "byd atto 3 evo dynamic",
+      "byd atto 3 evo range",
+      "byd atto 3 evo rear wheel drive",
+      "byd atto 3 vs atto 3 evo",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A BYD Atto 3 EVO electric SUV, front three-quarter view",
+    related: [
+      "geely-ex5-vs-byd-atto-3-evo",
+      "omoda-e5-vs-byd-atto-3-evo",
+      "byd-atto-3-evo-vs-byd-sealion-7",
+      "nedc-vs-wltp-range-chinese-cars",
+    ],
+    toc: [
+      { id: "short-answer", label: "Which grade to choose" },
+      { id: "table", label: "The two grades side by side" },
+      { id: "charging", label: "The charging claim belongs to one grade" },
+      { id: "same", label: "What stays the same" },
+      { id: "british", label: "British grades include all-wheel drive" },
+      { id: "pick", label: "Match the grade to your week" },
+    ],
+    faqs: [
+      {
+        q: "Is the Atto 3 EVO Premium faster than the Dynamic?",
+        a: "Yes. The Premium makes 230 kW and reaches 100 km/h in 5.5 seconds. The Dynamic makes 150 kW and takes 7.3 seconds. They also pull differently, because the Premium drives the rear wheels and the Dynamic drives the front ones.",
+      },
+      {
+        q: "Do both Atto 3 EVO grades have a front boot?",
+        a: "No. BYD lists the 101-litre front boot on the Premium only. The Premium also has the larger rear boot, at 490 litres against 434 litres in the Dynamic. If you carry a charging cable every day, a separate front compartment is useful, so check this before choosing.",
+      },
+      {
+        q: "How do I tell an Atto 3 EVO from the older Atto 3?",
+        a: "Look at the battery and the screen behind the wheel. The EVO grades have 60.48 kWh or 74.88 kWh and an 8.8-inch driver display. The older Atto 3 Essential, still shown beside them on BYD's page, has 49.92 kWh and takes 7.9 seconds to 100 km/h.",
+      },
+    ],
+  }),
+  post({
+    slug: "chery-tiggo-4-grades-explained",
+    published: WAVE_TWO,
+    title: "Chery Tiggo 4 Grades Explained",
+    h1: "Chery Tiggo 4 Grades Explained: Petrol or Hybrid, Urban or Ultimate?",
+    seoTitle: "Chery Tiggo 4 Grades: Petrol and Hybrid Compared",
+    description:
+      "Chery Tiggo 4 grades in right-hand drive: Urban and Ultimate, petrol and hybrid, compared on fuel use, equipment and boot, and which one to import.",
+    excerpt:
+      "Two decisions, not four grades: petrol or hybrid first, then whether you want the Ultimate's camera, sunroof and leather.",
+    primaryKeyword: "chery tiggo 4 grades",
+    keywords: [
+      "chery tiggo 4 urban vs ultimate",
+      "chery tiggo 4 hybrid",
+      "chery tiggo 4 ultimate",
+      "chery tiggo 4 fuel consumption",
+      "chery tiggo 4 pro hybrid",
+      "chery tiggo 4 right hand drive",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "The front of a Chery Tiggo 4 small SUV",
+    related: [
+      "chery-tiggo-4-vs-chery-tiggo-7",
+      "chery-tiggo-4-hybrid-vs-jaecoo-j5-hybrid",
+      "chery-tiggo-7-grades-explained",
+      "chinese-car-brands-that-build-right-hand-drive",
+    ],
+    toc: [
+      { id: "short-answer", label: "Which grade to choose" },
+      { id: "table", label: "All four versions side by side" },
+      { id: "town", label: "The hybrid saves most in town" },
+      { id: "boot", label: "Check the boot figure you are quoted" },
+      { id: "wheels", label: "One small trap in the hybrid Ultimate" },
+      { id: "british", label: "In Britain the grades are Aspire and Summit" },
+    ],
+    faqs: [
+      {
+        q: "Is the Chery Tiggo 4 Hybrid less powerful than the petrol?",
+        a: "No, although one figure suggests it. Chery lists the hybrid's petrol engine at 71 kW, against 108 kW for the turbo petrol car. The hybrid also has a 150 kW electric motor, which does much of the driving. Chery does not publish a combined output for the two together.",
+      },
+      {
+        q: "What does the Tiggo 4 Ultimate add over the Urban?",
+        a: "In both petrol and hybrid form, it adds synthetic leather, a power driver's seat, heated front seats, a 360-degree camera, a powered sunroof, six speakers instead of four and a 15 W wireless charger. The airbags and the driver-assistance list are the same on the two grades.",
+      },
+      {
+        q: "Does the Tiggo 4 Hybrid need to be plugged in?",
+        a: "No. It is a self-charging hybrid. The petrol engine and braking keep its small battery topped up, and you fill it with fuel like any other car. If you want to drive a useful distance on electricity alone, look at the larger Tiggo 7 Super Hybrid.",
+      },
+    ],
+  }),
+  post({
+    slug: "chery-tiggo-7-grades-explained",
+    published: WAVE_TWO,
+    title: "Chery Tiggo 7 Grades Explained",
+    h1: "Chery Tiggo 7 Grades Explained: Petrol or Super Hybrid?",
+    seoTitle: "Chery Tiggo 7 Grades: Petrol vs Super Hybrid",
+    description:
+      "Chery Tiggo 7 grades in right-hand drive: Urban, Ultimate and the two Super Hybrids compared on fuel use, electric range, seats, airbags and weight.",
+    excerpt:
+      "The Super Hybrid Urban already has the leather and power seat that the petrol car saves for its top grade.",
+    primaryKeyword: "chery tiggo 7 grades",
+    keywords: [
+      "chery tiggo 7 urban vs ultimate",
+      "chery tiggo 7 super hybrid",
+      "chery tiggo 7 ultimate",
+      "chery tiggo 7 phev range",
+      "chery tiggo 7 pro",
+      "chery tiggo 7 right hand drive",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A Chery Tiggo 7 SUV, front three-quarter view",
+    related: [
+      "chery-tiggo-7-super-hybrid-vs-jaecoo-j7-shs",
+      "chery-tiggo-7-super-hybrid-vs-byd-sealion-6",
+      "chery-tiggo-4-vs-chery-tiggo-7",
+      "chinese-plug-in-hybrids-in-right-hand-drive",
+    ],
+    toc: [
+      { id: "short-answer", label: "Which grade to choose" },
+      { id: "table", label: "All four versions side by side" },
+      {
+        id: "ladder",
+        label: "The entry hybrid is better equipped than the entry petrol",
+      },
+      { id: "weight", label: "What the battery adds in weight" },
+      {
+        id: "british",
+        label: "British versions use a different petrol engine",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is the Chery Tiggo 7 available with all-wheel drive?",
+        a: "Not in the versions we read. Chery's 2026 right-hand-drive specification sheets list front-wheel drive for both the petrol car and the Super Hybrid. If you need all four wheels driven in a similar plug-in hybrid, the Jaecoo J7 SHS, from the same group, is listed with it.",
+      },
+      {
+        q: "How far does the Tiggo 7 Super Hybrid go on electricity?",
+        a: "Chery rates it at 93 km on the NEDC laboratory test, from an 18.4 kWh battery. NEDC figures run higher than what most people see on the road, so plan for less. After that it continues as a normal hybrid on petrol, from a 60-litre tank.",
+      },
+      {
+        q: "Which Tiggo 7 has more airbags?",
+        a: "The Super Hybrid has eight and the petrol car seven, according to Chery's specification sheets. The extra one is a driver's knee airbag. The driver-assistance lists are otherwise the same length on both, including adaptive cruise control, emergency braking and blind-spot detection.",
+      },
+    ],
+  }),
+  post({
+    slug: "geely-ex5-grades-explained",
+    published: WAVE_TWO,
+    title: "Geely EX5 Grades Explained",
+    h1: "Geely EX5 Grades Explained: Complete or Inspire?",
+    seoTitle: "Geely EX5 Grades: Complete vs Inspire",
+    description:
+      "Geely EX5 grades in right-hand drive: what the Inspire adds over the Complete, why it has 25 km less range, and which of the two to import.",
+    excerpt:
+      "The better-equipped Inspire has the shorter range. Decide whether massage seats and a head-up display are worth 25 km.",
+    primaryKeyword: "geely ex5 grades",
+    keywords: [
+      "geely ex5 complete vs inspire",
+      "geely ex5 inspire",
+      "geely ex5 complete",
+      "geely ex5 range",
+      "geely ex5 features",
+      "geely ex5 right hand drive",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "The rear seats of a Geely EX5 electric SUV",
+    related: [
+      "geely-ex5-vs-byd-atto-3-evo",
+      "geely-ex5-vs-omoda-e5",
+      "geely-ex5-vs-byd-sealion-7",
+      "checks-before-importing-a-chinese-ev",
+    ],
+    toc: [
+      { id: "short-answer", label: "Which grade to choose" },
+      { id: "table", label: "The two grades side by side" },
+      { id: "same", label: "What does not change" },
+      { id: "british", label: "Britain has four grades, not two" },
+      { id: "ask", label: "Two figures to ask for" },
+    ],
+    faqs: [
+      {
+        q: "Why does the Geely EX5 Inspire have less range?",
+        a: "Geely does not explain it, but the visible differences point to the wheels and the equipment. The Inspire has 19-inch wheels instead of 18-inch and adds an opening glass roof and massage seats. Its WLTP rating is 450 km, against 475 km for the Complete.",
+      },
+      {
+        q: "Does the Geely EX5 Complete have heated seats?",
+        a: "Yes. Geely lists power front seats with heating on the Complete, along with the 15.4-inch screen, the surround-view camera and the full set of active safety features. The Inspire adds a six-mode massage function to the front seats. It is not needed to get a heated one.",
+      },
+      {
+        q: "What battery does the Geely EX5 have?",
+        a: "It depends on the version. Geely's UK site gives 68.4 kWh for the Ultra grade, and the smaller British grades use a smaller pack. The page for the Complete and the Inspire does not print a capacity at all. If your country taxes electric cars by battery size, ask for it in writing.",
+      },
+    ],
+  }),
+  post({
+    slug: "jaecoo-j7-shs-grades-explained",
+    published: WAVE_TWO,
+    title: "Jaecoo J7 SHS Grades Explained",
+    h1: "Jaecoo J7 SHS Grades Explained: 2WD or AWD?",
+    seoTitle: "Jaecoo J7 SHS Grades: 2WD vs AWD",
+    description:
+      "Jaecoo J7 SHS grades in right-hand drive: what the AWD's second motor adds, and what it costs in electric range, weight and fuel compared with the 2WD.",
+    excerpt:
+      "Identical equipment, one extra motor. The AWD gives up a fifth of the electric range to drive its rear wheels.",
+    primaryKeyword: "jaecoo j7 shs grades",
+    keywords: [
+      "jaecoo j7 shs 2wd vs awd",
+      "jaecoo j7 shs awd",
+      "jaecoo j7 phev electric range",
+      "jaecoo 7 shs",
+      "jaecoo j7 shs weight",
+      "jaecoo j7 right hand drive",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A Jaecoo J7 SHS plug-in hybrid SUV on a gravel road",
+    related: [
+      "jaecoo-j7-shs-vs-byd-sealion-6",
+      "jaecoo-j7-shs-vs-jaecoo-j8-shs",
+      "jaecoo-j5-hybrid-vs-jaecoo-j7-shs",
+      "chery-tiggo-7-super-hybrid-vs-jaecoo-j7-shs",
+    ],
+    toc: [
+      { id: "short-answer", label: "Which grade to choose" },
+      { id: "table", label: "The two grades side by side" },
+      { id: "awd", label: "How this all-wheel drive works" },
+      { id: "numbers", label: "The range figures you will see online" },
+      { id: "british", label: "British cars offer a bigger battery" },
+      { id: "charging", label: "Charging is the same on both" },
+    ],
+    faqs: [
+      {
+        q: "What is the electric range of the Jaecoo J7 SHS AWD?",
+        a: "Jaecoo's 2027 specification sheet gives 80 km on the NEDC test, against 100 km for the two-wheel-drive car. Both carry the same battery. The AWD uses more energy, 184 Wh for each kilometre instead of 159, because it is heavier and turns a second motor.",
+      },
+      {
+        q: "Why do I see 90, 100 and 106 km for the same Jaecoo J7 SHS?",
+        a: "They come from different documents and tests. Jaecoo's 2027 sheet says 100 km NEDC for the 2WD, its web page also lists 106 km NEDC, and the WLTP figure is 90 km. WLTP is the stricter test. Use 90 km when comparing with European figures.",
+      },
+      {
+        q: "Can a Jaecoo J7 SHS tow a trailer?",
+        a: "Lightly. The 2027 specification sheet lists 750 kg for an unbraked trailer on both the 2WD and the AWD, with 75 kg of weight on the towball. It gives no braked figure. If towing matters, compare the larger Jaecoo J8 SHS, which is listed at 1,600 kg braked.",
+      },
+    ],
+  }),
+  post({
+    slug: "omoda-e5-grades-explained",
+    published: WAVE_TWO,
+    title: "Omoda E5 Grades Explained",
+    h1: "Omoda E5 Grades Explained: BX or EX?",
+    seoTitle: "Omoda E5 Grades: BX vs EX Compared",
+    description:
+      "Omoda E5 grades in right-hand drive: the EX adds a heat pump, Sony sound and power seats, and loses the front storage box. See which one to import.",
+    excerpt:
+      "The most useful difference is not on the brochure cover: only the EX has a heat pump.",
+    primaryKeyword: "omoda e5 grades",
+    keywords: [
+      "omoda e5 bx vs ex",
+      "omoda e5 ex",
+      "omoda e5 bx",
+      "omoda e5 heat pump",
+      "omoda e5 range",
+      "omoda e5 right hand drive",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "The twin screens on the dashboard of an Omoda E5",
+    related: [
+      "geely-ex5-vs-omoda-e5",
+      "omoda-e5-vs-byd-atto-3-evo",
+      "nedc-vs-wltp-range-chinese-cars",
+      "checks-before-importing-a-chinese-ev",
+    ],
+    toc: [
+      { id: "short-answer", label: "Which grade to choose" },
+      { id: "table", label: "The two grades side by side" },
+      { id: "heat-pump", label: "Why the heat pump matters" },
+      { id: "ex", label: "What else the EX adds" },
+      { id: "british", label: "In Britain both grades have the heat pump" },
+      { id: "figures", label: "A mismatch to clear up before you commit" },
+    ],
+    faqs: [
+      {
+        q: "Do the Omoda E5 BX and EX have the same range?",
+        a: "On paper, yes: both are rated at 430 km WLTP from the same 58.9 kWh battery. In cold weather they may drift apart, because only the EX has a heat pump. It warms the cabin using less battery energy than a simple electric heater does.",
+      },
+      {
+        q: "Does the Omoda E5 have a front boot?",
+        a: "The BX has a small storage compartment under the bonnet. The EX does not, because its heat pump takes up that space, according to Omoda's specification sheet. Behind the seats both offer 300 litres up to the cargo cover, or 1,079 litres with the rear seats folded.",
+      },
+      {
+        q: "How long does an Omoda E5 take to charge?",
+        a: "Omoda's page gives 28 minutes from 30% to 80% on a DC fast charger. On AC the car accepts 6.6 kW from a normal single-phase supply or 10.3 kW from a three-phase one. Most homes have single-phase power, so plan on an overnight charge from low.",
+      },
+    ],
+  }),
+  post({
+    slug: "xpeng-g6-grades-explained",
+    published: WAVE_TWO,
+    title: "Xpeng G6 Grades Explained",
+    h1: "Xpeng G6 Grades Explained: Standard Range, Long Range or AWD?",
+    seoTitle: "Xpeng G6 Grades: All Three Compared",
+    description:
+      "Xpeng G6 grades in right-hand drive: Standard Range, Long Range and AWD Performance compared on range, charging, energy use and parking technology.",
+    excerpt:
+      "The Long Range adds 45 km and the parking technology. All three charge from 10 to 80% in the same 12 minutes.",
+    primaryKeyword: "xpeng g6 grades",
+    keywords: [
+      "xpeng g6 standard range vs long range",
+      "xpeng g6 awd performance",
+      "xpeng g6 long range",
+      "xpeng g6 charging time",
+      "xpeng g6 range",
+      "xpeng g6 right hand drive",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "An Xpeng G6 electric SUV on the road",
+    related: [
+      "zeekr-7x-vs-xpeng-g6",
+      "xpeng-g6-vs-byd-sealion-7",
+      "gbt-vs-ccs2-chinese-ev-charging",
+      "best-chinese-electric-suvs-in-right-hand-drive",
+    ],
+    toc: [
+      { id: "short-answer", label: "Which grade to choose" },
+      { id: "table", label: "The three grades side by side" },
+      { id: "gain", label: "A bigger battery, but not in proportion" },
+      { id: "home", label: "Home charging takes longer than the headline" },
+      { id: "shared", label: "What every G6 has" },
+    ],
+    faqs: [
+      {
+        q: "Which Xpeng G6 has the longest range?",
+        a: "The RWD Long Range, at 525 km WLTP on its standard 20-inch wheels. The AWD Performance manages 510 km from the same 80.8 kWh battery. The Standard Range has 68.5 kWh and is rated at 480 km on 18-inch wheels, or 470 km if you choose the 20-inch ones.",
+      },
+      {
+        q: "Do all Xpeng G6 grades charge at the same speed?",
+        a: "They take the same time, though not at the same power. Xpeng quotes 10% to 80% in 12 minutes for all three. The larger battery peaks at 451 kW and the smaller at 382 kW. Few public chargers reach either figure, so real stops will usually be longer.",
+      },
+      {
+        q: "Does the Xpeng G6 Standard Range have automatic parking?",
+        a: "It is not on Xpeng's list for that grade. The surround video, automatic parking and automatic exit from a space are listed for the Long Range and the AWD Performance. The Standard Range keeps adaptive cruise, lane centring, automatic emergency braking and blind-spot detection.",
+      },
+    ],
+  }),
+  post({
+    slug: "zeekr-7x-grades-explained",
+    published: WAVE_TWO,
+    title: "Zeekr 7X Grades Explained",
+    h1: "Zeekr 7X Grades Explained: RWD, Long Range or Performance?",
+    seoTitle: "Zeekr 7X Grades: All Three Compared",
+    description:
+      "Zeekr 7X grades in right-hand drive: RWD, Long Range RWD and Performance AWD compared on battery type, range, charging, seats and air suspension.",
+    excerpt:
+      "The entry car has a different battery chemistry and charges fastest. The Long Range adds 135 km and the better cabin.",
+    primaryKeyword: "zeekr 7x grades",
+    keywords: [
+      "zeekr 7x long range vs performance",
+      "zeekr 7x rwd",
+      "zeekr 7x performance awd",
+      "zeekr 7x long range rwd",
+      "zeekr 7x battery",
+      "zeekr 7x right hand drive",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "The right-hand-drive dashboard of a Zeekr 7X",
+    related: [
+      "zeekr-7x-vs-byd-sealion-7",
+      "zeekr-7x-vs-xpeng-g6",
+      "best-chinese-electric-suvs-in-right-hand-drive",
+      "nedc-vs-wltp-range-chinese-cars",
+    ],
+    toc: [
+      { id: "short-answer", label: "Which grade to choose" },
+      { id: "table", label: "The three grades side by side" },
+      { id: "chemistry", label: "LFP or NCM: what it means for you" },
+      { id: "comfort", label: "Where the comfort steps are" },
+      { id: "british", label: "The European names for the same three cars" },
+      { id: "dates", label: "Check the model year" },
+    ],
+    faqs: [
+      {
+        q: "Which Zeekr 7X has air suspension?",
+        a: "The Performance AWD only. It also has continuously controlled damping, 21-inch forged wheels, automatic doors and Nappa leather. The RWD and the Long Range RWD do without air suspension and ride on 19-inch wheels, with double wishbones in front and a multi-link rear.",
+      },
+      {
+        q: "Why does the entry Zeekr 7X use a different battery?",
+        a: "It has a 75 kWh LFP battery, while the other two have 100 kWh NCM ones. LFP holds less energy for its weight, but here it accepts the highest charging rate, 450 kW against 420 kW. NCM stores more in a similar space, which is where the Long Range finds its distance.",
+      },
+      {
+        q: "Why do Zeekr 7X range figures differ between sources?",
+        a: "Zeekr has published two sets. Its brochure, dated August 2025, gives 480, 615 and 543 km as WLTP targets. Its website now also shows 482, 627 and 544 km, with slightly quicker acceleration. Ask which model year a car belongs to, and use the figures for that one.",
+      },
+    ],
+  }),
+  post({
+    slug: "geely-ex5-vs-omoda-e5",
+    published: WAVE_TWO,
+    title: "Geely EX5 vs Omoda E5",
+    h1: "Geely EX5 vs Omoda E5: Two Compact Electric SUVs Compared",
+    seoTitle: "Geely EX5 vs Omoda E5 (RHD Compared)",
+    description:
+      "Geely EX5 vs Omoda E5 in right-hand drive: range, charging, acceleration and equipment compared, including which one publishes its battery size.",
+    excerpt:
+      "The Geely goes a little further. The Omoda tells you what is inside it.",
+    primaryKeyword: "geely ex5 vs omoda e5",
+    keywords: [
+      "omoda e5 vs geely ex5",
+      "geely ex5 range",
+      "omoda e5 range",
+      "compact chinese electric suv",
+      "omoda e5 rhd",
+      "geely ex5 rhd",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A Geely EX5 electric SUV, side view on a plain background",
+    related: [
+      "geely-ex5-grades-explained",
+      "omoda-e5-grades-explained",
+      "omoda-e5-vs-byd-atto-3-evo",
+      "geely-ex5-vs-byd-atto-3-evo",
+    ],
+    toc: [
+      { id: "short-answer", label: "The verdict" },
+      { id: "table", label: "Side by side" },
+      { id: "missing", label: "Why the missing figures matter" },
+      { id: "who", label: "Which one suits you" },
+    ],
+    faqs: [
+      {
+        q: "Which goes further, the Geely EX5 or the Omoda E5?",
+        a: "The Geely EX5, on either grade. The Complete is rated at 475 km WLTP and the Inspire at 450 km, against 430 km for both versions of the Omoda E5. The largest gap is 45 km, which is noticeable on a long trip but not in daily town use.",
+      },
+      {
+        q: "Which charges faster, the Geely EX5 or the Omoda E5?",
+        a: "The Geely, by the makers' own claims. It lists 30% to 80% in about 20 minutes on DC, while Omoda gives 28 minutes for the same part of the battery. Both need a suitable public charger to manage it. At home, charging overnight fills either one.",
+      },
+      {
+        q: "Which has a heat pump?",
+        a: "The Omoda E5 EX has one and the BX does not, while in Britain Omoda fits it to both grades of E5. The Geely pages we read do not mention a heat pump on any EX5. If you live somewhere cold, have it confirmed in writing before you choose.",
+      },
+    ],
+  }),
+  post({
+    slug: "omoda-e5-vs-byd-atto-3-evo",
+    published: WAVE_TWO,
+    title: "Omoda E5 vs BYD Atto 3 EVO",
+    h1: "Omoda E5 vs BYD Atto 3 EVO: Which Small Electric SUV?",
+    seoTitle: "Omoda E5 vs BYD Atto 3 EVO (RHD Compared)",
+    description:
+      "Omoda E5 vs BYD Atto 3 EVO in right-hand drive: battery, WLTP range, power, boot space and charging compared for both versions of each car.",
+    excerpt:
+      "Against the entry BYD, the Omoda is a near match. Against the Premium, it is outgunned on everything but simplicity.",
+    primaryKeyword: "omoda e5 vs byd atto 3 evo",
+    keywords: [
+      "omoda e5 vs byd atto 3",
+      "byd atto 3 evo vs omoda e5",
+      "omoda e5 range",
+      "byd atto 3 evo premium",
+      "small chinese electric suv",
+      "omoda e5 rhd",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "An Omoda E5 electric SUV, rear three-quarter view",
+    related: [
+      "omoda-e5-grades-explained",
+      "byd-atto-3-evo-grades-explained",
+      "geely-ex5-vs-omoda-e5",
+      "geely-ex5-vs-byd-atto-3-evo",
+    ],
+    toc: [
+      { id: "short-answer", label: "The verdict" },
+      { id: "table", label: "Side by side" },
+      { id: "boot", label: "Boot space is the clearest difference" },
+      { id: "equipment", label: "Where the Omoda answers back" },
+      { id: "who", label: "Which one suits you" },
+    ],
+    faqs: [
+      {
+        q: "Is the Omoda E5 smaller than the BYD Atto 3 EVO?",
+        a: "Slightly. The Omoda is 4,424 mm long on a 2,610 mm wheelbase and the BYD is 4,455 mm on 2,720 mm. The outside difference is small. The BYD's longer wheelbase usually helps rear legroom, and its boot is clearly bigger at 434 litres or more.",
+      },
+      {
+        q: "Which has more range, the Omoda E5 or the Atto 3 EVO?",
+        a: "It depends on the BYD version. The Omoda E5 is rated at 430 km WLTP, just ahead of the Atto 3 EVO Dynamic at 420 km. The Atto 3 EVO Premium, with a larger 74.88 kWh battery, goes up to 510 km and beats both comfortably.",
+      },
+      {
+        q: "Are both cars front-wheel drive?",
+        a: "Not all of them. The Omoda E5 is front-wheel drive in both grades, and so is the Atto 3 EVO Dynamic. The Atto 3 EVO Premium drives the rear wheels instead. A British Atto 3 EVO grade, the Excellence, adds a second motor, so reviews of an all-wheel-drive car refer to that one.",
+      },
+    ],
+  }),
+  post({
+    slug: "geely-ex5-vs-byd-sealion-7",
+    published: WAVE_TWO,
+    title: "Geely EX5 vs BYD Sealion 7",
+    h1: "Geely EX5 vs BYD Sealion 7: Is the More Powerful Car Better?",
+    seoTitle: "Geely EX5 vs BYD Sealion 7 (RHD Compared)",
+    description:
+      "Geely EX5 vs BYD Sealion 7 in right-hand drive: near-equal range, very different power and charging. See what the BYD really adds, and who needs it.",
+    excerpt:
+      "The BYD is stronger and has the higher charging rate, yet it goes only 7 km further.",
+    primaryKeyword: "geely ex5 vs byd sealion 7",
+    keywords: [
+      "byd sealion 7 vs geely ex5",
+      "geely ex5 range",
+      "byd sealion 7 range",
+      "chinese electric suv comparison",
+      "geely ex5 rhd",
+      "byd sealion 7 rhd",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A Geely EX5 electric SUV, rear three-quarter view",
+    related: [
+      "geely-ex5-grades-explained",
+      "byd-sealion-7-grades-explained",
+      "geely-ex5-vs-byd-atto-3-evo",
+      "best-chinese-electric-suvs-in-right-hand-drive",
+    ],
+    toc: [
+      { id: "short-answer", label: "The verdict" },
+      { id: "table", label: "Side by side" },
+      { id: "efficiency", label: "Two routes to the same range" },
+      { id: "who", label: "Which one suits you" },
+    ],
+    faqs: [
+      {
+        q: "Does the BYD Sealion 7 go further than the Geely EX5?",
+        a: "Barely, in the grades compared here. The Sealion 7 Premium is rated at 482 km WLTP and the EX5 Complete at 475 km. The Sealion 7 Performance manages 456 km. British reviews may quote more, because a grade sold there has a larger battery.",
+      },
+      {
+        q: "Is the Geely EX5 available with all-wheel drive?",
+        a: "Not that we can find. None of the grades on the Geely pages we read is listed with a second motor. The BYD Sealion 7 offers it on the Performance grade, with a second motor in front and 390 kW in total.",
+      },
+      {
+        q: "Which has the better charging speed?",
+        a: "The BYD has the higher peak, 150 kW against 100 kW on DC. The Geely's claim is still respectable: 30% to 80% in about 20 minutes. Both take 11 kW on AC. On a 50 kW public charger the two would charge at a similar pace, because the charger is the limit.",
+      },
+    ],
+  }),
+  post({
+    slug: "chery-tiggo-7-super-hybrid-vs-byd-sealion-6",
+    published: WAVE_TWO,
+    title: "Chery Tiggo 7 Super Hybrid vs BYD Sealion 6",
+    h1: "Chery Tiggo 7 Super Hybrid vs BYD Sealion 6: Which Plug-in Hybrid?",
+    seoTitle: "Chery Tiggo 7 Super Hybrid vs BYD Sealion 6",
+    description:
+      "Chery Tiggo 7 Super Hybrid vs BYD Sealion 6 in right-hand drive: electric range, battery, drivetrain and size compared, grade by grade.",
+    excerpt:
+      "The Chery matches BYD's entry grade. BYD then offers a bigger battery and all-wheel drive that Chery does not.",
+    primaryKeyword: "chery tiggo 7 super hybrid vs byd sealion 6",
+    keywords: [
+      "byd sealion 6 vs chery tiggo 7",
+      "chery tiggo 7 phev",
+      "byd sealion 6 phev",
+      "chinese phev suv comparison",
+      "chery super hybrid vs byd dm-i",
+      "plug-in hybrid suv rhd",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A blue Chery Tiggo 7 Super Hybrid",
+    related: [
+      "chery-tiggo-7-grades-explained",
+      "byd-sealion-6-grades-explained",
+      "jaecoo-j7-shs-vs-byd-sealion-6",
+      "chinese-plug-in-hybrids-in-right-hand-drive",
+    ],
+    toc: [
+      { id: "short-answer", label: "The verdict" },
+      { id: "table", label: "Side by side" },
+      {
+        id: "entry",
+        label: "The entry grades are closer than the badges suggest",
+      },
+      { id: "extended", label: "What BYD's bigger battery is for" },
+    ],
+    faqs: [
+      {
+        q: "Which has the longer electric range?",
+        a: "The BYD, in its Extended grades. The Sealion 6 Dynamic Extended is rated at 140 km NEDC and the Premium Extended at 128 km, against 93 km for the Tiggo 7 Super Hybrid. The entry Sealion 6 Essential is level with the Chery, at 92 km.",
+      },
+      {
+        q: "Does either car have all-wheel drive?",
+        a: "The BYD Sealion 6 Premium Extended does, with a motor on each axle. The other two Sealion 6 grades are front-wheel drive. Chery's specification sheet lists front-wheel drive for every Tiggo 7 Super Hybrid, so the BYD is the only choice here for loose or slippery roads.",
+      },
+      {
+        q: "Which is larger, the Tiggo 7 or the Sealion 6?",
+        a: "The BYD. It is 4,775 mm long on a 2,765 mm wheelbase, while the Tiggo 7 Super Hybrid is 4,535 mm on 2,653 mm. That is 240 mm more length to park, and a longer cabin. Both have five seats and a 60-litre fuel tank.",
+      },
+    ],
+  }),
+  post({
+    slug: "jaecoo-j5-hybrid-vs-jaecoo-j7-shs",
+    published: WAVE_TWO,
+    title: "Jaecoo J5 Hybrid vs Jaecoo J7 SHS",
+    h1: "Jaecoo J5 Hybrid vs Jaecoo J7 SHS: Do You Need the Plug?",
+    seoTitle: "Jaecoo J5 Hybrid vs Jaecoo J7 SHS Compared",
+    description:
+      "Jaecoo J5 Hybrid vs Jaecoo J7 SHS in right-hand drive: one never needs charging, the other can commute on electricity. Which one fits your driving?",
+    excerpt:
+      "The J7 has ten times the battery. That is only an advantage if you have somewhere to charge it.",
+    primaryKeyword: "jaecoo j5 hybrid vs jaecoo j7 shs",
+    keywords: [
+      "jaecoo j5 vs j7",
+      "jaecoo j5 hybrid",
+      "jaecoo j7 shs",
+      "hybrid or plug-in hybrid",
+      "jaecoo hybrid comparison",
+      "jaecoo rhd",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A Jaecoo J5 Hybrid SUV parked on a driveway",
+    related: [
+      "jaecoo-j7-shs-grades-explained",
+      "jaecoo-j7-shs-vs-jaecoo-j8-shs",
+      "chery-tiggo-4-hybrid-vs-jaecoo-j5-hybrid",
+      "chinese-plug-in-hybrids-in-right-hand-drive",
+    ],
+    toc: [
+      { id: "short-answer", label: "The verdict" },
+      { id: "table", label: "Side by side" },
+      { id: "fuel", label: "Why the fuel figures cannot be compared" },
+      { id: "same-engine", label: "Same engine size, different job" },
+    ],
+    faqs: [
+      {
+        q: "Does the Jaecoo J5 Hybrid need charging?",
+        a: "No. It is a self-charging hybrid with a 1.83 kWh battery that fills from the engine and from braking. There is no socket. The Jaecoo J7 SHS is a plug-in hybrid with a battery about ten times larger, and it needs regular charging to give you the benefit.",
+      },
+      {
+        q: "Is the Jaecoo J5 quicker than the J7 SHS?",
+        a: "Slightly, by the published figures. The J5 Hybrid reaches 100 km/h in 7.9 seconds and the two-wheel-drive J7 SHS in 8.5 seconds. The J7 carries a much heavier battery. We found no acceleration figure for the all-wheel-drive J7, which has a second motor.",
+      },
+      {
+        q: "Which Jaecoo has more boot space?",
+        a: "They are close. The specification sheets give 480 litres for the J5 Hybrid and 500 litres for the J7 SHS, the latter measured to the roof. Another right-hand-drive J5 sheet quotes 410 litres to the roof, so ask how the figure was measured if luggage space is critical.",
+      },
+    ],
+  }),
+  post({
+    slug: "jaecoo-j7-shs-vs-jaecoo-j8-shs",
+    published: WAVE_TWO,
+    title: "Jaecoo J7 SHS vs Jaecoo J8 SHS",
+    h1: "Jaecoo J7 SHS vs Jaecoo J8 SHS: Five Seats or Seven?",
+    seoTitle: "Jaecoo J7 SHS vs J8 SHS: Five Seats or Seven?",
+    description:
+      "Jaecoo J7 SHS vs Jaecoo J8 SHS in right-hand drive: seats, battery, electric range, towing and charging compared for the two plug-in hybrids.",
+    excerpt:
+      "The J8 adds two seats, nearly twice the battery and a proper towing rating. The J7 is easier to live with.",
+    primaryKeyword: "jaecoo j7 shs vs jaecoo j8 shs",
+    keywords: [
+      "jaecoo j7 vs j8",
+      "jaecoo j8 shs 7 seater",
+      "jaecoo j8 electric range",
+      "jaecoo j8 towing capacity",
+      "jaecoo j7 shs",
+      "jaecoo plug-in hybrid",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A blue Jaecoo J8 SHS seven-seat SUV being driven",
+    related: [
+      "jaecoo-j7-shs-grades-explained",
+      "omoda-c9-shs-vs-jaecoo-j8-shs",
+      "jaecoo-j5-hybrid-vs-jaecoo-j7-shs",
+      "chinese-plug-in-hybrids-in-right-hand-drive",
+    ],
+    toc: [
+      { id: "short-answer", label: "The verdict" },
+      { id: "table", label: "Side by side" },
+      { id: "third-row", label: "What the third row leaves behind it" },
+      { id: "petrol", label: "Check the petrol at your local station" },
+      { id: "british", label: "Why a British review may quote a longer range" },
+    ],
+    faqs: [
+      {
+        q: "Is the Jaecoo J8 SHS a real seven-seater?",
+        a: "It has seven seats in three rows. With the third row in use, Jaecoo's 2027 specification sheet leaves 200 litres of luggage space measured to the roof. Fold that row and it becomes 738 litres. For seven people with suitcases, plan on a roof box or a trailer.",
+      },
+      {
+        q: "Which has the longer electric range, the J7 or the J8?",
+        a: "The J8 SHS. It is rated at 134 km WLTP from a 34 kWh battery, against 90 km WLTP for the two-wheel-drive J7 SHS from 18.4 kWh. On the older NEDC test the figures are 169 km and 100 km. Compare within one test, never across the two.",
+      },
+      {
+        q: "Can the Jaecoo J8 SHS tow a caravan?",
+        a: "Its 2027 specification sheet lists 1,600 kg for a braked trailer and 750 kg unbraked, with 75 kg on the towball. That covers a small caravan or a boat. The J7 SHS is listed at 750 kg unbraked only, so towing is one of the clearest reasons to choose the J8.",
+      },
+    ],
+  }),
+  post({
+    slug: "omoda-c9-shs-vs-byd-sealion-6",
+    published: WAVE_TWO,
+    title: "Omoda C9 SHS vs BYD Sealion 6",
+    h1: "Omoda C9 SHS vs BYD Sealion 6: Two Plug-in Hybrids, Two Priorities",
+    seoTitle: "Omoda C9 SHS vs BYD Sealion 6 (RHD Compared)",
+    description:
+      "Omoda C9 SHS vs BYD Sealion 6 in right-hand drive: identical length, very different battery, charging and drivetrain. See which plug-in suits you.",
+    excerpt:
+      "Exactly the same length. One is built around performance and fast charging, the other around simple electric commuting.",
+    primaryKeyword: "omoda c9 shs vs byd sealion 6",
+    keywords: [
+      "omoda 9 vs byd sealion 6",
+      "omoda c9 phev",
+      "byd sealion 6 phev",
+      "chinese phev suv",
+      "omoda c9 electric range",
+      "awd plug-in hybrid suv",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "An Omoda C9 SHS plug-in hybrid SUV seen from the side",
+    related: [
+      "byd-sealion-6-grades-explained",
+      "omoda-c9-shs-vs-jaecoo-j8-shs",
+      "chery-tiggo-7-super-hybrid-vs-byd-sealion-6",
+      "chinese-plug-in-hybrids-in-right-hand-drive",
+    ],
+    toc: [
+      { id: "short-answer", label: "The verdict" },
+      { id: "table", label: "Side by side" },
+      {
+        id: "charging",
+        label: "Fast charging changes how you use a plug-in hybrid",
+      },
+      { id: "fuel", label: "Petrol grade and tank size" },
+    ],
+    faqs: [
+      {
+        q: "Is the Omoda C9 the same size as the BYD Sealion 6?",
+        a: "They are the same length, 4,775 mm. The Omoda has a wheelbase of 2,800 mm against 2,765 mm, so its wheels are pushed a little further apart. Its boot figure is larger too, 660 litres measured to the roof against BYD's 425 litres, though the two are probably measured differently.",
+      },
+      {
+        q: "Which one charges faster?",
+        a: "The Omoda C9 SHS, clearly. It accepts up to 70 kW on DC and goes from 30% to 80% in about 25 minutes. The BYD Sealion 6 is limited to 18 kW on DC. Both take 6.6 kW on AC, so at home the BYD's smaller battery fills sooner.",
+      },
+      {
+        q: "Is every Omoda C9 SHS all-wheel drive?",
+        a: "Yes, in the version we read: it has three electric motors, two in front and one behind. The BYD Sealion 6 offers all-wheel drive only on its Premium Extended grade. The Essential and Dynamic Extended drive the front wheels, which also makes them the simpler cars.",
+      },
+    ],
+  }),
+  post({
+    slug: "chery-tiggo-4-vs-chery-tiggo-7",
+    published: WAVE_TWO,
+    title: "Chery Tiggo 4 vs Chery Tiggo 7",
+    h1: "Chery Tiggo 4 vs Chery Tiggo 7: What Does the Bigger SUV Add?",
+    seoTitle: "Chery Tiggo 4 vs Tiggo 7: Which Size to Import?",
+    description:
+      "Chery Tiggo 4 vs Chery Tiggo 7 in right-hand drive: same petrol engine, different size, gearbox and hybrid system. See which Chery SUV fits you.",
+    excerpt:
+      "In petrol form they share an engine, and the bigger car uses less fuel.",
+    primaryKeyword: "chery tiggo 4 vs chery tiggo 7",
+    keywords: [
+      "tiggo 4 vs tiggo 7",
+      "chery tiggo 4 or 7",
+      "chery tiggo 4 size",
+      "chery tiggo 7 size",
+      "chery hybrid suv",
+      "chery rhd",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A red Chery Tiggo 4 small SUV on a plain background",
+    related: [
+      "chery-tiggo-4-grades-explained",
+      "chery-tiggo-7-grades-explained",
+      "chery-tiggo-4-hybrid-vs-jaecoo-j5-hybrid",
+      "chery-tiggo-7-super-hybrid-vs-jaecoo-j7-shs",
+    ],
+    toc: [
+      { id: "short-answer", label: "The verdict" },
+      { id: "table", label: "Side by side" },
+      { id: "gearbox", label: "Why the bigger petrol car uses less" },
+      { id: "hybrid", label: "Two hybrids that suit different homes" },
+    ],
+    faqs: [
+      {
+        q: "Do the Tiggo 4 and Tiggo 7 have the same engine?",
+        a: "The petrol versions do on paper: a 1.5-litre turbo with 108 kW and 210 Nm in both. The gearboxes differ. The Tiggo 4 uses a CVT and the Tiggo 7 a six-speed dual-clutch. The hybrid versions are different again, and only the Tiggo 7 can be plugged in.",
+      },
+      {
+        q: "Which Chery uses less fuel?",
+        a: "Among cars you never plug in, the Tiggo 4 Hybrid, at 5.4 L/100 km combined. The petrol Tiggo 7 is rated at 6.9 and the petrol Tiggo 4 at 7.4. The Tiggo 7 Super Hybrid is listed at 1.4, but that figure counts electric driving and needs regular charging.",
+      },
+      {
+        q: "How much bigger is the Tiggo 7?",
+        a: "It is 189 mm longer than the petrol Tiggo 4, at 4,540 mm against 4,351 mm, with a wheelbase 51 mm longer. Both have five seats. It is also 85 kg heavier in petrol form. The Tiggo 4 sheet gives a boot size, but we found none for the Tiggo 7.",
+      },
+    ],
+  }),
+  post({
+    slug: "byd-sealion-6-vs-byd-sealion-7",
+    published: WAVE_TWO,
+    title: "BYD Sealion 6 vs BYD Sealion 7",
+    h1: "BYD Sealion 6 vs BYD Sealion 7: Plug-in Hybrid or Fully Electric?",
+    seoTitle: "BYD Sealion 6 vs Sealion 7: Hybrid or Electric?",
+    description:
+      "BYD Sealion 6 vs BYD Sealion 7 in right-hand drive: one has a petrol engine, the other does not. Compare range, charging and size before you import.",
+    excerpt:
+      "The numbers suggest two sizes of one car. They are two different answers to where you will charge.",
+    primaryKeyword: "byd sealion 6 vs byd sealion 7",
+    keywords: [
+      "byd sealion 6 vs 7",
+      "difference between byd sealion 6 and 7",
+      "byd sealion 6 hybrid",
+      "byd sealion 7 electric",
+      "byd suv comparison",
+      "byd rhd",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A BYD Sealion 6 plug-in hybrid SUV, front three-quarter view",
+    related: [
+      "byd-sealion-6-grades-explained",
+      "byd-sealion-7-grades-explained",
+      "importing-a-byd-in-right-hand-drive",
+      "byd-atto-3-evo-vs-byd-sealion-7",
+    ],
+    toc: [
+      { id: "short-answer", label: "The verdict" },
+      { id: "table", label: "Side by side" },
+      { id: "tax", label: "They may be taxed as different kinds of car" },
+      { id: "who", label: "Which one suits you" },
+    ],
+    faqs: [
+      {
+        q: "Is the BYD Sealion 7 a newer version of the Sealion 6?",
+        a: "No. They are different models sold side by side. The Sealion 6 is a plug-in hybrid with a 1.5-litre petrol engine and a battery of 18.3 or 26.6 kWh. The Sealion 7 is fully electric, with an 82.56 kWh battery and no engine at all.",
+      },
+      {
+        q: "Which is bigger, the Sealion 6 or the Sealion 7?",
+        a: "The Sealion 7, by a little. It is 4,830 mm long on a 2,930 mm wheelbase, against 4,775 mm and 2,765 mm. The boots are 500 litres and 425 litres, and the Sealion 7 has a further 58 litres under the bonnet, where the Sealion 6 has its engine.",
+      },
+      {
+        q: "Which BYD is better for long trips?",
+        a: "The Sealion 6 if chargers are scarce, because it can refuel at any petrol station. BYD has quoted 1,092 km of combined range for the Essential. The Sealion 7 if your route has fast chargers, since it takes up to 150 kW and needs no petrol.",
+      },
+    ],
+  }),
+  post({
+    slug: "byd-atto-3-evo-vs-byd-sealion-7",
+    published: WAVE_TWO,
+    title: "BYD Atto 3 EVO vs BYD Sealion 7",
+    h1: "BYD Atto 3 EVO vs BYD Sealion 7: The Smaller One Goes Further",
+    seoTitle: "BYD Atto 3 EVO vs BYD Sealion 7 (RHD)",
+    description:
+      "BYD Atto 3 EVO vs BYD Sealion 7 in right-hand drive: the smaller Atto 3 Premium has more range and faster charging. See what the Sealion 7 adds.",
+    excerpt:
+      "The compact Atto 3 EVO Premium beats the flagship on range and charging. The Sealion 7 answers with space, comfort and all-wheel drive.",
+    primaryKeyword: "byd atto 3 evo vs byd sealion 7",
+    keywords: [
+      "byd atto 3 vs sealion 7",
+      "byd atto 3 evo premium vs sealion 7 premium",
+      "byd atto 3 evo range",
+      "byd sealion 7 range",
+      "byd electric suv",
+      "byd rhd",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "A BYD Atto 3 EVO electric SUV seen from the side",
+    related: [
+      "byd-atto-3-evo-grades-explained",
+      "byd-sealion-7-grades-explained",
+      "byd-sealion-6-vs-byd-sealion-7",
+      "importing-a-byd-in-right-hand-drive",
+    ],
+    toc: [
+      { id: "short-answer", label: "The verdict" },
+      { id: "table", label: "Side by side" },
+      { id: "weight", label: "Weight explains most of it" },
+      { id: "space", label: "What the extra length gives you" },
+      { id: "british", label: "Why a British review may disagree" },
+    ],
+    faqs: [
+      {
+        q: "Does the Atto 3 EVO really go further than the Sealion 7?",
+        a: "The Premium version does. BYD rates it at up to 510 km WLTP from 74.88 kWh. The longest-range Sealion 7, also called Premium, is rated at 482 km from a larger 82.56 kWh battery. The Atto 3 EVO is 345 kg lighter, which goes a long way to explaining it.",
+      },
+      {
+        q: "Which charges faster, the Atto 3 EVO or the Sealion 7?",
+        a: "The Atto 3 EVO Premium, which BYD quotes at up to 220 kW on DC thanks to its 800-volt system. The Sealion 7 is quoted at up to 150 kW. On chargers of 150 kW or less the two are closer. We found no DC figure for the Atto 3 EVO Dynamic.",
+      },
+      {
+        q: "Why choose the Sealion 7 at all, then?",
+        a: "For space, comfort and traction. It has a wheelbase 210 mm longer, leather-wrapped seats with ventilation, a 12-speaker Dynaudio system and an all-wheel-drive version with 390 kW. If you carry adults in the back or drive on loose surfaces, those count for more than 28 km of range.",
+      },
+    ],
+  }),
+  post({
+    slug: "best-chinese-electric-suvs-in-right-hand-drive",
+    published: WAVE_TWO,
+    title: "Best Chinese Electric SUVs in Right-Hand Drive",
+    h1: "Best Chinese Electric SUVs in Right-Hand Drive, Ranked by Use",
+    seoTitle: "Best Chinese Electric SUVs in Right-Hand Drive",
+    description:
+      "The best Chinese electric SUV in right-hand drive depends on use. Six models ranked on range, charging, speed and size, with every figure sourced.",
+    excerpt:
+      "Six cars, five questions, a different winner almost every time. Here is how we ranked them.",
+    primaryKeyword: "best chinese electric suv",
+    keywords: [
+      "best chinese ev rhd",
+      "chinese electric suv right hand drive",
+      "longest range chinese electric suv",
+      "fastest charging chinese ev",
+      "chinese electric suv comparison",
+      "best chinese electric car to import",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "An Xpeng G6 electric SUV, rear three-quarter view",
+    related: [
+      "zeekr-7x-grades-explained",
+      "xpeng-g6-grades-explained",
+      "nedc-vs-wltp-range-chinese-cars",
+      "checks-before-importing-a-chinese-ev",
+    ],
+    toc: [
+      { id: "short-answer", label: "The short answer" },
+      { id: "method", label: "How we ranked them" },
+      { id: "table", label: "Six electric SUVs, longest range first" },
+      { id: "distance", label: "Best for distance: Zeekr 7X Long Range" },
+      { id: "charging", label: "Best for charging: Zeekr 7X RWD and Xpeng G6" },
+      { id: "small", label: "Best smaller car: BYD Atto 3 EVO Premium" },
+      { id: "awd", label: "Best with all-wheel drive: Zeekr 7X Performance" },
+      {
+        id: "simple",
+        label: "Best for simple town use: Omoda E5 or Geely EX5",
+      },
+    ],
+    faqs: [
+      {
+        q: "Which Chinese electric SUV has the longest range in right-hand drive?",
+        a: "Of the six we compared, the Zeekr 7X Long Range RWD, with a 615 km WLTP target. The Xpeng G6 Long Range follows at 525 km and the BYD Atto 3 EVO Premium at up to 510 km. These are laboratory figures, so expect less on a motorway or in winter.",
+      },
+      {
+        q: "Which Chinese electric SUV is best for a small parking space?",
+        a: "The Omoda E5 is the shortest of those that publish a length, at 4,424 mm, just ahead of the BYD Atto 3 EVO at 4,455 mm. The BYD Sealion 7 is the longest at 4,830 mm. Geely and Xpeng do not give a length on the pages we read.",
+      },
+      {
+        q: "Are Chinese electric SUVs available new in right-hand drive?",
+        a: "Yes. Zeekr, Xpeng, BYD, Geely and Omoda all publish right-hand-drive versions of the models compared here. Some are sold officially in the UK and other countries that drive on the left. Check the exact grade, since the best-equipped version is not offered everywhere.",
+      },
+    ],
+  }),
+  post({
+    slug: "chinese-rhd-car-glossary",
+    published: WAVE_TWO,
+    title: "Chinese RHD Car Glossary",
+    h1: "Chinese RHD Car Glossary: The Terms Explained in Plain English",
+    seoTitle: "Chinese RHD Car Glossary: Terms Explained",
+    description:
+      "Chinese car terms explained: DM-i, SHS, DHT, LFP, NCM, NEDC, CLTC, GB/T, V2L, CNF and more, each in a sentence or two, for right-hand-drive buyers.",
+    excerpt:
+      "DM-i, SHS, LFP, CLTC, CNF: what the abbreviations on a Chinese car listing mean, and which ones affect your import.",
+    primaryKeyword: "chinese car terms",
+    keywords: [
+      "what does dm-i mean",
+      "what does shs mean jaecoo",
+      "lfp vs ncm battery",
+      "cltc vs wltp",
+      "gb/t charging",
+      "chinese ev glossary",
+    ],
+    readingTimeMins: 4,
+    heroAlt: "The right-hand-drive dashboard of a Jaecoo J8 SHS",
+    related: [
+      "nedc-vs-wltp-range-chinese-cars",
+      "gbt-vs-ccs2-chinese-ev-charging",
+      "is-an-imported-car-new-or-used",
+      "chinese-car-brands-that-build-right-hand-drive",
+    ],
+    toc: [
+      { id: "short-answer", label: "The short answer" },
+      { id: "powertrain", label: "Powertrain terms" },
+      { id: "battery", label: "Battery and charging terms" },
+      { id: "range", label: "Range and fuel tests" },
+      { id: "paperwork", label: "Import and paperwork terms" },
+    ],
+    faqs: [
+      {
+        q: "What does DM-i mean on a BYD?",
+        a: "DM stands for Dual Mode: the car can drive on electricity or with its petrol engine. BYD uses DM-i for versions tuned for low fuel use, such as the Sealion 6, and DMO for off-road models such as the Shark 6. All of them are plug-in hybrids with a charging socket.",
+      },
+      {
+        q: "What does SHS mean on a Jaecoo or Omoda?",
+        a: "Super Hybrid System. It is the name both brands use for their plug-in hybrids, which pair a 1.5-litre turbo petrol engine with one or more electric motors. Jaecoo's 2027 sheets also write SHS-P, where the P marks the plug-in version. Chery calls its own system Super Hybrid.",
+      },
+      {
+        q: "Which range figure should I trust, CLTC, NEDC or WLTP?",
+        a: "WLTP is the strictest of the three and the closest to daily driving, though still a laboratory figure. NEDC is older and more generous. CLTC is the Chinese domestic test and usually gives the highest number. Compare cars only when their figures come from the same test.",
       },
     ],
   }),
