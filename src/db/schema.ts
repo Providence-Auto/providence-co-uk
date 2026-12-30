@@ -208,7 +208,7 @@ export const specDossiers = pgTable("specdossier", {
   trim: text("trim").default("").notNull(),
   condition: text("condition").default("New").notNull(),
   mileage: text("mileage").default("").notNull(),
-  /** The country we export the car from; drives the duty and guide copy. */
+  /** The country we export the car from; drives the guides and the dealer form. */
   countryOfOrigin: text("countryOfOrigin").default("Japan").notNull(),
   /** Where it was built, when that differs (drizzle/0021). "" = not stated. */
   builtIn: text("builtIn").default("").notNull(),

@@ -33,6 +33,7 @@ import {
   destinationCopy,
   destinationFromSegment,
   destinationPath,
+  dutyOrigin,
   splitDestinations,
 } from "@/config/destinations";
 import { carSpecRows } from "@/lib/car-spec-rows";
@@ -296,9 +297,9 @@ export default function GalleryDetailClient({
   const destinationBrief = useMemo(
     () =>
       selectedDestination
-        ? destinationCopy(selectedDestination, car.countryOfOrigin)
+        ? destinationCopy(selectedDestination, dutyOrigin(car))
         : null,
-    [selectedDestination, car.countryOfOrigin],
+    [selectedDestination, car],
   );
 
   /**
