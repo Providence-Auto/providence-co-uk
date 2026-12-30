@@ -10,6 +10,7 @@
 // otherwise make these helpers untestable without one.
 
 import type { Metadata } from "next";
+import { CHINESE_CARS_TAG } from "@/config/chinese-cars";
 import type { DestinationConfig } from "@/config/destinations";
 import { destinationCopy, destinationPath } from "@/config/destinations";
 import {
@@ -155,6 +156,20 @@ function pagePath(
 }
 
 /**
+ * Whether the title should say "RHD". People look for these cars as "zeekr 7x
+ * rhd", because the same model is also built left-hand drive for China. Only
+ * for a Chinese-brand car offered in right-hand drive alone: on a Japanese or
+ * British car the hand is assumed, and on a car sold in both it would mislead.
+ */
+export function titleSaysRhd(car: CarRecord): boolean {
+  if (!Array.isArray(car.tags) || !car.tags.includes(CHINESE_CARS_TAG)) {
+    return false;
+  }
+  const hands = parseSteeringOptions(car.steeringOptions, car.steering);
+  return hands.length === 1 && hands[0] === "RHD";
+}
+
+/**
  * Metadata for a car page, optionally scoped to one destination market.
  *
  * Every destination variant canonicalises to the base car page and stays out
@@ -188,13 +203,22 @@ export function buildCarMetadata(
   // A car or bike page is the page for "import <make> <model>", so the verb
   // leads (seo-page-rules.md P-13; it was the bare "2027 Nissan Patrol").
   const bike = isMotorcycle(car);
+  const rhd = titleSaysRhd(car);
+  const name = formatVehicleTitle(car.make, car.model);
   const title = !destination
     ? pickTitle([
+        ...(rhd ? [`Import a ${vehicle} RHD`, `Import ${name} RHD`] : []),
         `Import a ${vehicle}`,
         `Import ${formatVehicleTitle(car.make, car.model)}`,
         vehicle,
       ])
     : pickTitle([
+        ...(rhd
+          ? [
+              `Import a ${vehicle} RHD to ${destination.shortName}`,
+              `${vehicle} RHD to ${destination.shortName}`,
+            ]
+          : []),
         `Import a ${vehicle} to ${destination.name}`,
         `Import a ${vehicle} to ${destination.shortName}`,
         `${vehicle} to ${destination.shortName}`,
@@ -275,7 +299,8 @@ function baseDescription(
   // The dealer page, like the dealer PDF, makes no landed-quote claim.
   if (side === "b2b") {
     return clampDescription([
-      notes || `Import the ${vehicle} for your dealership: its full specification, grades, colours and gallery.`,
+      notes ||
+        `Import the ${vehicle} for your dealership: its full specification, grades, colours and gallery.`,
     ]);
   }
   if (notes) {
