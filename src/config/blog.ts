@@ -536,22 +536,20 @@ const IRELAND_POSTS: BlogPost[] = [
 // by cluster via CLUSTER_ORDER.
 // ── Model guides ─────────────────────────────────────────────────────────────
 // Evergreen, model-level guides. Deliberately separate from the source-country
-// clusters: a Patrol can be bought out of four different corridors, so the
+// clusters: a Patrol can be imported from several different markets, so the
 // guide belongs to the car rather than to any one office. Dated reporting on
 // the same model lives in /latest-news, not here.
 const MODEL_POSTS: BlogPost[] = [
   {
     slug: "how-to-import-a-nissan-patrol",
-    // A Patrol can come out of four corridors, so the guide ends on the
-    // market-neutral page rather than one country's form.
-    ...blogCtaFields(ARTICLE_CTAS.neutral),
-    title: "How to Import a Nissan Patrol: Corridors, Costs and Approvals",
+    ...blogCtaFields(ARTICLE_CTAS.nissanPatrol),
+    title: "How to Import a Nissan Patrol: Countries, Costs and Approval",
     h1: "How to Import a Nissan Patrol",
-    seoTitle: "How to Import a Nissan Patrol: Costs, Rules & Corridors",
+    seoTitle: "How to Import a Nissan Patrol: Countries, Costs, Rules",
     description:
-      "How to import a Nissan Patrol: the four source corridors, the seven-part landed-cost stack, age limits, vehicle approval and the documents.",
+      "How to import a Nissan Patrol: which country to import from, the seven parts of the landed cost, age limits, vehicle approval and documents.",
     excerpt:
-      "Gulf Patrols are left-hand drive, Australian and Japanese ones are not, and none are sold new in Ireland or the UK. That decides your corridor before the price does.",
+      "Gulf Patrols are left-hand drive, Australian and Japanese ones are not, and none are sold new in Ireland or the UK. That decides where yours comes from before the price does.",
     cluster: "Guides",
     primaryKeyword: "how to import a nissan patrol",
     keywords: [
@@ -565,20 +563,20 @@ const MODEL_POSTS: BlogPost[] = [
     ],
     author: AUTHOR,
     publishDate: "2026-08-28",
-    updatedDate: "2026-12-29",
+    updatedDate: "2026-12-31",
     readingTimeMins: 11,
     heroImage: "/source-cars/blog/how-to-import-a-nissan-patrol.webp",
     ogImage: "/source-cars/blog/og/how-to-import-a-nissan-patrol.jpg",
     heroAlt: "A Nissan Patrol (Y63)",
     related: [
       "nissan-patrol-y63-grades-explained",
-      "importing-a-ute-or-4x4-from-australia",
-      "how-to-import-a-car-from-australia",
+      "nissan-patrol-uk",
+      "nissan-patrol-price-in-kenya",
     ],
     faqs: [
       {
         q: "Can you import a Nissan Patrol to Ireland or the UK?",
-        a: "You can import one, but registering it is the hard part. The Patrol is not sold new in Ireland or the United Kingdom, so there is no EU or UK type approval attached to the car. Registration runs through individual vehicle approval — in Ireland an NSAI Individual Vehicle Approval assessed against Irish legislation and inspected at an approved test centre. Revenue will not register a new vehicle without a valid Certificate of Conformity, an EU IVA or an Irish national IVA.",
+        a: "You can import one, but registering it takes planning, because the Patrol is not sold new in either country. In the UK, a car under ten years old needs Individual Vehicle Approval and one over ten years old does not. In Ireland a new Patrol needs an NSAI Individual Vehicle Approval, assessed against Irish legislation and inspected at an approved test centre. Revenue will not register a new vehicle without a valid Certificate of Conformity, an EU IVA or an Irish national IVA.",
       },
       {
         q: "Which country is best to import a Nissan Patrol from?",
@@ -603,7 +601,7 @@ const MODEL_POSTS: BlogPost[] = [
     ],
     toc: [
       { id: "which-patrol", label: "Which Patrol are you importing?" },
-      { id: "corridors", label: "The four corridors" },
+      { id: "source-countries", label: "Where to import from" },
       { id: "cost-stack", label: "What makes up the landed cost" },
       { id: "engine-tax", label: "Why the engine is the expensive decision" },
       { id: "admissibility", label: "Can it be registered?" },
@@ -613,9 +611,7 @@ const MODEL_POSTS: BlogPost[] = [
   },
   {
     slug: "nissan-patrol-y63-grades-explained",
-    // A Patrol can come out of four corridors, so the guide ends on the
-    // market-neutral page rather than one country's form.
-    ...blogCtaFields(ARTICLE_CTAS.neutral),
+    ...blogCtaFields(ARTICLE_CTAS.nissanPatrol),
     title: "Nissan Patrol Y63 Grades Explained: Ti to Ti-L Reserve",
     h1: "Nissan Patrol Y63 Grades Explained",
     seoTitle: "Nissan Patrol Y63 Grades Explained: Ti to Ti-L Reserve",
@@ -636,7 +632,7 @@ const MODEL_POSTS: BlogPost[] = [
     ],
     author: AUTHOR,
     publishDate: "2026-08-28",
-    updatedDate: "2026-12-29",
+    updatedDate: "2026-12-31",
     readingTimeMins: 9,
     heroImage: "/source-cars/blog/nissan-patrol-y63-grades-explained.webp",
     ogImage: "/source-cars/blog/og/nissan-patrol-y63-grades-explained.jpg",
@@ -674,6 +670,188 @@ const MODEL_POSTS: BlogPost[] = [
       { id: "grade-and-tax", label: "Why each rung costs more than it lists" },
       { id: "which-grade", label: "Which grade to import" },
       { id: "markets", label: "The ladder differs by market" },
+    ],
+  },
+  {
+    slug: "nissan-patrol-uk",
+    ...blogCtaFields(ARTICLE_CTAS.nissanPatrol),
+    title: "Nissan Patrol UK: Which Ones Can You Import?",
+    h1: "Nissan Patrol UK: Which Ones Can You Import?",
+    seoTitle: "Nissan Patrol UK: Which Ones Can You Import?",
+    description:
+      "Nissan does not sell the Patrol new in the UK. See which ones you can import, which need vehicle approval, and the 3,500 kg licence limit.",
+    excerpt:
+      "Not sold new here, but you can import one. The car's age decides whether it needs approval, and its weight decides whether your licence covers it.",
+    cluster: "Guides",
+    primaryKeyword: "nissan patrol uk",
+    keywords: [
+      "nissan patrol uk",
+      "can you buy a nissan patrol in the uk",
+      "import nissan patrol to uk",
+      "nissan patrol y62 uk",
+      "nissan patrol y63 uk",
+      "nissan patrol right hand drive uk",
+    ],
+    author: AUTHOR,
+    publishDate: "2026-12-31",
+    updatedDate: "2026-12-31",
+    readingTimeMins: 6,
+    heroImage: "/cars/nissan-patrol-y63/guides/uk.webp",
+    ogImage: "/cars/nissan-patrol-y63/guides/uk-og.jpg",
+    heroAlt: "The front of a black Nissan Patrol Y63",
+    related: [
+      "nissan-patrol-car-licence-weight",
+      "how-to-import-a-nissan-patrol",
+      "registering-an-imported-car-in-the-uk",
+    ],
+    faqs: [
+      {
+        q: "Can you buy a new Nissan Patrol in the UK?",
+        a: "Not from Nissan UK. The Patrol is not among the new cars on its website, checked on 31 December 2026. You can import one: Australia has sold the current Y63 in right-hand drive since December 2026.",
+      },
+      {
+        q: "Does a Nissan Patrol need an IVA test in the UK?",
+        a: "Only if it is under ten years old. GOV.UK exempts cars with eight passenger seats or fewer once they are over ten years old, whatever they weigh. A newer Patrol needs Individual Vehicle Approval before the DVLA will register it.",
+      },
+      {
+        q: "Can you drive a Nissan Patrol Y63 on a normal UK licence?",
+        a: "Not if you passed your car test on or after 1 January 1997. That licence stops at 3,500 kg for petrol and diesel vehicles and the Y63 is rated at 3,550 kg, so you need category C1. Drivers who passed earlier can usually drive it.",
+      },
+      {
+        q: "How much import duty do you pay on a Nissan Patrol in the UK?",
+        a: "Plan on 10% customs duty, then 20% VAT on the car, delivery and duty together. The UK charges no duty on cars that qualify under its trade deal with Japan, but a Japan-built Patrol already sold in Australia may not qualify, so ask HMRC first.",
+      },
+    ],
+    toc: [
+      { id: "can-you-buy", label: "Can you buy one in the UK?" },
+      { id: "routes", label: "Three routes, by age" },
+      { id: "approval", label: "Does it need approval?" },
+      { id: "licence", label: "Can you drive it?" },
+      { id: "tax", label: "What tax you pay" },
+      { id: "steps", label: "The steps after it lands" },
+      { id: "which-one", label: "Which Patrol suits you?" },
+      { id: "sources", label: "Sources" },
+    ],
+  },
+  {
+    slug: "nissan-patrol-car-licence-weight",
+    ...blogCtaFields(ARTICLE_CTAS.nissanPatrol),
+    title: "Can You Drive a Nissan Patrol on a Car Licence?",
+    h1: "Can You Drive a Nissan Patrol on a Car Licence?",
+    seoTitle: "Can You Drive a Nissan Patrol on a Car Licence?",
+    description:
+      "The new Nissan Patrol is rated at 3,550 kg and a UK car licence from 1997 stops at 3,500 kg. Check which Patrols you can drive and how to add C1.",
+    excerpt:
+      "The new Patrol is 50 kg over the UK car licence limit. Which generations fit, who is exempt, and how to add C1.",
+    cluster: "Guides",
+    primaryKeyword: "can you drive a nissan patrol on a car licence",
+    keywords: [
+      "can you drive a nissan patrol on a car licence",
+      "nissan patrol weight uk licence",
+      "nissan patrol gvm",
+      "nissan patrol y63 weight",
+      "nissan patrol y62 gvm",
+      "3500kg car licence limit",
+    ],
+    author: AUTHOR,
+    publishDate: "2026-12-31",
+    updatedDate: "2026-12-31",
+    readingTimeMins: 5,
+    heroImage: "/cars/nissan-patrol-y63/guides/licence.webp",
+    ogImage: "/cars/nissan-patrol-y63/guides/licence-og.jpg",
+    heroAlt: "The rear of a black Nissan Patrol Y63",
+    related: [
+      "nissan-patrol-uk",
+      "nissan-patrol-y63-grades-explained",
+      "how-to-import-a-nissan-patrol",
+    ],
+    faqs: [
+      {
+        q: "How much does the new Nissan Patrol weigh?",
+        a: "The Australian Y63 weighs between 2,702 kg and 2,816 kg empty, depending on the grade. Every grade is rated at 3,550 kg fully loaded, according to Nissan Australia, and that rated figure is the one a UK licence is checked against.",
+      },
+      {
+        q: "Can you drive a Nissan Patrol Y62 on a normal UK licence?",
+        a: "It depends on the car's plate. Nissan has published both 3,500 kg and 3,505 kg for the Y62 in Australia, and a UK car licence from 1997 onwards stops at 3,500 kg. The Y62 Warrior, at 3,620 kg, is over the limit.",
+      },
+      {
+        q: "Do you need a medical to add C1 to your licence?",
+        a: "Yes. You apply for provisional C1 entitlement with form D2 and form D4, and the D4 is a medical report that a doctor completes. GOV.UK says there is no application fee. You then have to pass the driving test for the category.",
+      },
+      {
+        q: "Does it count if you never load the Patrol fully?",
+        a: "No. The licence limit uses the maximum authorised mass, which is what the vehicle is rated to weigh when full. A Y63 is rated at 3,550 kg whether you carry seven passengers or none.",
+      },
+    ],
+    toc: [
+      { id: "what-it-measures", label: "What the limit measures" },
+      { id: "by-generation", label: "Which Patrols are over 3,500 kg?" },
+      { id: "before-1997", label: "If you passed before 1997" },
+      { id: "add-c1", label: "How to add C1" },
+      { id: "towing", label: "Towing" },
+      { id: "electric", label: "The 4,250 kg allowance" },
+      { id: "other-countries", label: "Outside the UK" },
+      { id: "sources", label: "Sources" },
+    ],
+  },
+  {
+    slug: "nissan-patrol-price-in-kenya",
+    ...blogCtaFields(ARTICLE_CTAS.nissanPatrol),
+    title: "Nissan Patrol Price in Kenya: What Makes Up the Cost",
+    h1: "Nissan Patrol Price in Kenya: What Makes Up the Cost",
+    seoTitle: "Nissan Patrol Price in Kenya: What Makes Up the Cost",
+    description:
+      "See which Nissan Patrols Kenya allows from 2027, how KRA values them, and what duty, excise and VAT add to the price. Every rate is sourced.",
+    excerpt:
+      "From 2027 a used Patrol must be from 2020 or later. At KRA's published rates, the import taxes come to more than the customs value itself.",
+    cluster: "Guides",
+    primaryKeyword: "nissan patrol price in kenya",
+    keywords: [
+      "nissan patrol price in kenya",
+      "how much is a nissan patrol in kenya",
+      "import nissan patrol to kenya",
+      "nissan patrol import duty kenya",
+      "nissan patrol y62 kenya",
+      "nissan patrol 2027 kenya",
+    ],
+    author: AUTHOR,
+    publishDate: "2026-12-31",
+    updatedDate: "2026-12-31",
+    readingTimeMins: 6,
+    heroImage: "/cars/nissan-patrol-y63/guides/kenya.webp",
+    ogImage: "/cars/nissan-patrol-y63/guides/kenya-og.jpg",
+    heroAlt: "A black Nissan Patrol Y63 seen from behind",
+    related: [
+      "how-to-import-a-nissan-patrol",
+      "nissan-patrol-y63-grades-explained",
+      "vehicle-import-age-limits-by-country",
+    ],
+    faqs: [
+      {
+        q: "How much is a Nissan Patrol in Kenya?",
+        a: "There is no single official figure. KRA sets a customs value for the exact model and age, and the taxes are worked out on that. At KRA's published rates, a petrol Patrol over 3,000cc pays about 117 in import taxes for every 100 of customs value, before shipping, clearing and registration.",
+      },
+      {
+        q: "Which year of Nissan Patrol can you import to Kenya in 2027?",
+        a: "A used one must have been first registered on or after 1 January 2020 and be right-hand drive. That leaves the later Y62 V8 and the new Y63. The cut-off moves forward every 1 January.",
+      },
+      {
+        q: "Can you import a Nissan Patrol from Dubai to Kenya?",
+        a: "Not a Gulf-market one. Patrols sold new in the United Arab Emirates are left-hand drive, and an imported used vehicle must be right-hand drive in Kenya. Australia is the source to look at for a recent right-hand-drive Patrol.",
+      },
+      {
+        q: "What excise duty does a Nissan Patrol pay in Kenya?",
+        a: "KRA lists 35% for petrol engines over 3,000cc. That covers both the 5.6-litre V8 in the Y62 and the 3.5-litre V6 in the Y63. It is charged on the customs value plus the import duty.",
+      },
+    ],
+    toc: [
+      { id: "which-allowed", label: "Which Patrols are allowed in 2027?" },
+      { id: "dubai", label: "Importing from Dubai" },
+      { id: "customs-value", label: "How KRA values a used Patrol" },
+      { id: "taxes", label: "What taxes you pay" },
+      { id: "other-costs", label: "What else goes into the price" },
+      { id: "new-y63", label: "What a new Y63 costs" },
+      { id: "sources", label: "Sources" },
     ],
   },
   // ── Suzuki Jimny ───────────────────────────────────────────────────────────

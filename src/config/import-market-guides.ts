@@ -647,12 +647,11 @@ const kenya: ImportMarketGuide = {
       secondary: true,
       checked: "2026-12-29",
     },
-    dutyReport: {
-      label: "A breakdown of vehicle importing charges and taxes",
-      publisher: "The Standard",
-      url: "https://www.standardmedia.co.ke/entertainment/motors/article/2001491534/motoring-a-breakdown-of-vehicle-importing-charges-and-taxes",
-      secondary: true,
-      checked: "2026-12-29",
+    kraDuty: {
+      label: "Clarification on the revised CRSP list (June 2025)",
+      publisher: "Kenya Revenue Authority",
+      url: "https://www.kra.go.ke/news-center/press-release/2224-clarification-on-implementation-of-revised-current-retail-selling-price-crsp-list-for-used-motor-vehicles",
+      checked: "2026-12-31",
     },
     kpa: {
       label: "Kenya Ports Authority",
@@ -670,11 +669,11 @@ const kenya: ImportMarketGuide = {
       summary:
         "Kenya charges import duty, excise duty, 16% VAT, an Import Declaration Fee and the Railway Development Levy, all based on the customs value.",
       points: [
-        "KRA's own procedure page lists import duty at 25%, the Import Declaration Fee at 3.5% and the Railway Development Levy at 2%; press reporting since 2024 puts import duty at 35% following an East African Community tariff revision. Confirm the rate in force with KRA before pricing a car.",
+        "KRA's statement of June 2025 says import duty rose from 25% in 2019 to 35% in 2025, but its procedure page still lists 25%. The same page lists the Import Declaration Fee at 3.5% and the Railway Development Levy at 2%. Confirm the rates in force with KRA before pricing a car.",
         "Excise duty depends on fuel and engine size: KRA lists 20% for a 1,000–1,500cc petrol engine, 25% for 1,500–3,000cc petrol and for hybrids, 35% above 3,000cc petrol or 2,500cc diesel, and 10% for a fully electric car.",
         "VAT at 16% is charged on a value that includes the duty and excise.",
       ],
-      src: ["kra", "dutyReport"],
+      src: ["kra", "kraDuty"],
     },
     valuation: {
       summary:

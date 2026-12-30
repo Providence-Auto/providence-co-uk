@@ -15,6 +15,8 @@
 // door"), and taxes are the buyer's to pay (business-context.md §4.2).
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { vehiclePath } from "@/lib/vehicle-type";
+
 export type ArticleCta = {
   /** The landing page, with its form anchor. */
   href: string;
@@ -86,6 +88,18 @@ export const ARTICLE_CTAS = {
     heading: "Ready to import a bike? Tell us your market and the models.",
     body: "Name the market, the quantities and the models you want, from Honda to Harley-Davidson, and we'll provide a tailored quote and shipping options before you commit.",
   },
+  /**
+   * The Nissan Patrol car page. The one model page articles may end on
+   * (business decision 2026-12-31, NP-8): a reader of a Patrol guide wants the
+   * Patrol, not a country form. It is a database row, not a route in the repo,
+   * so it must stay Active in every environment — hiding it breaks these CTAs.
+   */
+  nissanPatrol: {
+    href: `${vehiclePath({ slug: "nissan-patrol-y63" })}#inquiry`,
+    label: "Import a Nissan Patrol",
+    heading: "Ready to import a Nissan Patrol? Start with the landed figure.",
+    body: "Choose a grade of the Y63 and tell us the country it is going to. You see one landed figure, itemised into what you pay us to your port and what you pay on arrival, before you commit.",
+  },
   /** /import-chinese-rhd-cars — Chinese-brand cars in RHD; names no source country. */
   chineseRhd: {
     href: "/import-chinese-rhd-cars#inquiry",
@@ -129,6 +143,7 @@ export const ARTICLE_CTA_ROUTES = [
   "/b2c",
   "/import-bikes",
   "/import-chinese-rhd-cars",
+  "/b2c/gallery/nissan-patrol-y63",
   "/import-cars-from/japan",
   "/import-cars-from/united-kingdom",
   "/import-cars-from/uae",

@@ -91,6 +91,9 @@ import ChineseRhd_LandedCostOfAChineseRhdCar from "./landed-cost-of-a-chinese-rh
 import LandedCostOfAnImportedCar from "./landed-cost-of-an-imported-car";
 import MarineInsuranceForImportedCars from "./marine-insurance-for-imported-cars";
 import NewZealandVsJapanForUsedImports from "./new-zealand-vs-japan-for-used-imports";
+import NissanPatrolCarLicenceWeight from "./nissan-patrol-car-licence-weight";
+import NissanPatrolPriceInKenya from "./nissan-patrol-price-in-kenya";
+import NissanPatrolUk from "./nissan-patrol-uk";
 import NissanPatrolY63GradesExplained from "./nissan-patrol-y63-grades-explained";
 import PayingForACarFromJapan from "./paying-for-a-car-from-japan";
 import PayingOverseasCarSuppliers from "./paying-overseas-car-suppliers";
@@ -202,6 +205,9 @@ export const BLOG_BODIES: Record<string, ComponentType> = {
   // ── Model guides ───────────────────────────────────────────────────────────
   "how-to-import-a-nissan-patrol": HowToImportANissanPatrol,
   "nissan-patrol-y63-grades-explained": NissanPatrolY63GradesExplained,
+  "nissan-patrol-uk": NissanPatrolUk,
+  "nissan-patrol-car-licence-weight": NissanPatrolCarLicenceWeight,
+  "nissan-patrol-price-in-kenya": NissanPatrolPriceInKenya,
   "how-to-import-a-suzuki-jimny": HowToImportASuzukiJimny,
   "importing-a-suzuki-jimny-from-japan": ImportingASuzukiJimnyFromJapan,
   "importing-a-suzuki-jimny-from-india": ImportingASuzukiJimnyFromIndia,
