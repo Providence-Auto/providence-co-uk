@@ -11,29 +11,25 @@
 //
 // Rules this file is written under:
 //
-//  1. Nothing is said about a consultant that is not on their own profile. The
-//     country table names a consultant only where their profile lists that
-//     country (`consultantsForCountry`).
+//  1. Nothing personal is said about a consultant that is not on their own
+//     profile. Every consultant helps with every country (business answer
+//     2026-12-31), so no country is tied to a name here and the cards do not
+//     repeat the few countries some profiles list.
 //  2. No tax, duty or age *figure*. The destination table says what is checked,
 //     and each check is one src/config/destinations.ts already carries for that
 //     market. The numbers live on the guides, sourced and dated.
 //  3. "Free" is the consultation, never the import (business instruction
 //     2026-12-31).
-//  4. No grade or inspection standard is stated for a collectable car: how the
-//     inspection applies to a classic is still an open question
-//     (search-query-map.md §6.14).
+//  4. A collectable is inspected before payment like any other car. The page
+//     never says we certify that one is original or value it
+//     (business-context.md §6.3).
+//  5. "Car import consultant" is what a buyer searches for; "automotive export
+//     consultant" names the same work from our side (business answer
+//     2026-12-31). The job title stays Sales Consultant.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import {
-  listSentence,
-  SOURCE_COUNTRIES_SENTENCE,
-  SOURCE_COUNTRY_PAGES,
-} from "@/config/countries";
-import {
-  countryKey,
-  DESTINATIONS,
-  type DestinationConfig,
-} from "@/config/destinations";
+import { SOURCE_COUNTRIES_SENTENCE } from "@/config/countries";
+import { DESTINATIONS, type DestinationConfig } from "@/config/destinations";
 
 export const TEAM_PATH = "/team";
 
@@ -47,6 +43,7 @@ export const TEAM_KEYWORDS = [
   "car import consultant",
   "car import consultants",
   "free car import consultation",
+  "automotive export consultant",
   "car import specialist",
   "luxury car import consultant",
   "collectable car sourcing consultation",
@@ -54,6 +51,10 @@ export const TEAM_KEYWORDS = [
 ];
 
 export const TEAM_H1 = "Car import consultants for your country and your car";
+
+/** Who covers what: one line under the consultants' heading. */
+export const TEAM_COVERAGE =
+  "Every consultant can help you import a car from any of our seven source countries, to any country on this page.";
 
 /** The direct answer under the H1: 40–55 words, quotable on its own. */
 export const TEAM_ANSWER =
@@ -74,7 +75,7 @@ export const CONSULTATIONS: { title: string; body: string }[] = [
   },
   {
     title: "Finding a collectable car",
-    body: "Name the model, the year and the specification you want. Your consultant looks for it through our teams in seven countries, and tells you what the history and the paperwork show before you decide.",
+    body: "Name the model, the year and the specification you want. Your consultant looks for it through our teams in seven countries, and shows you the history and the paperwork. We inspect it before you pay, like every car we export.",
   },
   {
     title: "Exporting a luxury car to your country",
@@ -191,12 +192,6 @@ export function otherDestinations(): DestinationConfig[] {
 
 // ── From a country ───────────────────────────────────────────────────────────
 
-export type TeamMember = {
-  slug: string;
-  displayName: string;
-  sourcingCountries: { country: string; flag: string; note: string }[];
-};
-
 /**
  * A profile's countries without the blank rows the editor can leave behind,
  * which rendered as an empty badge.
@@ -205,29 +200,6 @@ export function namedCountries<T extends { country?: string | null }>(
   countries: T[] | null | undefined,
 ): T[] {
   return (countries ?? []).filter((c) => c.country?.trim());
-}
-
-/** Each country a profile names: one row may hold two ("Australia and New Zealand"). */
-function countryParts(
-  countries: { country?: string | null }[] | null | undefined,
-): string[] {
-  return namedCountries(countries).flatMap((c) =>
-    (c.country ?? "")
-      .split(/\s+and\s+|[,&/]/i)
-      .map((part) => part.replace(/^\s*the\s+/i, "").trim())
-      .filter(Boolean),
-  );
-}
-
-/** The consultants whose own profile lists this country. */
-export function consultantsForCountry<M extends TeamMember>(
-  members: M[],
-  country: string,
-): M[] {
-  const wanted = countryKey(country.replace(/^the\s+/i, ""));
-  return members.filter((m) =>
-    countryParts(m.sourcingCountries).some((c) => countryKey(c) === wanted),
-  );
 }
 
 // ── By type of car ───────────────────────────────────────────────────────────
@@ -307,7 +279,7 @@ export const TEAM_STEPS: { title: string; desc: string }[] = [
 export const TEAM_FAQS: { q: string; a: string }[] = [
   {
     q: "What does a car import consultant do?",
-    a: "A car import consultant is your one contact for the whole import. At Providence Auto they advise on the car, confirm your country's import rules, give you one landed price, arrange the inspection, export paperwork and shipping through our own teams, and support you through clearance at your port.",
+    a: "A car import consultant, also called an automotive export consultant, is your one contact for the whole import. At Providence Auto they advise on the car, confirm your country's import rules, give you one landed price, arrange the inspection, export paperwork and shipping through our own teams, and support you through clearance at your port.",
   },
   {
     q: "Is the consultation free?",
@@ -323,7 +295,7 @@ export const TEAM_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Can you help me find a collectable or classic car?",
-    a: "Yes. The first consultation is free: name the model, the year and the specification you want. Your consultant looks for it through our teams in seven countries and tells you what the history and paperwork show. They also check whether your country treats an older car differently.",
+    a: "Yes. The first consultation is free: name the model, the year and the specification you want. Your consultant looks for it through our teams in seven countries and shows you the history and paperwork. We inspect and photograph the car before you pay, and check whether your country treats an older car differently.",
   },
   {
     q: "Can I get advice on exporting a luxury car to my country?",
@@ -337,35 +309,21 @@ export const TEAM_FAQS: { q: string; a: string }[] = [
 
 // ── Consultant pages ─────────────────────────────────────────────────────────
 
-/** A country as it reads mid-sentence: "the UK", however the profile spells it. */
-function inSentenceCountry(name: string): string {
-  const key = countryKey(name);
-  return (
-    SOURCE_COUNTRY_PAGES.find((c) => countryKey(c.shortName) === key)
-      ?.country ?? name
-  );
-}
-
 /**
  * The meta description of a consultant's page, 120–155 characters: the name,
- * the countries on their profile where they fit, and the offer
- * (sales-profile-spec.md, "SEO / meta"). It used to be the tagline alone, which
+ * the seven countries every consultant covers, and the offer. It used to be the tagline alone, which
  * is how six of the nine shipped with 27 to 64 characters.
  */
 export function consultantDescription(p: {
   displayName?: string | null;
-  sourcingCountries?: { country?: string | null }[] | null;
 }): string {
   const name = p.displayName?.trim() || "a named consultant";
-  const countries = countryParts(p.sourcingCountries).map(inSentenceCountry);
+  const intro = `Import a car from any of seven countries with ${name}, automotive export consultant at Providence Auto.`;
   const candidates = [
-    countries.length > 0 &&
-      `Import a car from ${listSentence(countries)} with ${name}, a Providence Auto sales consultant. Ask for a free consultation and one landed price.`,
-    countries.length > 0 &&
-      `Import a car from ${listSentence(countries)} with ${name} of Providence Auto. Ask for a free consultation today.`,
-    `Import a car with ${name}, a Providence Auto sales consultant. Ask for a free consultation and get one landed price to your port.`,
-    `Import a car with ${name}, a Providence Auto sales consultant. Ask for a free consultation today.`,
-  ].filter((d): d is string => Boolean(d));
+    `${intro} Ask for a free consultation and one landed price.`,
+    `${intro} Ask for a free consultation today.`,
+    `${intro} Free consultation.`,
+  ];
   return (
     candidates.find((d) => d.length >= 120 && d.length <= 155) ??
     candidates.filter((d) => d.length <= 155).at(-1) ??

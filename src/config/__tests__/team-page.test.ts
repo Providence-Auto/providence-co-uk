@@ -5,7 +5,6 @@ import { NEWS_CATEGORIES } from "@/config/news";
 import {
   CONSULTATIONS,
   consultantDescription,
-  consultantsForCountry,
   DESTINATION_CHECKS,
   DESTINATION_PAGES,
   destinationRows,
@@ -13,6 +12,7 @@ import {
   namedCountries,
   otherDestinations,
   TEAM_ANSWER,
+  TEAM_COVERAGE,
   TEAM_DESCRIPTION,
   TEAM_FAQS,
   TEAM_H1,
@@ -25,12 +25,6 @@ import { faqJsonLd } from "@/lib/seo";
 const words = (s: string) => s.trim().split(/\s+/).length;
 
 const country = (name: string) => ({ country: name, flag: "", note: "" });
-const member = (slug: string, ...countries: string[]) => ({
-  slug,
-  displayName: slug,
-  sourcingCountries: countries.map(country),
-});
-
 describe("/team search details", () => {
   it("title, description, H1 and answer are within their limits", () => {
     expect(TEAM_TITLE.length).toBeLessThanOrEqual(60);
@@ -59,6 +53,7 @@ describe("/team search details", () => {
   it("keeps to the vocabulary and states no figure for a tax or age rule", () => {
     const copy = [
       TEAM_ANSWER,
+      TEAM_COVERAGE,
       TEAM_DESCRIPTION,
       ...CONSULTATIONS.flatMap((c) => [c.title, c.body]),
       ...TEAM_STEPS.flatMap((s) => [s.title, s.desc]),
@@ -105,22 +100,6 @@ describe("/team destinations", () => {
 });
 
 describe("/team consultants", () => {
-  const members = [
-    member("a", "Japan", "UK"),
-    member("b", "United Kingdom", "Australia and New Zealand", "India "),
-    member("c", ""),
-  ];
-
-  it("names a consultant only for a country on their profile", () => {
-    const slugs = (name: string) =>
-      consultantsForCountry(members, name).map((m) => m.slug);
-    expect(slugs("Japan")).toEqual(["a"]);
-    expect(slugs("the UK")).toEqual(["a", "b"]);
-    expect(slugs("New Zealand")).toEqual(["b"]);
-    expect(slugs("India")).toEqual(["b"]);
-    expect(slugs("Thailand")).toEqual([]);
-  });
-
   it("drops the blank country rows the editor can leave behind", () => {
     expect(
       namedCountries([country(""), country(" "), country("Japan")]),
@@ -128,26 +107,25 @@ describe("/team consultants", () => {
     expect(namedCountries(null)).toEqual([]);
   });
 
-  it("writes a 120–155 character description for short and long profiles", () => {
-    for (const p of [
-      member("Ishak"),
-      member("Chathuranga Pitigala"),
-      member("Shanilka", "Japan", "UK", "Australia", "India"),
-      member(
-        "Dilshard Dawood",
-        "United Kingdom",
-        "Japan",
-        "Australia and New Zealand",
-        "India ",
-      ),
-      member("Shaqeeq Shahiq", "Japan", "United Kingdom", "India", "Australia"),
+  it("writes a 120–155 character description for short and long names", () => {
+    for (const displayName of [
+      "Ishak",
+      "Kisal",
+      "Amy Woodings",
+      "Dilshard Dawood",
+      "Chathuranga Pitigala",
     ]) {
-      const d = consultantDescription(p);
+      const d = consultantDescription({ displayName });
       expect(d.length, d).toBeGreaterThanOrEqual(120);
       expect(d.length, d).toBeLessThanOrEqual(155);
-      expect(d).toContain(p.displayName);
-      expect(d).not.toMatch(/and [^,.]+ and|from United Kingdom|, UK/);
+      expect(d).toContain(`${displayName}, automotive export consultant`);
     }
+  });
+
+  it("answers for the collectable inspection without certifying the car", () => {
+    const copy = JSON.stringify([CONSULTATIONS, TEAM_FAQS]);
+    expect(copy).toMatch(/collectable/);
+    expect(copy).not.toMatch(/authentic|certif|matching.numbers|valuation/i);
   });
 
   it("lists distinct model names", () => {

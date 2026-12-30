@@ -2,7 +2,6 @@ import {
   ArrowRight,
   Award,
   Globe,
-  MapPin,
   MessageCircle,
   UserRound,
 } from "lucide-react";
@@ -27,13 +26,12 @@ import { DEALER_SOURCING_PATH } from "@/config/dealer-sourcing";
 import { DESTINATIONS } from "@/config/destinations";
 import {
   CONSULTATIONS,
-  consultantsForCountry,
   destinationRows,
   LHD_CONSULTANT_SLUG,
   modelExamples,
-  namedCountries,
   otherDestinations,
   TEAM_ANSWER,
+  TEAM_COVERAGE,
   TEAM_DESCRIPTION,
   TEAM_FAQS,
   TEAM_H1,
@@ -229,7 +227,6 @@ export default async function TeamIndexPage() {
   const members = profiles.map((m) => ({
     ...m,
     displayName: (m.displayName || "").trim(),
-    sourcingCountries: namedCountries(m.sourcingCountries),
   }));
   const whatsapp = whatsappLink(TEAM_WHATSAPP_MESSAGE);
   const lhdConsultant = members.find((m) => m.slug === LHD_CONSULTANT_SLUG);
@@ -259,35 +256,18 @@ export default async function TeamIndexPage() {
     ),
   }));
 
-  const sources = SOURCE_COUNTRY_PAGES.map((c) => {
-    const consultants = consultantsForCountry(members, c.shortName);
-    return {
-      key: c.slug,
-      name: c.country.replace(/^the /, "The "),
-      detail: (
-        <>
-          {c.facts.buyFrom}.{" "}
-          {consultants.length > 0 && (
-            <>
-              Talk to{" "}
-              {consultants.map((m, i) => (
-                <span key={m.slug}>
-                  {i > 0 && (i === consultants.length - 1 ? " or " : ", ")}
-                  <Link href={`${TEAM_PATH}/${m.slug}`} className={TEXT_LINK}>
-                    {m.displayName}
-                  </Link>
-                </span>
-              ))}
-              .{" "}
-            </>
-          )}
-          <Link href={`${COUNTRY_BASE_PATH}/${c.slug}`} className={TEXT_LINK}>
-            Import cars from {c.country}
-          </Link>
-        </>
-      ),
-    };
-  });
+  const sources = SOURCE_COUNTRY_PAGES.map((c) => ({
+    key: c.slug,
+    name: c.country.replace(/^the /, "The "),
+    detail: (
+      <>
+        {c.facts.buyFrom}.{" "}
+        <Link href={`${COUNTRY_BASE_PATH}/${c.slug}`} className={TEXT_LINK}>
+          Import cars from {c.country}
+        </Link>
+      </>
+    ),
+  }));
 
   const types = [
     ...typeRows.map((row) => ({
@@ -345,7 +325,8 @@ export default async function TeamIndexPage() {
       name: "Collectable and classic cars",
       detail: (
         <>
-          Name the model, year and specification, and a consultant looks for it.{" "}
+          Name the model, year and specification, and a consultant looks for it.
+          We inspect it before you pay.{" "}
           <Link href={TEAM_REQUEST_HREF} className={TEXT_LINK}>
             Ask for a free consultation on a collectable car
           </Link>
@@ -466,8 +447,11 @@ export default async function TeamIndexPage() {
           <section id="consultants" className="scroll-mt-24 px-6 pb-24">
             <div className="mx-auto max-w-6xl">
               <SectionHeading>
-                Choose the consultant you want to import with
+                Choose the automotive export consultant you want to import with
               </SectionHeading>
+              <p className="mx-auto -mt-4 mb-10 max-w-3xl text-center text-base font-light leading-relaxed text-zinc-600 md:-mt-6 md:mb-12 md:text-lg">
+                {TEAM_COVERAGE}
+              </p>
               {members.length === 0 ? (
                 <div className="mx-auto max-w-xl rounded-[2rem] border border-black/5 bg-[#FAFAFA] p-8 text-center md:p-12">
                   <p className="text-lg font-light text-zinc-600">
@@ -529,19 +513,6 @@ export default async function TeamIndexPage() {
                                 {m.languages.join(" · ")}
                               </span>
                             )}
-                            {m.sourcingCountries.map((c) => (
-                              <span
-                                key={c.country}
-                                className="inline-flex items-center gap-1 rounded-full bg-black/5 px-2.5 py-1 text-[11px] font-semibold"
-                              >
-                                {c.flag ? (
-                                  <span className="leading-none">{c.flag}</span>
-                                ) : (
-                                  <MapPin size={11} className="text-sky-500" />
-                                )}
-                                {c.country}
-                              </span>
-                            ))}
                           </div>
 
                           <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-sky-700">
