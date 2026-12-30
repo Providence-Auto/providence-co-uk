@@ -31,7 +31,7 @@ appointment, the document that gets refused at the port. We are the publisher,
 not the topic. The page earns its closing call to action by being genuinely
 useful first, and it is useful whether or not the reader ever buys from us.
 
-Live informational surfaces: **`/blog` (102 posts)** and **`/latest-news` (40
+Live informational surfaces: **`/blog` (130 posts)** and **`/latest-news` (49
 articles)**, plus the news category archives and the RSS / Google News feeds.
 
 ### 1.2 A landing page
@@ -50,7 +50,7 @@ its **7 country pages**, `/import-cars-to-ireland`, `/import-japanese-cars`,
 `/import-japanese-cars-to-ireland`, the three Japan → UK pages
 (`/import-japanese-cars/uk`, `/import-japanese-cars/uk/personal-buyer`,
 `/import-japanese-cars/dealership`), `/indian-manufactured-cars`,
-`/japanese-luxury-cars-lhd`, the **3 `/campaigns/[slug]` pages**, the gallery,
+`/japanese-luxury-cars-lhd`, `/team`, the **3 `/campaigns/[slug]` pages**, the gallery,
 and every car page.
 
 Two of those are landing pages only by URL and intent: `/import-cars-to-ireland`
@@ -295,7 +295,7 @@ than naming the remainder honestly.
 
 | Page | What it is | Rule it follows |
 |---|---|---|
-| `/about-us`, `/team`, `/team/[slug]`, `/contact` | Navigational — brand, proof, people, how to reach us | `brand-position.md` §9 boilerplate; `sales-profile-spec.md` for profiles; `/contact` reads `src/config/contact.ts` (added 2026-11-03) |
+| `/about-us`, `/team/[slug]`, `/contact` | Navigational — brand, proof, people, how to reach us | `brand-position.md` §9 boilerplate; `sales-profile-spec.md` for profiles; `/contact` reads `src/config/contact.ts` (added 2026-11-03) |
 | `/privacy-policy` | Legal | Follows `writing-angle.md` for phrasing, states only what the code and the business actually do (every data flow traceable to the codebase), and changes only on business sign-off (decided 2026-11-03) |
 | `/request`, `/track/[id]`, `/signup`, `/auth/*` | Funnel utility — the transaction itself | No editorial rules; form microcopy follows `writing-angle.md` |
 | `/admin/*`, `/dealer-dashboard` | Internal / logged-in product | Not public copy |
@@ -368,9 +368,9 @@ unclassified page is the state this document exists to prevent.
 
 | Surface | Count | Type | Notes |
 |---|---|---|---|
-| `/blog/[slug]` | 102 | Informational | `src/config/blog.ts` (18), `src/config/blog-countries.ts` (40), `src/config/blog-japan-uk.ts` (11, added 2026-10-07), `src/config/blog-dealer-sourcing.ts` (33, added 2026-10-27: the dealer-sourcing cluster, written for the dealer reader, every post ending on `/b2b-inquiry`; the India dealer guide moved into it from `blog-countries.ts` with its slug unchanged). Counts recounted from the registries on 2026-10-27 |
-| `/latest-news/[slug]` | 40 | Informational | `src/config/news.ts`; also the category archives, RSS and news sitemap. Recounted 2026-10-07 |
-| `/blog/how-to-import-a-motorcycle` | 1 | Informational | The Motorcycles cluster (`src/config/blog-motorcycles.ts`), CTA `/import-bikes`; takes the blog count to 103. Added 2026-11-03 |
+| `/blog/[slug]` | 130 | Informational | `src/config/blog.ts` (18), `src/config/blog-countries.ts` (40), `src/config/blog-japan-uk.ts` (11, added 2026-10-07), `src/config/blog-dealer-sourcing.ts` (33, added 2026-10-27: the dealer-sourcing cluster, written for the dealer reader, every post ending on `/b2b-inquiry`; the India dealer guide moved into it from `blog-countries.ts` with its slug unchanged), `src/config/blog-chinese-rhd.ts` (27: the Chinese RHD Cars cluster, 17 added 2026-11-30 and 10 on 2026-12-31, every post ending on `/import-chinese-rhd-cars` or the matching `/import-cars-from` page), `src/config/blog-motorcycles.ts` (1, the row below). Counts recounted from the registries on 2026-12-31 |
+| `/latest-news/[slug]` | 49 | Informational | `src/config/news.ts`; also the category archives, RSS and news sitemap. Recounted 2026-12-31 |
+| `/blog/how-to-import-a-motorcycle` | 1 | Informational | The Motorcycles cluster (`src/config/blog-motorcycles.ts`), CTA `/import-bikes`; included in the blog count above. Added 2026-11-03 |
 | `/import-bikes` | 1 | Landing | The motorcycle class page (`seo-page-rules.md` P-11). Added 2026-11-03 |
 | `/import-bikes/[slug]` | dynamic | Landing | One page per motorcycle dossier (`vehicleType: "motorcycle"`). Database rows, like car pages |
 | `/import/[tag]` | dynamic | Landing | One class page per landing-page tag (`src/config/vehicle-tags.ts`). Section set agreed 2026-11-03: the P-11 set in `seo-page-rules.md` — direct answer, facts table, models as text links, steps, FAQ. A class page with fewer than eight live models is `noindex, follow` and out of the sitemap until it has them |
@@ -383,13 +383,15 @@ unclassified page is the state this document exists to prevent.
 | `/import-japanese-cars` | 1 | Landing | |
 | `/import-japanese-cars/uk`, `/uk/personal-buyer`, `/dealership` | 3 | Landing | Added 2026-10-07. The main Japan → UK page, the B2C page and the UK-dealership page; section lists proposed after SEO research and approved before copy. No duty-rate claims (business decision). Copy in `src/config/japan-uk.ts`, enforced by `src/config/__tests__/japan-uk.test.ts` |
 | `/indian-manufactured-cars` | 1 | Landing | |
+| `/import-chinese-rhd-cars` | 1 | Landing | Owns "import Chinese RHD cars". An origin class page (`seo-page-rules.md` P-11) for Chinese-brand cars in right-hand drive, listing every live dossier tagged `chinese-cars`. `/import-chinese-cars` 308s to it and `/import/chinese-cars` redirects to it. Copy in `src/config/chinese-cars.ts`. It names no source country (business instruction 2026-12-22), and `chinese-cars.test.ts` fails the build if it does. Added to this register 2026-12-31 (Q20) |
 | `/japanese-luxury-cars-lhd` | 1 | Landing | |
 | `/import-japanese-cars-to-ireland` | 1 | Landing — **with a leak** | Structurally a landing page (hero, sections, form, FAQ, one secondary CTA). But its FAQ category "Irish Import Taxes" answers *informational*-intent questions — "What is VRT and how is it calculated?" — which the guides own and which `CLAUDE.md` restricts to pre-purchase questions. Move those answers to the guide and link them; keep the quote, payment, timing and delivery questions |
 | `/import-cars-to-ireland` | 1 | **Mixed** | The clearest case on the site. 1,972 lines whose own table of contents reads "The four charges / How the charges stack / Reliefs you can legally claim / The process and its deadlines", with numbered subsections `2.1 Customs duty`, `2.2 VAT — 23%`, `2.3 VRT`, `2.4 The NOx levy`, a "Who this is for" panel and an on-page contents list. That is a guide at a transactional URL; §4 split applies |
 | `/`, `/b2c`, `/b2b`, `/saas` | 4 | Landing | One proposition, two audiences — `brand-position.md` §5 |
 | `/b2c/gallery` + car pages + `[destination]` | dynamic | Landing | Car pages are database rows, not files |
 | `/available-cars` | 1 | **Stock list — a type of its own** | Decided 2026-11-17: not a landing page, so §3 and the `/b2b` keyword ownership do not apply. The sales team’s live stock (`/admin/stock`): each car’s eight fields (the team-member code was taken off the page on 2026-11-23); dealers select cars and send one dealer inquiry. Its copy is the strings in `src/lib/stock.ts`, as reworded by the business on 2026-11-17 |
-| `/about-us`, `/team`, `/team/[slug]` | dynamic | Neither — navigational | §5 |
+| `/team` | 1 | Landing | Owns "car import consultant": a free consultation, by destination, source country and type of car. Reclassified from navigational 2026-12-31 (Q25). "Import cars from <country>" and "import <type>" stay with their own pages, which it links to. Copy in `src/config/team-page.ts` |
+| `/about-us`, `/team/[slug]` | dynamic | Neither — navigational | §5 |
 | `/request`, `/track/[id]`, `/signup`, `/auth/*` | — | Neither — funnel utility | §5 |
 | `/ireland-cost-calculator` | 1 | **Tool** | §1.3 and §3A. Numbers to §2's sourcing standard, selling to §3's gate, and the one page permitted to teach the mechanism it computes |
 

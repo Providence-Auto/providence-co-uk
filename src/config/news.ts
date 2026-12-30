@@ -108,10 +108,9 @@ export const NEWS_CATEGORIES: NewsCategoryMeta[] = [
     label: "Releases",
     chip: "New releases",
     h1: "New Car Releases & Model Launches",
-    seoTitle:
-      "New Car Releases 2026 — Launches, Debuts & Reveals | Providence Auto",
+    seoTitle: "New Car Releases 2026 & Launches | Providence Auto",
     description:
-      "Every significant new car release, model launch and world debut, with the specs, prices and on-sale dates that matter — plus whether the car will ever be importable.",
+      "New car releases, model launches and world debuts, with the specs, prices and on-sale dates that matter, and whether you will be able to import the car.",
     blurb:
       "World debuts, facelifts and limited runs — with the specification and pricing detail confirmed, not guessed.",
     keywords: [
@@ -128,8 +127,7 @@ export const NEWS_CATEGORIES: NewsCategoryMeta[] = [
     label: "Industry",
     chip: "Industry",
     h1: "Automotive Industry News",
-    seoTitle:
-      "Automotive Industry News — Manufacturers, Tariffs & Market Moves | Providence Auto",
+    seoTitle: "Automotive Industry News | Providence Auto",
     description:
       "Automotive industry news: manufacturer strategy, tariffs, plant investment, EV transition and the commercial shifts reshaping who sells what, where.",
     blurb:
@@ -147,10 +145,9 @@ export const NEWS_CATEGORIES: NewsCategoryMeta[] = [
     label: "Auctions",
     chip: "Auctions",
     h1: "Car Auction News & Record Results",
-    seoTitle:
-      "Car Auction News — Record Sales & Results Analysis | Providence Auto",
+    seoTitle: "Car Auction News & Results | Providence Auto",
     description:
-      "Car auction news and results analysis from people who bid for a living: record sales, hammer prices in context, and what a headline result actually says about value.",
+      "Car auction news and results analysis from people who bid for a living: record sales, hammer prices in context, and what a result says about value.",
     blurb:
       "Record sales and hammer prices, put in context by people who bid at auction every week.",
     keywords: [
@@ -166,8 +163,7 @@ export const NEWS_CATEGORIES: NewsCategoryMeta[] = [
     label: "Market",
     chip: "Market data",
     h1: "Car Market News & Price Data",
-    seoTitle:
-      "Car Market News — Used Values, Price Data & Trends | Providence Auto",
+    seoTitle: "Car Market News & Used Car Prices | Providence Auto",
     description:
       "Car market news and price data: used values, auction indices, currency effects and supply shifts, with the numbers sourced and the caveats stated.",
     blurb:
@@ -185,10 +181,9 @@ export const NEWS_CATEGORIES: NewsCategoryMeta[] = [
     label: "Policy & Tax",
     chip: "Policy & tax",
     h1: "Car Tax, Policy & Regulation News",
-    seoTitle:
-      "Car Tax & Motoring Policy News — VRT, ZEV Mandate & Import Rules | Providence Auto",
+    seoTitle: "Car Tax & Import Policy News | Providence Auto",
     description:
-      "Motoring tax and policy news for the UK and Ireland: VRT and BIK changes, the ZEV mandate, emissions deadlines and import rule changes — and what each one costs you.",
+      "Motoring tax and policy news for the UK and Ireland: VRT and BIK changes, the ZEV mandate, emissions deadlines and import rules, and what each costs you.",
     blurb:
       "VRT, BIK, the ZEV mandate and import rules — what changed, when it bites, and what it costs.",
     keywords: [
@@ -215,6 +210,90 @@ export const NEWS_CATEGORIES: NewsCategoryMeta[] = [
 const AUTHOR = "Providence Auto";
 
 export const NEWS_ARTICLES: NewsArticle[] = [
+  {
+    slug: "li-auto-mega-right-hand-drive-hong-kong",
+    cta: ARTICLE_CTAS.neutral,
+    title: "Li Auto launches its first right-hand-drive car in Hong Kong",
+    h1: "Li Auto Launches Its First Right-Hand-Drive Car, the MEGA, in Hong Kong",
+    seoTitle: "Li Auto Right-Hand Drive: MEGA Launches in Hong Kong",
+    description:
+      "Li Auto's first right-hand-drive car, the electric MEGA, launched in Hong Kong at HK$1,048,800. Which countries are next, and what is still not known.",
+    excerpt:
+      "The company had only built left-hand-drive cars since 2015. Singapore, Australia and New Zealand are named as later markets, and the battery and range are still unpublished.",
+    category: "Releases",
+    dateline: "Hong Kong",
+    keywords: [
+      "li auto right hand drive",
+      "li auto mega rhd",
+      "li auto hong kong price",
+      "li i6 right hand drive",
+      "is li auto available in right hand drive",
+      "when is li auto coming to australia",
+    ],
+    author: AUTHOR,
+    publishDate: "2026-12-31",
+    updatedDate: "2026-12-31",
+    readingTimeMins: 5,
+    heroImage: "/news/li-auto-mega-right-hand-drive-hong-kong.jpg",
+    heroAlt: "The right-hand-drive cabin of an Omoda C9 SHS, a Chinese SUV",
+    heroCaption:
+      "Illustrative image: the right-hand-drive cabin of an Omoda C9 SHS. Not the Li Auto MEGA.",
+    toc: [
+      { id: "what-happened", label: "What Li Auto launched" },
+      { id: "next", label: "Which countries come next?" },
+      { id: "cost", label: "What does it do to a landed cost?" },
+      { id: "applies", label: "Does this apply to you?" },
+      { id: "timing", label: "Move now or wait?" },
+      { id: "selling", label: "Is someone selling you something?" },
+    ],
+    faqs: [
+      {
+        q: "Does Li Auto make right-hand-drive cars?",
+        a: "Yes, since December 2026. The MEGA, an electric people carrier, launched in right-hand drive in Hong Kong on 9 December 2026. A right-hand-drive version of the Li i6 electric SUV is due to follow. Until then the company had built only left-hand-drive cars.",
+      },
+      {
+        q: "How much is the right-hand-drive Li MEGA?",
+        a: "Li Auto priced it at HK$1,048,800 in Hong Kong. That is a local retail price, and the release does not say how much tax it includes, so it does not tell you what the car would cost landed in another country.",
+      },
+      {
+        q: "Which countries will get right-hand-drive Li Auto cars?",
+        a: "Hong Kong first. Li Auto's release names Singapore, Australia and New Zealand as further right-hand-drive markets without dates. The motoring site paultan.org reports that sales in Singapore start in the first quarter of 2027, with Thailand expected in the same quarter.",
+      },
+      {
+        q: "What charging port does the right-hand-drive MEGA use?",
+        a: "A CCS Type 2 port with 11 kW charging, according to paultan.org's report of November 2026. That differs from the GB/T sockets on cars built for mainland China, so check the port on the exact car before planning home or public charging.",
+      },
+    ],
+    sources: [
+      {
+        label:
+          "Li Auto Launches RHD MEGA and Opens its First Showroom in Hong Kong",
+        href: "https://www.prnewswire.com/news-releases/li-auto-launches-rhd-mega-and-opens-its-first-showroom-in-hong-kong-302961849.html",
+        publisher: "Li Auto, via PR Newswire",
+      },
+      {
+        label:
+          "Li Auto picks Wearnes for Singapore, Zung Fu for Hong Kong; Thailand, Vietnam, Philippines partners named",
+        href: "https://paultan.org/2026/11/10/li-auto-asia-pacific-distributors-singapore-hong-kong-thailand-vietnam-philippines/",
+        publisher: "paultan.org",
+      },
+      {
+        label: "Li Auto expands right-hand drive plans",
+        href: "https://www.goauto.com.au/news/li-auto/2026-09-08/100357.html",
+        publisher: "GoAuto",
+      },
+      {
+        label: "Linked Exchange Rate System",
+        href: "https://www.hkma.gov.hk/eng/key-functions/money/linked-exchange-rate-system/",
+        publisher: "Hong Kong Monetary Authority",
+      },
+    ],
+    relatedGuides: [
+      "chinese-car-brands-that-build-right-hand-drive",
+      "gbt-vs-ccs2-chinese-ev-charging",
+      "checks-before-importing-a-chinese-ev",
+    ],
+  },
   {
     slug: "australia-eu-free-trade-agreement-car-tariff",
     cta: ARTICLE_CTAS.neutral,
@@ -2063,10 +2142,10 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     cta: importFromCta("australia", "Australia"),
     title:
       "Nissan prices the Y63 Patrol in Australia: six grades, A$98,990 to A$145,990",
-    h1: "Nissan Patrol Y63 Australian Pricing Confirmed: Six Grades from A$98,990, First Deliveries Early 2027",
+    h1: "Nissan Patrol Y63 Australian Pricing Confirmed: Six Grades from A$98,990, First Deliveries December 2026",
     seoTitle: "Nissan Patrol Y63 Australia Price: A$98,990 to A$145,990",
     description:
-      "Nissan Australia confirmed Y63 Patrol pricing on 27 August 2026: six grades from A$98,990 to A$145,990, a 317 kW V6 and deliveries in early 2027.",
+      "Nissan Australia confirmed Y63 Patrol pricing on 27 August 2026: six grades from A$98,990 to A$145,990, a 317 kW V6, deliveries from December.",
     excerpt:
       "Six grades, one engine, and a 3,700 kg tow rating. The number that matters to an importer is not A$98,990 — it is what is left once the Australian taxes inside it come out.",
     category: "Releases",
@@ -2082,7 +2161,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     ],
     author: AUTHOR,
     publishDate: "2026-08-28",
-    updatedDate: "2026-08-28",
+    updatedDate: "2026-12-29",
     readingTimeMins: 9,
     heroImage: "/cars/nissan-patrol-y63/range-hero.webp",
     heroAlt: "Nissan Patrol Y63 range photographed for the Australian launch",
@@ -2091,7 +2170,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     toc: [
       { id: "the-prices", label: "What the six grades cost" },
       { id: "not-your-cif", label: "Why A$98,990 is not your landed base" },
-      { id: "co2", label: "The number Nissan has not published" },
+      { id: "co2", label: "Fuel use is published, CO₂ is not" },
       { id: "corridors", label: "Which corridor it comes out of" },
       { id: "admissibility", label: "Can you register one?" },
       { id: "timing", label: "Order now or wait?" },
@@ -2112,11 +2191,11 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       },
       {
         q: "When do Nissan Patrol Y63 deliveries start?",
-        a: "Order books opened in Australia on 27 August 2026 and first customer deliveries are early 2027. Nissan New Zealand has confirmed a first-quarter 2027 arrival and opened registrations of interest but had not published local pricing or grades as at 28 August 2026. Japan gets the Patrol in the first half of fiscal 2027, meaning April to September 2027.",
+        a: "Order books opened in Australia on 27 August 2026 and first customer deliveries are scheduled from December 2026, Nissan Australia confirmed on 19 November. Nissan New Zealand opened orders on 3 September with four grades from NZ$120,990 and first deliveries in early 2027. In Japan the Patrol is scheduled to go on sale in 2027.",
       },
       {
         q: "What are the Nissan Patrol Y63 CO2 emissions?",
-        a: "Nissan Australia has not published fuel consumption or CO₂ figures for the Y63 Patrol. Figures of around 12.7 L/100 km and 290 g/km circulating in August 2026 are Chasing Cars' extrapolation from United States testing, not an Australian Design Rules result. Until an official figure exists, registration tax in a CO₂-banded market such as Ireland cannot be calculated.",
+        a: "We have found no CO₂ figure from Nissan Australia for the Y63 Patrol. It has published combined fuel use: 12.0 L/100 km for the Ti and Ti+ and 12.2 L/100 km for the other grades, on the ECE R101 cycle. The 290 g/km figure circulating since August 2026 is Chasing Cars' extrapolation from United States testing. Until an official CO₂ figure exists, registration tax in a CO₂-banded market such as Ireland cannot be calculated.",
       },
       {
         q: "Is the Australian list price what an exporter pays?",
@@ -2129,6 +2208,23 @@ export const NEWS_ARTICLES: NewsArticle[] = [
           "Nissan announces pricing and key specifications for all-new Patrol in Australia",
         href: "https://www.nissan.com.au/about-nissan/news-and-events/news/2026/august/nissan-announces-pricing-and-key-specifications-for-all-new-patrol-in-australia.html",
         publisher: "Nissan Australia",
+      },
+      {
+        label:
+          "Weighed, measured and ready to go: full specifications for the all-new Nissan Patrol confirmed",
+        href: "https://australia.nissannews.com/en-AU/releases/weighed-measured-and-ready-to-go-full-specifications-for-the-all-new-nissan-patrol-confirmed",
+        publisher: "Nissan Australia",
+      },
+      {
+        label:
+          "Nissan announces pricing and key specifications for all-new Patrol in New Zealand",
+        href: "https://www.nissan.co.nz/about-nissan/news-and-events/news/2026/august/nissan-announces-pricing-and-key-specifications-for-all-new-patrol-in-new-zealand.html",
+        publisher: "Nissan New Zealand",
+      },
+      {
+        label: "Nissan heads to Tokyo Auto Salon 2027",
+        href: "https://global.nissannews.com/en/releases/261217-01-e",
+        publisher: "Nissan Global Newsroom",
       },
       {
         label: "2027 Nissan Patrol Y63 pricing confirmed for Australia",
@@ -2186,7 +2282,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     ],
     author: AUTHOR,
     publishDate: "2026-08-28",
-    updatedDate: "2026-08-28",
+    updatedDate: "2026-12-29",
     readingTimeMins: 9,
     heroImage: "/cars/nissan-patrol-y63/black-quarry.webp",
     heroAlt: "Nissan Patrol Y63 photographed on loose surface",
@@ -2221,7 +2317,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       },
       {
         q: "How does the New Vehicle Efficiency Standard affect the Patrol?",
-        a: "Australia's New Vehicle Efficiency Standard has set CO₂ targets across each supplier's new-vehicle sales since 1 July 2025, with credits for beating the target and a penalty exposure for missing it, and a two-year window to trade or generate units. A large petrol V6 four-wheel drive consumes credits rather than generating them. That is a manufacturer cost rather than a buyer tax, but it shapes supply and pricing.",
+        a: "Australia's New Vehicle Efficiency Standard has set CO₂ targets across each supplier's new-vehicle sales since 1 July 2025, but CarExpert reports that vehicles above 3,500 kg gross vehicle mass are currently exempt. The Y63 is rated at 3,550 kg, so it launches outside the scheme. From 1 July 2027, vehicles up to 3,855 kg will count when they are first entered on the Register of Approved Vehicles, which covers all six Patrol grades. It is a manufacturer cost rather than a buyer tax, but it can shape supply and pricing.",
       },
     ],
     sources: [
@@ -2234,6 +2330,17 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       {
         label: "2027 Nissan Patrol Y63 pricing confirmed for Australia",
         href: "https://www.carexpert.com.au/car-news/2027-nissan-patrol-y63-pricing-confirmed-for-australia",
+        publisher: "CarExpert",
+      },
+      {
+        label:
+          "Weighed, measured and ready to go: full specifications for the all-new Nissan Patrol confirmed",
+        href: "https://australia.nissannews.com/en-AU/releases/weighed-measured-and-ready-to-go-full-specifications-for-the-all-new-nissan-patrol-confirmed",
+        publisher: "Nissan Australia",
+      },
+      {
+        label: "Nissan denies raising Patrol GVM to bypass emissions rules",
+        href: "https://www.carexpert.com.au/car-news/nissan-denies-raising-patrol-gvm-to-bypass-emissions-rules",
         publisher: "CarExpert",
       },
       {
@@ -2264,13 +2371,13 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     slug: "nissan-patrol-y63-right-hand-drive-markets",
     cta: importFromCta("australia", "Australia"),
     title:
-      "The Y63 Patrol's right-hand-drive map: Australia first, Japan in fiscal 2027",
+      "The Y63 Patrol's right-hand-drive map: Australia first, Japan in 2027",
     h1: "Which Markets Get the Nissan Patrol Y63, and When",
     seoTitle: "Nissan Patrol Y63: Which Markets Get It, and When",
     description:
-      "Australia takes Y63 Patrol orders for early 2027, New Zealand follows in Q1 2027 and Japan in fiscal 2027. The Gulf cars are left-hand drive.",
+      "Nissan Patrol Y63 deliveries start in Australia from December 2026, then New Zealand in early 2027 and Japan in 2027. The Gulf cars are left-hand drive.",
     excerpt:
-      "Plentiful UAE supply is the most common wasted enquiry we take on this car. Until Japan opens, Australia is the only right-hand-drive corridor there is.",
+      "Plentiful UAE supply is the most common wasted enquiry we take on this car. Australia is the first right-hand-drive source, and Japan follows in 2027.",
     category: "Industry",
     dateline: "Yokohama",
     keywords: [
@@ -2283,7 +2390,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     ],
     author: AUTHOR,
     publishDate: "2026-08-28",
-    updatedDate: "2026-08-28",
+    updatedDate: "2026-12-29",
     readingTimeMins: 8,
     heroImage: "/cars/nissan-patrol-y63/white-front.webp",
     heroAlt: "Nissan Patrol Y63 in white, front three-quarter view",
@@ -2300,11 +2407,11 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     faqs: [
       {
         q: "Is the Nissan Patrol Y63 available in right-hand drive?",
-        a: "Yes. Australia is the first right-hand-drive market, with order books opened on 27 August 2026 and first deliveries early 2027. New Zealand follows in the first quarter of 2027, and Japan in the first half of fiscal 2027. The Middle East and North American cars, on sale since late 2024, are left-hand drive.",
+        a: "Yes. Australia is the first right-hand-drive market, with order books opened on 27 August 2026 and first deliveries scheduled from December 2026. New Zealand follows in early 2027, and Japan in 2027. The Middle East and North American cars, on sale since late 2024, are left-hand drive.",
       },
       {
         q: "When does the Nissan Patrol launch in Japan?",
-        a: "Nissan announced at the 2025 Japan Mobility Show that the Patrol comes to Japan in the first half of fiscal 2027 — April to September 2027 on the Japanese fiscal calendar. It returns Nissan to the large-SUV segment at home for the first time since the Safari ended production in 2007, and it opens a second right-hand-drive export corridor once cars reach the used market.",
+        a: "In 2027, but Nissan has not named the month. It said on 17 December 2026 that the Japan-specification Patrol will be shown at Tokyo Auto Salon on 15 to 17 January 2027 and is scheduled to go on sale in 2027. In October 2025 it had given the first half of fiscal 2027, April to September. The launch returns Nissan to the large-SUV segment at home for the first time since the Safari ended production in 2007, and it opens a second right-hand-drive export corridor once cars reach the used market.",
       },
       {
         q: "Can you import a Nissan Patrol from Dubai to a right-hand-drive country?",
@@ -2316,7 +2423,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       },
       {
         q: "When will the Nissan Patrol Y63 be available in New Zealand?",
-        a: "Nissan New Zealand has confirmed a first-quarter 2027 arrival and has opened registrations of interest. New Zealand pricing and grade structure had not been published as at 28 August 2026, so committing to an Australian grade is committing to a ladder that may not be the one offered locally.",
+        a: "Orders are open and first customer deliveries are early 2027, Nissan New Zealand announced on 3 September 2026. There are four grades: Ti at NZ$120,990, Ti-L at NZ$136,490, PRO-4X at NZ$145,990 and Ti-L Reserve at NZ$150,490, all before on-road costs. The Australian Ti+ and Ti-L+ are not in the New Zealand range.",
       },
     ],
     sources: [
@@ -2325,6 +2432,23 @@ export const NEWS_ARTICLES: NewsArticle[] = [
           "Nissan announces pricing and key specifications for all-new Patrol in Australia",
         href: "https://www.nissan.com.au/about-nissan/news-and-events/news/2026/august/nissan-announces-pricing-and-key-specifications-for-all-new-patrol-in-australia.html",
         publisher: "Nissan Australia",
+      },
+      {
+        label:
+          "Weighed, measured and ready to go: full specifications for the all-new Nissan Patrol confirmed",
+        href: "https://australia.nissannews.com/en-AU/releases/weighed-measured-and-ready-to-go-full-specifications-for-the-all-new-nissan-patrol-confirmed",
+        publisher: "Nissan Australia",
+      },
+      {
+        label:
+          "Nissan announces pricing and key specifications for all-new Patrol in New Zealand",
+        href: "https://www.nissan.co.nz/about-nissan/news-and-events/news/2026/august/nissan-announces-pricing-and-key-specifications-for-all-new-patrol-in-new-zealand.html",
+        publisher: "Nissan New Zealand",
+      },
+      {
+        label: "Nissan heads to Tokyo Auto Salon 2027",
+        href: "https://global.nissannews.com/en/releases/261217-01-e",
+        publisher: "Nissan Global Newsroom",
       },
       {
         label:

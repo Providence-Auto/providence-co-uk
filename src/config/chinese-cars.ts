@@ -22,7 +22,7 @@
 // Every claim about Providence is on the list in seo-page-rules.md §2.2 or is
 // the business's own answer above. Every world fact (the destination duty
 // rules) names its primary source and was read on 30 November 2026:
-//   • UK Trade Tariff, commodity 8703 80 10 90: 10% third-country duty
+//   • UK Trade Tariff, commodity 8703 80 10 10: 10% third-country duty
 //     (erga omnes), no preferential rate for China.
 //   • Commission Implementing Regulation (EU) 2024/2754 of 29 October 2024:
 //     definitive countervailing duty on new battery-electric cars originating
@@ -121,6 +121,13 @@ export const CHINESE_MODELS: ChineseModel[] = [
     line: "Plug-in hybrid dual-cab ute, 321–350 kW, up to 3,500 kg braked towing",
   },
   {
+    // BYD sells it as the Ti7 in most markets; the page carries both names.
+    slug: "byd-titan-7-dm-ti7",
+    make: "BYD",
+    model: "TiTAN 7 DM (Ti7)",
+    line: "Seven-seat plug-in hybrid SUV, front- or all-wheel drive, up to 155 km electric range (NEDC)",
+  },
+  {
     slug: "byd-sealion-7",
     make: "BYD",
     model: "Sealion 7",
@@ -215,7 +222,8 @@ export const CHINESE_CARS_DESTINATIONS: { market: string; rule: string }[] = [
     rule: "A new battery-electric car made in China pays an EU countervailing duty on top of customs duty and VAT: 17.0% for BYD, 18.8% for Geely group makers, 20.7% for other cooperating makers and 35.3% for all others (Regulation (EU) 2024/2754). VRT is then charged at registration.",
   },
   {
-    market: "Kenya, Tanzania, Uganda, Fiji and Sri Lanka",
+    market:
+      "Kenya, Tanzania, Zimbabwe, Uganda, Jamaica, Trinidad & Tobago, Barbados, Fiji and Sri Lanka",
     rule: "Duty and local taxes for your exact car, by its origin and powertrain, are confirmed by your consultant before you commit.",
   },
 ];
@@ -303,5 +311,45 @@ export const CHINESE_CARS_GUIDES = [
   {
     slug: "landed-cost-of-a-chinese-rhd-car",
     label: "The landed cost of a Chinese RHD car",
+  },
+  {
+    slug: "import-duty-on-chinese-cars-uk",
+    label: "Import duty on Chinese cars in the UK",
+  },
+  {
+    slug: "is-an-imported-car-new-or-used",
+    label: "Is an imported car new or used?",
+  },
+  {
+    slug: "gbt-vs-ccs2-chinese-ev-charging",
+    label: "Which plug does a Chinese EV have?",
+  },
+  {
+    slug: "nedc-vs-wltp-range-chinese-cars",
+    label: "NEDC vs WLTP range on Chinese cars",
+  },
+  {
+    slug: "zeekr-7x-vs-byd-sealion-7",
+    label: "Zeekr 7X vs BYD Sealion 7",
+  },
+  {
+    slug: "xpeng-g6-vs-byd-sealion-7",
+    label: "Xpeng G6 vs BYD Sealion 7",
+  },
+  {
+    slug: "geely-ex5-vs-byd-atto-3-evo",
+    label: "Geely EX5 vs BYD Atto 3 EVO",
+  },
+  {
+    slug: "chery-tiggo-7-super-hybrid-vs-jaecoo-j7-shs",
+    label: "Chery Tiggo 7 Super Hybrid vs Jaecoo J7 SHS",
+  },
+  {
+    slug: "omoda-c9-shs-vs-jaecoo-j8-shs",
+    label: "Omoda C9 SHS vs Jaecoo J8 SHS",
+  },
+  {
+    slug: "chery-tiggo-4-hybrid-vs-jaecoo-j5-hybrid",
+    label: "Chery Tiggo 4 Hybrid vs Jaecoo J5 Hybrid",
   },
 ];

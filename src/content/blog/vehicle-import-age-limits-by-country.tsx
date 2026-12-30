@@ -110,11 +110,12 @@ export default function Body() {
       <Callout title="A rule that moves every year" tone="amber">
         <p>
           Kenya's revenue authority states an eight-year limit from first
-          registration. A KEBS notice of 17 November 2025, as reported by
-          Business Today, admits from 1 January 2026 only vehicles first
-          registered on or after 1 January 2019. Read the current KEBS notice
-          before you buy: a car that met last year's line may not meet this
-          year's.
+          registration, and the qualifying year moves forward every 1 January.
+          From 1 January 2027, only used vehicles first registered on or after 1
+          January 2020 are allowed in, under a KEBS notice of 24 November 2026
+          as reported by The Eastleigh Voice. A car first registered in 2019
+          qualifies until 31 December 2026 and not after. Read the current KEBS
+          notice before you buy.
         </p>
       </Callout>
 
