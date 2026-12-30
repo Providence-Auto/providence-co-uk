@@ -78,15 +78,15 @@ export default function Body() {
             "Jaecoo J7 SHS",
             "SUV, 2WD or AWD",
             "150 kW motor (+113 kW rear on AWD)",
-            "Not stated by Jaecoo NZ",
-            "106 km NEDC (2WD)",
+            "18.4 kWh",
+            "100 km NEDC (2WD), 80 km (AWD)",
             "New Zealand",
           ],
           [
             "Jaecoo J8 SHS",
             "Seven-seat SUV, AWD",
             "315 kW combined",
-            "Not stated by Jaecoo NZ",
+            "34 kWh",
             "Up to 169 km NEDC",
             "New Zealand",
           ],
@@ -99,7 +99,7 @@ export default function Body() {
             "Australia",
           ],
         ]}
-        caption="Each maker's Australian or New Zealand site or brochure, read 30 November 2026."
+        caption="Each maker's Australian or New Zealand site or brochure, read 30 November 2026; the two Jaecoos re-read 31 December 2026."
       />
 
       <H2 id="cycles">NEDC, WLTP and what the range means</H2>

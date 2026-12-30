@@ -14,8 +14,8 @@ const body = (slug: string) =>
 const slugs = new Set(BLOG_POSTS.map((p) => p.slug));
 
 describe("Chinese RHD Cars cluster", () => {
-  it("has the fifteen guides and the two source-market articles", () => {
-    expect(CHINESE_RHD_POSTS).toHaveLength(27);
+  it("has every guide of the cluster", () => {
+    expect(CHINESE_RHD_POSTS).toHaveLength(49);
   });
 
   it("registers a body for every post", () => {
@@ -54,6 +54,21 @@ describe("Chinese RHD Cars cluster", () => {
   it("keeps SEO titles within 60 characters", () => {
     for (const p of CHINESE_RHD_POSTS) {
       expect(p.seoTitle.length, p.slug).toBeLessThanOrEqual(60);
+    }
+  });
+
+  // Business decision 2026-12-22: guides published since then name no source
+  // country and print no price.
+  it("keeps source countries and prices out of the grade guides", () => {
+    const guides = CHINESE_RHD_POSTS.filter((p) =>
+      p.slug.endsWith("-grades-explained"),
+    );
+    expect(guides).toHaveLength(10);
+    for (const p of guides) {
+      const prose = body(p.slug).split("export default")[1] + JSON.stringify(p);
+      expect(prose, p.slug).not.toMatch(
+        /australia|new zealand|ANCAP|\bADR\b|drive-?away|[$£€]\s?\d/i,
+      );
     }
   });
 });

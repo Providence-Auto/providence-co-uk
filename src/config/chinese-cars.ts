@@ -352,4 +352,16 @@ export const CHINESE_CARS_GUIDES = [
     slug: "chery-tiggo-4-hybrid-vs-jaecoo-j5-hybrid",
     label: "Chery Tiggo 4 Hybrid vs Jaecoo J5 Hybrid",
   },
+  {
+    slug: "best-chinese-electric-suvs-in-right-hand-drive",
+    label: "Best Chinese electric SUVs in right-hand drive",
+  },
+  {
+    slug: "byd-sealion-6-vs-byd-sealion-7",
+    label: "BYD Sealion 6 vs BYD Sealion 7",
+  },
+  {
+    slug: "chinese-rhd-car-glossary",
+    label: "Chinese RHD car glossary",
+  },
 ];
