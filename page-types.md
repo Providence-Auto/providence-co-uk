@@ -50,7 +50,7 @@ its **7 country pages**, `/import-cars-to-ireland`, `/import-japanese-cars`,
 `/import-japanese-cars-to-ireland`, the three Japan → UK pages
 (`/import-japanese-cars/uk`, `/import-japanese-cars/uk/personal-buyer`,
 `/import-japanese-cars/dealership`), `/indian-manufactured-cars`,
-`/japanese-luxury-cars-lhd`, the **3 `/campaigns/[slug]` pages**, the gallery,
+`/japanese-luxury-cars-lhd`, `/team`, the **3 `/campaigns/[slug]` pages**, the gallery,
 and every car page.
 
 Two of those are landing pages only by URL and intent: `/import-cars-to-ireland`
@@ -295,7 +295,7 @@ than naming the remainder honestly.
 
 | Page | What it is | Rule it follows |
 |---|---|---|
-| `/about-us`, `/team`, `/team/[slug]`, `/contact` | Navigational — brand, proof, people, how to reach us | `brand-position.md` §9 boilerplate; `sales-profile-spec.md` for profiles; `/contact` reads `src/config/contact.ts` (added 2026-11-03) |
+| `/about-us`, `/team/[slug]`, `/contact` | Navigational — brand, proof, people, how to reach us | `brand-position.md` §9 boilerplate; `sales-profile-spec.md` for profiles; `/contact` reads `src/config/contact.ts` (added 2026-11-03) |
 | `/privacy-policy` | Legal | Follows `writing-angle.md` for phrasing, states only what the code and the business actually do (every data flow traceable to the codebase), and changes only on business sign-off (decided 2026-11-03) |
 | `/request`, `/track/[id]`, `/signup`, `/auth/*` | Funnel utility — the transaction itself | No editorial rules; form microcopy follows `writing-angle.md` |
 | `/admin/*`, `/dealer-dashboard` | Internal / logged-in product | Not public copy |
@@ -390,7 +390,8 @@ unclassified page is the state this document exists to prevent.
 | `/`, `/b2c`, `/b2b`, `/saas` | 4 | Landing | One proposition, two audiences — `brand-position.md` §5 |
 | `/b2c/gallery` + car pages + `[destination]` | dynamic | Landing | Car pages are database rows, not files |
 | `/available-cars` | 1 | **Stock list — a type of its own** | Decided 2026-11-17: not a landing page, so §3 and the `/b2b` keyword ownership do not apply. The sales team’s live stock (`/admin/stock`): each car’s eight fields (the team-member code was taken off the page on 2026-11-23); dealers select cars and send one dealer inquiry. Its copy is the strings in `src/lib/stock.ts`, as reworded by the business on 2026-11-17 |
-| `/about-us`, `/team`, `/team/[slug]` | dynamic | Neither — navigational | §5 |
+| `/team` | 1 | Landing | Owns "car import consultant": a free consultation, by destination, source country and type of car. Reclassified from navigational 2026-12-31 (Q25). "Import cars from <country>" and "import <type>" stay with their own pages, which it links to. Copy in `src/config/team-page.ts` |
+| `/about-us`, `/team/[slug]` | dynamic | Neither — navigational | §5 |
 | `/request`, `/track/[id]`, `/signup`, `/auth/*` | — | Neither — funnel utility | §5 |
 | `/ireland-cost-calculator` | 1 | **Tool** | §1.3 and §3A. Numbers to §2's sourcing standard, selling to §3's gate, and the one page permitted to teach the mechanism it computes |
 

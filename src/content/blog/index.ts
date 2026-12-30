@@ -129,12 +129,58 @@ import ChineseRhd_WhyImportACarFromNewZealand from "./why-import-a-car-from-new-
 import ChineseRhd_XpengG6VsBydSealion7 from "./xpeng-g6-vs-byd-sealion-7";
 import ChineseRhd_Zeekr7xVsBydSealion7 from "./zeekr-7x-vs-byd-sealion-7";
 import ChineseRhd_Zeekr7xVsXpengG6 from "./zeekr-7x-vs-xpeng-g6";
+import ChineseRhd_BydSealion7GradesExplained from "./byd-sealion-7-grades-explained";
+import ChineseRhd_BydSealion6GradesExplained from "./byd-sealion-6-grades-explained";
+import ChineseRhd_BydAtto3EvoGradesExplained from "./byd-atto-3-evo-grades-explained";
+import ChineseRhd_CheryTiggo4GradesExplained from "./chery-tiggo-4-grades-explained";
+import ChineseRhd_CheryTiggo7GradesExplained from "./chery-tiggo-7-grades-explained";
+import ChineseRhd_GeelyEx5GradesExplained from "./geely-ex5-grades-explained";
+import ChineseRhd_JaecooJ7ShsGradesExplained from "./jaecoo-j7-shs-grades-explained";
+import ChineseRhd_OmodaE5GradesExplained from "./omoda-e5-grades-explained";
+import ChineseRhd_XpengG6GradesExplained from "./xpeng-g6-grades-explained";
+import ChineseRhd_Zeekr7xGradesExplained from "./zeekr-7x-grades-explained";
+import ChineseRhd_GeelyEx5VsOmodaE5 from "./geely-ex5-vs-omoda-e5";
+import ChineseRhd_OmodaE5VsBydAtto3Evo from "./omoda-e5-vs-byd-atto-3-evo";
+import ChineseRhd_GeelyEx5VsBydSealion7 from "./geely-ex5-vs-byd-sealion-7";
+import ChineseRhd_CheryTiggo7SuperHybridVsBydSealion6 from "./chery-tiggo-7-super-hybrid-vs-byd-sealion-6";
+import ChineseRhd_JaecooJ5HybridVsJaecooJ7Shs from "./jaecoo-j5-hybrid-vs-jaecoo-j7-shs";
+import ChineseRhd_JaecooJ7ShsVsJaecooJ8Shs from "./jaecoo-j7-shs-vs-jaecoo-j8-shs";
+import ChineseRhd_OmodaC9ShsVsBydSealion6 from "./omoda-c9-shs-vs-byd-sealion-6";
+import ChineseRhd_CheryTiggo4VsCheryTiggo7 from "./chery-tiggo-4-vs-chery-tiggo-7";
+import ChineseRhd_BydSealion6VsBydSealion7 from "./byd-sealion-6-vs-byd-sealion-7";
+import ChineseRhd_BydAtto3EvoVsBydSealion7 from "./byd-atto-3-evo-vs-byd-sealion-7";
+import ChineseRhd_BestChineseElectricSuvsInRightHandDrive from "./best-chinese-electric-suvs-in-right-hand-drive";
+import ChineseRhd_ChineseRhdCarGlossary from "./chinese-rhd-car-glossary";
 
 // Maps a post slug to its body component. Keep keys in sync with BLOG_POSTS
 // in src/config/blog.ts (Ireland cluster) and src/config/blog-countries.ts
 // (per-source-country clusters).
 export const BLOG_BODIES: Record<string, ComponentType> = {
   // ── Chinese RHD Cars (src/config/blog-chinese-rhd.ts) ─────────────────────
+  "byd-sealion-7-grades-explained": ChineseRhd_BydSealion7GradesExplained,
+  "byd-sealion-6-grades-explained": ChineseRhd_BydSealion6GradesExplained,
+  "byd-atto-3-evo-grades-explained": ChineseRhd_BydAtto3EvoGradesExplained,
+  "chery-tiggo-4-grades-explained": ChineseRhd_CheryTiggo4GradesExplained,
+  "chery-tiggo-7-grades-explained": ChineseRhd_CheryTiggo7GradesExplained,
+  "geely-ex5-grades-explained": ChineseRhd_GeelyEx5GradesExplained,
+  "jaecoo-j7-shs-grades-explained": ChineseRhd_JaecooJ7ShsGradesExplained,
+  "omoda-e5-grades-explained": ChineseRhd_OmodaE5GradesExplained,
+  "xpeng-g6-grades-explained": ChineseRhd_XpengG6GradesExplained,
+  "zeekr-7x-grades-explained": ChineseRhd_Zeekr7xGradesExplained,
+  "geely-ex5-vs-omoda-e5": ChineseRhd_GeelyEx5VsOmodaE5,
+  "omoda-e5-vs-byd-atto-3-evo": ChineseRhd_OmodaE5VsBydAtto3Evo,
+  "geely-ex5-vs-byd-sealion-7": ChineseRhd_GeelyEx5VsBydSealion7,
+  "chery-tiggo-7-super-hybrid-vs-byd-sealion-6":
+    ChineseRhd_CheryTiggo7SuperHybridVsBydSealion6,
+  "jaecoo-j5-hybrid-vs-jaecoo-j7-shs": ChineseRhd_JaecooJ5HybridVsJaecooJ7Shs,
+  "jaecoo-j7-shs-vs-jaecoo-j8-shs": ChineseRhd_JaecooJ7ShsVsJaecooJ8Shs,
+  "omoda-c9-shs-vs-byd-sealion-6": ChineseRhd_OmodaC9ShsVsBydSealion6,
+  "chery-tiggo-4-vs-chery-tiggo-7": ChineseRhd_CheryTiggo4VsCheryTiggo7,
+  "byd-sealion-6-vs-byd-sealion-7": ChineseRhd_BydSealion6VsBydSealion7,
+  "byd-atto-3-evo-vs-byd-sealion-7": ChineseRhd_BydAtto3EvoVsBydSealion7,
+  "best-chinese-electric-suvs-in-right-hand-drive":
+    ChineseRhd_BestChineseElectricSuvsInRightHandDrive,
+  "chinese-rhd-car-glossary": ChineseRhd_ChineseRhdCarGlossary,
   "is-an-imported-car-new-or-used": ChineseRhd_IsAnImportedCarNewOrUsed,
   "import-duty-on-chinese-cars-uk": ChineseRhd_ImportDutyOnChineseCarsUk,
   "nedc-vs-wltp-range-chinese-cars": ChineseRhd_NedcVsWltpRangeChineseCars,
