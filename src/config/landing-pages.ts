@@ -248,7 +248,7 @@ export const japanImportCampaignConfig: LandingPageConfig = {
           },
           {
             q: "What does it cost to import a Japanese car to Ireland?",
-            a: "Three charges apply: customs duty — 0% for Japan-built cars under the EU–Japan Economic Partnership Agreement — VAT at 23% on the landed value, and VRT based on CO2 emissions, which runs as low as 7–14% for efficient Japanese hybrids. Every import must be registered at NCTS within 30 days of arrival. We calculate all of it before you commit and prepare the declarations; the taxes are paid in your name, as the car's owner.",
+            a: "Three charges apply: customs duty — 0% for Japan-built cars under the EU–Japan Economic Partnership Agreement — VAT at 23% on the landed value, and VRT based on CO2 emissions, which runs as low as 7–15% for efficient Japanese hybrids. Every import must be registered at NCTS within 30 days of arrival. We calculate all of it before you commit and prepare the declarations; the taxes are paid in your name, as the car's owner.",
           },
           {
             q: "Can I import a Japanese car to Cyprus?",

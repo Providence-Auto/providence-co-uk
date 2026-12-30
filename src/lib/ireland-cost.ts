@@ -379,8 +379,10 @@ export interface BreakdownData {
   vatAmount: number;
   isClassic: boolean;
   isEV: boolean;
+  vrtRatesYear: number; // year of the VRT table applied, by registration date
   vrtRate: number;
   vrtAmount: number;
+  vrtMinimumApplied: boolean; // the band's minimum was charged, not the rate
   noxLevy: number;
   evRelief: number;
   omsp: number;

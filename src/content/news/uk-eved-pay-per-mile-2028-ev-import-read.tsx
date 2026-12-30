@@ -195,8 +195,9 @@ export default function UkEvedPayPerMile2028EvImportRead() {
         <CheckLI>
           <Strong>Importing into Ireland:</Strong> no. Ireland has its own
           regime, and the reliefs there are on their own timetable &mdash; the
-          VRT relief for qualifying EVs runs to 31 December 2026, which is a
-          much nearer deadline than this one. See our{" "}
+          VRT relief for qualifying EVs runs to 31 December 2028 (corrected 29
+          December 2026: it was due to end in 2026 when we published, and the
+          Finance (No. 2) Act 2026 extended it). See our{" "}
           <InlineLink href="/latest-news/ireland-ev-incentives-taper-2026-2028">
             report on the Irish taper
           </InlineLink>
@@ -259,12 +260,14 @@ export default function UkEvedPayPerMile2028EvImportRead() {
       </P>
 
       <P>
-        The genuinely near deadline for a reader thinking about electric imports
-        is Irish rather than British: the VRT relief of up to &euro;5,000 for
-        qualifying new EVs in Ireland is legislated to 31 December 2026, and
-        registration &mdash; not order, not shipping &mdash; has to happen by
-        then. That is fifteen months closer than eVED and it is worth real
-        money.
+        The deadline worth real money to a reader thinking about electric
+        imports is Irish rather than British: the VRT relief of up to
+        &euro;5,000 for qualifying new EVs in Ireland, and registration &mdash;
+        not order, not shipping &mdash; has to happen before it ends.{" "}
+        <Strong>Correction, 29 December 2026:</Strong> we first gave that date
+        as 31 December 2026, which was the law when we published. The Finance
+        (No. 2) Act 2026 has since moved it to 31 December 2028, nine months
+        after eVED starts.
       </P>
 
       <UL>
@@ -277,7 +280,7 @@ export default function UkEvedPayPerMile2028EvImportRead() {
           prices through 2027 rather than acting on the announcement.
         </CheckLI>
         <CheckLI>
-          <Strong>Irish buyers:</Strong> 31 December 2026 is your date, not 1
+          <Strong>Irish buyers:</Strong> 31 December 2028 is your date, not 1
           April 2028.
         </CheckLI>
       </UL>

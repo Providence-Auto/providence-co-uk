@@ -1,4 +1,5 @@
 import {
+  Callout,
   CostTable,
   Disclaimer,
   H2,
@@ -28,6 +29,22 @@ export default function IrelandBudget2027VrtIncreaseBands320() {
         pay is the day the car is registered, not the day you bought it.
       </Lead>
 
+      <Callout
+        title="Updated 29 December 2026: the Act settles it at one percentage point"
+        tone="amber"
+      >
+        <p>
+          President Catherine Connolly signed the Finance (No. 2) Bill 2026 into
+          law on 22 December 2026. Section 53 sets a new rate table for cars
+          registered from 1 January 2027: bands 3 to 20 rise by exactly one
+          percentage point, and each of those bands&rsquo; minimum charge rises
+          too. Section 54 moves the end of the electric-car relief to 31
+          December 2028. This report first showed a second, smaller reading of
+          &ldquo;1%&rdquo;; the Act rules it out, so we have removed those
+          figures and corrected the passages below.
+        </p>
+      </Callout>
+
       <KeyTakeaways
         items={[
           <>
@@ -41,12 +58,9 @@ export default function IrelandBudget2027VrtIncreaseBands320() {
             stay at 7 and 9 per cent of the open market selling price.
           </>,
           <>
-            <Strong>
-              &ldquo;1%&rdquo; most likely means one percentage point.
-            </Strong>{" "}
-            On that reading the top band goes from 41 to 42 per cent, and every
-            &euro;10,000 of OMSP costs &euro;100 more. Revenue has not yet
-            published its 2027 table.
+            <Strong>&ldquo;1%&rdquo; means one percentage point.</Strong> The
+            top band goes from 41 to 42 per cent, and every &euro;10,000 of OMSP
+            costs &euro;100 more (Finance (No. 2) Act 2026, section 53).
           </>,
           <>
             <Strong>The registration date decides the rate.</Strong> Revenue
@@ -77,8 +91,8 @@ export default function IrelandBudget2027VrtIncreaseBands320() {
         The Tánaiste and Minister for Finance, Simon Harris, announced both
         measures on Budget Day, 6 October 2026. The Department of Finance
         published the Bill on 19 October 2026 and describes it as implementing
-        the Budget Day tax changes. Until it is enacted the change is a Bill,
-        not law.
+        the Budget Day tax changes. It became law on 22 December 2026, when the
+        President signed it.
       </P>
 
       <Timeline
@@ -94,9 +108,14 @@ export default function IrelandBudget2027VrtIncreaseBands320() {
             body: "79 sections, about 242 pages, implementing the Budget Day changes.",
           },
           {
+            time: "22 December 2026",
+            title: "Signed into law",
+            body: "The Bill becomes the Finance (No. 2) Act 2026.",
+          },
+          {
             time: "31 December 2026",
-            title: "Last day at the current rates",
-            body: "A car registered on or before this date pays Revenue's current table.",
+            title: "Last day at the 2026 rates",
+            body: "A car registered on or before this date pays the earlier table.",
           },
           {
             time: "1 January 2027",
@@ -114,46 +133,46 @@ export default function IrelandBudget2027VrtIncreaseBands320() {
       <H2 id="one-percent">Does &ldquo;1%&rdquo; mean one percentage point?</H2>
 
       <P>
-        Almost certainly, but Revenue has not yet said so in a table. The
-        Department of Finance writes that the &ldquo;percentage rates&rdquo; for
-        bands 3 to 20 &ldquo;will be increased by 1%&rdquo;. Band tables
-        published since the Budget, such as vrt.ie&rsquo;s, read it as one
-        percentage point, taking the top band from 41 to 42 per cent. The
-        literal alternative &mdash; 1 per cent of the rate, so 41 becomes 41.41
-        &mdash; would be an unusual way to set a tax band. We show both below so
-        you can see the range, and we will update this report when Revenue
-        publishes the 2027 table.
+        Yes. The Department of Finance wrote that the &ldquo;percentage
+        rates&rdquo; for bands 3 to 20 &ldquo;will be increased by 1%&rdquo;,
+        which left room for doubt until the law was passed. Section 53 of the
+        Finance (No. 2) Act 2026 replaces the whole rate table, and every rate
+        from band 3 up is one percentage point higher: 9.75 becomes 10.75, and
+        41 becomes 42. The minimum charge for each of those bands rises as well,
+        from &euro;195 to &euro;215 in band 3 and from &euro;820 to &euro;840 in
+        band 20.
       </P>
 
       <Table
-        caption="Category A VRT rates in force since 1 January 2022 (Revenue, page published 21 July 2026, checked 28 October 2026). Each rate is subject to the minimum Revenue lists beside it."
+        caption="Category A VRT rates by registration date. To 31 December 2026: Revenue. From 1 January 2027: Finance (No. 2) Act 2026, section 53, read from the Bill as passed. Checked 29 December 2026. VRT is the rate or the minimum, whichever is greater."
         head={[
           "Band",
           "WLTP CO₂ (g/km)",
-          "Rate today",
-          "Changes on 1 Jan 2027?",
+          "To 31 Dec 2026",
+          "From 1 Jan 2027",
+          "2027 minimum",
         ]}
         rows={[
-          ["1", "Up to 50", "7%", "No"],
-          ["2", "Over 50, up to 80", "9%", "No"],
-          ["3", "Over 80, up to 85", "9.75%", "Yes"],
-          ["4", "Over 85, up to 90", "10.5%", "Yes"],
-          ["5", "Over 90, up to 95", "11.25%", "Yes"],
-          ["6", "Over 95, up to 100", "12%", "Yes"],
-          ["7", "Over 100, up to 105", "12.75%", "Yes"],
-          ["8", "Over 105, up to 110", "13.5%", "Yes"],
-          ["9", "Over 110, up to 115", "15.25%", "Yes"],
-          ["10", "Over 115, up to 120", "16%", "Yes"],
-          ["11", "Over 120, up to 125", "16.75%", "Yes"],
-          ["12", "Over 125, up to 130", "17.5%", "Yes"],
-          ["13", "Over 130, up to 135", "19.25%", "Yes"],
-          ["14", "Over 135, up to 140", "20%", "Yes"],
-          ["15", "Over 140, up to 145", "21.5%", "Yes"],
-          ["16", "Over 145, up to 150", "25%", "Yes"],
-          ["17", "Over 150, up to 155", "27.5%", "Yes"],
-          ["18", "Over 155, up to 170", "30%", "Yes"],
-          ["19", "Over 170, up to 190", "35%", "Yes"],
-          ["20", "Over 190", "41%", "Yes"],
+          ["1", "Up to 50", "7%", "7%", "€140"],
+          ["2", "Over 50, up to 80", "9%", "9%", "€180"],
+          ["3", "Over 80, up to 85", "9.75%", "10.75%", "€215"],
+          ["4", "Over 85, up to 90", "10.5%", "11.5%", "€230"],
+          ["5", "Over 90, up to 95", "11.25%", "12.25%", "€245"],
+          ["6", "Over 95, up to 100", "12%", "13%", "€260"],
+          ["7", "Over 100, up to 105", "12.75%", "13.75%", "€275"],
+          ["8", "Over 105, up to 110", "13.5%", "14.5%", "€290"],
+          ["9", "Over 110, up to 115", "15.25%", "16.25%", "€325"],
+          ["10", "Over 115, up to 120", "16%", "17%", "€340"],
+          ["11", "Over 120, up to 125", "16.75%", "17.75%", "€355"],
+          ["12", "Over 125, up to 130", "17.5%", "18.5%", "€370"],
+          ["13", "Over 130, up to 135", "19.25%", "20.25%", "€405"],
+          ["14", "Over 135, up to 140", "20%", "21%", "€420"],
+          ["15", "Over 140, up to 145", "21.5%", "22.5%", "€450"],
+          ["16", "Over 145, up to 150", "25%", "26%", "€520"],
+          ["17", "Over 150, up to 155", "27.5%", "28.5%", "€570"],
+          ["18", "Over 155, up to 170", "30%", "31%", "€620"],
+          ["19", "Over 170, up to 190", "35%", "36%", "€720"],
+          ["20", "Over 190", "41%", "42%", "€840"],
         ]}
       />
 
@@ -166,13 +185,10 @@ export default function IrelandBudget2027VrtIncreaseBands320() {
       <H2 id="cost">How much more VRT will you pay?</H2>
 
       <P>
-        On the percentage-point reading,{" "}
         <Strong>&euro;100 for every &euro;10,000</Strong> of open market selling
-        price, in every band from 3 to 20. On the literal reading, the increase
-        is 1 per cent of what you would have paid. The worked examples below use
-        Revenue&rsquo;s current rates and cover the CO&#8322; charge only; the
-        separate NOx levy on petrol and diesel cars is not part of this change
-        and is left out.
+        price, in every band from 3 to 20. The worked examples below cover the
+        CO&#8322; charge only; the separate NOx levy on petrol and diesel cars
+        is not part of this change and is left out.
       </P>
 
       <CostTable
@@ -184,18 +200,13 @@ export default function IrelandBudget2027VrtIncreaseBands320() {
             value: "€4,050",
           },
           {
-            label:
-              "Registered from 1 January 2027, percentage-point reading (14.5%)",
+            label: "Registered from 1 January 2027, at 14.5%",
             value: "€4,350",
-          },
-          {
-            label: "Registered from 1 January 2027, literal reading (13.635%)",
-            value: "€4,090.50",
           },
         ]}
         total={{
-          label: "Increase, depending on the reading",
-          value: "€40.50 to €300",
+          label: "Increase",
+          value: "€300",
         }}
       />
 
@@ -205,18 +216,13 @@ export default function IrelandBudget2027VrtIncreaseBands320() {
         rows={[
           { label: "Registered by 31 December 2026, at 41%", value: "€28,700" },
           {
-            label:
-              "Registered from 1 January 2027, percentage-point reading (42%)",
+            label: "Registered from 1 January 2027, at 42%",
             value: "€29,400",
-          },
-          {
-            label: "Registered from 1 January 2027, literal reading (41.41%)",
-            value: "€28,987",
           },
         ]}
         total={{
-          label: "Increase, depending on the reading",
-          value: "€287 to €700",
+          label: "Increase",
+          value: "€700",
         }}
       />
 
@@ -266,19 +272,18 @@ export default function IrelandBudget2027VrtIncreaseBands320() {
         Usually not. Revenue states that VRT is paid at the time a vehicle is
         registered, and that a motor vehicle must be registered within 30 days
         of entering the State. A car that lands in December can still be
-        registered at the current rate, if the NCTS appointment falls before the
+        registered at the 2026 rate, if the NCTS appointment falls before the
         year ends. A car that lands after Christmas cannot.
       </P>
 
       <P>
         Weigh that against what is at stake. On a &euro;30,000 hybrid the
-        increase is at most &euro;300. Paying for faster freight, or taking a
-        worse car because it is available sooner, to save that sum is a bad
-        trade. On a &euro;70,000 car in the top band the gap is up to &euro;700,
-        which is worth planning around but not worth compromising the car for.
-        Work back from the sailing date on your quote: if the car cannot be
-        registered by 31 December, price it at the 2027 rate and decide on that
-        number.
+        increase is &euro;300. Paying for faster freight, or taking a worse car
+        because it is available sooner, to save that sum is a bad trade. On a
+        &euro;70,000 car in the top band the gap is &euro;700, which is worth
+        planning around but not worth compromising the car for. Work back from
+        the sailing date on your quote: if the car cannot be registered by 31
+        December, price it at the 2027 rate and decide on that number.
       </P>
 
       <P>
@@ -286,9 +291,8 @@ export default function IrelandBudget2027VrtIncreaseBands320() {
         <InlineLink href="/ireland-cost-calculator">
           Ireland import cost calculator
         </InlineLink>{" "}
-        runs on Revenue&rsquo;s table in force today, so for a car you will
-        register in 2027, add the change on top. When you have the car in mind,
-        you can{" "}
+        uses the table in force in the month you run it, so from 1 January 2027
+        it already includes the increase. When you have the car in mind, you can{" "}
         <InlineLink href="/import-japanese-cars-to-ireland#inquiry">
           import a Japanese car to Ireland
         </InlineLink>{" "}
@@ -318,9 +322,9 @@ export default function IrelandBudget2027VrtIncreaseBands320() {
         lower-emission cars. The Society of the Irish Motor Industry called it
         an unnecessary expense for buyers already facing higher fuel costs,
         while welcoming the EV relief extension, according to The Irish Times.
-        Both are positions. The arithmetic is the part you can check: up to
-        &euro;100 per &euro;10,000 of OMSP. Anyone using 1 January to hurry you
-        into a car is selling the deadline, not the car.
+        Both are positions. The arithmetic is the part you can check: &euro;100
+        per &euro;10,000 of OMSP. Anyone using 1 January to hurry you into a car
+        is selling the deadline, not the car.
       </P>
 
       <H2 id="unknowns">What we could not confirm</H2>
@@ -328,12 +332,13 @@ export default function IrelandBudget2027VrtIncreaseBands320() {
       <ConfirmedLedger
         confirmed={[
           <>
-            Bands 3 to 20 rise from 1 January 2027; bands 1 and 2 unchanged
-            (Department of Finance, 19 October 2026).
+            Bands 3 to 20 rise by one percentage point from 1 January 2027, with
+            higher minimums; bands 1 and 2 unchanged (Finance (No. 2) Act 2026,
+            section 53).
           </>,
           <>
-            EV VRT relief extended to end-2028, up to &euro;5,000 at OMSP up to
-            &euro;40,000 (Department of Finance).
+            EV VRT relief extended to 31 December 2028 (section 54), up to
+            &euro;5,000 at OMSP up to &euro;40,000 (Department of Finance).
           </>,
           <>
             VRT is due at registration, within 30 days of entry into the State
@@ -342,19 +347,9 @@ export default function IrelandBudget2027VrtIncreaseBands320() {
         ]}
         unconfirmed={[
           <>
-            <Strong>Percentage point or per cent.</Strong> The
-            Department&rsquo;s wording is &ldquo;increased by 1%&rdquo;.
-            Revenue&rsquo;s 2027 table will settle it.
-          </>,
-          <>
-            <Strong>The band minimums.</Strong> Each band carries a minimum
-            charge today (&euro;195 for band 3, up to &euro;820 for band 20).
-            Whether those move is not stated.
-          </>,
-          <>
-            <Strong>Enactment.</Strong> The Finance (No. 2) Bill 2026 was
-            published on 19 October 2026 and had not been enacted when we
-            checked.
+            <Strong>Revenue&rsquo;s own 2027 table.</Strong> When we checked on
+            29 December 2026, Revenue&rsquo;s page still showed the 2026 rates.
+            The 2027 figures here come from the Bill as passed by both Houses.
           </>,
         ]}
       />

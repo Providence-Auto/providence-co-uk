@@ -239,11 +239,11 @@ export default function RangeRoverElectricRevealedSpecificationsPrice() {
       <H2 id="applies">Does this apply to you, and can you register it?</H2>
 
       <P>
-        It applies to you if you import or sell luxury SUVs into a right-hand-drive
-        market, or into a left-hand-drive market at the luxury end. The Range
-        Rover is sold in 121 countries on JLR&rsquo;s own figure, in both hands,
-        so this is not a car you have to argue into existence in the correct
-        specification.
+        It applies to you if you import or sell luxury SUVs into a
+        right-hand-drive market, or into a left-hand-drive market at the luxury
+        end. The Range Rover is sold in 121 countries on JLR&rsquo;s own figure,
+        in both hands, so this is not a car you have to argue into existence in
+        the correct specification.
       </P>
 
       <P>
@@ -277,8 +277,10 @@ export default function RangeRoverElectricRevealedSpecificationsPrice() {
           below &euro;40,000. A Range Rover Electric converts to roughly
           &euro;179,400 at the European Central Bank&rsquo;s 2 September 2026
           reference rate, so the relief is not in play at any specification, and
-          the relief&rsquo;s legislated end date of 31 December 2026 is
-          irrelevant to this car. We set out both timetables in our piece on{" "}
+          the relief&rsquo;s end date is irrelevant to this car. (Updated 29
+          December 2026: that date was 31 December 2026 when we published, and
+          the Finance (No. 2) Act 2026 has moved it to 31 December 2028.) We set
+          out both timetables in our piece on{" "}
           <InlineLink href="/latest-news/ireland-ev-incentives-taper-2026-2028">
             the Irish EV incentive taper
           </InlineLink>
@@ -457,8 +459,8 @@ export default function RangeRoverElectricRevealedSpecificationsPrice() {
           </InlineLink>{" "}
           and we will build the landed figure against your port, with the VAT
           position and the duty line shown separately &mdash; and tell you
-          plainly if the charging answer in your market means you should import the
-          combustion car instead.
+          plainly if the charging answer in your market means you should import
+          the combustion car instead.
         </p>
       </Callout>
     </>

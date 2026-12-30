@@ -17,6 +17,7 @@ import {
   fmtPct,
   MONTH_NAMES,
 } from "@/lib/ireland-cost";
+import { EV_VRT_RELIEF_END } from "@/lib/ireland-vrt";
 
 interface CalculatorBreakdownEmailProps {
   data: BreakdownData;
@@ -53,7 +54,7 @@ export const CalculatorBreakdownEmail = ({
           </Heading>
 
           <Text style={eyebrowStyle}>
-            Ireland Import Tool · 2026 Revenue Rates
+            Ireland Import Tool · {data.vrtRatesYear} VRT Rates
           </Text>
           <Heading as="h2" style={subHeadingStyle}>
             Your Landed Cost Breakdown
@@ -125,7 +126,9 @@ export const CalculatorBreakdownEmail = ({
                 "Vehicles 30+ years old",
               )
             : line(
-                `VRT (${fmtPct(data.vrtRate)} of OMSP)`,
+                data.vrtMinimumApplied
+                  ? "VRT (minimum charge)"
+                  : `VRT (${fmtPct(data.vrtRate)} of OMSP)`,
                 fmtEUR(data.vrtAmount),
                 `${data.effectiveCO2.toFixed(0)} g/km · OMSP ${fmtEUR(data.omsp)}`,
               )}
@@ -140,7 +143,7 @@ export const CalculatorBreakdownEmail = ({
             ? line(
                 "BEV VRT relief",
                 `– ${fmtEUR(data.evRelief)}`,
-                "Expires 31 December 2026",
+                `Expires ${EV_VRT_RELIEF_END}`,
               )
             : null}
 
@@ -159,10 +162,10 @@ export const CalculatorBreakdownEmail = ({
 
           <Hr style={hrStyle} />
           <Text style={disclaimerStyle}>
-            Indicative estimate based on 2026 Revenue rates and current EU trade
-            agreements. VRT is charged on Revenue's OMSP, confirmed at NCTS
-            inspection. This is not legal, financial or tax advice. Generated{" "}
-            {data.generatedAt}.
+            Indicative estimate based on {data.vrtRatesYear} VRT rates and
+            current EU trade agreements. VRT is charged on Revenue's OMSP,
+            confirmed at NCTS inspection. This is not legal, financial or tax
+            advice. Generated {data.generatedAt}.
           </Text>
           <Text style={footerTextStyle}>
             © {new Date().getFullYear()} Providence Auto. Shipped to an Irish
