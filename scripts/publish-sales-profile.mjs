@@ -6,11 +6,11 @@
 //   node --env-file=.env.local scripts/publish-sales-profile.mjs dev scripts/briefs/<brief>.json --apply
 //
 // Give it an account email (publish as it stands) or a JSON brief: a list of
-// { email, displayName?, headline?, tagline?, photoUrl? }.
+// { email, displayName?, headline?, tagline?, whatsappNumber?, photoUrl? }.
 //
 // Default is a read-only report. With --apply:
-//   - displayName, headline and tagline are written only where the profile is
-//     EMPTY, so nothing a person typed in /admin/my-profile is overwritten;
+//   - displayName, headline, tagline and whatsappNumber are written only where
+//     the profile is EMPTY, so nothing a person typed in /admin/my-profile is overwritten;
 //   - a photoUrl in the brief replaces the current photo, once the address is
 //     confirmed to serve an image. It is a full https:// address, or a path
 //     under public/ ("/team/amy-2027.webp") read on that environment's own
@@ -40,7 +40,7 @@ const ENVS = {
 };
 // Who may own a profile: canOwnProfile in src/actions/sales-profile-actions.ts.
 const OWNER_ROLES = new Set(["admin", "sales", "b2c sales", "b2b sales"]);
-const FILL_IF_EMPTY = ["displayName", "headline", "tagline"];
+const FILL_IF_EMPTY = ["displayName", "headline", "tagline", "whatsappNumber"];
 const BRIEF_KEYS = new Set(["email", "photoUrl", ...FILL_IF_EMPTY]);
 
 function fail(message) {
@@ -70,6 +70,8 @@ for (const p of people) {
   if (!p.email?.includes("@")) fail("Every person needs an email.");
   const extra = Object.keys(p).filter((k) => !BRIEF_KEYS.has(k));
   if (extra.length) fail(`${p.email}: unknown field ${extra.join(", ")}`);
+  if (p.whatsappNumber && !/^\+[1-9]\d{7,14}$/.test(p.whatsappNumber))
+    fail(`${p.email}: whatsappNumber must look like +447123456789.`);
   if (p.photoUrl?.startsWith("/")) p.photoUrl = env.site + p.photoUrl;
   if (p.photoUrl && !p.photoUrl.startsWith("https://"))
     fail(`${p.email}: photoUrl must be an https:// address or a /path.`);
@@ -192,7 +194,7 @@ async function handle(person) {
     return false;
   }
 
-  const changed = ["displayName", "headline", "tagline", "photoUrl"].some(
+  const changed = [...FILL_IF_EMPTY, "photoUrl"].some(
     (k) => next[k] !== current[k],
   );
   if (current.isPublished && !changed) {
@@ -204,23 +206,29 @@ async function handle(person) {
     return true;
   }
 
-  const values = [next.displayName, next.headline, next.tagline, next.photoUrl];
+  const values = [
+    next.displayName,
+    next.headline,
+    next.tagline,
+    next.photoUrl,
+    next.whatsappNumber,
+  ];
   if (isNew) {
     await client.query(
       `insert into salesprofile
          (id, "userId", slug, "isPublished", "displayName", headline, tagline,
-          "photoUrl", bio, "coverImageUrl", "whatsappNumber")
-       values ($5, $6, $7, true, $1, $2, $3, $4, '', '', $8)`,
-      [...values, crypto.randomUUID(), user.id, next.slug, next.whatsappNumber],
+          "photoUrl", "whatsappNumber", bio, "coverImageUrl")
+       values ($6, $7, $8, true, $1, $2, $3, $4, $5, '', '')`,
+      [...values, crypto.randomUUID(), user.id, next.slug],
     );
   } else {
     // Guarded on updatedAt so an edit saved in the admin meanwhile wins.
     const res = await client.query(
       `update salesprofile
           set "displayName" = $1, headline = $2, tagline = $3, "photoUrl" = $4,
-              "isPublished" = true, "updatedAt" = now()
-        where id = $5
-          and date_trunc('milliseconds', "updatedAt") = date_trunc('milliseconds', $6::timestamp)`,
+              "whatsappNumber" = $5, "isPublished" = true, "updatedAt" = now()
+        where id = $6
+          and date_trunc('milliseconds', "updatedAt") = date_trunc('milliseconds', $7::timestamp)`,
       [...values, current.id, current.updatedAt],
     );
     if (res.rowCount !== 1) {

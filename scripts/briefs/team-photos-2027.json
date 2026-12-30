@@ -8,6 +8,7 @@
     "displayName": "Amy",
     "headline": "Automotive Consultant.",
     "tagline": "Import a left-hand-drive luxury, sports or hyper car from Japan.",
+    "whatsappNumber": "+447799373334",
     "photoUrl": "/team/amy-2027.webp"
   },
   {
@@ -30,6 +31,7 @@
     "displayName": "Kisal",
     "headline": "Automotive Consultant.",
     "tagline": "Import your next car from Japan, the UK, Australia and four more countries.",
+    "whatsappNumber": "+447383146207",
     "photoUrl": "/team/kisal-2027.webp"
   },
   {
@@ -41,5 +43,9 @@
     "displayName": "Zubair",
     "headline": "Automotive Consultant.",
     "photoUrl": "/team/zubair-2027.webp"
+  },
+  {
+    "email": "shaq@providenceauto.uk.com",
+    "photoUrl": "/team/shaqeeq-2027.webp"
   }
 ]
