@@ -52,7 +52,7 @@ export const MOTORCYCLE_POSTS: BlogPost[] = [
     ],
     author: "Providence Auto",
     publishDate: PUBLISHED,
-    updatedDate: PUBLISHED,
+    updatedDate: "2026-12-29",
     readingTimeMins: 11,
     heroImage: "/source-cars/blog/bill-of-lading-for-car-imports.webp",
     ogImage: "/source-cars/blog/og/bill-of-lading-for-car-imports.jpg",
@@ -87,7 +87,7 @@ export const MOTORCYCLE_POSTS: BlogPost[] = [
       },
       {
         q: "How is VRT calculated on a motorcycle in Ireland?",
-        a: "Revenue charges VRT on a motorcycle by engine size: €2 for each cc up to 350cc and €1 for each cc after that, reduced by age for a used bike. Series-production electric motorcycles are exempt from VRT until 31 December 2026.",
+        a: "Revenue charges VRT on a motorcycle by engine size: €2 for each cc up to 350cc and €1 for each cc after that, reduced by age for a used bike. Series-production electric motorcycles are exempt from VRT until 31 December 2028.",
       },
       {
         q: "Can I import a used motorcycle into Australia?",

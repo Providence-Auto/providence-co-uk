@@ -56,8 +56,8 @@ export default function Body() {
           the UK (with proof of origin), saving 10% of the landed value.
         </CheckLI>
         <CheckLI>
-          <Strong>Low CO₂</Strong> — keeps VRT in the 7–14% range instead of
-          30–41%. This is the biggest single lever.
+          <Strong>Low CO₂</Strong> — keeps VRT in the 7–15% range instead of
+          31–42%. This is the biggest single lever.
         </CheckLI>
         <CheckLI>
           <Strong>Petrol or hybrid, not diesel</Strong> — avoids the heavy
@@ -85,7 +85,7 @@ export default function Body() {
       <P>
         These are the models that consistently land cheapest after all Irish
         taxes. VRT bands are indicative and depend on the exact car&rsquo;s
-        emissions and OMSP.
+        emissions and OMSP, and use the rates in force from 1 January 2027.
       </P>
       <Table
         head={["Model", "Type", "Indicative VRT", "Why it's cheap"]}
@@ -99,19 +99,19 @@ export default function Body() {
           [
             "Suzuki Swift / kei cars",
             "Petrol",
-            "7–11%",
+            "7–12%",
             "Very low value + low CO₂ = minimal VRT",
           ],
           [
             "Nissan Note e-Power",
             "Hybrid",
-            "9–11%",
+            "9–12%",
             "Self-charging, no plug, excellent efficiency",
           ],
           [
             "Honda Fit / Jazz hybrid",
             "Hybrid",
-            "9–12%",
+            "9–13%",
             "Small, efficient, cheap at auction",
           ],
           [
@@ -123,13 +123,13 @@ export default function Body() {
           [
             "Toyota Corolla hybrid",
             "Hybrid",
-            "11–13%",
+            "12–14%",
             "Mainstream demand, strong residuals",
           ],
           [
             "Mazda 2 / Mazda 3 (Skyactiv)",
             "Petrol",
-            "11–14%",
+            "12–15%",
             "Efficient petrol, high-grade auction stock",
           ],
           [
@@ -144,9 +144,9 @@ export default function Body() {
       <Callout title="The EV window is closing" tone="amber">
         <p>
           A used battery EV imported and registered{" "}
-          <Strong>by 31 December 2028</Strong> gets up to €5,000 VRT relief,
-          the lowest 7% band and zero NOx levy. With 6–10 weeks shipping from
-          Japan, you need to start now to register in time.{" "}
+          <Strong>by 31 December 2028</Strong> gets up to €5,000 VRT relief, the
+          lowest 7% band and zero NOx levy. With 6–10 weeks shipping from Japan,
+          you need to start now to register in time.{" "}
           <InlineLink href="/import-japanese-cars-to-ireland#inquiry">
             Enquire about an EV import →
           </InlineLink>
@@ -166,9 +166,9 @@ export default function Body() {
           { label: "Shipping (RoRo, insured)", value: "~€1,500" },
           { label: "Customs duty — 0% (Japan EPA)", value: "€0", green: true },
           { label: "VAT at 23% on landed value", value: "~€2,875" },
-          { label: "VRT at ~12% (hybrid)", value: "~€2,400" },
+          { label: "VRT at ~13% (hybrid)", value: "~€2,600" },
         ]}
-        total={{ label: "Total landed in Ireland", value: "~€17,775" }}
+        total={{ label: "Total landed in Ireland", value: "~€17,975" }}
       />
       <P>
         The same car on an Irish forecourt typically sells for{" "}
@@ -181,7 +181,7 @@ export default function Body() {
       <P>For pure cost-efficiency, steer clear of:</P>
       <UL>
         <CheckLI>
-          <Strong>Large diesel SUVs</Strong> — the 35–41% VRT band plus the
+          <Strong>Large diesel SUVs</Strong> — the 36–42% VRT band plus the
           heaviest NOx levy: the worst possible combination.
         </CheckLI>
         <CheckLI>
@@ -189,7 +189,7 @@ export default function Body() {
           Mercedes, VW) — built in the EU, so 10% duty stacks on top of 23% VAT.
         </CheckLI>
         <CheckLI>
-          <Strong>Performance cars over 190 g/km</Strong> — the 41% VRT band
+          <Strong>Performance cars over 190 g/km</Strong> — the 42% VRT band
           only makes sense if the car itself is the goal, not savings.
         </CheckLI>
         <CheckLI>

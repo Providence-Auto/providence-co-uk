@@ -19,7 +19,7 @@ export default function Body() {
         Vehicle Registration Tax is the biggest — and most controllable — cost
         of importing a car to Ireland. It catches more buyers out than any other
         charge, because it&rsquo;s based on a value Revenue sets, not the price
-        you paid. Here&rsquo;s exactly how it&rsquo;s calculated in 2026.
+        you paid. Here&rsquo;s exactly how it&rsquo;s calculated in 2027.
       </Lead>
 
       <KeyTakeaways
@@ -29,7 +29,8 @@ export default function Body() {
             set by emissions; the value is set by Revenue.
           </>,
           <>
-            The CO₂ rate runs from <Strong>7% to 41%</Strong> across 20 bands.
+            The CO₂ rate runs from <Strong>7% to 42%</Strong> across 20 bands,
+            on the rates in force from 1 January 2027.
           </>,
           <>
             It&rsquo;s charged on the <Strong>OMSP</Strong> — the Irish retail
@@ -80,32 +81,35 @@ export default function Body() {
         </p>
       </Callout>
 
-      <H2 id="bands">The 2026 CO₂ bands</H2>
+      <H2 id="bands">The CO₂ bands from 1 January 2027</H2>
       <P>
         These are the Category A rates for passenger cars and SUVs (condensed —
-        Revenue uses 20 bands), based on WLTP CO₂ emissions:
+        Revenue uses 20 bands), based on WLTP CO₂ emissions. The Finance (No. 2)
+        Act 2026 raised every band above 80 g/km by one percentage point; a car
+        registered on or before 31 December 2026 pays the lower, earlier rate:
       </P>
       <Table
         head={["CO₂ (g/km, WLTP)", "VRT rate", "Typical vehicle"]}
         rows={[
           ["0–50", "7%", "Battery EV, plug-in hybrid"],
           ["51–80", "9%", "Efficient full hybrid"],
-          ["81–90", "9.75–10.5%", "Hybrid / small efficient petrol"],
-          ["91–100", "11.25–12%", "Small modern petrol"],
-          ["101–110", "12.75–13.5%", "Mid-size petrol"],
-          ["111–120", "15.25–16%", "Larger petrol / small diesel"],
-          ["121–135", "16.75–19.25%", "Diesel saloon / compact SUV"],
-          ["136–150", "20–25%", "Mid-size SUV / performance petrol"],
-          ["151–170", "27.5–30%", "Large SUV / large diesel"],
-          ["171–190", "35%", "Large premium SUV / V6"],
-          ["Over 190", "41%", "Performance / luxury / large 4x4"],
+          ["81–90", "10.75–11.5%", "Hybrid / small efficient petrol"],
+          ["91–100", "12.25–13%", "Small modern petrol"],
+          ["101–110", "13.75–14.5%", "Mid-size petrol"],
+          ["111–120", "16.25–17%", "Larger petrol / small diesel"],
+          ["121–135", "17.75–20.25%", "Diesel saloon / compact SUV"],
+          ["136–150", "21–26%", "Mid-size SUV / performance petrol"],
+          ["151–170", "28.5–31%", "Large SUV / large diesel"],
+          ["171–190", "36%", "Large premium SUV / V6"],
+          ["Over 190", "42%", "Performance / luxury / large 4x4"],
         ]}
-        caption="Condensed from Revenue's 20-band table. Confirm your exact band on Revenue.ie."
+        caption="Condensed from the 20 bands in the Finance (No. 2) Act 2026, section 53, checked 29 December 2026. Confirm your exact band on Revenue.ie."
       />
       <P>
-        The money difference is stark. On a €25,000 OMSP: a 95 g/km hybrid (12%)
-        pays €3,000; a 145 g/km diesel SUV (21.5%) pays €5,375; a 195 g/km
-        performance car (41%) pays €10,250 — plus the heaviest NOx levy.
+        The money difference is stark. On a €25,000 OMSP: a 95 g/km hybrid
+        (12.25%) pays €3,062.50; a 145 g/km diesel SUV (22.5%) pays €5,625; a
+        195 g/km performance car (42%) pays €10,500 — plus the heaviest NOx
+        levy.
       </P>
 
       <H2 id="nox">The NOx levy</H2>
@@ -136,10 +140,10 @@ export default function Body() {
       <Callout title="Worked example" tone="amber">
         <p>
           A diesel showing <Strong>97 g/km</Strong> on old NEDC paperwork looks
-          like an 11.25% car. Revenue&rsquo;s diesel formula is WLTP-equivalent
-          = (NEDC × 1.1405) + 12.858 = <Strong>~123.5 g/km</Strong> — jumping it
-          to the 16.75% band. On a €20,000 OMSP that&rsquo;s the difference
-          between €2,250 and €3,350. Always check for a genuine WLTP figure on
+          like a 13% car. Revenue&rsquo;s diesel formula is WLTP-equivalent =
+          (NEDC × 1.1405) + 12.858 = <Strong>~123.5 g/km</Strong> — jumping it
+          to the 17.75% band. On a €20,000 OMSP that&rsquo;s the difference
+          between €2,600 and €3,550. Always check for a genuine WLTP figure on
           the Certificate of Conformity before importing.
         </p>
       </Callout>

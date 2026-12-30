@@ -21,7 +21,7 @@ export default function Body() {
         Importing a car to Ireland can save you thousands — or quietly cost you
         thousands — depending on three taxes, where the car was built, and which
         model you choose. This guide pulls the whole picture together: what you
-        pay, where to import from, and the cars that land cheapest in 2026.
+        pay, where to import from, and the cars that land cheapest in 2027.
       </Lead>
 
       <KeyTakeaways
@@ -36,7 +36,7 @@ export default function Body() {
             <Strong>0% customs duty</Strong> — the same as UK-built cars.
           </>,
           <>
-            VRT swings from <Strong>7% to 41%</Strong> of the car&rsquo;s Irish
+            VRT swings from <Strong>7% to 42%</Strong> of the car&rsquo;s Irish
             value based on CO₂, so a low-emission model is your biggest lever.
           </>,
           <>
@@ -62,8 +62,9 @@ export default function Body() {
           <Strong>VAT</Strong> — 23% of the landed value plus any duty.
         </CheckLI>
         <CheckLI>
-          <Strong>VRT</Strong> — 7% to 41% of the Irish Open Market Selling
-          Price (OMSP), driven by CO₂ emissions, plus a separate NOx levy.
+          <Strong>VRT</Strong> — 7% to 42% of the Irish Open Market Selling
+          Price (OMSP) from 1 January 2027, driven by CO₂ emissions, plus a
+          separate NOx levy.
         </CheckLI>
       </UL>
 
@@ -89,9 +90,9 @@ export default function Body() {
       />
       <Callout title="The most expensive mistake" tone="amber">
         <p>
-          A BMW or VW imported from Britain was built in Germany — it pays the full
-          10%. A Toyota imported from Britain but built in Japan can claim 0%{" "}
-          <em>only</em> with a valid Statement of Origin. Without documentary
+          A BMW or VW imported from Britain was built in Germany — it pays the
+          full 10%. A Toyota imported from Britain but built in Japan can claim
+          0% <em>only</em> with a valid Statement of Origin. Without documentary
           proof, Revenue charges 10% by default. See{" "}
           <InlineLink href="/blog/import-car-from-japan-or-uk-to-ireland">
             Japan vs the UK
@@ -125,13 +126,13 @@ export default function Body() {
       <StatGrid
         stats={[
           { value: "7%", label: "Battery EV / PHEV (0–50 g/km)" },
-          { value: "~12%", label: "Efficient hybrid (~95–110 g/km)" },
-          { value: "41%", label: "High-emission car (over 190 g/km)" },
+          { value: "~13%", label: "Efficient hybrid (~95–110 g/km)" },
+          { value: "42%", label: "High-emission car (over 190 g/km)" },
         ]}
       />
       <P>
-        On a €25,000 OMSP, a 95 g/km hybrid pays about €3,000 VRT; a 145 g/km
-        diesel SUV pays about €5,375; a 195 g/km performance car pays €10,250
+        On a €25,000 OMSP, a 95 g/km hybrid pays about €3,060 VRT; a 145 g/km
+        diesel SUV pays about €5,625; a 195 g/km performance car pays €10,500
         plus the heaviest NOx levy. Same value, but emissions alone move the
         bill by €7,000+. We break the maths down fully in{" "}
         <InlineLink href="/blog/vrt-explained-ireland">
