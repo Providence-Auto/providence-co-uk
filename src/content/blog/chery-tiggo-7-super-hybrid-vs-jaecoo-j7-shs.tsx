@@ -62,7 +62,11 @@ export default function Body() {
             "EX+ 2WD, EX+ AWD",
           ],
           ["Battery", "18.4 kWh", "18.3 kWh LFP"],
-          ["Electric range (NEDC)", "93 km", "106 km (2WD)"],
+          [
+            "Electric range (NEDC)",
+            "93 km",
+            "100 or 106 km (2WD); Jaecoo prints both",
+          ],
           ["Electric range (WLTP)", "Not found", "90 km (2WD)"],
           [
             "Fuel use (NEDC)",

@@ -13,7 +13,8 @@ import {
 
 // Geely EX5 and BYD Atto 3 EVO: the makers' right-hand-drive model pages,
 // read 30 November 2026; the Atto 3 EVO's WLTP range re-read 31 December
-// 2026. Geely's page publishes neither motor power nor battery size.
+// 2026. Geely's page for these grades gives neither motor power nor battery
+// size; its UK site gives 68.4 kWh for the Ultra grade only.
 
 export default function Body() {
   return (
@@ -82,10 +83,10 @@ export default function Body() {
 
       <P>
         The EX5's right-hand-drive page gives range, acceleration and charging,
-        but no battery size or motor power. Specification sites fill the gap
-        with numbers from other markets. Ask for the figures on the paperwork of
-        the actual car, because battery size affects both range and, in some
-        countries, tax.
+        but no battery size or motor power. Geely's UK site prints 68.4 kWh, but
+        only for a British grade called the Ultra. Ask for the figures on the
+        paperwork of the actual car, because battery size affects both range
+        and, in some countries, tax.
       </P>
 
       <H2 id="who">Which one suits you</H2>
