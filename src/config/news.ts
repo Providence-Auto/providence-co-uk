@@ -108,10 +108,9 @@ export const NEWS_CATEGORIES: NewsCategoryMeta[] = [
     label: "Releases",
     chip: "New releases",
     h1: "New Car Releases & Model Launches",
-    seoTitle:
-      "New Car Releases 2026 — Launches, Debuts & Reveals | Providence Auto",
+    seoTitle: "New Car Releases 2026 & Launches | Providence Auto",
     description:
-      "Every significant new car release, model launch and world debut, with the specs, prices and on-sale dates that matter — plus whether the car will ever be importable.",
+      "New car releases, model launches and world debuts, with the specs, prices and on-sale dates that matter, and whether you will be able to import the car.",
     blurb:
       "World debuts, facelifts and limited runs — with the specification and pricing detail confirmed, not guessed.",
     keywords: [
@@ -128,8 +127,7 @@ export const NEWS_CATEGORIES: NewsCategoryMeta[] = [
     label: "Industry",
     chip: "Industry",
     h1: "Automotive Industry News",
-    seoTitle:
-      "Automotive Industry News — Manufacturers, Tariffs & Market Moves | Providence Auto",
+    seoTitle: "Automotive Industry News | Providence Auto",
     description:
       "Automotive industry news: manufacturer strategy, tariffs, plant investment, EV transition and the commercial shifts reshaping who sells what, where.",
     blurb:
@@ -147,10 +145,9 @@ export const NEWS_CATEGORIES: NewsCategoryMeta[] = [
     label: "Auctions",
     chip: "Auctions",
     h1: "Car Auction News & Record Results",
-    seoTitle:
-      "Car Auction News — Record Sales & Results Analysis | Providence Auto",
+    seoTitle: "Car Auction News & Results | Providence Auto",
     description:
-      "Car auction news and results analysis from people who bid for a living: record sales, hammer prices in context, and what a headline result actually says about value.",
+      "Car auction news and results analysis from people who bid for a living: record sales, hammer prices in context, and what a result says about value.",
     blurb:
       "Record sales and hammer prices, put in context by people who bid at auction every week.",
     keywords: [
@@ -166,8 +163,7 @@ export const NEWS_CATEGORIES: NewsCategoryMeta[] = [
     label: "Market",
     chip: "Market data",
     h1: "Car Market News & Price Data",
-    seoTitle:
-      "Car Market News — Used Values, Price Data & Trends | Providence Auto",
+    seoTitle: "Car Market News & Used Car Prices | Providence Auto",
     description:
       "Car market news and price data: used values, auction indices, currency effects and supply shifts, with the numbers sourced and the caveats stated.",
     blurb:
@@ -185,10 +181,9 @@ export const NEWS_CATEGORIES: NewsCategoryMeta[] = [
     label: "Policy & Tax",
     chip: "Policy & tax",
     h1: "Car Tax, Policy & Regulation News",
-    seoTitle:
-      "Car Tax & Motoring Policy News — VRT, ZEV Mandate & Import Rules | Providence Auto",
+    seoTitle: "Car Tax & Import Policy News | Providence Auto",
     description:
-      "Motoring tax and policy news for the UK and Ireland: VRT and BIK changes, the ZEV mandate, emissions deadlines and import rule changes — and what each one costs you.",
+      "Motoring tax and policy news for the UK and Ireland: VRT and BIK changes, the ZEV mandate, emissions deadlines and import rules, and what each costs you.",
     blurb:
       "VRT, BIK, the ZEV mandate and import rules — what changed, when it bites, and what it costs.",
     keywords: [
