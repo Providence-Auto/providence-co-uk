@@ -51,13 +51,13 @@ export default function Body() {
       <H2 id="method">How we ranked them</H2>
 
       <P>
-        We used the makers' own right-hand-drive pages and brochures, with
-        British press reports for the figures marked, and took the version of
-        each car with the longest range. The Sealion 7 appears twice, because
-        its longest-range grade is a British one. We have not driven the cars or
-        tested them. We also leave out prices, because what matters to an
-        importer is the landed figure in their own country, and that changes
-        with the port and the tax rules.
+        We used only the makers' own right-hand-drive pages and brochures, and
+        took the version with the longest range on each. Grades differ by
+        country: Britain, for example, has a Sealion 7 with a larger battery,
+        which is not ranked here. We have not driven the cars or tested them. We
+        also leave out prices, because what matters to an importer is the landed
+        figure in their own country, and that changes with the port and the tax
+        rules.
       </P>
 
       <H2 id="table">Six electric SUVs, longest range first</H2>
@@ -86,7 +86,7 @@ export default function Body() {
             "80.8 kWh LFP",
             "6.7 s",
             "451 kW",
-            "About 4,755 mm*",
+            "Not found",
           ],
           [
             "BYD Atto 3 EVO Premium",
@@ -95,14 +95,6 @@ export default function Body() {
             "5.5 s",
             "220 kW",
             "4,455 mm",
-          ],
-          [
-            "BYD Sealion 7 Excellence AWD (British grade)",
-            "About 502 km",
-            "91.3 kWh Blade Battery",
-            "4.5 s",
-            "230 kW",
-            "4,830 mm",
           ],
           [
             "BYD Sealion 7 Premium",
@@ -118,7 +110,7 @@ export default function Body() {
             "Not found",
             "7.4 s",
             "100 kW",
-            "4,615 mm*",
+            "Not found",
           ],
           [
             "Omoda E5 BX or EX",
@@ -130,7 +122,7 @@ export default function Body() {
           ],
         ]}
         caption={
-          'Makers\' right-hand-drive pages and brochures, read on 31 December 2026. *British press figures. "Not found" means the pages we read do not state it.'
+          'Makers\' right-hand-drive pages and brochures, read on 31 December 2026. "Not found" means the pages we read do not state it.'
         }
       />
 
@@ -169,11 +161,10 @@ export default function Body() {
       <H2 id="awd">Best with all-wheel drive: Zeekr 7X Performance</H2>
 
       <P>
-        Four of the six offer all-wheel drive: the Zeekr 7X at 475 kW, the BYD
-        Sealion 7 at 390 kW, the Xpeng G6 at 358 kW and, in Britain, the BYD
-        Atto 3 EVO Excellence. The Zeekr is the quickest of the first three, at
-        about 3.8 seconds to 100 km/h, and has the longest range of the four at
-        543 km.
+        Three of the six have an all-wheel-drive version on the pages we read:
+        the Zeekr 7X at 475 kW, the BYD Sealion 7 at 390 kW and the Xpeng G6 at
+        358 kW. The Zeekr is the quickest, at about 3.8 seconds to 100 km/h, and
+        has the longest range of the three at 543 km.
       </P>
 
       <H2 id="simple">Best for simple town use: Omoda E5 or Geely EX5</H2>

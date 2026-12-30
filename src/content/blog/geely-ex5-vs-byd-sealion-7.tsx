@@ -18,9 +18,10 @@ export default function Body() {
   return (
     <>
       <Lead>
-        These two are not direct rivals. The BYD Sealion 7 is a large, powerful
-        SUV and the Geely EX5 is a simpler family car. They end up on the same
-        shortlist because their range is almost identical.
+        These two are not direct rivals. The BYD Sealion 7 is a powerful SUV
+        with an all-wheel-drive version, and the Geely EX5 is a simpler family
+        car. They end up on the same shortlist because their range is almost
+        identical.
       </Lead>
 
       <KeyTakeaways
@@ -42,9 +43,9 @@ export default function Body() {
 
       <P>
         Choose the Geely EX5 if you want an easy electric family car and range
-        is your main measure, because the larger BYD adds almost none. Choose
-        the BYD Sealion 7 if you will use its extra power, its all-wheel drive
-        or its leather cabin, and have room to park a longer car.
+        is your main measure, because the BYD adds almost none. Choose the BYD
+        Sealion 7 if you will use its extra power, its all-wheel drive or its
+        leather cabin, and have room to park a car 4,830 mm long.
       </P>
 
       <H2 id="table">Side by side</H2>
@@ -55,12 +56,12 @@ export default function Body() {
           ["Versions", "Complete, Inspire", "Premium (RWD), Performance (AWD)"],
           ["Range (WLTP)", "475 / 450 km", "482 / 456 km"],
           ["Battery", "Not found for these grades", "82.56 kWh Blade Battery"],
-          ["Power", "160 kW (British press figure)", "230 kW / 390 kW"],
+          ["Power", "Not found for these grades", "230 kW / 390 kW"],
           ["0–100 km/h", "7.4 s", "6.7 s / 4.5 s"],
           ["Peak DC charging", "100 kW", "150 kW"],
           ["AC charging", "11 kW", "11 kW"],
           ["Boot", "Not found", "500 litres plus a 58-litre front boot"],
-          ["Length", "4,615 mm (British press figure)", "4,830 mm"],
+          ["Length", "Not found", "4,830 mm"],
           [
             "Seats",
             "Heated; massage on the Inspire",
@@ -77,11 +78,11 @@ export default function Body() {
       <P>
         The BYD needs 82.56 kWh and a car weighing more than two tonnes to reach
         482 km. The Geely gets within 7 km of it, though the maker does not say
-        from what size of battery. A smaller, lighter car usually costs less to
+        from what size of battery. A car that needs less energy costs less to
         charge for the same distance. Ask for the EX5's energy use figure if
-        running costs decide it for you. In Britain BYD also sells a Sealion 7
-        Excellence with a 91.3 kWh battery and about 502 km of range, which does
-        pull clear of the Geely.
+        running costs decide it for you. Be careful with British reviews: BYD
+        sells a Sealion 7 Excellence there with a 91.3 kWh battery and a longer
+        range than either car in this table.
       </P>
 
       <H2 id="who">Which one suits you</H2>
@@ -108,9 +109,8 @@ export default function Body() {
         <InlineLink href="/import-chinese-rhd-cars">
           import Chinese RHD cars
         </InlineLink>{" "}
-        of either size. Compare the landed figures as well as the
-        specifications, because duty and freight both tend to follow the larger
-        car.
+        from either maker. Compare the landed figures as well as the
+        specifications, because duty usually follows the value of the car.
       </P>
 
       <Disclaimer>

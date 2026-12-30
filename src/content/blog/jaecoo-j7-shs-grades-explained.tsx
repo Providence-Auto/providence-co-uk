@@ -99,8 +99,8 @@ export default function Body() {
         Black Luxury have the smaller battery and 56 miles of WLTP range. A new
         Luxury+ grade carries 26.6 kWh, for 79 miles with front-wheel drive or
         70 miles with all-wheel drive, and Jaecoo says it reaches retailers
-        early in 2027. If range is your reason for choosing this car, ask which
-        battery is fitted.
+        early in 2027. So a British review that quotes 79 miles is not
+        describing the cars in our table.
       </P>
 
       <H2 id="charging">Charging is the same on both</H2>

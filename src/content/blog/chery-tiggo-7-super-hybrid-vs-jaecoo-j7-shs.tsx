@@ -32,8 +32,8 @@ export default function Body() {
             Jaecoo.
           </>,
           <>
-            <Strong>Electric range on NEDC:</Strong> 93 km for the Chery, 106 km
-            for the two-wheel-drive Jaecoo.
+            <Strong>Electric range on NEDC:</Strong> 93 km for the Chery, 100 to
+            106 km for the two-wheel-drive Jaecoo.
           </>,
           <>
             <Strong>All-wheel drive:</Strong> listed for the Jaecoo only.

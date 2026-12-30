@@ -87,10 +87,10 @@ export default function Body() {
 
       <P>
         The UK range is different. It has a rear-wheel-drive Design, rated at up
-        to 316 miles, and an Excellence with a second motor, all-wheel drive and
-        up to 292 miles. Both use the larger battery, so there is no British
-        match for the Dynamic. If you need all four wheels driven, the
-        Excellence is the version to ask about.
+        to 316 miles, and an Excellence with a second motor on the front axle.
+        Both use the larger battery, so there is no British match for the
+        Dynamic. A British review of an all-wheel-drive Atto 3 EVO therefore
+        describes neither of the cars on this page.
       </P>
 
       <H2 id="pick">Match the grade to your week</H2>

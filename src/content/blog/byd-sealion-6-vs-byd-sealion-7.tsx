@@ -74,9 +74,9 @@ export default function Body() {
         Customs tariffs separate plug-in hybrids from fully electric cars, and
         many countries set their duty, excise or registration tax differently
         for each. In the European Union, for example, the extra duty on
-        Chinese-built cars applies to fully electric ones and not to plug-in
-        hybrids. Find out both rates for your country before you compare the
-        cars themselves.
+        China-built cars covers vehicles driven only by electric motors
+        (Regulation (EU) 2024/2754), so a plug-in hybrid falls outside it. Find
+        out both rates for your country before you compare the cars themselves.
       </P>
 
       <H2 id="who">Which one suits you</H2>
@@ -117,9 +117,10 @@ export default function Body() {
       </P>
 
       <Disclaimer>
-        Figures are the makers' own, from BYD's right-hand-drive model pages,
-        read on 31 December 2026. Specifications differ by market. Confirm the
-        exact car before you commit.
+        Figures are BYD's own, from its right-hand-drive model pages, read on 31
+        December 2026. The EU rule is from Regulation (EU) 2024/2754, read on 30
+        November 2026. Specifications and tax rules differ by market. Confirm
+        both for the exact car before you commit.
       </Disclaimer>
     </>
   );

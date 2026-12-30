@@ -120,10 +120,10 @@ export default function Body() {
       <H2 id="british">In Britain the grades are Aspire and Summit</H2>
 
       <P>
-        UK press reports list the Tiggo 4 there as a hybrid only, in Aspire and
-        Summit grades. They play the same roles as Urban and Ultimate, but the
-        equipment is not identical. Compare the two lists line by line if you
-        are choosing between cars from different markets.
+        British reviews of the Tiggo 4 use the grade names Aspire and Summit.
+        They play the same roles as Urban and Ultimate, but do not assume the
+        equipment is identical. Compare the lists line by line before you rely
+        on a British review.
       </P>
 
       <P>

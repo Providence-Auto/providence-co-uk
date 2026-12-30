@@ -98,9 +98,9 @@ export default function Body() {
         In the UK the Sealion 7 is sold as Comfort, Design AWD and Excellence
         AWD. The first two line up closely with the Premium and the Performance
         here. The Excellence is a different car underneath: a 91.3 kWh battery,
-        charging at up to 230 kW and a WLTP range of 312 miles, about 502 km. If
-        you see that figure in a review, it does not describe the cars in our
-        table.
+        charging at up to 230 kW and about 312 miles of WLTP range in press
+        reports. If you see that figure in a review, it does not describe the
+        cars in our table.
       </P>
 
       <H2 id="tyres">Check the tyre sizes too</H2>

@@ -94,14 +94,13 @@ export default function Body() {
         described as 1.5-litre turbo hybrids.
       </P>
 
-      <H2 id="british">A longer-range J7 is on the way in Britain</H2>
+      <H2 id="british">Why a British review may quote a longer range</H2>
 
       <P>
         Jaecoo's UK site lists a new Luxury+ grade of its smaller plug-in with a
         26.6 kWh battery and 79 miles of WLTP range, due at retailers early in
-        2027. That is close to the J8 on electric distance. If five seats are
-        enough and range is the reason you were looking at the J8, ask about
-        that version first.
+        2027. That is close to the J8 on electric distance, but it is not the J7
+        SHS in our table, which has the 18.4 kWh battery.
       </P>
 
       <UL>

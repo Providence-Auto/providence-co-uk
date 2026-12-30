@@ -484,6 +484,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
   }),
   post({
     slug: "chinese-plug-in-hybrids-in-right-hand-drive",
+    updated: WAVE_TWO,
     title: "Chinese Plug-In Hybrids in Right-Hand Drive",
     h1: "Chinese Plug-In Hybrids in Right-Hand Drive: The Models to Know",
     seoTitle: "Chinese Plug-In Hybrids in Right-Hand Drive",
@@ -1490,7 +1491,6 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
     toc: [
       { id: "short-answer", label: "Which grade to choose" },
       { id: "table", label: "The three grades side by side" },
-      { id: "range", label: "The range figures are not measured the same way" },
       { id: "equipment", label: "What the middle grade adds" },
       { id: "british", label: "In Britain it has another name" },
       { id: "names", label: "Watch for the grade that is no longer listed" },
@@ -1498,7 +1498,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
     faqs: [
       {
         q: "Which Sealion 6 has the longest electric range?",
-        a: "The Dynamic Extended, at 140 km NEDC. The Premium Extended uses the same 26.6 kWh battery but drives all four wheels, so it covers 128 km. The Essential has an 18.3 kWh battery and a 92 km rating. All three figures come from the older NEDC laboratory test.",
+        a: "The Dynamic Extended, at 140 km NEDC. The Premium Extended uses the same 26.6 kWh battery but drives all four wheels, so it covers 128 km. The Essential has an 18.3 kWh battery and a 92 km rating. All three figures come from the older NEDC laboratory test, so expect less on the road.",
       },
       {
         q: "Which Sealion 6 has all-wheel drive?",
@@ -2006,7 +2006,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
       },
       {
         q: "Are both cars front-wheel drive?",
-        a: "Not all of them. The Omoda E5 is front-wheel drive in both grades, and so is the Atto 3 EVO Dynamic. The Atto 3 EVO Premium drives the rear wheels instead. For all-wheel drive you need the British Atto 3 EVO Excellence, which adds a second motor.",
+        a: "Not all of them. The Omoda E5 is front-wheel drive in both grades, and so is the Atto 3 EVO Dynamic. The Atto 3 EVO Premium drives the rear wheels instead. A British Atto 3 EVO grade, the Excellence, adds a second motor, so reviews of an all-wheel-drive car refer to that one.",
       },
     ],
   }),
@@ -2014,12 +2014,12 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
     slug: "geely-ex5-vs-byd-sealion-7",
     published: WAVE_TWO,
     title: "Geely EX5 vs BYD Sealion 7",
-    h1: "Geely EX5 vs BYD Sealion 7: Is the Bigger Car Better?",
+    h1: "Geely EX5 vs BYD Sealion 7: Is the More Powerful Car Better?",
     seoTitle: "Geely EX5 vs BYD Sealion 7 (RHD Compared)",
     description:
-      "Geely EX5 vs BYD Sealion 7 in right-hand drive: near-equal range, very different performance and size. See what the larger BYD really adds.",
+      "Geely EX5 vs BYD Sealion 7 in right-hand drive: near-equal range, very different power and charging. See what the BYD really adds, and who needs it.",
     excerpt:
-      "The BYD is larger, stronger and has the higher charging rate, yet it goes only 7 km further.",
+      "The BYD is stronger and has the higher charging rate, yet it goes only 7 km further.",
     primaryKeyword: "geely ex5 vs byd sealion 7",
     keywords: [
       "byd sealion 7 vs geely ex5",
@@ -2046,7 +2046,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
     faqs: [
       {
         q: "Does the BYD Sealion 7 go further than the Geely EX5?",
-        a: "Barely, in the grades compared here. The Sealion 7 Premium is rated at 482 km WLTP and the EX5 Complete at 475 km. The Sealion 7 Performance manages 456 km. Only the British Sealion 7 Excellence, with a larger battery, goes clearly further, at about 502 km.",
+        a: "Barely, in the grades compared here. The Sealion 7 Premium is rated at 482 km WLTP and the EX5 Complete at 475 km. The Sealion 7 Performance manages 456 km. British reviews may quote more, because a grade sold there has a larger battery.",
       },
       {
         q: "Is the Geely EX5 available with all-wheel drive?",
@@ -2189,7 +2189,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
       { id: "table", label: "Side by side" },
       { id: "third-row", label: "What the third row leaves behind it" },
       { id: "petrol", label: "Check the petrol at your local station" },
-      { id: "british", label: "A longer-range J7 is on the way in Britain" },
+      { id: "british", label: "Why a British review may quote a longer range" },
     ],
     faqs: [
       {
@@ -2385,7 +2385,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
       { id: "table", label: "Side by side" },
       { id: "weight", label: "Weight explains most of it" },
       { id: "space", label: "What the extra length gives you" },
-      { id: "british", label: "British versions narrow the gap" },
+      { id: "british", label: "Why a British review may disagree" },
     ],
     faqs: [
       {
@@ -2449,7 +2449,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
       },
       {
         q: "Which Chinese electric SUV is best for a small parking space?",
-        a: "The Omoda E5 is the shortest of those that publish a length, at 4,424 mm, just ahead of the BYD Atto 3 EVO at 4,455 mm. The BYD Sealion 7 is the longest at 4,830 mm. The Geely EX5 sits between them at about 4,615 mm, a figure from the British press.",
+        a: "The Omoda E5 is the shortest of those that publish a length, at 4,424 mm, just ahead of the BYD Atto 3 EVO at 4,455 mm. The BYD Sealion 7 is the longest at 4,830 mm. Geely and Xpeng do not give a length on the pages we read.",
       },
       {
         q: "Are Chinese electric SUVs available new in right-hand drive?",

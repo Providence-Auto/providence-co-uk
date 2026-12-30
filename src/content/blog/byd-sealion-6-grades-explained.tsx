@@ -55,12 +55,6 @@ export default function Body() {
         rows={[
           ["Battery", "18.3 kWh", "26.6 kWh", "26.6 kWh"],
           ["Electric range (NEDC)", "92 km", "140 km", "128 km"],
-          [
-            "Charge used in that test",
-            "100% down to 25%",
-            "100% down to 20%",
-            "100% down to 20%",
-          ],
           ["Driven wheels", "Front", "Front", "All four"],
           ["Petrol engine", "1.5-litre", "1.5-litre", "1.5-litre turbo"],
           ["Combined power", "160 kW", "160 kW", "253 kW"],
@@ -76,16 +70,6 @@ export default function Body() {
         ]}
         caption="BYD's right-hand-drive model page, read on 31 December 2026. Electric ranges are NEDC laboratory figures."
       />
-
-      <H2 id="range">The range figures are not measured the same way</H2>
-
-      <P>
-        BYD's page says the Essential's 92 km uses the battery from full down to
-        25%, while the Extended grades run from full down to 20%. The larger
-        battery is therefore helped twice: it holds more, and the test uses more
-        of it. The Dynamic Extended still goes much further, 48 km on paper, but
-        do not treat the two numbers as a pure comparison of batteries.
-      </P>
 
       <H2 id="equipment">What the middle grade adds</H2>
 

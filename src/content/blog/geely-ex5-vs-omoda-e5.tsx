@@ -60,13 +60,13 @@ export default function Body() {
             "430 km (BX and EX)",
           ],
           ["Battery", "Not found for these grades", "58.9 kWh LFP"],
-          ["Power", "160 kW (British press figure)", "150 kW"],
+          ["Power", "Not found for these grades", "150 kW"],
           ["0–100 km/h", "7.4 s", "7.6 s"],
           ["DC charging, 30–80%", "About 20 minutes", "28 minutes"],
           ["AC charging", "11 kW", "6.6 kW, or 10.3 kW on three-phase"],
           ["Centre screen", "15.4-inch", "Twin 12.3-inch screens"],
           ["Head-up display", "Inspire only", "Not found"],
-          ["Length", "4,615 mm (British press figure)", "4,424 mm"],
+          ["Length", "Not found", "4,424 mm"],
         ]}
         caption={
           'Makers\' right-hand-drive pages, read on 31 December 2026. "Not found" means the pages we read do not state it.'

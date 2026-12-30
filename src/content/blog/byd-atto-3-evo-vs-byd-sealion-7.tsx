@@ -114,14 +114,14 @@ export default function Body() {
         </LI>
       </UL>
 
-      <H2 id="british">British versions narrow the gap</H2>
+      <H2 id="british">Why a British review may disagree</H2>
 
       <P>
-        In the UK, BYD sells an all-wheel-drive Atto 3 EVO, the Excellence,
-        rated at 292 miles. It also sells a Sealion 7 Excellence with a 91.3 kWh
-        battery, 230 kW charging and 312 miles, against 316 miles for the
-        rear-drive Atto 3 EVO. So the smaller car still leads on range there, by
-        very little, and the Sealion takes the lead on charging.
+        BYD sells different grades in the UK. Its Atto 3 EVO Excellence has a
+        second motor, and its Sealion 7 Excellence has a 91.3 kWh battery that
+        charges at up to 230 kW. A review of those two cars can reach the
+        opposite conclusion on traction or charging and still be right. Check
+        the grade before you apply it to the cars here.
       </P>
 
       <P>
