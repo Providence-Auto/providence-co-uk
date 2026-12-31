@@ -37,8 +37,8 @@ export default function Body() {
             ferry shipping.
           </>,
           <>
-            The trap: <Strong>EU-built cars imported from Britain</Strong> still pay
-            the full 10% duty.
+            The trap: <Strong>EU-built cars imported from Britain</Strong> still
+            pay the full 10% duty.
           </>,
         ]}
       />
@@ -85,8 +85,8 @@ export default function Body() {
       />
       <Callout title="This is where money is lost" tone="amber">
         <p>
-          A German premium car imported from Britain was built in the EU, so it pays
-          the full 10% — there&rsquo;s no way around it. And any 0% claim,
+          A German premium car imported from Britain was built in the EU, so it
+          pays the full 10% — there&rsquo;s no way around it. And any 0% claim,
           Japanese or British, needs a valid{" "}
           <Strong>Statement of Origin</Strong>; without it Revenue defaults to
           10%. More on this in{" "}
@@ -152,11 +152,11 @@ export default function Body() {
         0%-duty, right-hand-drive car bought below Irish retail.
       </P>
       <P>
-        Ready to act on Japan specifically? See our{" "}
-        <InlineLink href="/import-japanese-cars-to-ireland">
-          import Japanese cars to Ireland
+        Decided on a source? You can{" "}
+        <InlineLink href="/import-cars-to-ireland">
+          import a car to Ireland
         </InlineLink>{" "}
-        service, or check{" "}
+        from either one, or check{" "}
         <InlineLink href="/blog/cheapest-cars-to-import-to-ireland">
           the cheapest cars to import
         </InlineLink>{" "}

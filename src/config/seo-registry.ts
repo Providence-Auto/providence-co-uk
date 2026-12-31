@@ -71,7 +71,7 @@ export const STATIC_KEYWORDS: Record<string, string> = {
   // Framed on the inquiry, never "dealer car sourcing" — /b2b keeps that phrase
   // (business instruction 2026-09-30).
   "/b2b-inquiry": "B2B inquiry",
-  "/team": "Providence Auto sales team",
+  "/team": "car import consultant",
   "/blog": "car import guides",
   "/latest-news": "car import news",
   "/import-cars-from": "import cars from 7 countries",
@@ -195,12 +195,6 @@ export const KNOWN_CLASHES: (KeywordClash & {
   found: string;
   fix: string;
 })[] = [
-  {
-    keyword: "import cars to Ireland",
-    paths: ["/import-cars-to-ireland", "/blog/importing-cars-to-ireland"],
-    found: "2026-12-29",
-    fix: "The Ireland split: the page is rebuilt as the landing page and keeps the keyword; the guide takes 'how to import a car to Ireland'.",
-  },
   {
     keyword: "import a car to Sri Lanka",
     paths: ["/import-cars-to/sri-lanka", "/blog/importing-a-car-to-sri-lanka"],

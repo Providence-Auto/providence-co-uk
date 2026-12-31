@@ -65,6 +65,14 @@ export const ARTICLE_CTAS = {
     body: "Tell us the make, model and year. You get the landed figure itemised — the price to an Irish port, and the duty, VAT and VRT you pay as the registered owner — before you commit.",
     calculator: true,
   },
+  /** /import-cars-to-ireland — any car, any source country, into Ireland. */
+  irelandAny: {
+    href: "/import-cars-to-ireland#inquiry",
+    label: "Import a car to Ireland",
+    heading: "Ready to import a car to Ireland? See the landed figure first.",
+    body: "Tell us the make, model and year. You get the landed figure itemised — the price to an Irish port, and the duty, VAT and VRT you pay as the registered owner — before you commit.",
+    calculator: true,
+  },
   /** /indian-manufactured-cars. */
   india: {
     href: "/indian-manufactured-cars#inquiry",
@@ -123,6 +131,7 @@ export const ARTICLE_CTA_ROUTES = [
   "/import-japanese-cars/dealership",
   "/import-japanese-cars",
   "/import-japanese-cars-to-ireland",
+  "/import-cars-to-ireland",
   "/indian-manufactured-cars",
   "/japanese-luxury-cars-lhd",
   "/b2b-inquiry",
