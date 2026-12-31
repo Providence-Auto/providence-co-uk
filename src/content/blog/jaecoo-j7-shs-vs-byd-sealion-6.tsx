@@ -27,7 +27,7 @@ export default function Body() {
         items={[
           <>
             Longer electric range on paper: the <Strong>Sealion 6</Strong>, up
-            to 140 km NEDC against the J7 SHS's 106 km.
+            to 140 km NEDC against the J7 SHS's 100 km.
           </>,
           <>
             Both offer <Strong>all-wheel drive</Strong> with a second, rear
@@ -74,7 +74,7 @@ export default function Body() {
           ],
           [
             "Electric range",
-            "106 km NEDC (2WD)",
+            "100 km NEDC (2WD), 80 km (AWD)",
             "92 km, 140 km, 128 km NEDC by grade",
           ],
           [
@@ -95,7 +95,7 @@ export default function Body() {
       <P>
         Both makers quote electric range on the NEDC cycle, so the figures
         compare directly: up to 140 km for the Sealion 6 Dynamic Extended on its
-        26.6 kWh battery, 106 km for the J7 SHS EX+ 2WD. As laboratory figures,
+        26.6 kWh battery, 100 km for the J7 SHS EX+ 2WD. As laboratory figures,
         they rank the two cars rather than predict a day's driving.
       </P>
 

@@ -173,7 +173,7 @@ export const CHINESE_MODELS: ChineseModel[] = [
     slug: "jaecoo-j7-shs",
     make: "Jaecoo",
     model: "J7 SHS",
-    line: "Plug-in hybrid SUV, 106 km electric range (NEDC), 2WD or AWD",
+    line: "Plug-in hybrid SUV, 100 km electric range (NEDC), 2WD or AWD",
   },
   {
     slug: "jaecoo-j8-shs",
