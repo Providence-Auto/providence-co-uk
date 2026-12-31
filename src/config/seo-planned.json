@@ -1,0 +1,3040 @@
+[
+  {
+    "path": "/car-sourcing-for-brokers",
+    "keyword": "car sourcing for brokers",
+    "batch": "L1"
+  },
+  {
+    "path": "/car-sourcing-service",
+    "keyword": "car sourcing service",
+    "batch": "L1"
+  },
+  {
+    "path": "/car-inspection-before-export",
+    "keyword": "car inspection before export from Japan",
+    "batch": "L1"
+  },
+  {
+    "path": "/car-export-documents",
+    "keyword": "car export documents",
+    "batch": "L1"
+  },
+  {
+    "path": "/car-shipping-from-japan",
+    "keyword": "car shipping from Japan",
+    "batch": "L1"
+  },
+  {
+    "path": "/japanese-car-auction-agent",
+    "keyword": "Japanese car auction agent",
+    "batch": "L1"
+  },
+  {
+    "path": "/import-trucks",
+    "keyword": "import used trucks from Japan",
+    "batch": "L1"
+  },
+  {
+    "path": "/import-cars-to",
+    "keyword": "import a car to (by country)",
+    "batch": "L2"
+  },
+  {
+    "path": "/import-cars-to/united-kingdom",
+    "keyword": "import a car to the UK",
+    "batch": "L2"
+  },
+  {
+    "path": "/import-cars-to/kenya",
+    "keyword": "import a car to Kenya",
+    "batch": "L2"
+  },
+  {
+    "path": "/import-cars-to/tanzania",
+    "keyword": "import a car to Tanzania",
+    "batch": "L2"
+  },
+  {
+    "path": "/import-cars-to/uganda",
+    "keyword": "import a car to Uganda",
+    "batch": "L2"
+  },
+  {
+    "path": "/import-cars-to/mauritius",
+    "keyword": "import a car to Mauritius",
+    "batch": "L2"
+  },
+  {
+    "path": "/import-cars-to/seychelles",
+    "keyword": "import a car to Seychelles",
+    "batch": "L2"
+  },
+  {
+    "path": "/import-cars-to/trinidad-and-tobago",
+    "keyword": "import a car to Trinidad and Tobago",
+    "batch": "L2"
+  },
+  {
+    "path": "/import-cars-to/jamaica",
+    "keyword": "import a car to Jamaica",
+    "batch": "L2"
+  },
+  {
+    "path": "/import-cars-to/grenada",
+    "keyword": "import a car to Grenada",
+    "batch": "L2"
+  },
+  {
+    "path": "/import-cars-to/new-zealand",
+    "keyword": "import a car to New Zealand",
+    "batch": "L2"
+  },
+  {
+    "path": "/import-cars-to/sri-lanka",
+    "keyword": "import a car to Sri Lanka",
+    "batch": "L2"
+  },
+  {
+    "path": "/import-cars-to/malta",
+    "keyword": "import a car to Malta",
+    "batch": "L2"
+  },
+  {
+    "path": "/import-cars-to/cyprus",
+    "keyword": "import a car to Cyprus",
+    "batch": "L2"
+  },
+  {
+    "path": "/import-cars-from/japan/kenya",
+    "keyword": "import a car from Japan to Kenya",
+    "batch": "L3"
+  },
+  {
+    "path": "/import-cars-from/japan/tanzania",
+    "keyword": "import a car from Japan to Tanzania",
+    "batch": "L3"
+  },
+  {
+    "path": "/import-cars-from/japan/uganda",
+    "keyword": "import a car from Japan to Uganda",
+    "batch": "L3"
+  },
+  {
+    "path": "/import-cars-from/japan/jamaica",
+    "keyword": "import a car from Japan to Jamaica",
+    "batch": "L3"
+  },
+  {
+    "path": "/import-cars-from/japan/trinidad-and-tobago",
+    "keyword": "import a car from Japan to Trinidad and Tobago",
+    "batch": "L3"
+  },
+  {
+    "path": "/import-cars-from/japan/mauritius",
+    "keyword": "import a car from Japan to Mauritius",
+    "batch": "L3"
+  },
+  {
+    "path": "/import-cars-from/japan/new-zealand",
+    "keyword": "import a car from Japan to New Zealand",
+    "batch": "L3"
+  },
+  {
+    "path": "/import-cars-from/japan/malta",
+    "keyword": "import a car from Japan to Malta",
+    "batch": "L3"
+  },
+  {
+    "path": "/import-cars-from/japan/cyprus",
+    "keyword": "import a car from Japan to Cyprus",
+    "batch": "L3"
+  },
+  {
+    "path": "/import-cars-from/japan/grenada",
+    "keyword": "import a car from Japan to Grenada",
+    "batch": "L3"
+  },
+  {
+    "path": "/import-cars-from/japan/seychelles",
+    "keyword": "import a car from Japan to Seychelles",
+    "batch": "L3"
+  },
+  {
+    "path": "/import-cars-from/japan/sri-lanka",
+    "keyword": "import a car from Japan to Sri Lanka",
+    "batch": "L3"
+  },
+  {
+    "path": "/import-cars-from/united-kingdom/ireland",
+    "keyword": "import a car from the UK to Ireland",
+    "batch": "L4"
+  },
+  {
+    "path": "/import-cars-from/united-kingdom/malta",
+    "keyword": "import a car from the UK to Malta",
+    "batch": "L4"
+  },
+  {
+    "path": "/import-cars-from/united-kingdom/cyprus",
+    "keyword": "import a car from the UK to Cyprus",
+    "batch": "L4"
+  },
+  {
+    "path": "/import-cars-from/united-kingdom/kenya",
+    "keyword": "import a car from the UK to Kenya",
+    "batch": "L4"
+  },
+  {
+    "path": "/import-cars-from/india/kenya",
+    "keyword": "import a car from India to Kenya",
+    "batch": "L4"
+  },
+  {
+    "path": "/import-cars-from/india/tanzania",
+    "keyword": "import a car from India to Tanzania",
+    "batch": "L4"
+  },
+  {
+    "path": "/import-cars-from/india/uganda",
+    "keyword": "import a car from India to Uganda",
+    "batch": "L4"
+  },
+  {
+    "path": "/import-cars-from/india/mauritius",
+    "keyword": "import a car from India to Mauritius",
+    "batch": "L4"
+  },
+  {
+    "path": "/import-cars-from/india/jamaica",
+    "keyword": "import a car from India to Jamaica",
+    "batch": "L4"
+  },
+  {
+    "path": "/import-cars-from/india/trinidad-and-tobago",
+    "keyword": "import a car from India to Trinidad and Tobago",
+    "batch": "L4"
+  },
+  {
+    "path": "/import-cars-from/thailand/kenya",
+    "keyword": "import a car from Thailand to Kenya",
+    "batch": "L4"
+  },
+  { "path": "/import/jdm-cars", "keyword": "import JDM cars", "batch": "L5" },
+  { "path": "/import/kei-cars", "keyword": "import a kei car", "batch": "L5" },
+  {
+    "path": "/import/pickups",
+    "keyword": "import pickup trucks",
+    "batch": "L5"
+  },
+  {
+    "path": "/import/supercars",
+    "keyword": "import supercars from Japan",
+    "batch": "L5"
+  },
+  {
+    "path": "/import/classic-cars",
+    "keyword": "import classic cars",
+    "batch": "L5"
+  },
+  {
+    "path": "/import/fleet-vehicles",
+    "keyword": "fleet vehicle supplier",
+    "batch": "L5"
+  },
+  {
+    "path": "/import-luxury-cars-from-the-uk",
+    "keyword": "import luxury cars from the UK",
+    "batch": "L5"
+  },
+  {
+    "path": "/import/sport-bikes",
+    "keyword": "import sport bikes",
+    "batch": "L5"
+  },
+  {
+    "path": "/import/classic-motorcycles",
+    "keyword": "import classic motorcycles",
+    "batch": "L5"
+  },
+  {
+    "path": "/import/naked-motorcycles",
+    "keyword": "import naked and retro motorcycles",
+    "batch": "L5"
+  },
+  {
+    "path": "/import/off-road-motorcycles",
+    "keyword": "import off-road motorcycles",
+    "batch": "L5"
+  },
+  {
+    "path": "/import-bikes-from/japan",
+    "keyword": "import motorcycles from Japan",
+    "batch": "L5"
+  },
+  {
+    "path": "/import-bikes-from/united-kingdom",
+    "keyword": "import motorcycles from the UK",
+    "batch": "L5"
+  },
+  {
+    "path": "/import-cars-by-make",
+    "keyword": "import cars by make",
+    "batch": "L6"
+  },
+  { "path": "/import-toyota", "keyword": "import a Toyota", "batch": "L6" },
+  { "path": "/import-lexus", "keyword": "import a Lexus", "batch": "L6" },
+  { "path": "/import-nissan", "keyword": "import a Nissan", "batch": "L6" },
+  {
+    "path": "/import-mitsubishi",
+    "keyword": "import a Mitsubishi",
+    "batch": "L6"
+  },
+  { "path": "/import-honda", "keyword": "import a Honda", "batch": "L6" },
+  { "path": "/import-mazda", "keyword": "import a Mazda", "batch": "L6" },
+  { "path": "/import-subaru", "keyword": "import a Subaru", "batch": "L6" },
+  { "path": "/import-suzuki", "keyword": "import a Suzuki", "batch": "L6" },
+  { "path": "/import-isuzu", "keyword": "import a Isuzu", "batch": "L6" },
+  {
+    "path": "/import-land-rover",
+    "keyword": "import a Land Rover",
+    "batch": "L6"
+  },
+  {
+    "path": "/import-mercedes-benz",
+    "keyword": "import a Mercedes-Benz",
+    "batch": "L6"
+  },
+  { "path": "/import-bmw", "keyword": "import a BMW", "batch": "L6" },
+  { "path": "/import-porsche", "keyword": "import a Porsche", "batch": "L6" },
+  { "path": "/import-ferrari", "keyword": "import a Ferrari", "batch": "L6" },
+  { "path": "/import-bentley", "keyword": "import a Bentley", "batch": "L6" },
+  { "path": "/import-hyundai", "keyword": "import a Hyundai", "batch": "L6" },
+  { "path": "/import-yamaha", "keyword": "import a Yamaha", "batch": "L6" },
+  { "path": "/import-kawasaki", "keyword": "import a Kawasaki", "batch": "L6" },
+  {
+    "path": "/import-cars-to/jersey",
+    "keyword": "import a car to Jersey",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-to/zambia",
+    "keyword": "import a car to Zambia",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-to/zimbabwe",
+    "keyword": "import a car to Zimbabwe",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-to/pakistan",
+    "keyword": "import a car to Pakistan",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-to/nepal",
+    "keyword": "import a car to Nepal",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-to/hong-kong",
+    "keyword": "import a car to Hong Kong",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-to/malaysia",
+    "keyword": "import a car to Malaysia",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-to/singapore",
+    "keyword": "import a car to Singapore",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-to/indonesia",
+    "keyword": "import a car to Indonesia",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-to/thailand",
+    "keyword": "import a car to Thailand",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-to/india",
+    "keyword": "import a car to India",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-to/south-africa",
+    "keyword": "import a car to South Africa",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-from/thailand/fiji",
+    "keyword": "import a car from Thailand to Fiji",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-from/japan/usa",
+    "keyword": "JDM import USA",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-from/japan/canada",
+    "keyword": "import JDM car to Canada",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-from/japan/germany",
+    "keyword": "import a Japanese car to Germany",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-from/japan/uae",
+    "keyword": "import a car from Japan to the UAE",
+    "batch": "L8"
+  },
+  {
+    "path": "/import-cars-to/botswana",
+    "keyword": "import a car to Botswana",
+    "batch": "L7"
+  },
+  {
+    "path": "/import-cars-to/barbados",
+    "keyword": "import a car to Barbados",
+    "batch": "L7"
+  },
+  {
+    "path": "/import-cars-to/guyana",
+    "keyword": "import a car to Guyana",
+    "batch": "L7"
+  },
+  {
+    "path": "/import-cars-to/bahamas",
+    "keyword": "import a car to the Bahamas",
+    "batch": "L7"
+  },
+  {
+    "path": "/import-cars-to/fiji",
+    "keyword": "import a car to Fiji",
+    "batch": "L7"
+  },
+  {
+    "path": "/import-cars-to/bangladesh",
+    "keyword": "import a car to Bangladesh",
+    "batch": "L7"
+  },
+  {
+    "path": "/import-cars-to/australia",
+    "keyword": "import a car to Australia",
+    "batch": "L7"
+  },
+  {
+    "path": "/blog/how-to-import-a-car",
+    "keyword": "how to import a car",
+    "batch": "B01"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan",
+    "keyword": "how to import a car from Japan",
+    "batch": "B01"
+  },
+  {
+    "path": "/blog/how-to-verify-a-japanese-auction-sheet",
+    "keyword": "how to verify a Japanese auction sheet",
+    "batch": "B01"
+  },
+  {
+    "path": "/blog/how-to-avoid-car-import-scams",
+    "keyword": "car import scams",
+    "batch": "B01"
+  },
+  {
+    "path": "/blog/how-to-check-a-japanese-car-exporter",
+    "keyword": "verified Japanese car exporter",
+    "batch": "B01"
+  },
+  {
+    "path": "/blog/hybrid-battery-health-check-before-import",
+    "keyword": "hybrid battery health check import",
+    "batch": "B01"
+  },
+  {
+    "path": "/blog/ev-battery-health-check-before-import",
+    "keyword": "EV battery health check before importing",
+    "batch": "B01"
+  },
+  {
+    "path": "/blog/flood-damaged-imported-cars",
+    "keyword": "flood damaged imported cars",
+    "batch": "B01"
+  },
+  {
+    "path": "/blog/japanese-shaken-explained",
+    "keyword": "shaken explained",
+    "batch": "B01"
+  },
+  {
+    "path": "/blog/chademo-vs-ccs-imported-evs",
+    "keyword": "CHAdeMO vs CCS imported EV",
+    "batch": "B01"
+  },
+  {
+    "path": "/blog/shipping-an-electric-car-rules",
+    "keyword": "shipping an electric car rules",
+    "batch": "B01"
+  },
+  {
+    "path": "/blog/hidden-costs-of-importing-a-car",
+    "keyword": "hidden costs of importing a car",
+    "batch": "B01"
+  },
+  {
+    "path": "/blog/how-long-does-it-take-to-import-a-car",
+    "keyword": "how long does it take to import a car",
+    "batch": "B01"
+  },
+  {
+    "path": "/blog/what-happens-if-an-imported-car-fails-inspection",
+    "keyword": "imported car fails inspection",
+    "batch": "B01"
+  },
+  {
+    "path": "/blog/importing-a-car-as-a-returning-resident",
+    "keyword": "returning resident car import",
+    "batch": "B02"
+  },
+  {
+    "path": "/blog/import-or-buy-locally",
+    "keyword": "import a car or buy locally",
+    "batch": "B02"
+  },
+  {
+    "path": "/blog/japanese-auction-houses-explained",
+    "keyword": "Japanese car auction houses",
+    "batch": "B02"
+  },
+  {
+    "path": "/blog/japanese-auction-sheet-translation",
+    "keyword": "Japanese auction sheet translation",
+    "batch": "B02"
+  },
+  {
+    "path": "/blog/auction-or-dealer-stock-in-japan",
+    "keyword": "auction vs dealer stock Japan",
+    "batch": "B02"
+  },
+  {
+    "path": "/blog/what-is-a-grey-import",
+    "keyword": "what is a grey import",
+    "batch": "B02"
+  },
+  {
+    "path": "/blog/what-is-a-jdm-car",
+    "keyword": "what is a JDM car",
+    "batch": "B02"
+  },
+  {
+    "path": "/blog/japanese-car-navigation-to-english",
+    "keyword": "Japanese car navigation to English",
+    "batch": "B02"
+  },
+  {
+    "path": "/blog/how-to-track-a-car-shipment",
+    "keyword": "how to track a car shipment",
+    "batch": "B02"
+  },
+  {
+    "path": "/blog/japanese-domestic-vs-european-spec",
+    "keyword": "Japanese spec vs European spec",
+    "batch": "B02"
+  },
+  {
+    "path": "/blog/how-to-become-a-car-broker",
+    "keyword": "how to become a car broker",
+    "batch": "B02"
+  },
+  {
+    "path": "/blog/car-broker-commission-explained",
+    "keyword": "car broker commission",
+    "batch": "B02"
+  },
+  {
+    "path": "/blog/how-car-brokers-source-cars-overseas",
+    "keyword": "how car brokers source cars overseas",
+    "batch": "B02"
+  },
+  {
+    "path": "/blog/car-broker-or-car-dealer",
+    "keyword": "car broker vs car dealer",
+    "batch": "B02"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-kenya",
+    "keyword": "how to import a car to Kenya",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/kenya-car-import-duty-and-taxes",
+    "keyword": "Kenya car import duty",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/kenya-car-import-age-limit",
+    "keyword": "Kenya car import age limit",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/kenya-car-import-documents",
+    "keyword": "documents to import a car to Kenya",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/registering-an-imported-car-in-kenya",
+    "keyword": "register an imported car in Kenya",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-kenya",
+    "keyword": "best cars to import to Kenya",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/importing-a-hybrid-or-ev-to-kenya",
+    "keyword": "import hybrid or electric car to Kenya",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/importing-cars-to-kenya-for-dealers",
+    "keyword": "importing cars to Kenya for resale",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-tanzania",
+    "keyword": "how to import a car to Tanzania",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/tanzania-car-import-duty-and-taxes",
+    "keyword": "Tanzania car import duty",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/tanzania-car-import-age-limit",
+    "keyword": "Tanzania car import age limit",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/tanzania-car-import-documents",
+    "keyword": "documents to import a car to Tanzania",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/registering-an-imported-car-in-tanzania",
+    "keyword": "register an imported car in Tanzania",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-tanzania",
+    "keyword": "best cars to import to Tanzania",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/importing-a-hybrid-or-ev-to-tanzania",
+    "keyword": "import hybrid or electric car to Tanzania",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/importing-cars-to-tanzania-for-dealers",
+    "keyword": "importing cars to Tanzania for resale",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-uganda",
+    "keyword": "how to import a car to Uganda",
+    "batch": "B03"
+  },
+  {
+    "path": "/blog/uganda-car-import-duty-and-taxes",
+    "keyword": "Uganda car import duty",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/uganda-car-import-age-limit",
+    "keyword": "Uganda car import age limit",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/uganda-car-import-documents",
+    "keyword": "documents to import a car to Uganda",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/registering-an-imported-car-in-uganda",
+    "keyword": "register an imported car in Uganda",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-uganda",
+    "keyword": "best cars to import to Uganda",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/importing-a-hybrid-or-ev-to-uganda",
+    "keyword": "import hybrid or electric car to Uganda",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/importing-cars-to-uganda-for-dealers",
+    "keyword": "importing cars to Uganda for resale",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-jamaica",
+    "keyword": "how to import a car to Jamaica",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/jamaica-car-import-duty-and-taxes",
+    "keyword": "Jamaica car import duty",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/jamaica-car-import-age-limit",
+    "keyword": "Jamaica car import age limit",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/jamaica-car-import-documents",
+    "keyword": "documents to import a car to Jamaica",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/registering-an-imported-car-in-jamaica",
+    "keyword": "register an imported car in Jamaica",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-jamaica",
+    "keyword": "best cars to import to Jamaica",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/importing-a-hybrid-or-ev-to-jamaica",
+    "keyword": "import hybrid or electric car to Jamaica",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/importing-cars-to-jamaica-for-dealers",
+    "keyword": "importing cars to Jamaica for resale",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-trinidad-and-tobago",
+    "keyword": "how to import a car to Trinidad",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/trinidad-and-tobago-car-import-duty-and-taxes",
+    "keyword": "Trinidad car import duty",
+    "batch": "B04"
+  },
+  {
+    "path": "/blog/trinidad-and-tobago-car-import-age-limit",
+    "keyword": "Trinidad car import age limit",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/trinidad-and-tobago-car-import-documents",
+    "keyword": "documents to import a car to Trinidad",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/registering-an-imported-car-in-trinidad-and-tobago",
+    "keyword": "register an imported car in Trinidad",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-trinidad-and-tobago",
+    "keyword": "best cars to import to Trinidad",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/importing-a-hybrid-or-ev-to-trinidad-and-tobago",
+    "keyword": "import hybrid or electric car to Trinidad",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/importing-cars-to-trinidad-and-tobago-for-dealers",
+    "keyword": "importing cars to Trinidad for resale",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-mauritius",
+    "keyword": "how to import a car to Mauritius",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/mauritius-car-import-duty-and-taxes",
+    "keyword": "Mauritius car import duty",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/mauritius-car-import-age-limit",
+    "keyword": "Mauritius car import age limit",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/mauritius-car-import-documents",
+    "keyword": "documents to import a car to Mauritius",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/registering-an-imported-car-in-mauritius",
+    "keyword": "register an imported car in Mauritius",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-mauritius",
+    "keyword": "best cars to import to Mauritius",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/importing-a-hybrid-or-ev-to-mauritius",
+    "keyword": "import hybrid or electric car to Mauritius",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/importing-cars-to-mauritius-for-dealers",
+    "keyword": "importing cars to Mauritius for resale",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-new-zealand",
+    "keyword": "how to import a car to New Zealand",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/new-zealand-car-import-duty-and-taxes",
+    "keyword": "New Zealand car import duty",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/new-zealand-car-import-rules",
+    "keyword": "New Zealand car import rules",
+    "batch": "B05"
+  },
+  {
+    "path": "/blog/new-zealand-car-import-documents",
+    "keyword": "documents to import a car to New Zealand",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/registering-an-imported-car-in-new-zealand",
+    "keyword": "register an imported car in New Zealand",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-new-zealand",
+    "keyword": "best cars to import to New Zealand",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/importing-a-hybrid-or-ev-to-new-zealand",
+    "keyword": "import hybrid or electric car to New Zealand",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/importing-cars-to-new-zealand-for-dealers",
+    "keyword": "importing cars to New Zealand for resale",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-malta",
+    "keyword": "how to import a car to Malta",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/malta-car-import-duty-and-taxes",
+    "keyword": "Malta car import duty",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/malta-car-import-rules",
+    "keyword": "Malta car import rules",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/malta-car-import-documents",
+    "keyword": "documents to import a car to Malta",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/registering-an-imported-car-in-malta",
+    "keyword": "register an imported car in Malta",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-malta",
+    "keyword": "best cars to import to Malta",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/importing-a-hybrid-or-ev-to-malta",
+    "keyword": "import hybrid or electric car to Malta",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/importing-cars-to-malta-for-dealers",
+    "keyword": "importing cars to Malta for resale",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-cyprus",
+    "keyword": "how to import a car to Cyprus",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/cyprus-car-import-duty-and-taxes",
+    "keyword": "Cyprus car import duty",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/cyprus-car-import-rules",
+    "keyword": "Cyprus car import rules",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/cyprus-car-import-documents",
+    "keyword": "documents to import a car to Cyprus",
+    "batch": "B06"
+  },
+  {
+    "path": "/blog/registering-an-imported-car-in-cyprus",
+    "keyword": "register an imported car in Cyprus",
+    "batch": "B07"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-cyprus",
+    "keyword": "best cars to import to Cyprus",
+    "batch": "B07"
+  },
+  {
+    "path": "/blog/importing-a-hybrid-or-ev-to-cyprus",
+    "keyword": "import hybrid or electric car to Cyprus",
+    "batch": "B07"
+  },
+  {
+    "path": "/blog/importing-cars-to-cyprus-for-dealers",
+    "keyword": "importing cars to Cyprus for resale",
+    "batch": "B07"
+  },
+  {
+    "path": "/blog/nct-for-imported-cars",
+    "keyword": "NCT for imported car",
+    "batch": "B07"
+  },
+  {
+    "path": "/blog/nox-levy-explained-ireland",
+    "keyword": "NOx levy explained",
+    "batch": "B07"
+  },
+  {
+    "path": "/blog/best-hybrid-to-import-to-ireland",
+    "keyword": "best hybrid to import to Ireland",
+    "batch": "B07"
+  },
+  {
+    "path": "/blog/best-7-seater-to-import-to-ireland",
+    "keyword": "best 7 seater to import to Ireland",
+    "batch": "B07"
+  },
+  {
+    "path": "/blog/insuring-an-imported-car-in-ireland",
+    "keyword": "insurance for imported car Ireland",
+    "batch": "B07"
+  },
+  {
+    "path": "/blog/are-kei-cars-legal-in-the-uk",
+    "keyword": "are kei cars legal in the UK",
+    "batch": "B07"
+  },
+  {
+    "path": "/blog/speedometer-and-rear-fog-light-conversion-uk",
+    "keyword": "speedo conversion and rear fog light UK",
+    "batch": "B07"
+  },
+  {
+    "path": "/blog/nova-notification-explained",
+    "keyword": "NOVA notification",
+    "batch": "B07"
+  },
+  {
+    "path": "/blog/v55-5-first-registration-explained",
+    "keyword": "V55/5 form",
+    "batch": "B07"
+  },
+  {
+    "path": "/blog/mot-for-imported-cars",
+    "keyword": "MOT for imported cars",
+    "batch": "B07"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-kenya",
+    "keyword": "how to import a car from Japan to Kenya",
+    "batch": "B08"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-tanzania",
+    "keyword": "how to import a car from Japan to Tanzania",
+    "batch": "B08"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-uganda",
+    "keyword": "how to import a car from Japan to Uganda",
+    "batch": "B08"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-jamaica",
+    "keyword": "how to import a car from Japan to Jamaica",
+    "batch": "B08"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-trinidad-and-tobago",
+    "keyword": "how to import a car from Japan to Trinidad and Tobago",
+    "batch": "B08"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-mauritius",
+    "keyword": "how to import a car from Japan to Mauritius",
+    "batch": "B08"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-new-zealand",
+    "keyword": "how to import a car from Japan to New Zealand",
+    "batch": "B08"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-malta",
+    "keyword": "how to import a car from Japan to Malta",
+    "batch": "B08"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-cyprus",
+    "keyword": "how to import a car from Japan to Cyprus",
+    "batch": "B08"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-seychelles",
+    "keyword": "how to import a car from Japan to Seychelles",
+    "batch": "B08"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-grenada",
+    "keyword": "how to import a car from Japan to Grenada",
+    "batch": "B08"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-zambia",
+    "keyword": "how to import a car from Japan to Zambia",
+    "batch": "B08"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-fiji",
+    "keyword": "how to import a car from Japan to Fiji",
+    "batch": "B08"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-pakistan",
+    "keyword": "how to import a car from Japan to Pakistan",
+    "batch": "B08"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-bangladesh",
+    "keyword": "how to import a car from Japan to Bangladesh",
+    "batch": "B08"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-the-uk-to-malta",
+    "keyword": "how to import a car from the UK to Malta",
+    "batch": "B08"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-the-uk-to-cyprus",
+    "keyword": "how to import a car from the UK to Cyprus",
+    "batch": "B09"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-the-uk-to-kenya",
+    "keyword": "how to import a car from the UK to Kenya",
+    "batch": "B09"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-the-uk-to-jersey",
+    "keyword": "how to import a car from the UK to Jersey",
+    "batch": "B09"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-india-to-kenya",
+    "keyword": "how to import a car from India to Kenya",
+    "batch": "B09"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-india-to-tanzania",
+    "keyword": "how to import a car from India to Tanzania",
+    "batch": "B09"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-india-to-uganda",
+    "keyword": "how to import a car from India to Uganda",
+    "batch": "B09"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-india-to-mauritius",
+    "keyword": "how to import a car from India to Mauritius",
+    "batch": "B09"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-india-to-nepal",
+    "keyword": "how to import a car from India to Nepal",
+    "batch": "B09"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-india-to-bangladesh",
+    "keyword": "how to import a car from India to Bangladesh",
+    "batch": "B09"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-thailand-to-kenya",
+    "keyword": "how to import a car from Thailand to Kenya",
+    "batch": "B09"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-thailand-to-fiji",
+    "keyword": "how to import a car from Thailand to Fiji",
+    "batch": "B09"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-australia-to-the-uk",
+    "keyword": "how to import a car from Australia to the UK",
+    "batch": "B09"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-the-usa",
+    "keyword": "how to import a car from Japan to the USA",
+    "batch": "B09"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-canada",
+    "keyword": "how to import a car from Japan to Canada",
+    "batch": "B09"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-from-japan-to-germany",
+    "keyword": "how to import a car from Japan to Germany",
+    "batch": "B09"
+  },
+  {
+    "path": "/blog/toyota-land-cruiser-300-grades-explained",
+    "keyword": "Land Cruiser 300 grades explained",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/toyota-land-cruiser-250-prado-grades-explained",
+    "keyword": "Land Cruiser 250 Prado grades",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/toyota-land-cruiser-70-series-import-guide",
+    "keyword": "import Land Cruiser 70 series",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/toyota-alphard-grades-explained",
+    "keyword": "Toyota Alphard grades explained",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/toyota-alphard-30-and-40-series-explained",
+    "keyword": "Alphard 30 vs 40 series",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/toyota-hilux-grades-explained",
+    "keyword": "Toyota Hilux grades explained",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/isuzu-d-max-import-guide",
+    "keyword": "import Isuzu D-Max",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/mitsubishi-triton-import-guide",
+    "keyword": "import Mitsubishi Triton",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/toyota-hiace-variants-explained",
+    "keyword": "Toyota Hiace variants explained",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/toyota-prius-generations-explained",
+    "keyword": "Toyota Prius generations",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/toyota-aqua-import-guide",
+    "keyword": "import Toyota Aqua",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/honda-fit-hybrid-import-guide",
+    "keyword": "import Honda Fit hybrid",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/honda-vezel-import-guide",
+    "keyword": "import Honda Vezel",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/toyota-c-hr-import-guide",
+    "keyword": "import Toyota C-HR from Japan",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/toyota-corolla-fielder-and-axio-guide",
+    "keyword": "Toyota Fielder and Axio",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/nissan-note-e-power-import-guide",
+    "keyword": "Nissan Note e-Power import",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/nissan-serena-e-power-import-guide",
+    "keyword": "import Nissan Serena e-Power",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/mitsubishi-delica-d5-import-guide",
+    "keyword": "import Mitsubishi Delica D:5",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/toyota-noah-and-voxy-guide",
+    "keyword": "Toyota Noah and Voxy",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/toyota-harrier-import-guide",
+    "keyword": "import Toyota Harrier",
+    "batch": "B10"
+  },
+  {
+    "path": "/blog/toyota-rav4-import-guide",
+    "keyword": "import Toyota RAV4 from Japan",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/subaru-forester-import-guide",
+    "keyword": "import Subaru Forester",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/nissan-x-trail-import-guide",
+    "keyword": "import Nissan X-Trail",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/lexus-lx-grades-explained",
+    "keyword": "Lexus LX grades explained",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/lexus-gx-550-import-guide",
+    "keyword": "import Lexus GX 550",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/range-rover-export-guide",
+    "keyword": "Range Rover export from the UK",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/land-rover-defender-import-guide",
+    "keyword": "import Land Rover Defender",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/mercedes-g-class-import-guide",
+    "keyword": "import Mercedes G-Class",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/nissan-skyline-gt-r-import-guide",
+    "keyword": "import Nissan Skyline GT-R",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/toyota-supra-a80-import-guide",
+    "keyword": "import Toyota Supra MK4",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/mazda-rx-7-fd-import-guide",
+    "keyword": "import Mazda RX-7 FD",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/honda-civic-type-r-generations",
+    "keyword": "Honda Civic Type R generations",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/mitsubishi-lancer-evolution-import-guide",
+    "keyword": "import Lancer Evolution",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/toyota-chaser-jzx100-import-guide",
+    "keyword": "import Toyota Chaser JZX100",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/nissan-silvia-import-guide",
+    "keyword": "import Nissan Silvia",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/honda-nsx-import-guide",
+    "keyword": "import Honda NSX from Japan",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/mazda-mx-5-eunos-roadster-import-guide",
+    "keyword": "import Eunos Roadster",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/toyota-gr-yaris-import-guide",
+    "keyword": "import Toyota GR Yaris",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/mahindra-scorpio-n-import-guide",
+    "keyword": "import Mahindra Scorpio-N",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/mahindra-thar-import-guide",
+    "keyword": "import Mahindra Thar",
+    "batch": "B11"
+  },
+  {
+    "path": "/blog/toyota-innova-hycross-import-guide",
+    "keyword": "import Toyota Innova Hycross",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/nissan-leaf-import-guide",
+    "keyword": "import used Nissan Leaf",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/toyota-crown-import-guide",
+    "keyword": "import Toyota Crown",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/toyota-sienta-import-guide",
+    "keyword": "import Toyota Sienta hybrid",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/honda-freed-import-guide",
+    "keyword": "import Honda Freed",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/toyota-probox-and-succeed-guide",
+    "keyword": "Toyota Probox",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/toyota-vitz-and-yaris-import-guide",
+    "keyword": "import Toyota Vitz",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/toyota-passo-import-guide",
+    "keyword": "import Toyota Passo",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/toyota-ist-import-guide",
+    "keyword": "import Toyota IST",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/toyota-raize-import-guide",
+    "keyword": "import Toyota Raize",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/suzuki-swift-import-guide",
+    "keyword": "import Suzuki Swift from Japan",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/mazda-cx-5-import-guide",
+    "keyword": "import Mazda CX-5 from Japan",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/mazda-demio-import-guide",
+    "keyword": "import Mazda Demio",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/nissan-patrol-y62-import-guide",
+    "keyword": "import Nissan Patrol Y62",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/toyota-fortuner-import-guide",
+    "keyword": "import Toyota Fortuner",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/toyota-mark-x-import-guide",
+    "keyword": "import Toyota Mark X",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/subaru-outback-import-guide",
+    "keyword": "import Subaru Outback",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/lexus-rx-import-guide",
+    "keyword": "import Lexus RX from Japan",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/toyota-land-cruiser-200-import-guide",
+    "keyword": "import Land Cruiser 200",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/mitsubishi-pajero-sport-import-guide",
+    "keyword": "import Pajero Sport",
+    "batch": "B12"
+  },
+  {
+    "path": "/blog/ford-ranger-import-guide",
+    "keyword": "import Ford Ranger",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/byd-atto-3-rhd-import-guide",
+    "keyword": "import BYD Atto 3 RHD",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/nissan-elgrand-import-guide",
+    "keyword": "import Nissan Elgrand",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/honda-step-wgn-import-guide",
+    "keyword": "import Honda Step WGN",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/honda-odyssey-import-guide",
+    "keyword": "import Honda Odyssey from Japan",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/toyota-granvia-import-guide",
+    "keyword": "import Toyota Granvia",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/honda-n-box-import-guide",
+    "keyword": "import Honda N-Box",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/daihatsu-copen-import-guide",
+    "keyword": "import Daihatsu Copen",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/ford-everest-import-guide",
+    "keyword": "import Ford Everest",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/toyota-alphard-vs-vellfire",
+    "keyword": "Alphard vs Vellfire",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/land-cruiser-300-vs-nissan-patrol-y63",
+    "keyword": "Land Cruiser 300 vs Patrol",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/prado-250-vs-land-cruiser-300",
+    "keyword": "Prado 250 vs Land Cruiser 300",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/hilux-vs-d-max-vs-triton",
+    "keyword": "Hilux vs D-Max vs Triton",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/toyota-aqua-vs-honda-fit-hybrid",
+    "keyword": "Aqua vs Fit hybrid",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/honda-vezel-vs-toyota-c-hr",
+    "keyword": "Vezel vs C-HR",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/nissan-skyline-r33-vs-r34",
+    "keyword": "R33 vs R34",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/japan-vs-uk-cars-for-kenya",
+    "keyword": "Japan vs UK cars Kenya",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/india-built-vs-japan-built-suzuki-swift",
+    "keyword": "Indian vs Japanese Swift",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/toyota-alphard-vs-lexus-lm",
+    "keyword": "Alphard vs Lexus LM",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/range-rover-vs-mercedes-g-class",
+    "keyword": "Range Rover vs G-Class",
+    "batch": "B13"
+  },
+  {
+    "path": "/blog/gcc-spec-vs-japan-spec-land-cruiser",
+    "keyword": "GCC spec vs Japan spec Land Cruiser",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/australian-vs-thai-built-hilux",
+    "keyword": "Australian vs Thai Hilux",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/nissan-leaf-40-vs-62-kwh",
+    "keyword": "Leaf 40kWh vs 62kWh",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/outlander-phev-vs-rav4-phev",
+    "keyword": "Outlander PHEV vs RAV4 PHEV",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/mahindra-scorpio-n-vs-toyota-fortuner",
+    "keyword": "Scorpio-N vs Fortuner",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/grey-import-or-uk-spec-car",
+    "keyword": "grey import vs UK car",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/toyota-noah-vs-voxy",
+    "keyword": "Noah vs Voxy",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/land-cruiser-or-defender-for-safari",
+    "keyword": "Land Cruiser vs Defender for safari",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/best-hybrid-to-import-from-japan",
+    "keyword": "best hybrid to import from Japan",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/best-7-seater-to-import-from-japan",
+    "keyword": "best 7 seater to import from Japan",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/best-4x4-to-import-from-japan",
+    "keyword": "best 4x4 to import from Japan",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/best-jdm-cars-to-import",
+    "keyword": "best JDM cars to import",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/best-kei-cars-to-import",
+    "keyword": "best kei cars to import",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/best-used-ev-to-import",
+    "keyword": "best used EV to import",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/best-japanese-mpv-to-import",
+    "keyword": "best Japanese MPV",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/best-car-for-uber-in-kenya",
+    "keyword": "best car for Uber Kenya",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/best-safari-vehicles-to-import",
+    "keyword": "best safari vehicle",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/best-japanese-luxury-cars-for-lhd-markets",
+    "keyword": "best Japanese luxury cars LHD",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/best-supercars-to-import-from-japan",
+    "keyword": "best supercars to import from Japan",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/best-classic-japanese-cars-to-import",
+    "keyword": "best classic Japanese cars to import",
+    "batch": "B14"
+  },
+  {
+    "path": "/blog/best-japanese-vans-to-import",
+    "keyword": "best Japanese van to import",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/best-cars-to-import-from-the-uk-to-malta",
+    "keyword": "best cars to import from UK to Malta",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/best-family-suv-to-import-to-kenya",
+    "keyword": "best SUV for Kenyan roads",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/how-to-import-a-supercar-from-japan",
+    "keyword": "how to import a supercar from Japan",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/why-are-supercars-cheaper-in-japan",
+    "keyword": "why are supercars cheap in Japan",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/inspecting-a-supercar-before-export",
+    "keyword": "supercar inspection before export",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/enclosed-container-shipping-for-supercars",
+    "keyword": "enclosed car shipping supercar",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/us-25-year-import-rule-explained",
+    "keyword": "25 year rule import",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/canada-15-year-import-rule-explained",
+    "keyword": "Canada 15 year rule",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/eu-individual-approval-for-imported-cars",
+    "keyword": "Einzelgenehmigung imported car",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/left-hand-drive-japanese-luxury-cars-explained",
+    "keyword": "left hand drive Japanese luxury car",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/how-to-import-a-jdm-car",
+    "keyword": "how to import a JDM car",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/are-jdm-cars-a-good-investment",
+    "keyword": "are JDM cars a good investment",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/how-to-import-a-kei-car",
+    "keyword": "how to import a kei car",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/kei-car-camper-conversions",
+    "keyword": "kei camper conversion import",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/how-to-import-a-classic-car",
+    "keyword": "how to import a classic car",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/historic-vehicle-import-relief-uk",
+    "keyword": "historic vehicle import relief UK",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/toyota-land-cruiser-80-classic-guide",
+    "keyword": "import Land Cruiser 80",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/importing-a-classic-car-to-ireland",
+    "keyword": "import classic car Ireland",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/shipping-a-classic-car-in-a-container",
+    "keyword": "classic car shipping container",
+    "batch": "B15"
+  },
+  {
+    "path": "/blog/how-to-import-a-motorcycle-from-japan",
+    "keyword": "import motorcycle from Japan",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/importing-a-motorcycle-to-the-uk",
+    "keyword": "import motorbike to UK",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/msva-test-explained",
+    "keyword": "MSVA test",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/importing-a-motorcycle-to-ireland",
+    "keyword": "import motorcycle to Ireland",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/importing-a-motorcycle-to-new-zealand",
+    "keyword": "import motorcycle to NZ",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/importing-a-motorcycle-to-kenya",
+    "keyword": "import motorbike to Kenya",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/motorcycle-import-documents",
+    "keyword": "motorcycle import documents",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/crate-or-container-for-motorcycle-shipping",
+    "keyword": "crating vs container motorcycle",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/japanese-motorcycle-auctions-explained",
+    "keyword": "Japanese bike auction",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/motorcycle-frame-number-checks",
+    "keyword": "motorcycle frame number check",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/best-japanese-motorcycles-to-import",
+    "keyword": "best motorcycles to import from Japan",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/best-grey-import-400cc-motorcycles",
+    "keyword": "grey import 400cc bikes",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/honda-cb400-super-four-import-guide",
+    "keyword": "import Honda CB400",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/kawasaki-z900rs-import-guide",
+    "keyword": "import Kawasaki Z900RS from Japan",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/yamaha-sr400-import-guide",
+    "keyword": "import Yamaha SR400",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/honda-super-cub-import-guide",
+    "keyword": "import Honda Super Cub",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/royal-enfield-import-guide",
+    "keyword": "import Royal Enfield",
+    "batch": "B16"
+  },
+  {
+    "path": "/blog/honda-cb400-vs-yamaha-xjr400",
+    "keyword": "CB400 vs XJR400",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/how-to-import-a-truck",
+    "keyword": "how to import a truck",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/isuzu-elf-import-guide",
+    "keyword": "import Isuzu Elf",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/mitsubishi-fuso-canter-import-guide",
+    "keyword": "import Mitsubishi Canter",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/hino-dutro-and-ranger-import-guide",
+    "keyword": "import Hino truck",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/toyota-coaster-import-guide",
+    "keyword": "import Toyota Coaster",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/mitsubishi-rosa-import-guide",
+    "keyword": "Rosa bus export",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/toyota-hiace-van-import-guide",
+    "keyword": "import Hiace van from Japan",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/nissan-nv350-caravan-import-guide",
+    "keyword": "import NV350 Caravan",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/tipper-truck-import-guide",
+    "keyword": "import tipper truck from Japan",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/tractor-head-export-from-the-uk",
+    "keyword": "import tractor head from UK",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/truck-export-documents-japan",
+    "keyword": "truck export documents Japan",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/commercial-vehicle-import-age-limits",
+    "keyword": "commercial vehicle import age limit",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/shipping-a-truck-roro-or-flat-rack",
+    "keyword": "RoRo for trucks",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/psv-and-bus-import-rules",
+    "keyword": "bus import rules",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/isuzu-vs-hino-vs-fuso",
+    "keyword": "Isuzu vs Hino vs Fuso",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/toyota-coaster-vs-mitsubishi-rosa",
+    "keyword": "Coaster vs Rosa",
+    "batch": "B17"
+  },
+  {
+    "path": "/blog/how-to-start-a-car-import-business",
+    "keyword": "how to start a car import business",
+    "batch": "B18"
+  },
+  {
+    "path": "/blog/is-importing-cars-profitable",
+    "keyword": "is importing cars profitable",
+    "batch": "B18"
+  },
+  {
+    "path": "/blog/pricing-imported-stock",
+    "keyword": "how to price imported cars",
+    "batch": "B18"
+  },
+  {
+    "path": "/blog/what-sells-fastest-in-kenya",
+    "keyword": "fastest selling imported cars Kenya",
+    "batch": "B18"
+  },
+  {
+    "path": "/blog/what-sells-fastest-in-jamaica",
+    "keyword": "best cars to import and sell Jamaica",
+    "batch": "B18"
+  },
+  {
+    "path": "/blog/importing-motorcycles-for-resale",
+    "keyword": "importing motorcycles for resale",
+    "batch": "B18"
+  },
+  {
+    "path": "/blog/importing-trucks-for-resale",
+    "keyword": "importing trucks for resale",
+    "batch": "B18"
+  },
+  {
+    "path": "/blog/safari-vehicle-fleet-import",
+    "keyword": "safari Land Cruiser fleet",
+    "batch": "B18"
+  },
+  {
+    "path": "/blog/ngo-vehicle-procurement",
+    "keyword": "NGO vehicle procurement",
+    "batch": "B18"
+  },
+  {
+    "path": "/blog/rental-fleet-vehicle-import",
+    "keyword": "rental car fleet import",
+    "batch": "B18"
+  },
+  {
+    "path": "/blog/ride-hailing-fleet-import",
+    "keyword": "ride hailing fleet import",
+    "batch": "B18"
+  },
+  {
+    "path": "/blog/importing-vans-for-a-business",
+    "keyword": "import vans for business",
+    "batch": "B18"
+  },
+  {
+    "path": "/blog/parts-for-japanese-imports-in-africa",
+    "keyword": "Japanese car parts Kenya",
+    "batch": "B18"
+  },
+  {
+    "path": "/blog/servicing-an-imported-hybrid",
+    "keyword": "servicing an imported hybrid",
+    "batch": "B18"
+  },
+  {
+    "path": "/blog/resale-value-of-imported-cars",
+    "keyword": "resale value of imported cars",
+    "batch": "B18"
+  },
+  {
+    "path": "/blog/servicing-a-jdm-car",
+    "keyword": "servicing a JDM car",
+    "batch": "B18"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-seychelles",
+    "keyword": "how to import a car to Seychelles",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/seychelles-car-import-duty-and-taxes",
+    "keyword": "Seychelles car import duty",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/seychelles-car-import-age-limit",
+    "keyword": "Seychelles car import age limit",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-seychelles",
+    "keyword": "best cars to import to Seychelles",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/seychelles-car-import-documents",
+    "keyword": "documents to import a car to Seychelles",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-grenada",
+    "keyword": "how to import a car to Grenada",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/grenada-car-import-duty-and-taxes",
+    "keyword": "Grenada car import duty",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/grenada-car-import-age-limit",
+    "keyword": "Grenada car import age limit",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-grenada",
+    "keyword": "best cars to import to Grenada",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/grenada-car-import-documents",
+    "keyword": "documents to import a car to Grenada",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-zambia",
+    "keyword": "how to import a car to Zambia",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/zambia-car-import-duty-and-taxes",
+    "keyword": "Zambia car import duty",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/zambia-car-import-age-limit",
+    "keyword": "Zambia car import age limit",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-zambia",
+    "keyword": "best cars to import to Zambia",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/zambia-car-import-documents",
+    "keyword": "documents to import a car to Zambia",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-zimbabwe",
+    "keyword": "how to import a car to Zimbabwe",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/zimbabwe-car-import-duty-and-taxes",
+    "keyword": "Zimbabwe car import duty",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/zimbabwe-car-import-age-limit",
+    "keyword": "Zimbabwe car import age limit",
+    "batch": "B19"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-zimbabwe",
+    "keyword": "best cars to import to Zimbabwe",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/zimbabwe-car-import-documents",
+    "keyword": "documents to import a car to Zimbabwe",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-botswana",
+    "keyword": "how to import a car to Botswana",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/botswana-car-import-duty-and-taxes",
+    "keyword": "Botswana car import duty",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/botswana-car-import-age-limit",
+    "keyword": "Botswana car import age limit",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-botswana",
+    "keyword": "best cars to import to Botswana",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/botswana-car-import-documents",
+    "keyword": "documents to import a car to Botswana",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-barbados",
+    "keyword": "how to import a car to Barbados",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/barbados-car-import-duty-and-taxes",
+    "keyword": "Barbados car import duty",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/barbados-car-import-age-limit",
+    "keyword": "Barbados car import age limit",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-barbados",
+    "keyword": "best cars to import to Barbados",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/barbados-car-import-documents",
+    "keyword": "documents to import a car to Barbados",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-guyana",
+    "keyword": "how to import a car to Guyana",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/guyana-car-import-duty-and-taxes",
+    "keyword": "Guyana car import duty",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/guyana-car-import-age-limit",
+    "keyword": "Guyana car import age limit",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-guyana",
+    "keyword": "best cars to import to Guyana",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/guyana-car-import-documents",
+    "keyword": "documents to import a car to Guyana",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-bahamas",
+    "keyword": "how to import a car to the Bahamas",
+    "batch": "B20"
+  },
+  {
+    "path": "/blog/bahamas-car-import-duty-and-taxes",
+    "keyword": "Bahamas car import duty",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/bahamas-car-import-age-limit",
+    "keyword": "Bahamas car import age limit",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-bahamas",
+    "keyword": "best cars to import to the Bahamas",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/bahamas-car-import-documents",
+    "keyword": "documents to import a car to the Bahamas",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-fiji",
+    "keyword": "how to import a car to Fiji",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/fiji-car-import-duty-and-taxes",
+    "keyword": "Fiji car import duty",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/fiji-car-import-age-limit",
+    "keyword": "Fiji car import age limit",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-fiji",
+    "keyword": "best cars to import to Fiji",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/fiji-car-import-documents",
+    "keyword": "documents to import a car to Fiji",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-jersey",
+    "keyword": "how to import a car to Jersey",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/jersey-car-import-duty-and-taxes",
+    "keyword": "Jersey car import duty",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/jersey-car-import-rules",
+    "keyword": "Jersey car import rules",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-jersey",
+    "keyword": "best cars to import to Jersey",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/jersey-car-import-documents",
+    "keyword": "documents to import a car to Jersey",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-pakistan",
+    "keyword": "how to import a car to Pakistan",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/pakistan-car-import-duty-and-taxes",
+    "keyword": "Pakistan car import duty",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/pakistan-car-import-rules",
+    "keyword": "Pakistan car import rules",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-pakistan",
+    "keyword": "best cars to import to Pakistan",
+    "batch": "B21"
+  },
+  {
+    "path": "/blog/pakistan-car-import-documents",
+    "keyword": "documents to import a car to Pakistan",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-bangladesh",
+    "keyword": "how to import a car to Bangladesh",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/bangladesh-car-import-duty-and-taxes",
+    "keyword": "Bangladesh car import duty",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/bangladesh-car-import-age-limit",
+    "keyword": "Bangladesh car import age limit",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-bangladesh",
+    "keyword": "best cars to import to Bangladesh",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/bangladesh-car-import-documents",
+    "keyword": "documents to import a car to Bangladesh",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-hong-kong",
+    "keyword": "how to import a car to Hong Kong",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/hong-kong-car-import-duty-and-taxes",
+    "keyword": "Hong Kong car import duty",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/hong-kong-car-import-rules",
+    "keyword": "Hong Kong car import rules",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-hong-kong",
+    "keyword": "best cars to import to Hong Kong",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/hong-kong-car-import-documents",
+    "keyword": "documents to import a car to Hong Kong",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-malaysia",
+    "keyword": "how to import a car to Malaysia",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/malaysia-car-import-duty-and-taxes",
+    "keyword": "Malaysia car import duty",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/malaysia-car-import-rules",
+    "keyword": "Malaysia car import rules",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-malaysia",
+    "keyword": "best cars to import to Malaysia",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/malaysia-car-import-documents",
+    "keyword": "documents to import a car to Malaysia",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-nepal",
+    "keyword": "how to import a car to Nepal",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/nepal-car-import-duty-and-taxes",
+    "keyword": "Nepal car import duty",
+    "batch": "B22"
+  },
+  {
+    "path": "/blog/nepal-car-import-age-limit",
+    "keyword": "Nepal car import age limit",
+    "batch": "B23"
+  },
+  {
+    "path": "/blog/best-cars-to-import-to-nepal",
+    "keyword": "best cars to import to Nepal",
+    "batch": "B23"
+  },
+  {
+    "path": "/blog/nepal-car-import-documents",
+    "keyword": "documents to import a car to Nepal",
+    "batch": "B23"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-australia",
+    "keyword": "how to import a car to Australia",
+    "batch": "B23"
+  },
+  {
+    "path": "/blog/australia-car-import-rules",
+    "keyword": "Australia car import rules",
+    "batch": "B23"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-singapore",
+    "keyword": "how to import a car to Singapore",
+    "batch": "B23"
+  },
+  {
+    "path": "/blog/singapore-car-import-rules",
+    "keyword": "Singapore car import rules",
+    "batch": "B23"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-indonesia",
+    "keyword": "how to import a car to Indonesia",
+    "batch": "B23"
+  },
+  {
+    "path": "/blog/indonesia-car-import-rules",
+    "keyword": "Indonesia car import rules",
+    "batch": "B23"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-india",
+    "keyword": "how to import a car to India",
+    "batch": "B23"
+  },
+  {
+    "path": "/blog/india-car-import-rules",
+    "keyword": "India car import rules",
+    "batch": "B23"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-thailand",
+    "keyword": "how to import a car to Thailand",
+    "batch": "B23"
+  },
+  {
+    "path": "/blog/thailand-car-import-rules",
+    "keyword": "Thailand car import rules",
+    "batch": "B23"
+  },
+  {
+    "path": "/blog/how-to-import-a-car-to-south-africa",
+    "keyword": "how to import a car to South Africa",
+    "batch": "B23"
+  },
+  {
+    "path": "/blog/south-africa-car-import-rules",
+    "keyword": "South Africa car import rules",
+    "batch": "B23"
+  },
+  {
+    "path": "/blog/registering-a-japanese-import-in-germany",
+    "keyword": "register a Japanese import in Germany",
+    "batch": "B23"
+  },
+  {
+    "path": "/blog/germany-car-import-rules",
+    "keyword": "Germany car import rules",
+    "batch": "B23"
+  },
+  {
+    "path": "/tools/car-import-duty-calculator",
+    "keyword": "car import duty calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/landed-cost-calculator",
+    "keyword": "car landed cost calculator",
+    "batch": "T0"
+  },
+  {
+    "path": "/tools/car-import-quote-checker",
+    "keyword": "car import quote checker",
+    "batch": "T0"
+  },
+  {
+    "path": "/tools/fob-to-cif-calculator",
+    "keyword": "FOB to CIF calculator",
+    "batch": "T0"
+  },
+  {
+    "path": "/tools/compare-car-import-costs",
+    "keyword": "compare car import costs by country",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/import-vs-buy-locally-calculator",
+    "keyword": "import vs buy locally calculator",
+    "batch": "T0"
+  },
+  {
+    "path": "/tools/container-shipping-cost-per-car",
+    "keyword": "container shipping cost per car calculator",
+    "batch": "T0"
+  },
+  {
+    "path": "/tools/demurrage-calculator",
+    "keyword": "car demurrage calculator",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/car-import-currency-calculator",
+    "keyword": "car import currency calculator",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/customs-exchange-rate-checker",
+    "keyword": "customs exchange rate checker",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/marine-insurance-calculator-cars",
+    "keyword": "marine cargo insurance calculator car",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/best-age-to-import-a-car",
+    "keyword": "best age to import a car calculator",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/hybrid-ev-import-tax-comparison",
+    "keyword": "hybrid vs electric car import tax calculator",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/motorcycle-import-duty-calculator",
+    "keyword": "motorcycle import duty calculator",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/truck-import-duty-calculator",
+    "keyword": "truck import duty calculator",
+    "batch": "T4"
+  },
+  {
+    "path": "/tools/classic-car-import-tax-calculator",
+    "keyword": "classic car import tax calculator",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/imported-car-running-cost-calculator",
+    "keyword": "imported car running cost calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/can-i-import-this-car",
+    "keyword": "can I import this car checker",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/car-import-permit-checker",
+    "keyword": "car import permit checker",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/right-hand-drive-countries",
+    "keyword": "right hand drive countries map",
+    "batch": "T0"
+  },
+  {
+    "path": "/tools/25-year-import-rule-calculator",
+    "keyword": "25 year import rule calculator",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/jdm-cars-turning-25",
+    "keyword": "JDM cars turning 25",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/canada-15-year-import-rule-calculator",
+    "keyword": "Canada 15 year import rule calculator",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/uk-vehicle-approval-checker",
+    "keyword": "UK vehicle approval checker",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/transfer-of-residence-car-relief",
+    "keyword": "transfer of residence car relief checker",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/car-origin-duty-checker",
+    "keyword": "preferential origin checker for cars",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/ulez-check-imported-car",
+    "keyword": "ULEZ check imported car",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/historic-vehicle-status-checker",
+    "keyword": "historic vehicle status checker",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/imported-ev-charging-checker",
+    "keyword": "imported EV charging compatibility checker",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/shipping-an-ev-checker",
+    "keyword": "can I ship an electric car checker",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/dealer-import-licence-checker",
+    "keyword": "car dealer import licence checker",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/japanese-auction-sheet-decoder",
+    "keyword": "Japanese auction sheet decoder",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/auction-sheet-translator",
+    "keyword": "auction sheet translator",
+    "batch": "T4"
+  },
+  {
+    "path": "/tools/japanese-year-converter",
+    "keyword": "Japanese era year converter",
+    "batch": "T0"
+  },
+  {
+    "path": "/tools/japanese-chassis-code-lookup",
+    "keyword": "Japanese chassis code lookup",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/vin-country-of-origin",
+    "keyword": "VIN country of origin checker",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/mileage-discrepancy-checker",
+    "keyword": "mileage discrepancy checker",
+    "batch": "T0"
+  },
+  {
+    "path": "/tools/uk-mot-mileage-history",
+    "keyword": "UK car mileage history before export",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/uk-car-check-before-export",
+    "keyword": "UK car check before export",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/japanese-export-certificate-translator",
+    "keyword": "Japanese export certificate translation",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/used-car-import-inspection-checklist",
+    "keyword": "used car import inspection checklist",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/flood-damage-car-checker",
+    "keyword": "flood damaged car checker",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/ev-battery-health-calculator",
+    "keyword": "EV battery health calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/car-exporter-scam-check",
+    "keyword": "car exporter scam checker",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/tyre-date-code-reader",
+    "keyword": "tyre date code reader",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/japanese-car-recall-check",
+    "keyword": "Japanese car recall check",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/japanese-car-paint-code-finder",
+    "keyword": "Japanese car paint code finder",
+    "batch": "T4"
+  },
+  {
+    "path": "/tools/japanese-car-grade-finder",
+    "keyword": "Japanese car grade finder",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/car-import-profit-calculator",
+    "keyword": "car import profit calculator",
+    "batch": "T0"
+  },
+  {
+    "path": "/tools/maximum-auction-bid-calculator",
+    "keyword": "maximum auction bid calculator car",
+    "batch": "T0"
+  },
+  {
+    "path": "/tools/car-container-loading-calculator",
+    "keyword": "how many cars fit in a container calculator",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/bulk-landed-cost-calculator",
+    "keyword": "bulk car landed cost calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/car-stock-holding-cost-calculator",
+    "keyword": "car stock holding cost calculator",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/stock-turn-calculator-car-dealer",
+    "keyword": "car dealer stock turn calculator",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/car-import-break-even-calculator",
+    "keyword": "car import break even calculator",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/margin-vs-markup-calculator-car-dealer",
+    "keyword": "car dealer margin vs markup calculator",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/vat-margin-scheme-calculator-cars",
+    "keyword": "VAT margin scheme calculator cars",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/postponed-vat-accounting-calculator",
+    "keyword": "postponed VAT accounting calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/import-car-preparation-cost-calculator",
+    "keyword": "import car preparation cost calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/car-broker-commission-calculator",
+    "keyword": "car broker commission calculator",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/dealer-import-planner",
+    "keyword": "dealer car import planner",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/japan-used-car-export-statistics",
+    "keyword": "Japan used car export statistics",
+    "batch": "T4"
+  },
+  {
+    "path": "/tools/car-import-document-checklist-generator",
+    "keyword": "car import document checklist generator",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/car-import-timeline-calculator",
+    "keyword": "car import timeline calculator",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/car-hs-code-finder",
+    "keyword": "car HS code finder",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/car-cbm-calculator",
+    "keyword": "car CBM calculator",
+    "batch": "T0"
+  },
+  {
+    "path": "/tools/incoterms-chart-for-cars",
+    "keyword": "Incoterms chart for cars",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/roro-or-container-calculator",
+    "keyword": "RoRo or container calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/commercial-invoice-template-car-export",
+    "keyword": "commercial invoice template car export",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/proforma-invoice-generator-cars",
+    "keyword": "proforma invoice generator for cars",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/bill-of-lading-checker",
+    "keyword": "bill of lading checker",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/car-import-deadline-calculator",
+    "keyword": "car import registration deadline calculator",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/v55-5-form-guide",
+    "keyword": "V55/5 form guide",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/car-import-port-finder",
+    "keyword": "car import port finder",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/vehicle-biosecurity-checklist",
+    "keyword": "vehicle biosecurity checklist",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/imported-car-registration-checklist",
+    "keyword": "imported car registration checklist",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/odometer-km-to-miles-converter",
+    "keyword": "odometer km to miles converter",
+    "batch": "T0"
+  },
+  {
+    "path": "/tools/km-h-to-mph-speedometer-chart",
+    "keyword": "km/h to mph speedometer chart",
+    "batch": "T0"
+  },
+  {
+    "path": "/tools/km-per-litre-to-mpg-converter",
+    "keyword": "km/L to mpg converter",
+    "batch": "T0"
+  },
+  {
+    "path": "/tools/imported-car-co2-calculator",
+    "keyword": "imported car CO2 calculator",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/tyre-size-speedometer-calculator",
+    "keyword": "tyre size speedometer calculator",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/japanese-car-button-translator",
+    "keyword": "Japanese car button translator",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/imported-car-road-tax-calculator",
+    "keyword": "imported car road tax calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/what-car-should-i-import",
+    "keyword": "what car should I import quiz",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/which-country-to-import-a-car-from",
+    "keyword": "which country to import a car from quiz",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/compare-imported-cars",
+    "keyword": "compare imported cars side by side",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/car-size-comparison-tool",
+    "keyword": "car size comparison tool",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/jdm-car-names",
+    "keyword": "JDM car names equivalent",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/right-hand-drive-release-tracker",
+    "keyword": "right hand drive release tracker",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/japanese-car-auction-calendar",
+    "keyword": "Japanese car auction calendar",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/ps-to-bhp-converter",
+    "keyword": "PS to bhp converter",
+    "batch": "T0"
+  },
+  {
+    "path": "/tools/power-to-weight-ratio-calculator-cars",
+    "keyword": "car power to weight ratio calculator",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/japanese-engine-code-lookup",
+    "keyword": "Japanese engine code lookup",
+    "batch": "T4"
+  },
+  {
+    "path": "/tools/classic-car-price-inflation-calculator",
+    "keyword": "classic car price inflation calculator",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/car-restoration-cost-calculator",
+    "keyword": "car restoration cost calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/classic-car-provenance-checklist",
+    "keyword": "classic car provenance checklist",
+    "batch": "T3"
+  },
+  {
+    "path": "/tools/car-collection-inventory-template",
+    "keyword": "car collection inventory template",
+    "batch": "T2"
+  },
+  { "path": "/tools/jdm-car-quiz", "keyword": "JDM car quiz", "batch": "T4" },
+  {
+    "path": "/tools/car-import-rule-changes",
+    "keyword": "car import rule changes",
+    "batch": "T1"
+  },
+  {
+    "path": "/tools/yen-car-import-cost-tracker",
+    "keyword": "yen car import cost tracker",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/car-import-rules-by-country-data",
+    "keyword": "car import rules by country data",
+    "batch": "T2"
+  },
+  {
+    "path": "/tools/embed-car-import-calculator",
+    "keyword": "embed car import calculator",
+    "batch": "T4"
+  },
+  {
+    "path": "/uk-car-import-tax-calculator",
+    "keyword": "UK car import tax calculator",
+    "batch": "T1"
+  },
+  {
+    "path": "/kenya-car-import-duty-calculator",
+    "keyword": "Kenya car import duty calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/tanzania-car-import-tax-calculator",
+    "keyword": "Tanzania car import tax calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/uganda-car-import-tax-calculator",
+    "keyword": "Uganda car import tax calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/jamaica-car-import-duty-calculator",
+    "keyword": "Jamaica car import duty calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/trinidad-car-import-duty-calculator",
+    "keyword": "Trinidad car import duty calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/mauritius-car-import-duty-calculator",
+    "keyword": "Mauritius car import duty calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/cyprus-car-import-tax-calculator",
+    "keyword": "Cyprus car import tax calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/malta-car-registration-tax-calculator",
+    "keyword": "Malta car registration tax calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/new-zealand-car-import-cost-calculator",
+    "keyword": "New Zealand car import cost calculator",
+    "batch": "T2"
+  },
+  {
+    "path": "/sri-lanka-vehicle-import-tax-calculator",
+    "keyword": "Sri Lanka vehicle import tax calculator",
+    "batch": "T3"
+  },
+  {
+    "path": "/seychelles-car-import-tax-calculator",
+    "keyword": "Seychelles car import tax calculator",
+    "batch": "T3"
+  },
+  {
+    "path": "/grenada-car-import-duty-calculator",
+    "keyword": "Grenada car import duty calculator",
+    "batch": "T3"
+  },
+  {
+    "path": "/zambia-car-import-duty-calculator",
+    "keyword": "Zambia car import duty calculator",
+    "batch": "T4"
+  },
+  {
+    "path": "/zimbabwe-car-import-duty-calculator",
+    "keyword": "Zimbabwe car import duty calculator",
+    "batch": "T4"
+  },
+  {
+    "path": "/botswana-car-import-duty-calculator",
+    "keyword": "Botswana car import duty calculator",
+    "batch": "T4"
+  },
+  {
+    "path": "/barbados-car-import-duty-calculator",
+    "keyword": "Barbados car import duty calculator",
+    "batch": "T4"
+  },
+  {
+    "path": "/guyana-car-import-tax-calculator",
+    "keyword": "Guyana car import tax calculator",
+    "batch": "T4"
+  },
+  {
+    "path": "/bahamas-car-import-duty-calculator",
+    "keyword": "Bahamas car import duty calculator",
+    "batch": "T4"
+  },
+  {
+    "path": "/fiji-car-import-duty-calculator",
+    "keyword": "Fiji car import duty calculator",
+    "batch": "T4"
+  }
+]

@@ -68,6 +68,13 @@ export function pathnameToSource(pathname: string): string {
       .replace(/\b\w/g, (c) => c.toUpperCase());
     return `Auction Car: ${car}`;
   }
+  if (slug.startsWith("import-cars-to/")) {
+    const country = slug
+      .slice("import-cars-to/".length)
+      .replace(/-/g, " ")
+      .replace(/\b\w/g, (c) => c.toUpperCase());
+    return `Import to ${country}`;
+  }
   if (slug.startsWith("campaigns/"))
     return `Campaign: ${slug.replace("campaigns/", "")}`;
   // Prettify unknown slugs: kebab-case → Title Case

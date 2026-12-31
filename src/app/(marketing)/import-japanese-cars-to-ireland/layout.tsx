@@ -14,7 +14,7 @@ import {
 // metadata, and with no canonical of its own Google had to choose between this
 // page and its two near-siblings:
 //
-//   /import-cars-to-ireland  — the cost mechanics for ANY car into Ireland
+//   /import-cars-to-ireland  — importing ANY car, from any source, into Ireland
 //   /import-japanese-cars    — sourcing from Japan into ANY destination
 //   this page                — the intersection: a Japanese car, into Ireland
 //
