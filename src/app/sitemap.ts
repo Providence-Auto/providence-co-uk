@@ -13,6 +13,11 @@ import { BLOG_BASE_PATH, BLOG_POSTS } from "@/config/blog";
 import { CHINESE_CARS_PATH, CHINESE_CARS_TAG } from "@/config/chinese-cars";
 import { COUNTRY_BASE_PATH, SOURCE_COUNTRY_PAGES } from "@/config/countries";
 import {
+  destinationIndexable,
+  destinationPagePath,
+} from "@/config/destination-page";
+import { DESTINATION_PAGES } from "@/config/destination-pages";
+import {
   getPopulatedCategories,
   NEWS_ARTICLES,
   NEWS_BASE_PATH,
@@ -123,6 +128,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly" as const,
     priority: 0.9,
   }));
+
+  // Destination landing pages. One that is short of its sourced facts is
+  // noindex, so it is not listed.
+  const destinationRoutes = DESTINATION_PAGES.filter(destinationIndexable).map(
+    (page) => ({
+      url: `${baseUrl}${destinationPagePath(page)}`,
+      lastModified: new Date(page.checked),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    }),
+  );
 
   // 1a-i. The Japanese auction cars list, and each car on it: a car is
   // indexed until its auction day, then noindex, so only the upcoming ones
@@ -317,6 +333,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...stockRoutes,
     ...dealerGalleryRoutes,
     ...countryRoutes,
+    ...destinationRoutes,
     ...auctionRoutes,
     ...bikeSourceRoutes,
     ...blogRoutes,

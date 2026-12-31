@@ -334,6 +334,13 @@ standard FAQ and the test that enforces title length, description length,
 answer length and "only Japan bids at auction" sit beside them. Add a country
 by adding an entry — never by forking the template.
 
+**Destination pages ("Import a car to <country>")** share one template,
+`src/app/(marketing)/import-cars-to/[destination]/DestinationLanding.tsx`. A
+country is one entry in `DESTINATION_PAGES`; how to add it is at the top of
+`src/config/destination-page.ts`. A fact read from an authority names its
+`source`, and a page with fewer than five of those, or no source route with a
+sourced rule, is `noindex` and out of the sitemap until it has them.
+
 ### Car imagery: the car must exist, match, and carry the right plate
 
 **Before adding or replacing any photograph of a car** — on a car page, a
@@ -409,6 +416,8 @@ The short version:
 /import-japanese-cars/dealership          B2B: UK dealerships buying Japanese stock
 /import-cars-from          Import-from hub (was /source-cars-from, which 301s)
 /import-cars-from/[country] One page per country we buy in
+/import-cars-to/[destination] One page per country we ship to, once written
+/import-cars-to-ireland    Ireland's page: same template, older address
 /import-cars-from/japan/auction-cars        Upcoming Japanese auction cars
 /import-cars-from/japan/auction-cars/[slug] One auction car (indexed until its auction day)
 /b2b-inquiry               B2B inquiry landing page: market check + 3-step dealer form (contact first, dealership optional)
