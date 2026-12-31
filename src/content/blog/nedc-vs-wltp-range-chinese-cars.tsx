@@ -12,7 +12,7 @@ import {
 } from "@/components/blog/prose";
 
 // BYD Sealion 7 and Atto 3 EVO pages (both cycles for each grade), read 31
-// December 2026. Jaecoo J7 SHS and Omoda C9 SHS: the maker's model pages
+// December 2026. Omoda C9 SHS: the maker's model pages
 // (NEDC) and specification sheets (WLTP), read 22 December 2026. Test
 // conditions: Kia UK's NEDC and WLTP comparison.
 
@@ -47,10 +47,9 @@ export default function Body() {
 
       <P>
         WLTP range is lower than NEDC range for the same car because the test is
-        harder. On the BYD Sealion 7, BYD Atto 3 EVO, Jaecoo J7 SHS and Omoda C9
-        SHS, the makers' own WLTP figures are 12% to 16% below their NEDC
-        figures. Compare cars on WLTP, and treat an NEDC-only number as
-        optimistic.
+        harder. On the BYD Sealion 7, BYD Atto 3 EVO and Omoda C9 SHS, the
+        makers' own WLTP figures are 12% to 16% below their NEDC figures.
+        Compare cars on WLTP, and treat an NEDC-only number as optimistic.
       </P>
 
       <H2 id="table">The gap on six versions</H2>
@@ -62,7 +61,6 @@ export default function Body() {
           ["BYD Sealion 7 Performance (electric)", "542 km", "456 km", "15.9%"],
           ["BYD Atto 3 EVO Dynamic (electric)", "480 km", "420 km", "12.5%"],
           ["BYD Atto 3 EVO Premium (electric)", "600 km", "510 km", "15.0%"],
-          ["Jaecoo J7 SHS, 2WD (electric range)", "106 km", "90 km", "15.1%"],
           ["Omoda C9 SHS (electric range)", "169 km", "149 km", "11.8%"],
         ]}
         caption="Makers' published figures. The percentages are our arithmetic."
@@ -107,10 +105,9 @@ export default function Body() {
 
       <Disclaimer>
         Ranges are laboratory figures published by the makers: BYD's Sealion 7
-        and Atto 3 EVO pages, read on 31 December 2026, and Jaecoo's and Omoda's
-        model pages and specification sheets, read on 22 December 2026. Test
-        speeds are as published by Kia UK. Real range varies with speed,
-        temperature and load.
+        and Atto 3 EVO pages, read on 31 December 2026, and Omoda's model pages
+        and specification sheets, read on 22 December 2026. Test speeds are as
+        published by Kia UK. Real range varies with speed, temperature and load.
       </Disclaimer>
     </>
   );

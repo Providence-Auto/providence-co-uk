@@ -1515,7 +1515,7 @@ export default function IrelandCostCalculator() {
                   UK-built hatch should not land on a Japanese-import pitch.
                   Deep-linked to #inquiry because intent is highest right here —
                   the reader has their number and wants the form, not the top of
-                  a long reference page. */}
+                  the page. */}
                 <Link
                   href="/import-cars-to-ireland#inquiry"
                   className="group flex items-center justify-between w-full px-7 py-5 bg-sky-500 hover:bg-sky-600 text-white rounded-2xl font-bold text-base transition-feedback shadow-[0_10px_40px_rgba(14,165,233,0.25)]"
@@ -1727,14 +1727,14 @@ export default function IrelandCostCalculator() {
               calculator answers "how much for this car", and the next question
               is almost always "is this the right car to be importing at all". */}
             <Link
-              href="/import-cars-to-ireland"
+              href="/blog/importing-cars-to-ireland"
               className="group mb-4 flex flex-col rounded-2xl border border-sky-500/20 bg-sky-50/50 p-6 transition-feedback hover:border-sky-500/40 hover:bg-sky-50"
             >
               <span className="text-[10px] font-bold tracking-[0.25em] text-sky-600 uppercase mb-2">
                 Start here
               </span>
               <span className="text-lg font-bold text-black group-hover:text-sky-600 transition-colors">
-                Importing a car to Ireland: the complete cost guide
+                How to import a car to Ireland: the complete guide
               </span>
               <span className="mt-1.5 text-sm text-zinc-500 font-light max-w-2xl">
                 How customs duty, VAT, VRT and the NOx levy stack up — plus

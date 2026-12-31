@@ -653,7 +653,7 @@ export const CHINESE_RHD_POSTS: BlogPost[] = [
     faqs: [
       {
         q: "Which has the longer electric range, the J7 SHS or the Sealion 6?",
-        a: "On each maker's NEDC figures, the Sealion 6 Dynamic Extended quotes up to 140 km and the J7 SHS EX+ 2WD 106 km. Both are NEDC, so they compare directly.",
+        a: "On each maker's NEDC figures, the Sealion 6 Dynamic Extended quotes up to 140 km and the J7 SHS EX+ 2WD 100 km. Both are NEDC, so they compare directly.",
       },
       {
         q: "Do both come with all-wheel drive?",
