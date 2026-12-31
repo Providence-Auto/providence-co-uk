@@ -2020,10 +2020,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       "cost-to-import-a-car-from-the-uk",
       "uk-car-export-documents-explained",
     ],
-    linkedVehicleSlugs: [
-      "mercedes-maybach-s-580-e-first-class-rhd",
-      "mercedes-maybach-s-580-e-first-class-lhd",
-    ],
+    linkedVehicleSlugs: ["mercedes-maybach-s-580-e-first-class-rhd"],
   },
 
   // ── Policy & Tax ──────────────────────────────────────────────────────────

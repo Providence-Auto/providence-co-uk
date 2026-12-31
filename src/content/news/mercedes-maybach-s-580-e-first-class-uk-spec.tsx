@@ -317,8 +317,8 @@ export default function MercedesMaybachS580EFirstClassUkSpec() {
       <P>
         If the requirement is a Maybach S-Class for a principal who will
         actually be driven in it, none of the above is an argument against
-        importing the car. If the requirement is a margin, look at three-year-old
-        RHD S-Class stock out of the UK or Japan instead.
+        importing the car. If the requirement is a margin, look at
+        three-year-old RHD S-Class stock out of the UK or Japan instead.
       </P>
 
       <H2 id="timing">Order now or wait?</H2>
@@ -386,13 +386,9 @@ export default function MercedesMaybachS580EFirstClassUkSpec() {
 
       <Callout title="Registering interest in one?" tone="emerald">
         <p>
-          We hold RHD and LHD car pages for the{" "}
+          We hold a car page for the{" "}
           <InlineLink href="/b2c/gallery/mercedes-maybach-s-580-e-first-class-rhd">
-            S 580 e First Class in right-hand drive
-          </InlineLink>{" "}
-          and{" "}
-          <InlineLink href="/b2c/gallery/mercedes-maybach-s-580-e-first-class-lhd">
-            in left-hand drive
+            S 580 e First Class in right-hand or left-hand drive
           </InlineLink>
           , with the factory colour palettes, so you can register a
           specification rather than an enquiry. If you would rather start from

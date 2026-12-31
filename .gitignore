@@ -43,6 +43,9 @@ next-env.d.ts
 .vercel
 .env*.local
 
+# Rows saved before a data script changes them
+.backups/
+
 # Claude Code internal worktrees (nested checkouts — never commit)
 .claude/worktrees/
 
