@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
-import HomeClient from "./HomeClient";
+import GalleryPreview from "@/components/GalleryPreview";
+import GlobalPartnersStrip from "@/components/GlobalPartnersStrip";
+import HomeCountries from "@/components/home/HomeCountries";
+import HomeHero from "@/components/home/HomeHero";
+import HomeIntro from "@/components/home/HomeIntro";
+import HomePaths from "@/components/home/HomePaths";
+import HomeProof from "@/components/home/HomeProof";
+import HomeSteps from "@/components/home/HomeSteps";
+import HomeTiles from "@/components/home/HomeTiles";
+import ToolDemos from "@/components/tool-demos/ToolDemos";
+import WhatsAppCTA from "@/components/WhatsAppCTA";
 
-// The home page is a client component (marquees, framer-motion hero), and a
-// client component cannot export metadata — which is why the site's most
-// important URL shipped with no canonical at all. Google noticed: Search
-// Console listed https://providenceauto.co.uk/ under "Duplicate without
-// user-selected canonical", because the apex and www copies were identical and
-// neither one claimed to be the original.
+// The home page (redesigned 2027-01-02, brand-position.md §11.3 Q28). Every
+// section is a server component; only the header, the globe, the counters, the
+// demos and the gallery strip ship JavaScript.
 //
-// So the route is a thin server component that owns the metadata and renders
-// the client tree. Everything else (title, description, Open Graph, the
-// AutoDealer JSON-LD) is inherited from the root layout and stays correct; only
-// the canonical is added here, on the www host to match metadataBase, the
-// sitemap and robots.txt.
+// The canonical is declared here because Search Console once listed the apex
+// and www copies as "Duplicate without user-selected canonical". Everything
+// else (description, Open Graph, the AutoDealer JSON-LD) is inherited from the
+// root layout.
 export const metadata: Metadata = {
   // The root default title is 73 characters; the home page states the offer
   // in under 60 (seo-page-rules.md T-01).
@@ -21,5 +27,32 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <HomeClient />;
+  return (
+    // No overflow on <main> or on a wrapper: each section clips itself with
+    // .pa-clip, which is what lets the scroll-linked motion follow the page.
+    <main className="min-h-screen w-full bg-white font-sans text-black selection:bg-sky-200 selection:text-black">
+      <HomeHero />
+      <HomeIntro />
+      <HomeCountries />
+      <HomeSteps />
+      <ToolDemos
+        cards={["inspection", "landed", "documents"]}
+        background="bg-[linear-gradient(#e3e6e9,#f4f5f6)]"
+      />
+      <HomePaths />
+      <HomeTiles />
+      <section className="bg-white px-5 pb-20 sm:px-6 md:pb-28">
+        <div className="mx-auto max-w-7xl">
+          <GalleryPreview featuredTag="luxury-cars" />
+        </div>
+      </section>
+      <HomeProof />
+      <section className="bg-silver-mist px-5 pb-20 sm:px-6 md:pb-28">
+        <div className="mx-auto max-w-7xl">
+          <GlobalPartnersStrip className="pt-20 md:pt-28" />
+          <WhatsAppCTA />
+        </div>
+      </section>
+    </main>
+  );
 }

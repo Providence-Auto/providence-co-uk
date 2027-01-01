@@ -28,7 +28,7 @@ export default function BlogCTA({
     <Reveal
       y={24}
       duration={0.7}
-      className="my-14 overflow-hidden rounded-[2rem] bg-black p-8 md:p-12 relative"
+      className="my-14 overflow-hidden rounded-[2rem] pa-lacquer p-8 md:p-12 relative"
     >
       <div className="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-sky-500/20 blur-[90px] pointer-events-none" />
       <div className="relative z-10 max-w-2xl">
@@ -44,7 +44,7 @@ export default function BlogCTA({
         <div className="flex flex-col sm:flex-row gap-3">
           <a
             href={href}
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-black transition-feedback hover:scale-[1.03]"
+            className="group inline-flex items-center justify-center gap-2 rounded-full pa-chrome px-7 py-3.5 text-sm font-bold text-black transition-feedback hover:scale-[1.03]"
           >
             {label}
             <ArrowRight

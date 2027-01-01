@@ -75,7 +75,7 @@ export default function B2CClient({ tools }: { tools?: ReactNode }) {
             <Reveal immediate y={20} delay={0.34} duration={0.8}>
               <a
                 href="#inquiry"
-                className="group relative inline-flex items-center justify-center px-10 py-5 text-lg font-bold text-white bg-black rounded-full overflow-hidden transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
+                className="group relative inline-flex items-center justify-center px-10 py-5 text-lg font-bold text-white pa-gloss rounded-full overflow-hidden transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
               >
                 <span className="relative z-10 flex items-center gap-2">
                   Begin Your Inquiry{" "}

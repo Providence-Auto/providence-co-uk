@@ -470,7 +470,7 @@ order** (what a plan proposes), **must not**, the **indexing minimum**,
 
 - **Owns:** F-B1 (brand name), F-B3 (generic company).
 - **Title / H1:** the brand line; the H1 states the offer ("Import Any Car. From Any Country. To Any Port.").
-- **Sections:** the offer in one sentence plus the repeated line · the three audiences (direct buyers, dealerships, brokers) as links · what we export (cars, motorcycles, trucks) as links to P-11 · where from (seven sources) and where to (destination hub) as links · how it works in five steps · the proof line (years, countries, dealership clients, destinations) · the limits (T-82) · the primary CTA.
+- **Sections:** the offer in one sentence plus the repeated line · the three audiences (direct buyers, dealerships, brokers) as links · what we export (cars, motorcycles, trucks) as links to P-11 · where from (seven sources) and where to (destination hub) as links · how it works in three steps (request, export, ship; kept by business decision 2027-01-02) · the proof line (years, countries, dealership clients, destinations) · the limits (T-82) · the primary CTA.
 - **Must not:** target a country, class or make keyword — those belong to their own pages.
 - **Index minimum:** always indexed.
 - **Schema:** `Organization`/`AutoDealer` (T-45) with `sameAs`, `WebSite`, `BreadcrumbList`. The root `ItemList` of unlinked categories is replaced by one whose items carry URLs, or removed.

@@ -263,7 +263,7 @@ export default function CarSourcingForDealersPage() {
 
         {/* ── 2. How fast each market moves, with the proof figures
             (moved up to follow the hero, business request 2026-10-15) ── */}
-        <section className="relative overflow-hidden bg-zinc-950 px-6 py-20 text-white md:py-28">
+        <section className="relative overflow-hidden pa-lacquer px-6 py-20 text-white md:py-28">
           <div
             aria-hidden
             className="pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(14,165,233,0.22),rgba(139,92,246,0.12),transparent)]"
@@ -273,7 +273,7 @@ export default function CarSourcingForDealersPage() {
               <Reveal y={30} className="max-w-3xl">
                 <span
                   aria-hidden
-                  className="mb-6 block h-px w-12 bg-gradient-to-r from-sky-400 to-violet-400"
+                  className="mb-6 block h-0.5 w-12 rounded-full bg-gradient-to-r from-white via-steel via-60% to-racing"
                 />
                 <h2 className="text-3xl font-bold tracking-tighter md:text-5xl">
                   Import from eight markets, with your first quote in 24 hours.
@@ -383,7 +383,7 @@ export default function CarSourcingForDealersPage() {
                 </p>
                 <a
                   href="#inquiry-form"
-                  className="mt-8 inline-flex items-center justify-center gap-2 self-start rounded-full bg-white px-5 py-3 text-sm font-bold text-black transition-feedback hover:scale-[1.03]"
+                  className="mt-8 inline-flex items-center justify-center gap-2 self-start rounded-full pa-chrome px-5 py-3 text-sm font-bold text-black transition-feedback hover:scale-[1.03]"
                 >
                   Check your market
                   <ArrowRight size={16} aria-hidden />

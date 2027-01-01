@@ -204,7 +204,7 @@ export default function SaaSSignup() {
 
             <Link
               href="/signup"
-              className="group inline-flex items-center justify-center gap-3 bg-black text-white px-10 py-5 rounded-full text-xl font-bold hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.15)] transition-feedback"
+              className="group inline-flex items-center justify-center gap-3 pa-gloss text-white px-10 py-5 rounded-full text-xl font-bold hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.15)] transition-feedback"
             >
               Apply to join — it&apos;s free
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-feedback" />

@@ -252,7 +252,7 @@ export default async function AuctionCarsPage() {
         </section>
 
         {/* ── THE STEPS ────────────────────────────────── */}
-        <section className="py-20 md:py-28 px-6 bg-black text-white">
+        <section className="py-20 md:py-28 px-6 pa-lacquer text-white">
           <div className="max-w-4xl mx-auto">
             <Reveal y={24} duration={0.7} className="text-center mb-12">
               <SectionRule />

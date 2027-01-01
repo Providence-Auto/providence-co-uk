@@ -707,7 +707,9 @@ export default function DealerInquiryForm({
   /** A fresh cars step, keeping the market, dealership and contact details. */
   const startAnother = () => {
     // A car page starts the next inquiry on its own car again.
-    setCars(initialCar ? [{ ...emptyCar(preferredCurrency), ...initialCar }] : []);
+    setCars(
+      initialCar ? [{ ...emptyCar(preferredCurrency), ...initialCar }] : [],
+    );
     setCarErrors(initialCar ? [{}] : []);
     setOpenCar(0);
     setSourceMarket(initialCar ? initialSourceMarket : null);
@@ -1462,7 +1464,7 @@ export default function DealerInquiryForm({
             <button
               type="submit"
               disabled={busy || blocked}
-              className="inline-flex items-center gap-2 rounded-full bg-black px-7 py-4 text-base font-bold text-white shadow-[0_12px_30px_rgba(0,0,0,0.18)] transition-[transform,background-color,opacity] hover:bg-zinc-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-full pa-gloss px-7 py-4 text-base font-bold text-white shadow-[0_12px_30px_rgba(0,0,0,0.18)] transition-[transform,background-color,opacity] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {busy ? <Loader2 size={18} className="animate-spin" /> : null}
               {isLastStep ? "Send request" : "Continue"}

@@ -151,7 +151,7 @@ export function DestinationPanel({
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href={ctaHref}
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-black text-white font-bold hover:scale-[1.03] transition-feedback"
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full pa-gloss text-white font-bold hover:scale-[1.03] transition-feedback"
                 >
                   Start your {destination.label} inquiry
                   <ArrowRight size={17} />

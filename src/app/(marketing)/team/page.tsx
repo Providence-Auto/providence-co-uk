@@ -409,7 +409,7 @@ export default async function TeamIndexPage() {
             >
               <Link
                 href={TEAM_REQUEST_HREF}
-                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-black px-8 py-4 text-base font-bold text-white transition-colors hover:bg-sky-500"
+                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full pa-gloss px-8 py-4 text-base font-bold text-white transition-feedback"
               >
                 Get a free consultation
                 <ArrowRight
@@ -610,7 +610,7 @@ export default async function TeamIndexPage() {
           </section>
 
           {/* ── STEPS ────────────────────────────────── */}
-          <section className="bg-black px-6 py-20 text-white md:py-28">
+          <section className="pa-lacquer px-6 py-20 text-white md:py-28">
             <div className="mx-auto max-w-4xl">
               <Reveal y={24} duration={0.7} className="mb-12 text-center">
                 <SectionRule />
@@ -674,7 +674,7 @@ export default async function TeamIndexPage() {
             <Reveal
               y={24}
               duration={0.6}
-              className="mx-auto max-w-5xl rounded-[2rem] bg-black px-6 py-14 text-center text-white md:rounded-[2.5rem] md:px-12 md:py-20"
+              className="mx-auto max-w-5xl rounded-[2rem] pa-lacquer px-6 py-14 text-center text-white md:rounded-[2.5rem] md:px-12 md:py-20"
             >
               <h2 className="mb-5 text-balance text-3xl font-bold tracking-tighter md:text-5xl">
                 Tell us the car, and talk to a consultant for free
@@ -685,7 +685,7 @@ export default async function TeamIndexPage() {
               </p>
               <Link
                 href={TEAM_REQUEST_HREF}
-                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-bold text-black transition-colors hover:bg-sky-500 hover:text-white"
+                className="group inline-flex min-h-12 items-center gap-2 rounded-full pa-chrome px-8 py-4 text-base font-bold text-black transition-feedback"
               >
                 Get a free consultation
                 <ArrowRight

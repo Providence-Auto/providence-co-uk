@@ -94,7 +94,7 @@ function QuoteButton({ label }: { label: string }) {
   return (
     <a
       href="#inquiry"
-      className="group inline-flex items-center justify-center gap-2 px-10 py-5 text-lg font-bold text-white bg-black rounded-full transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
+      className="group inline-flex items-center justify-center gap-2 px-10 py-5 text-lg font-bold text-white pa-gloss rounded-full transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
     >
       {label}
       <ArrowRight
@@ -532,7 +532,7 @@ export default async function ImportChineseRhdCarsPage() {
             action={
               <Link
                 href="/b2b-inquiry"
-                className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-zinc-800"
+                className="inline-flex items-center gap-2 rounded-full pa-gloss px-6 py-3 text-sm font-bold text-white transition-feedback"
               >
                 Open the dealer form
                 <ArrowRight size={16} />
