@@ -29,6 +29,22 @@ export default function SriLankaVehicleImportSurchargeExtended2026() {
         between those two readings is the whole story.
       </Lead>
 
+      <Callout
+        title="Update, 1 January 2027: the surcharge has ended"
+        tone="sky"
+      >
+        <p>
+          The surcharge ended on 31 December 2026 and was not extended. Excise
+          duty on vehicles rose by 10% the next day, as covered in{" "}
+          <InlineLink href="/latest-news/sri-lanka-vehicle-excise-duty-january-2027">
+            our report on the January 2027 excise order
+          </InlineLink>
+          . We have also corrected this story: the general customs duty on cars
+          was 30% in 2026, not 20%, so the surcharge was worth 15% of CIF. The
+          story below is otherwise as it stood in August 2026.
+        </p>
+      </Callout>
+
       <KeyTakeaways
         items={[
           <>
@@ -39,8 +55,8 @@ export default function SriLankaVehicleImportSurchargeExtended2026() {
           </>,
           <>
             It is a surcharge <Strong>on the duty</Strong>, not on the vehicle.
-            Where the duty rate is 20%, a 50% surcharge takes it to 30% &mdash;
-            an extra 10% of CIF, not an extra 50%.
+            Where the duty rate is 30%, a 50% surcharge takes it to 45% &mdash;
+            an extra 15% of CIF, not an extra 50%.
           </>,
           <>
             Vehicles under Letters of Credit established{" "}
@@ -140,9 +156,9 @@ export default function SriLankaVehicleImportSurchargeExtended2026() {
       <P>
         The headline reads as a 50% tax rise and it is being repeated that way.
         It is not. The surcharge is calculated on the Customs Import Duty
-        payable, not on the value of the vehicle. Where a car attracts a 20%
-        duty, a 50% surcharge on that duty adds 10 percentage points of CIF and
-        produces an effective duty of 30%.
+        payable, not on the value of the vehicle. Where a car attracts a 30%
+        duty, a 50% surcharge on that duty adds 15 percentage points of CIF and
+        produces an effective duty of 45%.
       </P>
 
       <P>
@@ -164,18 +180,16 @@ export default function SriLankaVehicleImportSurchargeExtended2026() {
           ["25%", "12.5%", "37.5%"],
           ["30%", "15%", "45%"],
         ]}
-        caption="The surcharge is 50% of the duty payable. EconomyNext reported the general customs duty on vehicles at approximately 20% when the equivalent surcharge was introduced in January 2025, which is the 30% row. Confirm the rate for your own HS code and capacity band with Sri Lanka Customs before you price a unit."
+        caption="The surcharge is 50% of the duty payable. The general customs duty on cars was 20% in 2025 and 30% in the 2026 tariff, which is the last row. Confirm the rate for your own HS code and capacity band with Sri Lanka Customs before you price a unit."
       />
 
       <P>
-        Two things this table does not tell you, and neither should be guessed
-        at. The first is whether excise duty, VAT and the other levies in the
-        chain compute on a duty-inclusive base in your case &mdash; if they do,
-        the surcharge cascades and the real cost is higher than the row
-        suggests. The second is the excise band itself, which in Sri Lanka has
-        long stepped by engine capacity and moves far more money than the
-        surcharge does. Both are settled per vehicle with Customs, not from a
-        table on a website.
+        Two things this table does not show. The first is that VAT and the
+        social security levy are charged on a base that includes the surcharge,
+        so the real cost is higher than the row suggests. The second is the
+        excise band itself, which in Sri Lanka has long stepped by engine
+        capacity and moves far more money than the surcharge does. Both are
+        settled per vehicle with Customs, not from a table on a website.
       </P>
 
       <Disclaimer>
@@ -243,12 +257,12 @@ export default function SriLankaVehicleImportSurchargeExtended2026() {
       />
 
       <P>
-        A car won at auction in Japan in late September, consolidated,
-        cleared for export and loaded, is comfortably inside the window. A car
-        won in late October is not, because the constraint is not the sailing
-        &mdash; it is the queue for a sailing. Roll-on roll-off space out of
-        Japan tightens in the fourth quarter, and a vessel that slips by a week
-        moves your bill of lading past 15 November and reprices the unit.
+        A car won at auction in Japan in late September, consolidated, cleared
+        for export and loaded, is comfortably inside the window. A car won in
+        late October is not, because the constraint is not the sailing &mdash;
+        it is the queue for a sailing. Roll-on roll-off space out of Japan
+        tightens in the fourth quarter, and a vessel that slips by a week moves
+        your bill of lading past 15 November and reprices the unit.
       </P>
 
       <P>
@@ -280,7 +294,7 @@ export default function SriLankaVehicleImportSurchargeExtended2026() {
       </P>
 
       <P>
-        Read that against a surcharge worth roughly 10% of CIF at a 20% duty
+        Read that against a one-off surcharge worth 15% of CIF at a 30% duty
         rate and the priority reorders itself. Three months past the 90-day
         deadline &mdash; so roughly six months from clearance &mdash; costs 9%
         of CIF. Five months past it costs 15%. The surcharge is a pricing
@@ -292,10 +306,10 @@ export default function SriLankaVehicleImportSurchargeExtended2026() {
         <p>
           Rushing units onto a vessel before 15 November to save the surcharge
           starts the 90-day registration clock earlier too. If those cars land
-          into a market you cannot clear in a quarter, you can save 10% of CIF
-          on duty and give back 9% on late fees. Ship early only for stock you
-          are confident of registering, and let the genuinely slow
-          specifications take the surcharge.
+          into a market you cannot clear in a quarter, you can save 15% of CIF
+          on duty and give back 9% on late fees after three months, and 18%
+          after six. Ship early only for stock you are confident of registering,
+          and let the genuinely slow specifications take the surcharge.
         </p>
       </Callout>
 
@@ -359,11 +373,11 @@ export default function SriLankaVehicleImportSurchargeExtended2026() {
       </P>
 
       <P>
-        A private importer bringing in one car now is inside the surcharge, because
-        no private buyer holds an LC dated before 15 May 2026. What you are
-        paying is an extra slice of duty &mdash; roughly 10% of CIF at a 20%
-        duty rate &mdash; on top of an excise bill that is very probably larger
-        than the surcharge and is set by your engine capacity band. If you are
+        A private importer bringing in one car now is inside the surcharge,
+        because no private buyer holds an LC dated before 15 May 2026. What you
+        are paying is an extra slice of duty &mdash; 15% of CIF at a 30% duty
+        rate &mdash; on top of an excise bill that is very probably larger than
+        the surcharge and is set by your engine capacity band. If you are
         choosing between two cars, the capacity band will move your total more
         than the surcharge will.
       </P>
@@ -385,19 +399,16 @@ export default function SriLankaVehicleImportSurchargeExtended2026() {
         ]}
         unconfirmed={[
           <>
-            <Strong>The current duty rate for any given HS code.</Strong> The
-            20% general rate in the table is EconomyNext&rsquo;s reporting from
-            January 2025, not a rate we have verified against the 2026 tariff.
+            <Strong>The duty rate for your own HS code.</Strong> The general
+            rate on cars is 30% in the 2026 Customs tariff guide. Other vehicles
+            differ.
           </>,
+
           <>
-            <Strong>Whether the surcharge cascades</Strong> into the excise and
-            VAT base. We could not confirm the ordering of the calculation from
-            a primary source and have not assumed it either way.
-          </>,
-          <>
-            <Strong>Whether the surcharge lapses on 31 December 2026.</Strong>{" "}
-            Nothing on the record says what happens next. It has already been
-            extended once.
+            <Strong>
+              Whether the surcharge would lapse on 31 December 2026.
+            </Strong>{" "}
+            It did. The position in August was open.
           </>,
           <>
             <Strong>The Euro 6 emissions requirement.</Strong> It is widely
@@ -416,17 +427,6 @@ export default function SriLankaVehicleImportSurchargeExtended2026() {
         after 15 November 2026 reprices every unit still sitting on a pre-15 May
         Letter of Credit.
       </P>
-
-      <Callout title="Importing into Colombo?" tone="emerald">
-        <p>
-          We ship into Sri Lanka and export from Japan, the UK, the UAE,
-          India, Thailand, Australia and New Zealand every week, so when one
-          corridor reprices we can quote the same specification out of another.{" "}
-          <InlineLink href="/request">Send us the specification</InlineLink> and
-          we will model duty, excise and the registration clock against your
-          actual HS code before you open the credit.
-        </p>
-      </Callout>
     </>
   );
 }

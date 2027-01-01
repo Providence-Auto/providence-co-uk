@@ -10,6 +10,7 @@ import {
   Strong,
   UL,
 } from "@/components/blog/prose";
+import { ToolEmbed } from "@/components/sri-lanka-tools/ToolWidget";
 
 export default function Body() {
   return (
@@ -54,8 +55,10 @@ export default function Body() {
         <InlineLink href="/blog/sri-lanka-vehicle-import-taxes-explained">
           The mechanics are here
         </InlineLink>
-        .
+        . Compare the cars on your own list, on the rates in force from 1
+        January 2027.
       </P>
+      <ToolEmbed id="compare" />
       <P>
         <Strong>Running cost.</Strong> Fuel prices and congested urban driving
         reward efficiency more heavily here than in most markets, which pushes
@@ -195,9 +198,12 @@ export default function Body() {
       <Disclaimer>
         Sri Lanka&rsquo;s import eligibility, duty bands and drivetrain
         treatment change frequently, and the models that are most advantageous
-        change with them. Nothing here states current rates or confirms that a
-        given vehicle is currently importable. Confirm the position with Sri
-        Lanka Customs for your specific vehicle before committing.
+        change with them. Every rule now in force is in our{" "}
+        <InlineLink href="/blog/sri-lanka-vehicle-import-rules">
+          full guide to Sri Lanka vehicle import rules
+        </InlineLink>
+        . Confirm the position with Sri Lanka Customs for your specific vehicle
+        before committing.
       </Disclaimer>
     </>
   );

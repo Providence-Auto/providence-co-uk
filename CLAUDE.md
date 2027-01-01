@@ -175,6 +175,8 @@ Feeds and discovery, all automatic: `/news-sitemap.xml` (Google News, 48-hour wi
 
 **Japan → UK cluster.** Research base `japanese-car-import-uk-research.md` (every rule sourced and dated); guides in `src/config/blog-japan-uk.ts`; landing-page copy in `src/config/japan-uk.ts`. The landing pages state **no duty rate** (business decision 2026-10-07).
 
+**Sri Lanka import rules cluster** (2027-01-01). Pillar `/blog/sri-lanka-vehicle-import-rules`, with the personal-import, dealer and taxes guides in `src/config/blog-sri-lanka-rules.ts`, 25 news stories in `src/config/news-sri-lanka.ts` and six calculators. Every rate lives once, in `src/lib/sri-lanka-import-tax.ts` (tested); every citation once, in `src/config/sri-lanka-sources.ts`. The calculators are registered in `src/config/sri-lanka-tools.ts`, each with its own page under `src/app/(marketing)/`, and go into an article with `<ToolEmbed id="tax" />`. When a gazette changes a rate, change the engine and its test, then the prose that quotes a worked figure. A new Sri Lanka story goes in `SRI_LANKA_NEWS_GROUPS` (`ClusterLinks.tsx`) so the pillar links to it; a test fails if it does not. The figure cards come from `scripts/make-fact-cards.mjs` and `scripts/briefs/sri-lanka-fact-cards.json`.
+
 Three standing editorial rules: **never invent a tax, duty or registration-tax figure** — cite the revenue authority, date the check and add `<Disclaimer />`; **never forecast a currency** — name the pair, date the level, and say which side of the trade it lands on (a weak *source* currency makes the car cheaper; a weak *destination* currency makes everything dearer); and **a missing number is not a failure, a wrong number is.**
 
 ### Heading language: one heading says the whole thing

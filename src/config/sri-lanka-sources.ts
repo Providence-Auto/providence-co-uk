@@ -104,6 +104,22 @@ export const SL = {
     href: cbsl("en/news/monetary-policy-review-no-6-of-2026"),
     publisher: CBSL,
   },
+  advanceGazette: {
+    label:
+      "Gazette Extraordinary 2493/39: import payment regulations No. 06 of 2026",
+    href: "https://imexport.gov.lk/images/pdf/gazette/english/2493-39_E.pdf",
+    publisher: "Department of Imports and Exports Control",
+  },
+  newswireTin: {
+    label: "TIN certificate compulsory for key transactions",
+    href: "https://www.newswire.lk/w0i6",
+    publisher: "Newswire",
+  },
+  newswireTinExempt: {
+    label: "Finance Ministry notice on TIN certificates, 4 November 2026",
+    href: "https://www.newswire.lk/2026/11/04/tin-certificate-not-required-to-open-bank-accounts-or-renew-vehicle-revenue-licences-finance-ministry/",
+    publisher: "Newswire",
+  },
   cabinetPayments: {
     label: "Cabinet decision on import payment regulations, 6 July 2026",
     href: "https://www.cabinetoffice.gov.lk/cab/index.php?option=com_content&view=article&id=16&Itemid=49&lang=en&dID=14052",

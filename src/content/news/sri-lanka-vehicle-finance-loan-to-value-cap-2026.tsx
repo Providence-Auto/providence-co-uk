@@ -14,6 +14,7 @@ import {
   UL,
 } from "@/components/blog/prose";
 import { ConfirmedLedger, PullQuote } from "@/components/news/newsProse";
+import { ToolEmbed } from "@/components/sri-lanka-tools/ToolWidget";
 
 export default function SriLankaVehicleFinanceLoanToValueCap2026() {
   return (
@@ -28,6 +29,22 @@ export default function SriLankaVehicleFinanceLoanToValueCap2026() {
         deposit did.
       </Lead>
 
+      <Callout
+        title="Update, 1 January 2027: how lenders must value the vehicle"
+        tone="sky"
+      >
+        <p>
+          We have now read the directions. A vehicle registered and used in Sri
+          Lanka for more than a year can be financed up to 60%. Directions No.
+          03 of 2026, in force from 10 November, also set how each vehicle is
+          valued, as explained in{" "}
+          <InlineLink href="/latest-news/sri-lanka-vehicle-loan-valuation-rules">
+            our report on the valuation rules
+          </InlineLink>
+          .
+        </p>
+      </Callout>
+
       <KeyTakeaways
         items={[
           <>
@@ -37,8 +54,8 @@ export default function SriLankaVehicleFinanceLoanToValueCap2026() {
             vehicles at <Strong>40%</Strong> of value.
           </>,
           <>
-            Commercial vehicles are reported at a maximum <Strong>60%</Strong>{" "}
-            financing ratio.
+            Commercial vehicles, and any vehicle registered and used for more
+            than a year, have a maximum of <Strong>60%</Strong>.
           </>,
           "The directions apply to licensed commercial banks, licensed specialised banks, licensed finance companies and registered finance leasing establishments.",
           <>
@@ -107,6 +124,9 @@ export default function SriLankaVehicleFinanceLoanToValueCap2026() {
         the buyer for whom an import was already marginal.
       </P>
 
+      <P>Put in your own price to see the cap, the deposit and a repayment.</P>
+      <ToolEmbed id="loan" />
+
       <H2 id="dealer">The dealer read</H2>
 
       <P>
@@ -148,7 +168,7 @@ export default function SriLankaVehicleFinanceLoanToValueCap2026() {
         rows={[
           [
             "A Sri Lankan buyer financing a car, SUV or van",
-            "Financing capped at a reported 40% of value from 25 May 2026.",
+            "Financing capped at 40% of value from 25 May 2026, or 60% once the vehicle has been registered and used for over a year.",
           ],
           [
             "A Sri Lankan buyer paying cash",
@@ -167,7 +187,7 @@ export default function SriLankaVehicleFinanceLoanToValueCap2026() {
             "No effect. This is a Sri Lankan monetary measure.",
           ],
         ]}
-        caption="Positions as reported on Central Bank of Sri Lanka Act Directions No. 01 of 2026. Verify with your lender or the Central Bank before relying on them."
+        caption="Positions under Central Bank of Sri Lanka Act Directions No. 01 of 2026. Verify with your lender or the Central Bank before relying on them."
       />
 
       <ConfirmedLedger
@@ -178,7 +198,7 @@ export default function SriLankaVehicleFinanceLoanToValueCap2026() {
         ]}
         unconfirmed={[
           "The maximum loan tenure, if any, applied alongside the loan-to-value cap. We could not confirm one.",
-          "The precise valuation methodology applied to reconditioned imports, and whether it differs from that for new vehicles.",
+
           "Whether the caps are time-limited, reviewed on a schedule, or open ended. No sunset date has been confirmed to us.",
           "The treatment of any special quota reserved for zero-emission vehicles under these financing rules.",
         ]}
@@ -221,28 +241,10 @@ export default function SriLankaVehicleFinanceLoanToValueCap2026() {
       <Disclaimer>
         Financing directions, loan-to-value ratios and valuation rules are set
         by the Central Bank of Sri Lanka and change without notice. The details
-        above reflect reporting on Central Bank of Sri Lanka Act Directions No.
-        01 of 2026 and were checked on 10 September 2026. We have not read the
-        directions in full text. Verify your own position with the Central Bank
-        of Sri Lanka or your lender before committing funds.
+        above were checked against Central Bank of Sri Lanka Act Directions No.
+        01 and No. 03 of 2026 on 1 January 2027. Verify your own position with
+        the Central Bank of Sri Lanka or your lender before committing funds.
       </Disclaimer>
-
-      <Callout
-        title="Pricing Sri Lankan stock against the tax and the cap?"
-        tone="emerald"
-      >
-        <p>
-          We export from Japan and India every week and quote one landed figure to
-          Colombo before you commit. If you want a specific model, year band and
-          volume priced,{" "}
-          <InlineLink href="/request">send us the specification</InlineLink>.
-          Our{" "}
-          <InlineLink href="/blog/sri-lanka-vehicle-import-taxes-explained">
-            Sri Lanka import taxes guide
-          </InlineLink>{" "}
-          sets out how the duty stack is built.
-        </p>
-      </Callout>
     </>
   );
 }

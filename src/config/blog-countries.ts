@@ -48,7 +48,10 @@ const IMPORT_FROM: Partial<
 
 /** Fills in the fields that are identical on every country post. */
 function post(
-  p: Omit<BlogPost, "author" | "publishDate" | "updatedDate">,
+  p: Omit<BlogPost, "author" | "publishDate" | "updatedDate"> & {
+    /** Set when one post is revised on its own; the rest keep UPDATED. */
+    updatedDate?: string;
+  },
 ): BlogPost {
   const target = IMPORT_FROM[p.cluster];
   return {
@@ -64,7 +67,7 @@ function post(
     ...p,
     author: AUTHOR,
     publishDate: PUBLISHED,
-    updatedDate: UPDATED,
+    updatedDate: p.updatedDate ?? UPDATED,
   };
 }
 
@@ -1896,9 +1899,10 @@ const newZealandPosts: BlogPost[] = [
 const sriLankaPosts: BlogPost[] = [
   post({
     slug: "importing-a-car-to-sri-lanka",
+    updatedDate: "2027-01-01",
     title: "Importing a Car to Sri Lanka: The Complete Guide",
     h1: "Importing a Car to Sri Lanka: How the Process Actually Works",
-    seoTitle: "Importing a Car to Sri Lanka: The Complete Guide (2026)",
+    seoTitle: "Importing a Car to Sri Lanka: The Complete Guide (2027)",
     description:
       "How importing a vehicle to Sri Lanka works: eligibility, choosing a source, how customs valuation sets your cost, Colombo clearance and registration.",
     excerpt:
@@ -1910,7 +1914,7 @@ const sriLankaPosts: BlogPost[] = [
       "sri lanka vehicle import",
       "car import sri lanka process",
       "colombo car clearance",
-      "sri lanka car import 2026",
+      "sri lanka car import 2027",
     ],
     readingTimeMins: 12,
     heroImage: "/source-cars/blog/importing-a-car-to-sri-lanka.webp",
@@ -1934,11 +1938,11 @@ const sriLankaPosts: BlogPost[] = [
     faqs: [
       {
         q: "Can I import a car to Sri Lanka right now?",
-        a: "It depends on the current policy position, which is exactly why this is the first question to settle rather than the last. Sri Lanka restricted vehicle imports substantially from 2020 and has moved through phased reopening since, with eligibility varying by vehicle category. Any answer published online — including this one — should be treated as indicative until confirmed with Sri Lanka Customs for your specific vehicle, which we do per shipment.",
+        a: "Yes. Sri Lanka suspended vehicle imports in 2020 and reopened them in February 2025. A car can be imported if it is right-hand drive, no more than three years old on the date of its bill of lading, and inspected by an approved agency if it is used. A person who is not a registered vehicle importer is limited to one vehicle in twelve months.",
       },
       {
         q: "What is the first step in importing a car to Sri Lanka?",
-        a: "Establishing what the vehicle will actually cost to clear, before you choose it. Duty and excise are driven by customs valuation, engine capacity, drivetrain and age rather than by what you paid, so two cars with the same purchase price can land at very different totals. Model the landed cost first, then pick the car that fits.",
+        a: "Establishing what the vehicle will actually cost to clear, before you choose it. Duty and excise are driven by the customs value, engine capacity, drivetrain and age, and only partly by what you paid, so two cars with the same purchase price can land at very different totals. Model the landed cost first, then pick the car that fits.",
       },
       {
         q: "Which country should I import from?",
@@ -1947,64 +1951,11 @@ const sriLankaPosts: BlogPost[] = [
     ],
   }),
   post({
-    slug: "sri-lanka-vehicle-import-taxes-explained",
-    title: "Sri Lanka Vehicle Import Taxes Explained",
-    h1: "Sri Lanka Vehicle Import Taxes Explained: What Drives the Final Bill",
-    seoTitle: "Sri Lanka Vehicle Import Taxes Explained",
-    description:
-      "How Sri Lanka taxes an imported vehicle: CIF customs valuation, engine-capacity bands, drivetrain, age factors, and why the invoice isn't the basis.",
-    excerpt:
-      "Sri Lanka does not tax what you paid. It taxes what it decides the car is worth — and that distinction is worth understanding.",
-    cluster: "Sri Lanka",
-    primaryKeyword: "sri lanka vehicle import tax",
-    keywords: [
-      "sri lanka vehicle import tax",
-      "sri lanka car import duty",
-      "cif valuation sri lanka",
-      "excise duty vehicle sri lanka",
-      "sri lanka car tax calculation",
-    ],
-    readingTimeMins: 10,
-    heroImage:
-      "/source-cars/blog/sri-lanka-vehicle-import-taxes-explained.webp",
-    ogImage:
-      "/source-cars/blog/og/sri-lanka-vehicle-import-taxes-explained.jpg",
-    heroAlt: "A Toyota Raize",
-    related: [
-      "importing-a-car-to-sri-lanka",
-      "best-cars-to-import-to-sri-lanka",
-      "importing-hybrids-and-evs-to-sri-lanka",
-      "sri-lanka-car-import-documents-explained",
-    ],
-    toc: [
-      { id: "principle", label: "The principle: value, not invoice" },
-      { id: "cif", label: "What CIF means for you" },
-      { id: "engine", label: "Engine capacity bands" },
-      { id: "drivetrain", label: "Drivetrain treatment" },
-      { id: "age", label: "Age and depreciation" },
-      { id: "modelling", label: "How we model it before you commit" },
-      { id: "faqs", label: "FAQs" },
-    ],
-    faqs: [
-      {
-        q: "Is Sri Lankan import duty based on what I paid for the car?",
-        a: "No, and this is the single most misunderstood point. Duty and excise are assessed on a customs valuation of the vehicle rather than your invoice, so finding a cheap car abroad does not automatically produce a cheap import. Understanding how the valuation will be reached for your specific vehicle is more valuable than negotiating the purchase price.",
-      },
-      {
-        q: "Why does engine capacity matter so much?",
-        a: "Because Sri Lanka's excise structure has long been banded by engine capacity, with the rate stepping up as capacity increases. The practical consequence is that crossing a band boundary by a small margin can cost far more than the extra capacity is worth, which is why specification choice — not just model choice — moves the final figure so much.",
-      },
-      {
-        q: "How current are published Sri Lankan duty rates?",
-        a: "Assume they are not. Sri Lanka's vehicle tax structure has been revised repeatedly and substantially, so any published rate card ages quickly, including anything you read here. We confirm the applicable position with Sri Lanka Customs for the specific vehicle before purchase, and the figure in your quote is modelled on that rather than on a table.",
-      },
-    ],
-  }),
-  post({
     slug: "best-cars-to-import-to-sri-lanka",
+    updatedDate: "2027-01-01",
     title: "The Best Cars to Import to Sri Lanka",
     h1: "The Best Cars to Import to Sri Lanka (And Why the Same Models Keep Winning)",
-    seoTitle: "The Best Cars to Import to Sri Lanka in 2026",
+    seoTitle: "The Best Cars to Import to Sri Lanka in 2027",
     description:
       "The cars that suit Sri Lankan roads and tax bands: small hybrids, compact crossovers and durable SUVs, and why parts supply should shape the list.",
     excerpt:
@@ -2054,6 +2005,7 @@ const sriLankaPosts: BlogPost[] = [
   }),
   post({
     slug: "sri-lanka-car-import-documents-explained",
+    updatedDate: "2027-01-01",
     title: "Sri Lanka Car Import Documents Explained",
     h1: "Sri Lanka Car Import Documents Explained: The Clearance File",
     seoTitle: "Sri Lanka Car Import Documents Explained",
@@ -2108,6 +2060,7 @@ const sriLankaPosts: BlogPost[] = [
   }),
   post({
     slug: "importing-hybrids-and-evs-to-sri-lanka",
+    updatedDate: "2027-01-01",
     title: "Importing Hybrids and EVs to Sri Lanka",
     h1: "Importing Hybrids and EVs to Sri Lanka: What to Weigh Up",
     seoTitle: "Importing Hybrids and EVs to Sri Lanka: A Guide",
@@ -2146,7 +2099,7 @@ const sriLankaPosts: BlogPost[] = [
     faqs: [
       {
         q: "Why are hybrids so common in Sri Lanka?",
-        a: "Tax structure first, fuel prices second. Duty and excise treatment has historically favoured small-capacity hybrid vehicles, which pushed buyers decisively toward the Toyota Aqua, Prius and Axio and the Honda Fit and Vezel. Fuel costs and congested urban driving reinforced it, and the resulting volume created deep local parts availability that keeps the cycle going.",
+        a: "Tax structure first, fuel prices second. Excise duty is lower on a petrol hybrid than on a petrol car of the same engine size, and lowest on small engines, which pushed buyers decisively toward the Toyota Aqua, Prius and Axio and the Honda Fit and Vezel. Fuel costs and congested urban driving reinforced it, and the resulting volume created deep local parts availability that keeps the cycle going.",
       },
       {
         q: "How do I check a used hybrid battery before importing?",
@@ -2158,73 +2111,6 @@ const sriLankaPosts: BlogPost[] = [
       },
     ],
   }),
-  // Dealer-facing operations guide. Deliberately not run through post(), which
-  // pins every country post to the cluster's original publish date — this one
-  // was written against the August 2026 gazette position and is dated honestly.
-  {
-    slug: "sri-lanka-vehicle-import-rules-for-dealers",
-    title: "Sri Lanka Vehicle Import Rules for Dealers",
-    h1: "Sri Lanka Vehicle Import Rules for Dealers: The Clocks That Cost You Money",
-    seoTitle: "Sri Lanka Vehicle Import Rules for Dealers (2026 Guide)",
-    description:
-      "The Sri Lankan import rules that decide dealer margin: the 90-day registration clock, how age is measured, importer limits and re-export penalties.",
-    excerpt:
-      "The margin is not made at the auction. It is made by not owning an unregistered car in month five.",
-    cluster: "Sri Lanka",
-    primaryKeyword: "sri lanka vehicle import rules for dealers",
-    keywords: [
-      "sri lanka vehicle import rules for dealers",
-      "sri lanka 90 day vehicle registration rule",
-      "sri lanka vehicle import age limit",
-      "sri lanka motor vehicle importer registration",
-      "importing cars to sri lanka for resale",
-      "sri lanka vehicle re-export penalty",
-    ],
-    author: AUTHOR,
-    publishDate: "2026-08-18",
-    updatedDate: "2026-08-18",
-    readingTimeMins: 11,
-    heroImage:
-      "/source-cars/blog/sri-lanka-vehicle-import-rules-for-dealers.webp",
-    ogImage:
-      "/source-cars/blog/og/sri-lanka-vehicle-import-rules-for-dealers.jpg",
-    heroAlt: "A Toyota Fortuner",
-    related: [
-      "importing-a-car-to-sri-lanka",
-      "sri-lanka-vehicle-import-taxes-explained",
-      "sri-lanka-car-import-documents-explained",
-      "best-cars-to-import-to-sri-lanka",
-    ],
-    toc: [
-      { id: "five-gates", label: "The five gates" },
-      { id: "registration-clock", label: "The 90-day registration clock" },
-      { id: "importer-status", label: "Importer status and volume" },
-      { id: "age-rule", label: "How age is measured" },
-      { id: "lc-discipline", label: "Letter of credit discipline" },
-      { id: "re-export", label: "The re-export penalty" },
-      { id: "duty-timing", label: "Import on the gate, not the rate" },
-      { id: "checklist", label: "The pre-purchase checklist" },
-      { id: "faqs", label: "FAQs" },
-    ],
-    faqs: [
-      {
-        q: "How long do I have to register an imported vehicle in Sri Lanka?",
-        a: "Ninety days from the date of the Customs Declaration. After that the importer owes a monthly late fee of 3% of the CIF value, computed non-compounded and linearly, payable to the Commissioner General of the Department of Motor Traffic at the point of registration. The fee is capped at 45% of CIF, reached after fifteen months, and the regulations state that no waiver is granted under any circumstances.",
-      },
-      {
-        q: "How is a vehicle's age measured for Sri Lankan import eligibility?",
-        a: "From the date of manufacture to the date of the bill of lading or airway bill — not to arrival, clearance or registration. Where the manufacturer's certificate or export inspection certificate gives a month, the date of manufacture is deemed to be the fifteenth of that month. Where only a year appears, it is deemed to be 15 January of that year, which can cost most of a year of eligibility.",
-      },
-      {
-        q: "How many vehicles can I import into Sri Lanka?",
-        a: "It depends on your status. An importer registered with the Department of Motor Traffic as a motor vehicle importer may import the number of vehicles required, subject to the rest of the regulations. Any other importer is limited to one vehicle within any twelve-month period, measured from the date of the Bill of Entry. Trading through a company name does not by itself lift the limit.",
-      },
-      {
-        q: "What happens if I import a vehicle that turns out to be ineligible?",
-        a: "It must be re-exported by the importer within 90 days of the date of the Bill of Entry, with all associated costs borne by the importer. There is no fine-and-keep alternative written into the provision, which makes it the largest single downside risk in the trade — and an avoidable one, since age, HS classification and propulsion type are all knowable before you bid.",
-      },
-    ],
-  },
 ];
 
 export const COUNTRY_BLOG_POSTS: BlogPost[] = [

@@ -24,6 +24,7 @@ import { COUNTRY_BLOG_POSTS } from "./blog-countries";
 import { DEALER_SOURCING_POSTS } from "./blog-dealer-sourcing";
 import { JAPAN_UK_POSTS } from "./blog-japan-uk";
 import { MOTORCYCLE_POSTS } from "./blog-motorcycles";
+import { SRI_LANKA_RULES_POSTS } from "./blog-sri-lanka-rules";
 
 export type BlogCluster =
   | "Cost & Cheapest"
@@ -1328,6 +1329,7 @@ export const BLOG_POSTS: BlogPost[] = [
   ...JAPAN_UK_POSTS,
   ...UK_IVA_POSTS,
   ...COUNTRY_BLOG_POSTS,
+  ...SRI_LANKA_RULES_POSTS,
   ...DEALER_SOURCING_POSTS,
   ...MOTORCYCLE_POSTS,
   ...CHINESE_RHD_POSTS,
@@ -1400,6 +1402,7 @@ const SUGGESTED_BY_DESTINATION: Record<string, string[]> = {
     "uk-car-history-checks-explained",
   ],
   srilanka: [
+    "sri-lanka-vehicle-import-rules",
     "importing-a-car-to-sri-lanka",
     "sri-lanka-vehicle-import-taxes-explained",
     "best-cars-to-import-to-sri-lanka",
