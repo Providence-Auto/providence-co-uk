@@ -187,6 +187,14 @@ export default function Body() {
         have happened in Japan cannot be produced at Colombo afterwards.
       </P>
       <P>
+        For a used vehicle, Sri Lanka requires a certificate from an agency
+        approved by the Department of Imports and Exports Control.{" "}
+        <InlineLink href="/latest-news/sri-lanka-vehicle-inspection-agencies-2027">
+          Five more agencies were approved
+        </InlineLink>{" "}
+        from 1 January 2027. Each one is approved for named countries only.
+      </P>
+      <P>
         Separately, every vehicle we ship carries our own inspection report and
         photographs from the origin team, whether or not one is legally
         required. On this route particularly, a car that fails on arrival is an
@@ -197,8 +205,35 @@ export default function Body() {
       <P>
         The customs declaration is the import entry itself, lodged against the
         document set. The clearance sequence runs: lodgement, valuation, duty
-        and excise assessment, payment, release. Registration paperwork follows,
-        and then the vehicle is plated.
+        and excise assessment, payment, release. Registration comes next, at the
+        Department of Motor Traffic, within{" "}
+        <Strong>90 days of the declaration</Strong>.
+      </P>
+      <UL>
+        <CheckLI>The MTA-2 form, your identification and photographs.</CheckLI>
+        <CheckLI>
+          The Customs registration document and the duty assessment notice.
+        </CheckLI>
+        <CheckLI>
+          The export certificate or cancelled foreign registration, with an
+          English copy.
+        </CheckLI>
+        <CheckLI>The export inspection certificate.</CheckLI>
+        <CheckLI>
+          Your Taxpayer Identification Number, with an affidavit.
+        </CheckLI>
+        <CheckLI>The MTA-3 form, if the vehicle is mortgaged.</CheckLI>
+      </UL>
+      <P>
+        Registering late costs 3% of the CIF value a month. The{" "}
+        <InlineLink href="/sri-lanka-vehicle-registration-late-fee-calculator">
+          late fee calculator
+        </InlineLink>{" "}
+        gives your deadline, and{" "}
+        <InlineLink href="/blog/sri-lanka-vehicle-import-rules">
+          the full import rules guide
+        </InlineLink>{" "}
+        covers the rest.
       </P>
       <P>
         We support you through it and walk you through the assessment line by

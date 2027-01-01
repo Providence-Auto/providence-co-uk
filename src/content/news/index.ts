@@ -38,8 +38,33 @@ import NissanPatrolY63VsLandcruiser300DealerRead from "./nissan-patrol-y63-vs-la
 import PakistanUsedCarImportAgeLimitRemoved2026 from "./pakistan-used-car-import-age-limit-removed-2026";
 import RangeRoverElectricRevealedSpecificationsPrice from "./range-rover-electric-revealed-specifications-price";
 import RangeRoverElectricUkSourcingExportVat from "./range-rover-electric-uk-sourcing-export-vat";
+import SriLankaBatteryImportLevy2027 from "./sri-lanka-battery-import-levy-2027";
+import SriLankaBudget2027Vehicles from "./sri-lanka-budget-2027-vehicles";
+import SriLankaCustomsExchangeRateVehicles from "./sri-lanka-customs-exchange-rate-vehicles";
+import SriLankaDutyFreeVehiclePermits from "./sri-lanka-duty-free-vehicle-permits";
+import SriLankaElectricCarExciseDutyAge from "./sri-lanka-electric-car-excise-duty-age";
+import SriLankaElectricCarRegistrationsShare from "./sri-lanka-electric-car-registrations-share";
+import SriLankaHybridExciseDuty1500cc from "./sri-lanka-hybrid-excise-duty-1500cc";
+import SriLankaImfVehicleSurchargeEnds from "./sri-lanka-imf-vehicle-surcharge-ends";
+import SriLankaImportAdvancePaymentRules from "./sri-lanka-import-advance-payment-rules";
+import SriLankaLorryExciseDuty2027 from "./sri-lanka-lorry-excise-duty-2027";
+import SriLankaNumberPlateBacklog from "./sri-lanka-number-plate-backlog";
+import SriLankaPolicyRateVehicleLoans from "./sri-lanka-policy-rate-vehicle-loans";
+import SriLankaTinCertificateVehicleRegistration from "./sri-lanka-tin-certificate-vehicle-registration";
+import SriLankaTyreImportStandards2027 from "./sri-lanka-tyre-import-standards-2027";
+import SriLankaUsedCarsFromJapanShare from "./sri-lanka-used-cars-from-japan-share";
+import SriLankaUsedVehicleValuation85Percent from "./sri-lanka-used-vehicle-valuation-85-percent";
+import SriLankaVehicleCustomsDuty30Percent from "./sri-lanka-vehicle-customs-duty-30-percent";
+import SriLankaVehicleExciseDutyJanuary2027 from "./sri-lanka-vehicle-excise-duty-january-2027";
+import SriLankaVehicleExciseRevenue2026 from "./sri-lanka-vehicle-excise-revenue-2026";
 import SriLankaVehicleFinanceLoanToValueCap2026 from "./sri-lanka-vehicle-finance-loan-to-value-cap-2026";
+import SriLankaVehicleImportSpendingNovember2026 from "./sri-lanka-vehicle-import-spending-november-2026";
 import SriLankaVehicleImportSurchargeExtended2026 from "./sri-lanka-vehicle-import-surcharge-extended-2026";
+import SriLankaVehicleInspectionAgencies2027 from "./sri-lanka-vehicle-inspection-agencies-2027";
+import SriLankaVehicleLoanValuationRules from "./sri-lanka-vehicle-loan-valuation-rules";
+import SriLankaVehicleLuxuryTaxThreshold from "./sri-lanka-vehicle-luxury-tax-threshold";
+import SriLankaVehiclePricesJanuary2027 from "./sri-lanka-vehicle-prices-january-2027";
+import SriLankaVehicleRegistrationsNovember2026 from "./sri-lanka-vehicle-registrations-november-2026";
 import SuzukiJimnyHeritageAutomaticAustraliaFinalRun from "./suzuki-jimny-heritage-automatic-australia-final-run";
 import TanzaniaUsedVehicleExciseDutyFinanceAct2026 from "./tanzania-used-vehicle-excise-duty-finance-act-2026";
 import ThailandVehicleProductionExports2026DealerRead from "./thailand-vehicle-production-exports-2026-dealer-read";
@@ -142,6 +167,40 @@ export const NEWS_BODIES: Record<string, ComponentType> = {
     UkIndiaTradeDealZeroDutyIndiaBuiltCars,
   "suzuki-jimny-heritage-automatic-australia-final-run":
     SuzukiJimnyHeritageAutomaticAustraliaFinalRun,
+  "sri-lanka-vehicle-excise-duty-january-2027":
+    SriLankaVehicleExciseDutyJanuary2027,
+  "sri-lanka-vehicle-customs-duty-30-percent":
+    SriLankaVehicleCustomsDuty30Percent,
+  "sri-lanka-vehicle-prices-january-2027": SriLankaVehiclePricesJanuary2027,
+  "sri-lanka-hybrid-excise-duty-1500cc": SriLankaHybridExciseDuty1500cc,
+  "sri-lanka-electric-car-excise-duty-age": SriLankaElectricCarExciseDutyAge,
+  "sri-lanka-lorry-excise-duty-2027": SriLankaLorryExciseDuty2027,
+  "sri-lanka-vehicle-luxury-tax-threshold": SriLankaVehicleLuxuryTaxThreshold,
+  "sri-lanka-imf-vehicle-surcharge-ends": SriLankaImfVehicleSurchargeEnds,
+  "sri-lanka-budget-2027-vehicles": SriLankaBudget2027Vehicles,
+  "sri-lanka-vehicle-excise-revenue-2026": SriLankaVehicleExciseRevenue2026,
+  "sri-lanka-vehicle-inspection-agencies-2027":
+    SriLankaVehicleInspectionAgencies2027,
+  "sri-lanka-used-vehicle-valuation-85-percent":
+    SriLankaUsedVehicleValuation85Percent,
+  "sri-lanka-tyre-import-standards-2027": SriLankaTyreImportStandards2027,
+  "sri-lanka-battery-import-levy-2027": SriLankaBatteryImportLevy2027,
+  "sri-lanka-customs-exchange-rate-vehicles":
+    SriLankaCustomsExchangeRateVehicles,
+  "sri-lanka-import-advance-payment-rules": SriLankaImportAdvancePaymentRules,
+  "sri-lanka-vehicle-loan-valuation-rules": SriLankaVehicleLoanValuationRules,
+  "sri-lanka-policy-rate-vehicle-loans": SriLankaPolicyRateVehicleLoans,
+  "sri-lanka-tin-certificate-vehicle-registration":
+    SriLankaTinCertificateVehicleRegistration,
+  "sri-lanka-number-plate-backlog": SriLankaNumberPlateBacklog,
+  "sri-lanka-duty-free-vehicle-permits": SriLankaDutyFreeVehiclePermits,
+  "sri-lanka-vehicle-registrations-november-2026":
+    SriLankaVehicleRegistrationsNovember2026,
+  "sri-lanka-vehicle-import-spending-november-2026":
+    SriLankaVehicleImportSpendingNovember2026,
+  "sri-lanka-electric-car-registrations-share":
+    SriLankaElectricCarRegistrationsShare,
+  "sri-lanka-used-cars-from-japan-share": SriLankaUsedCarsFromJapanShare,
 };
 
 export function getNewsBody(slug: string): ComponentType | undefined {

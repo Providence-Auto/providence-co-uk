@@ -246,6 +246,12 @@ export default function Footer() {
             >
               Import cost calculator
             </Link>
+            <Link
+              href="/sri-lanka-vehicle-import-tax-calculator"
+              className="hover:text-white transition-colors"
+            >
+              Sri Lanka tax calculator
+            </Link>
           </nav>
         </div>
 

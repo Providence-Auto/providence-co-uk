@@ -8,8 +8,10 @@ import {
   Lead,
   P,
   Strong,
+  Table,
   UL,
 } from "@/components/blog/prose";
+import { ToolEmbed } from "@/components/sri-lanka-tools/ToolWidget";
 
 export default function Body() {
   return (
@@ -56,27 +58,49 @@ export default function Body() {
         Honda Fit and Vezel are not niche choices but the default. That
         concentration then becomes self-reinforcing: deep parts availability,
         mechanics who have seen thousands of them, and strong resale. Choosing
-        one is usually the financially correct decision rather than merely
-        the conventional one.
+        one is usually the financially correct decision rather than merely the
+        conventional one.
       </P>
 
       <H2 id="duty">How drivetrain affects the duty position</H2>
       <P>
-        Petrol, diesel, hybrid and electric vehicles have been treated
-        differently, and the differences have been large enough to reshape what
-        people drive. That is the mechanism behind everything described above.
+        Most of the tax that differs between cars is excise duty. Petrol and
+        hybrid cars pay a rupee rate for each cc, and electric cars pay one for
+        each kilowatt of motor power. From 1 January 2027 another 10% is added
+        to all of them.
       </P>
+      <Table
+        head={["Vehicle", "Fixed excise duty"]}
+        rows={[
+          ["Petrol, 1,500cc", "Rs 6,675,000"],
+          ["Petrol hybrid, 1,500cc", "Rs 5,175,000"],
+          ["Petrol hybrid, 1,000cc or less", "Rs 1,810,900"],
+          ["Electric, 80kW, up to 1 year old", "Rs 1,928,000"],
+          ["Electric, 80kW, over 1 and up to 3 years old", "Rs 2,896,000"],
+        ]}
+        caption="Rates from Gazette Extraordinary 2521/43, in force from 1 January 2027. Customs duty, the added 10%, luxury tax, VAT and SSCL come on top."
+      />
+      <P>Set two or three cars side by side to see the whole bill.</P>
+      <ToolEmbed id="compare" />
       <Callout title="The caveat that matters" tone="amber">
         <p>
           This treatment has been revised more than once, in both directions.
           What was favourable three years ago may not be favourable now, and
           something that was unattractive may have become the smart choice. This
           is one of the specific things we confirm with Sri Lanka Customs before
-          ordering — never from a published table, including ours.
+          ordering.
         </p>
       </Callout>
       <P>
-        The mechanics of valuation and banding are set out in{" "}
+        Two lines are worth knowing: the{" "}
+        <InlineLink href="/latest-news/sri-lanka-hybrid-excise-duty-1500cc">
+          1,500cc step for hybrids
+        </InlineLink>{" "}
+        and the{" "}
+        <InlineLink href="/latest-news/sri-lanka-electric-car-excise-duty-age">
+          one-year step for electric cars
+        </InlineLink>
+        . The mechanics of valuation and banding are set out in{" "}
         <InlineLink href="/blog/sri-lanka-vehicle-import-taxes-explained">
           Sri Lanka vehicle import taxes explained
         </InlineLink>
@@ -186,8 +210,8 @@ export default function Body() {
           anxiety attached to a pack you cannot fully trust.
         </CheckLI>
         <CheckLI>
-          <Strong>In every case: model the landed cost first.</Strong> On this
-          market the tax treatment can change the answer entirely, and it
+          <Strong>In every case: work out the landed cost first.</Strong> On
+          this market the tax treatment can change the answer entirely, and it
           changes more often than the cars do.
         </CheckLI>
       </UL>
@@ -199,11 +223,11 @@ export default function Body() {
 
       <Disclaimer>
         Sri Lanka&rsquo;s duty and excise treatment of hybrid and electric
-        vehicles has been revised repeatedly and continues to change. Nothing
-        here states current rates or confirms eligibility. Battery condition
-        varies substantially between apparently similar vehicles, and
-        charging-standard support varies by market. Confirm the position with
-        Sri Lanka Customs and verify battery condition before committing.
+        vehicles has been revised repeatedly and continues to change. The excise
+        rates here were checked on 1 January 2027. Battery condition varies
+        substantially between apparently similar vehicles, and charging-standard
+        support varies by market. Confirm the position with Sri Lanka Customs
+        and verify battery condition before committing.
       </Disclaimer>
     </>
   );
