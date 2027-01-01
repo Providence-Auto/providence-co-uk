@@ -19,6 +19,7 @@ import { BLOG_BASE_PATH } from "@/config/blog";
 import { COUNTRY_BASE_PATH } from "@/config/countries";
 import { DEALER_SOURCING_PATH } from "@/config/dealer-sourcing";
 import { NEWS_BASE_PATH } from "@/config/news";
+import { SRI_LANKA_TOOLS } from "@/config/sri-lanka-tools";
 import { BIKES_BASE_PATH } from "@/lib/vehicle-type";
 
 /** In sitemap order. The home page is the empty string. */
@@ -38,6 +39,7 @@ export const STATIC_INDEXABLE_ROUTES: readonly string[] = [
   "/import-japanese-cars-to-ireland",
   "/indian-manufactured-cars",
   "/ireland-cost-calculator",
+  ...SRI_LANKA_TOOLS.map((tool) => tool.path),
   BIKES_BASE_PATH,
   DEALER_SOURCING_PATH,
   "/team",
