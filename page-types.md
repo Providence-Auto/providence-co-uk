@@ -77,7 +77,12 @@ cannot act on. That permission is exactly as wide as its own output and no
 wider: explaining how the number in front of them was reached is the tool
 working; everything past that is a guide, and it links one.
 
-Live tool surfaces: **`/ireland-cost-calculator`**.
+Live tool surfaces: **`/ireland-cost-calculator`** and the six Sri Lanka
+calculators, **`/sri-lanka-vehicle-import-tax-calculator`**,
+**`/sri-lanka-vehicle-tax-comparison`**, **`/sri-lanka-vehicle-tax-2026-vs-2027`**,
+**`/sri-lanka-vehicle-age-limit-calculator`**,
+**`/sri-lanka-vehicle-registration-late-fee-calculator`** and
+**`/sri-lanka-vehicle-loan-calculator`**.
 
 ### 1.4 The test
 
@@ -368,8 +373,8 @@ unclassified page is the state this document exists to prevent.
 
 | Surface | Count | Type | Notes |
 |---|---|---|---|
-| `/blog/[slug]` | 130 | Informational | `src/config/blog.ts` (18), `src/config/blog-countries.ts` (40), `src/config/blog-japan-uk.ts` (11, added 2026-10-07), `src/config/blog-dealer-sourcing.ts` (33, added 2026-10-27: the dealer-sourcing cluster, written for the dealer reader, every post ending on `/b2b-inquiry`; the India dealer guide moved into it from `blog-countries.ts` with its slug unchanged), `src/config/blog-chinese-rhd.ts` (27: the Chinese RHD Cars cluster, 17 added 2026-11-30 and 10 on 2026-12-31, every post ending on `/import-chinese-rhd-cars` or the matching `/import-cars-from` page), `src/config/blog-motorcycles.ts` (1, the row below). Counts recounted from the registries on 2026-12-31 |
-| `/latest-news/[slug]` | 49 | Informational | `src/config/news.ts`; also the category archives, RSS and news sitemap. Recounted 2026-12-31 |
+| `/blog/[slug]` | 154 | Informational | `src/config/blog.ts` (18), `src/config/blog-countries.ts` (38), `src/config/blog-japan-uk.ts` (11, added 2026-10-07), `src/config/blog-dealer-sourcing.ts` (33, added 2026-10-27: the dealer-sourcing cluster, written for the dealer reader, every post ending on `/b2b-inquiry`; the India dealer guide moved into it from `blog-countries.ts` with its slug unchanged), `src/config/blog-chinese-rhd.ts` (49: the Chinese RHD Cars cluster, first added 2026-11-30, every post ending on `/import-chinese-rhd-cars` or the matching `/import-cars-from` page), `src/config/blog-motorcycles.ts` (1, the row below), `src/config/blog-sri-lanka-rules.ts` (4, added 2027-01-01: the Sri Lanka import rules pillar with the personal-import, dealer and taxes guides; the last two moved from `blog-countries.ts` with their slugs unchanged). Counts recounted from the registries on 2027-01-01 |
+| `/latest-news/[slug]` | 74 | Informational | `src/config/news.ts` (49) and `src/config/news-sri-lanka.ts` (25, added 2027-01-01); also the category archives, RSS and news sitemap. Recounted 2027-01-01 |
 | `/blog/how-to-import-a-motorcycle` | 1 | Informational | The Motorcycles cluster (`src/config/blog-motorcycles.ts`), CTA `/import-bikes`; included in the blog count above. Added 2026-11-03 |
 | `/import-bikes` | 1 | Landing | The motorcycle class page (`seo-page-rules.md` P-11). Added 2026-11-03 |
 | `/import-bikes/[slug]` | dynamic | Landing | One page per motorcycle dossier (`vehicleType: "motorcycle"`). Database rows, like car pages |
@@ -394,6 +399,7 @@ unclassified page is the state this document exists to prevent.
 | `/about-us`, `/team/[slug]` | dynamic | Neither — navigational | §5 |
 | `/request`, `/track/[id]`, `/signup`, `/auth/*` | — | Neither — funnel utility | §5 |
 | `/ireland-cost-calculator` | 1 | **Tool** | §1.3 and §3A. Numbers to §2's sourcing standard, selling to §3's gate, and the one page permitted to teach the mechanism it computes |
+| `/sri-lanka-vehicle-import-tax-calculator`, `/sri-lanka-vehicle-tax-comparison`, `/sri-lanka-vehicle-tax-2026-vs-2027`, `/sri-lanka-vehicle-age-limit-calculator`, `/sri-lanka-vehicle-registration-late-fee-calculator`, `/sri-lanka-vehicle-loan-calculator` | 6 | **Tool** | Added 2027-01-01 (Q27), on the same terms as the row above. Registered in `src/config/sri-lanka-tools.ts`; rates in `src/lib/sri-lanka-import-tax.ts`, sources in `src/config/sri-lanka-sources.ts`. Each is also embedded in the Sri Lanka guides and news stories with `<ToolEmbed>`, which does not change the type of the article it sits in |
 
 ---
 
