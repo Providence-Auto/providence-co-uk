@@ -4,64 +4,45 @@ import { Reveal } from "@/components/Reveal";
 import { HOME_TAGLINE } from "@/config/home";
 
 /**
- * The first screen: black, with the R8 shown properly (it sat under a white
- * wash until 2027-01-02) and the metal shape behind it. Both move with the
- * scroll — see .pa-scroll-approach and .pa-scroll-sweep in globals.css.
+ * The first screen: one car on a lit stage, with the words beside it on a wide
+ * screen and above it on a phone. Nothing is ever laid over the car. The photo
+ * fades to the section's own black inside the file, so it needs no gradient.
  */
 export default function HomeHero() {
   return (
-    <section className="pa-clip relative flex min-h-[min(980px,112svh)] w-full flex-col bg-lacquer text-white">
-      {/* alt="" on both images: one is a shape, the other sits behind the
-          headline and is not what the page is about. */}
-      <img
-        src="/home/metal-dark.webp"
-        srcSet="/home/metal-dark-900.webp 900w, /home/metal-dark.webp 1600w"
-        sizes="(min-width: 768px) 86vw, 760px"
-        alt=""
-        aria-hidden="true"
-        width={1600}
-        height={1000}
-        decoding="async"
-        className="pa-scroll-sweep pointer-events-none absolute top-[2%] right-[-6%] h-auto w-[86%] max-w-none min-w-[760px] opacity-50 md:top-[-6%] md:opacity-95"
-      />
-
+    <section className="pa-clip relative flex min-h-[min(900px,100svh)] w-full flex-col bg-lacquer text-white">
       {/* An <img> with a srcSet rather than a CSS background, so the preload
-          scanner finds it in the HTML and a phone takes the 1080px copy. */}
+          scanner finds it in the HTML and a phone takes the 900px copy. */}
       <Reveal
         immediate
         y={0}
-        scale={1.05}
+        scale={1.03}
         duration={1.5}
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] md:h-[60%]"
+        className="pointer-events-none absolute bottom-0 left-[-24.4vw] w-[132vw] md:left-[-12vw] md:w-[112vw] lg:right-[max(0px,calc((100vw-1720px)/2))] lg:left-auto lg:w-[min(76vw,1240px)]"
       >
         <img
-          src="/home/hero-1920.webp"
-          srcSet="/home/hero-1080.webp 1080w, /home/hero-1920.webp 1920w"
-          sizes="100vw"
-          alt=""
-          aria-hidden="true"
-          width={1920}
-          height={1282}
+          src="/home/hero-ghost-2400.webp"
+          srcSet="/home/hero-ghost-900.webp 900w, /home/hero-ghost-1400.webp 1400w, /home/hero-ghost-2400.webp 2400w"
+          sizes="(min-width: 1632px) 1240px, (min-width: 1024px) 76vw, (min-width: 768px) 112vw, 132vw"
+          alt="A black Rolls-Royce Ghost under stage lights"
+          width={2400}
+          height={1739}
           fetchPriority="high"
           decoding="async"
-          className="pa-scroll-approach h-full w-full object-cover object-[50%_78%] [mask-image:linear-gradient(transparent_2%,rgba(0,0,0,.28)_24%,#000_52%)]"
+          className="pa-scroll-approach h-auto w-full"
         />
       </Reveal>
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-lacquer to-transparent"
-      />
 
       <MinimalHeader />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-32 sm:px-6 md:pt-40">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-28 pb-[92vw] sm:px-6 md:pt-36 md:pb-[70vw] lg:pb-16">
         <Reveal
           immediate
           as="p"
           y={20}
           delay={0.1}
           duration={1}
-          className="max-w-[9.5em] text-[clamp(2.75rem,8.2vw,6rem)] leading-[0.96] font-bold tracking-[-0.04em] text-balance"
+          className="text-[clamp(2.25rem,12vw,5.75rem)] leading-[0.96] font-bold tracking-[-0.04em] text-balance lg:max-w-[5em] lg:text-[clamp(3.75rem,6.4vw,6rem)]"
         >
           World’s Largest Borderless Showroom.
         </Reveal>
@@ -72,7 +53,7 @@ export default function HomeHero() {
           y={15}
           delay={0.22}
           duration={0.8}
-          className="mt-6 text-xl font-medium tracking-tight text-silver sm:text-2xl md:mt-8 md:text-3xl"
+          className="mt-5 text-xl font-medium tracking-tight text-silver sm:text-2xl md:mt-7 md:text-3xl lg:text-2xl xl:text-3xl"
         >
           {/* The H1 since 2026-11-03: the offer stated as scope
               (seo-page-rules.md P-01), with the showroom line above it as a
@@ -84,7 +65,7 @@ export default function HomeHero() {
           {HOME_TAGLINE.map((phrase, i) => (
             <Fragment key={phrase.lead}>
               {i > 0 && " "}
-              <span className="whitespace-nowrap">
+              <span className="whitespace-nowrap lg:block">
                 <span className={phrase.accent}>{phrase.lead}</span>{" "}
                 {phrase.rest}
               </span>
@@ -92,7 +73,13 @@ export default function HomeHero() {
           ))}
         </Reveal>
 
-        <Reveal immediate y={12} delay={0.32} duration={0.8} className="mt-8">
+        <Reveal
+          immediate
+          y={12}
+          delay={0.32}
+          duration={0.8}
+          className="mt-7 md:mt-9"
+        >
           <a
             href="#pathway-section"
             className="pa-chrome transition-feedback inline-flex min-h-13 items-center rounded-full px-8 text-base font-semibold"

@@ -231,6 +231,10 @@ classes in `globals.css` — use them, never a hand-written gradient:
   price or a background: red already means "error" in the forms.
 - **Silver is never text on white.** It is too faint to read.
 - **The black hero is the homepage's alone.** Other pages stay mostly light.
+- **Nothing is laid over a homepage photo** (business feedback 2027-01-02): no
+  label, button, gradient or second picture on the car. Words go beside or under
+  it. The six tiles share one size, one scale and one wheel line, and no car
+  appears twice. Sources and licences are listed in `src/config/home.ts`.
 - **Scroll-linked motion** is the `.pa-scroll-*` classes. Every clipping ancestor
   must use `.pa-clip`, never `overflow-hidden`: that makes a scroll container,
   the timeline attaches to it, and the animation silently stands still. Only

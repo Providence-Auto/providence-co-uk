@@ -17,7 +17,7 @@ export default function GlobalPartnersStrip({
       duration={1}
       className={`max-w-5xl mx-auto w-full text-center ${className}`}
     >
-      <p className="text-[10px] md:text-xs font-bold tracking-[0.25em] md:tracking-[0.3em] text-zinc-400 uppercase mb-8 md:mb-10 drop-shadow-sm">
+      <p className="text-xs font-bold tracking-[0.2em] md:tracking-[0.3em] text-zinc-500 uppercase mb-8 md:mb-10">
         Trusted by our global partners
       </p>
 

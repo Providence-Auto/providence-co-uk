@@ -8,18 +8,18 @@ const PATHS = [
     body: "For 15 years we have supplied 200+ dealerships worldwide. Now you can import direct from the same markets they import from — and keep the margin a forecourt would have added.",
     cta: "Find My Dream Car",
     href: "/b2c",
-    image: "/home/buyers-range-rover.webp",
-    size: [1200, 625],
-    alt: "A Range Rover Electric at dusk",
+    image: "/home/path-buyers.webp",
+    size: [1300, 813],
+    alt: "A couple beside their car, holding up the key",
   },
   {
     title: "For Dealerships",
     body: "Import stock direct from our seven source countries, in the exact trims and specifications your customers ask for — and sell it without floor-planning it first.",
     cta: "Scale Your Dealership",
     href: "/b2b-inquiry",
-    image: "/home/dealers-nissan-patrol.webp",
-    size: [1200, 750],
-    alt: "The front of a black Nissan Patrol",
+    image: "/home/path-dealers.webp",
+    size: [1300, 812],
+    alt: "A classic Mercedes-Benz SL and a white Bentley Flying Spur in a showroom at night",
   },
 ];
 
@@ -31,36 +31,41 @@ export default function HomePaths() {
   return (
     <section
       id="pathway-section"
-      className="scroll-mt-16 bg-white px-5 py-20 sm:px-6 md:py-28"
+      className="scroll-mt-16 bg-white py-20 md:py-28"
     >
-      <div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-2 md:gap-6">
+      <div className="mx-auto grid max-w-7xl gap-5 px-5 sm:px-6 md:grid-cols-2">
         {PATHS.map((path, i) => (
-          <Reveal key={path.href} y={24} delay={i * 0.09} duration={0.8}>
+          <Reveal
+            key={path.href}
+            y={24}
+            delay={i * 0.09}
+            duration={0.8}
+            className="h-full"
+          >
             <Link
               href={path.href}
-              className="pa-lift pa-clip group relative flex min-h-[500px] flex-col justify-end rounded-[1.75rem] bg-lacquer p-7 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500 md:min-h-[620px] md:rounded-[2.25rem] md:p-10"
+              className="pa-lift pa-clip group flex h-full flex-col rounded-[1.75rem] bg-lacquer text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500 md:rounded-[2.25rem]"
             >
-              <img
-                src={path.image}
-                alt={path.alt}
-                width={path.size[0]}
-                height={path.size[1]}
-                loading="lazy"
-                decoding="async"
-                className="pa-scroll-settle absolute inset-x-0 top-0 h-[72%] w-full object-cover"
-              />
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-[linear-gradient(transparent_22%,rgb(8_9_10/0.94)_60%,#08090a_72%)]"
-              />
-              <div className="relative">
+              {/* The picture keeps its own frame: no words or wash over it. */}
+              <div className="pa-clip aspect-[16/10]">
+                <img
+                  src={path.image}
+                  alt={path.alt}
+                  width={path.size[0]}
+                  height={path.size[1]}
+                  loading="lazy"
+                  decoding="async"
+                  className="pa-scroll-settle h-full w-full object-cover"
+                />
+              </div>
+              <div className="flex flex-1 flex-col items-start p-7 md:p-10">
                 <h3 className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">
                   {path.title}
                 </h3>
-                <p className="mt-3 max-w-[32em] text-base leading-relaxed text-pretty text-zinc-300 md:text-lg">
+                <p className="mt-3 mb-8 max-w-[34em] text-base leading-relaxed text-pretty text-zinc-300 md:text-lg">
                   {path.body}
                 </p>
-                <span className="pa-chrome mt-7 inline-flex min-h-13 items-center gap-3 rounded-full px-7 text-base font-semibold">
+                <span className="pa-chrome mt-auto inline-flex min-h-13 items-center gap-3 rounded-full px-7 text-base font-semibold">
                   {path.cta}
                   <ArrowRight
                     aria-hidden
