@@ -16,7 +16,7 @@ export default function HomeIntro() {
         height={1000}
         loading="lazy"
         decoding="async"
-        className="pa-scroll-drift pointer-events-none absolute right-[-22%] bottom-[-14%] h-auto w-[90%] max-w-none opacity-45"
+        className="pa-scroll-drift pointer-events-none absolute right-[-34%] bottom-[-22%] h-auto w-[90%] max-w-none opacity-45"
       />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
         <LogoMarquee

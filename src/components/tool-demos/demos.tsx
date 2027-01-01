@@ -74,7 +74,7 @@ function PanelHeader({
 function Counter({ levels, noun }: { levels: number[]; noun: string }) {
   const done = levels.filter((level) => level >= 0.999).length;
   return (
-    <span className="text-xs font-semibold tabular-nums text-zinc-500">
+    <span className="text-xs font-semibold tabular-nums text-zinc-600">
       {done} of {levels.length} {noun}
     </span>
   );
@@ -96,7 +96,7 @@ function Stamp({
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors duration-300 ${
         finished
           ? "bg-gradient-to-r from-sky-500 to-violet-500 text-white"
-          : "bg-zinc-200/70 text-zinc-500"
+          : "bg-zinc-200/70 text-zinc-600"
       }`}
     >
       {finished ? (
@@ -209,7 +209,7 @@ export function InspectionDemo({
         <div className="mt-3">
           <Stamp level={stamp(frame)} done={stampLabel} working="Checking" />
         </div>
-        <p className="mt-3 border-t border-black/5 pt-3 text-xs leading-relaxed text-zinc-500">
+        <p className="mt-3 border-t border-black/5 pt-3 text-xs leading-relaxed text-zinc-600">
           {guarantee}
         </p>
       </Panel>
@@ -262,7 +262,7 @@ export function LandedQuoteDemo({
 
   const group = (label: string, rows: string[]) => (
     <div className="py-2">
-      <p className="mb-1.5 text-xs font-medium text-zinc-500">{label}</p>
+      <p className="mb-1.5 text-xs font-medium text-zinc-600">{label}</p>
       <ul className="space-y-2">
         {rows.map((row) => (
           <li key={row} className="flex items-center justify-between gap-4">
@@ -389,7 +389,7 @@ export function TrackingDemo({ stages }: { stages: VoyageStage[] }) {
         <PanelHeader
           title="Your import"
           status={
-            <span className="text-xs font-semibold text-zinc-500">
+            <span className="text-xs font-semibold text-zinc-600">
               Stage {stages.indexOf(current) + 1} of {stages.length}
             </span>
           }
@@ -400,7 +400,7 @@ export function TrackingDemo({ stages }: { stages: VoyageStage[] }) {
             aria-hidden
             className="mt-1 flex items-center justify-between gap-4"
           >
-            <span className="text-sm text-zinc-500">
+            <span className="text-sm text-zinc-600">
               Now:{" "}
               <span className="font-semibold text-zinc-900">
                 {current.label}

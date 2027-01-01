@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
+import sharp from "sharp";
 import { describe, expect, it, vi } from "vitest";
 import { SOURCE_COUNTRY_PAGES } from "@/config/countries";
 import {
@@ -144,6 +145,17 @@ describe("the home page's pictures and motion", () => {
       expect(existsSync(path.join(process.cwd(), "public", file)), file).toBe(
         true,
       );
+    }
+  });
+
+  // The uneven tiles were sent back on 2027-01-02: six equal pictures, no repeats.
+  it("cuts all six tiles to one size", async () => {
+    expect(new Set(HOME_TILES.map((t) => t.image)).size).toBe(6);
+    for (const tile of HOME_TILES) {
+      const { width, height } = await sharp(
+        path.join(process.cwd(), "public", tile.image),
+      ).metadata();
+      expect([tile.image, width, height]).toEqual([tile.image, 1200, 800]);
     }
   });
 

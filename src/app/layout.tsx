@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     // broken image. CLAUDE.md makes 1200x630 a standing requirement for every
     // page; the site-wide default was the one place still failing it.
     //
-    // A single car, cut from the homepage hero (public/home/hero-1920.webp,
+    // A single car, cut from the first homepage hero (public/home/hero-1920.webp,
     // plate already blurred). It replaced /og/default.jpg on 2026-11-03: that
     // photo — a car inside a transporter — had been saved sideways, so every
     // preview showed it rotated (business instruction: one clear car, upright).

@@ -31,13 +31,10 @@ export default function WhatsAppCTA() {
 
       <div className="relative z-10 flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
         <div className="flex-1">
-          <div className="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-white border border-black/10 shadow-sm mb-6">
-            <WhatsAppIcon className="h-6 w-6 text-emerald-500" />
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter text-black mb-3">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter text-balance text-black mb-3">
             Got a question? Message us.
           </h2>
-          <p className="text-zinc-600 text-base md:text-lg font-light leading-relaxed max-w-xl">
+          <p className="text-zinc-700 text-base md:text-lg leading-relaxed max-w-xl">
             General enquiries go straight to our team on WhatsApp — pricing,
             timelines, whether a car can even be imported into your country. No
             form required.
@@ -46,7 +43,7 @@ export default function WhatsAppCTA() {
 
         <div className="flex flex-col items-start md:items-end gap-4 shrink-0">
           <div className="text-left md:text-right">
-            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-500 mb-1">
+            <p className="text-sm font-medium text-zinc-600 mb-1">
               WhatsApp (General)
             </p>
             <a

@@ -74,45 +74,61 @@ export const HOME_GLOBE_PALETTE: GlobePalette = {
   ),
 };
 
+// Stock photographs in public/home, all under the Unsplash licence (free for
+// commercial use, no credit required), checked on each photo's page on
+// 2027-01-02. Dealer and museum placards and the shipping line's name were
+// removed from the files. The people in path-buyers are models: never present
+// them as customers. Photo page = unsplash.com/photos/<id>.
+//
+//   hero-ghost-*     8jmbYiI7qa8   @akramhuseyn
+//   path-buyers      mXo2EpTE7MY   @silverkblack
+//   path-dealers     t4yzxOtDZgQ   @zerotake
+//   export-yard      _Gfb0i7ECpk   @photoken123
+//   shipping-dusk-*  xpnNMW5L-0c   @frontrowsociety_net
+//   tile-luxury      3ARXqTfTy30   @hyundaimotorgroup   Genesis G90
+//   tile-suv         w5HkSArtyow   @lukasparnican       Mercedes-Benz SUV
+//   tile-electric    r3FdW7wwKqI   @hyundaimotorgroup   Genesis GV60
+//   tile-bikes       HGCzmbaMGqo   @patrickian4         Triumph Thruxton
+//   tile-cars        ko4wl3vRt5o   @esmeraldheqimaj     Porsche 911 Targa 4S
+//
+// request-* are crops of the Ferrari 296 photos already in public/about, and
+// tile-chinese is cut from public/cars/omoda-c9-shs/front-architecture.webp.
+
 /**
  * "Import the car or bike you have in mind." — one tile per class page. `tag`
- * is a slug in vehicle-tags.ts, which owns the label and the address.
+ * is a slug in vehicle-tags.ts, which owns the label and the address. Every
+ * picture is 1200×800 with the vehicle centred and its wheels at 86% of the
+ * height, so the six line up.
  */
 export const HOME_TILES = [
   {
     tag: "luxury-cars",
     image: "/home/tile-luxury.webp",
-    alt: "A pale silver Bentley Torcal",
-    wide: true,
+    alt: "The front of a dark blue Genesis G90",
   },
   {
     tag: "suvs",
     image: "/home/tile-suv.webp",
-    alt: "A black Lexus LX in front of shipping containers",
-    wide: false,
+    alt: "The front of a grey Mercedes-Benz SUV",
   },
   {
     tag: "electric-cars",
     image: "/home/tile-electric.webp",
-    alt: "A Range Rover Electric plugged in at a charging station",
-    wide: false,
+    alt: "The front of a white Genesis GV60",
   },
   {
     tag: "bikes",
     image: "/home/tile-bikes.webp",
-    alt: "A row of BMW S 1000 RR motorcycles",
-    wide: false,
+    alt: "A dark green Triumph Thruxton motorcycle",
   },
   {
     tag: "chinese-cars",
     image: "/home/tile-chinese.webp",
     alt: "A silver Omoda C9",
-    wide: false,
   },
   {
     tag: "cars",
     image: "/home/tile-cars.webp",
-    alt: "The bronze wheel and headlight of a Mercedes-AMG G 63",
-    wide: true,
+    alt: "The back of a white Porsche 911 Targa 4S",
   },
 ] as const;

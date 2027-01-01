@@ -42,7 +42,7 @@ export default function Footer() {
                 className="grayscale brightness-200" // Forces the logo to be sleek and white
               />
             </div>
-            <div className="leading-tight tracking-[0.15em] font-semibold text-[10px] text-white">
+            <div className="leading-tight tracking-[0.15em] font-semibold text-[11px] text-white">
               PROVIDENCE
               <br />
               AUTO
@@ -60,7 +60,7 @@ export default function Footer() {
 
         {/* Company: the marketing paths in and the account entry points */}
         <div className="flex flex-col gap-4">
-          <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400">
+          <h2 className="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-400">
             Company
           </h2>
           <nav className="flex flex-col gap-2.5 text-sm font-light text-zinc-400">
@@ -105,7 +105,7 @@ export default function Footer() {
             what is imported. The category links are the /import/<tag> pages
             (src/config/vehicle-tags.ts). */}
         <div className="flex flex-col gap-4">
-          <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400">
+          <h2 className="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-400">
             Import
           </h2>
           <nav className="flex flex-col gap-2.5 text-sm font-light text-zinc-400">
@@ -161,7 +161,7 @@ export default function Footer() {
 
         {/* Bikes: the motorcycle landing page, its categories and its guide */}
         <div className="flex flex-col gap-4">
-          <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400">
+          <h2 className="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-400">
             Bikes
           </h2>
           <nav className="flex flex-col gap-2.5 text-sm font-light text-zinc-400">
@@ -191,7 +191,7 @@ export default function Footer() {
 
         {/* Import-from column: one link per country we buy in */}
         <div className="flex flex-col gap-4">
-          <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400">
+          <h2 className="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-400">
             Import cars from
           </h2>
           <nav className="flex flex-col gap-2.5 text-sm font-light text-zinc-400">
@@ -215,7 +215,7 @@ export default function Footer() {
 
         {/* Guides & News: internal links to the editorial content clusters */}
         <div className="flex flex-col gap-4">
-          <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400">
+          <h2 className="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-400">
             Guides &amp; News
           </h2>
           <nav className="flex flex-col gap-2.5 text-sm font-light text-zinc-400">
@@ -259,7 +259,7 @@ export default function Footer() {
             phone grid: half of a 320px screen is narrower than the email
             address, and the overflow made every page scroll sideways. */}
         <div className="col-span-2 flex min-w-0 flex-col gap-4 sm:col-span-1">
-          <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400">
+          <h2 className="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-400">
             Group Head Office
           </h2>
           <address className="flex flex-col gap-2 not-italic text-sm font-light text-zinc-400">

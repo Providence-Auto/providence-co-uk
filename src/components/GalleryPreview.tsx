@@ -113,7 +113,7 @@ export default function GalleryPreview({
           every card. Proximity still aligns cards once you stop near one.
           overscroll-x-contain stops the gesture from bubbling into page
           scroll once the strip hits its end. */}
-      <div className="flex gap-5 overflow-x-auto overscroll-x-contain pb-6 -mx-4 px-4 sm:-mx-6 sm:px-6 snap-x snap-proximity hide-scrollbar">
+      <div className="flex gap-5 overflow-x-auto overscroll-x-contain pb-6 -mx-4 px-4 sm:-mx-6 sm:px-6 snap-x snap-proximity scroll-px-4 sm:scroll-px-6 hide-scrollbar">
         {loading
           ? ["s1", "s2", "s3", "s4"].map((sk) => (
               <div
@@ -151,7 +151,7 @@ export default function GalleryPreview({
                         strip — a "From £X" badge on a car nobody can order
                         yet is the misleading combination. */}
                     {car.isUpcoming && (
-                      <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-sky-600/95 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-full backdrop-blur-sm">
+                      <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-sky-700/95 text-white text-xs font-semibold px-2.5 py-1.5 rounded-full backdrop-blur-sm">
                         <CalendarClock size={11} /> Coming Soon
                       </div>
                     )}
@@ -161,13 +161,11 @@ export default function GalleryPreview({
                       </div>
                     )}
                   </div>
-                  <div className="mt-4 px-1">
+                  <div className="mt-4">
                     <h3 className="font-bold text-black tracking-tight group-hover:text-sky-500 transition-colors duration-300 line-clamp-1">
                       {title}
                     </h3>
-                    <p className="text-zinc-400 text-sm font-light">
-                      {car.year || ""}
-                    </p>
+                    <p className="text-zinc-500 text-sm">{car.year || ""}</p>
                   </div>
                 </Link>
               );

@@ -38,17 +38,18 @@ export default function Page() {
       <ToolDemos
         cards={["inspection", "landed", "documents"]}
         background="bg-[linear-gradient(#e3e6e9,#f4f5f6)]"
+        wide
       />
       <HomePaths />
       <HomeTiles />
-      <section className="bg-white px-5 pb-20 sm:px-6 md:pb-28">
-        <div className="mx-auto max-w-7xl">
+      <section className="bg-white pb-20 md:pb-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <GalleryPreview featuredTag="luxury-cars" />
         </div>
       </section>
       <HomeProof />
-      <section className="bg-silver-mist px-5 pb-20 sm:px-6 md:pb-28">
-        <div className="mx-auto max-w-7xl">
+      <section className="bg-silver-mist pb-20 md:pb-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <GlobalPartnersStrip className="pt-20 md:pt-28" />
           <WhatsAppCTA />
         </div>

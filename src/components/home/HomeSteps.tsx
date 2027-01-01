@@ -1,10 +1,25 @@
 import { Reveal } from "@/components/Reveal";
 
-/** The details named in step one, pinned to the part of the car they describe. */
-const PINS = [
-  { label: "Model", pos: "left-[46%] top-[5%]" },
-  { label: "Colour", pos: "left-[17%] top-[45%]" },
-  { label: "Trim", pos: "left-[38%] top-[84%]" },
+/** What a request names, each shown on a real car rather than described. */
+const DETAILS = [
+  {
+    label: "Model",
+    image: "/home/request-model.webp",
+    size: [900, 800],
+    alt: "A red Ferrari 296 with a Providence Auto plate",
+  },
+  {
+    label: "Colour",
+    image: "/home/request-colour.webp",
+    size: [640, 480],
+    alt: "The red bonnet and headlight of the same Ferrari 296",
+  },
+  {
+    label: "Trim",
+    image: "/home/request-trim.webp",
+    size: [800, 600],
+    alt: "The red leather cabin of a right-hand-drive Ferrari 296",
+  },
 ];
 
 const STEP_TITLE =
@@ -24,28 +39,29 @@ export default function HomeSteps() {
         <div className="mt-14 space-y-20 md:mt-20 md:space-y-32">
           {/* ── Request ── */}
           <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-            <div className="pa-clip relative aspect-[3/2] rounded-[1.75rem] bg-silver md:rounded-[2.25rem]">
-              <img
-                src="/home/request-g63.webp"
-                alt="A dark Mercedes-AMG G 63 with bronze wheels"
-                width={1200}
-                height={800}
-                loading="lazy"
-                decoding="async"
-                className="pa-scroll-settle h-full w-full object-cover"
-              />
-              {PINS.map((pin, i) => (
+            <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-[2.05fr_1fr] md:grid-rows-2 md:gap-5">
+              {DETAILS.map((detail, i) => (
                 <Reveal
-                  key={pin.label}
-                  x={-18}
-                  y={0}
-                  delay={0.15 + i * 0.12}
-                  className={`absolute ${pin.pos}`}
+                  as="figure"
+                  key={detail.label}
+                  y={20}
+                  delay={i * 0.1}
+                  className={`flex min-h-0 flex-col ${i === 0 ? "col-span-2 md:col-span-1 md:row-span-2" : ""}`}
                 >
-                  <span
-                    aria-hidden
-                    className="flex items-center gap-2 rounded-full bg-white/95 py-1.5 pr-3.5 pl-2.5 text-sm font-semibold text-black shadow-[0_10px_24px_-10px_rgb(0_0_0/0.6)] md:text-base"
+                  <div
+                    className={`pa-clip relative rounded-2xl bg-silver md:rounded-[1.75rem] ${i === 0 ? "aspect-[9/8] md:aspect-auto md:min-h-0 md:flex-1" : "aspect-[4/3]"}`}
                   >
+                    <img
+                      src={detail.image}
+                      alt={detail.alt}
+                      width={detail.size[0]}
+                      height={detail.size[1]}
+                      loading="lazy"
+                      decoding="async"
+                      className="pa-scroll-settle absolute inset-0 h-full w-full object-cover"
+                    />
+                  </div>
+                  <figcaption className="mt-2 flex items-center gap-2 text-sm font-semibold text-black md:mt-3 md:text-base">
                     <svg
                       viewBox="0 0 16 16"
                       className="size-4 text-sky-600"
@@ -58,8 +74,8 @@ export default function HomeSteps() {
                     >
                       <path d="m3 8.5 3.2 3.2L13 5" />
                     </svg>
-                    {pin.label}
-                  </span>
+                    {detail.label}
+                  </figcaption>
                 </Reveal>
               ))}
             </div>
@@ -77,25 +93,14 @@ export default function HomeSteps() {
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
             <div className="pa-clip relative aspect-[3/2] rounded-[1.75rem] bg-lacquer md:rounded-[2.25rem] lg:order-2">
               <img
-                src="/home/port.webp"
-                alt="A container port seen from the air"
-                width={1200}
-                height={835}
+                src="/home/export-yard.webp"
+                alt="Rows of cars parked in a yard, seen from above"
+                width={1300}
+                height={867}
                 loading="lazy"
                 decoding="async"
                 className="pa-scroll-settle h-full w-full object-cover"
               />
-              <div className="pa-scroll-slide absolute right-[5%] bottom-[7%] w-[66%] rounded-2xl bg-white p-1.5 shadow-[0_30px_50px_-20px_rgb(0_0_0/0.8)] md:rounded-3xl md:p-2">
-                <img
-                  src="/home/export-lexus-lx.webp"
-                  alt="A black Lexus LX beside shipping containers"
-                  width={960}
-                  height={600}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-auto w-full rounded-[0.7rem] md:rounded-[1.1rem]"
-                />
-              </div>
             </div>
             <Reveal y={20}>
               <h3 className={`${STEP_TITLE} text-black`}>Export</h3>
@@ -113,12 +118,12 @@ export default function HomeSteps() {
           <div className="pa-clip rounded-[1.75rem] bg-lacquer text-white md:rounded-[2.25rem]">
             <div className="pa-clip relative aspect-[4/3] md:aspect-[21/9]">
               <img
-                src="/home/shipping-2000.webp"
-                srcSet="/home/shipping-1100.webp 1100w, /home/shipping-2000.webp 2000w"
+                src="/home/shipping-dusk-2200.webp"
+                srcSet="/home/shipping-dusk-1200.webp 1200w, /home/shipping-dusk-2200.webp 2200w"
                 sizes="(min-width: 1280px) 1600px, 130vw"
-                alt="A car carrier ship at sea at sunset"
-                width={2000}
-                height={880}
+                alt="A cargo ship leaving port at dusk"
+                width={2200}
+                height={968}
                 loading="lazy"
                 decoding="async"
                 className="pa-scroll-pan h-full w-[125%] max-w-none object-cover"

@@ -28,6 +28,7 @@ export default function ToolDemos({
   source,
   background = "bg-[#FAFAFA]",
   vehicle = "car",
+  wide = false,
 }: {
   /** Which demos, in order. A motorcycle page never shows the inspection. */
   cards: ToolDemoKind[];
@@ -41,6 +42,8 @@ export default function ToolDemos({
    * for a motorcycle (`business-context.md` §1).
    */
   vehicle?: "car" | "motorcycle";
+  /** The home page's wider column, with the heading on its left edge. */
+  wide?: boolean;
 }) {
   const isBike = vehicle === "motorcycle";
   const data = toolDemoData(source);
@@ -71,17 +74,19 @@ export default function ToolDemos({
 
   return (
     <section
-      className={`relative z-10 border-y border-black/5 ${background} px-6 py-24 md:py-32`}
+      className={`relative z-10 border-y border-black/5 ${background} py-24 md:py-32 ${wide ? "px-5 sm:px-6" : "px-6"}`}
     >
-      <div className="mx-auto max-w-6xl">
+      <div className={`mx-auto ${wide ? "max-w-[77rem]" : "max-w-6xl"}`}>
         <Reveal
           y={30}
           duration={0.7}
-          className="mx-auto mb-12 max-w-3xl text-center md:mb-16"
+          className={`mb-12 max-w-3xl md:mb-16 ${wide ? "" : "mx-auto text-center"}`}
         >
           {/* One sentence per line, so the break never splits the first. */}
           <h2 className="text-4xl font-bold tracking-tighter md:text-6xl">
-            <span className="block text-zinc-400">
+            <span
+              className={`block ${wide ? "text-zinc-500" : "text-zinc-400"}`}
+            >
               {TOOL_DEMOS_HEADING.lead}
             </span>{" "}
             <span className="block text-black">{TOOL_DEMOS_HEADING.rest}</span>
