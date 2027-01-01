@@ -393,7 +393,7 @@ The configurator replaces a long form with a guided build:
 | Demo dialog | Inline inquiry form remains the primary CTA | CLAUDE.md "Landing pages" | Use the form; dialog only if asked |
 | CTA-source attribution | Record which button led to the form | lead attribution | **Approved** |
 | Configurator | Import-plan builder, a tool page | `page-types.md` §1.3, §3A | **Approved to scope** once P3 ships |
-| Dark/red visual identity | **Do not adopt.** Keep Providence's light, black-CTA, sky→violet system | Existing design system | Don't (dark hero variant is a question) |
+| Dark/red visual identity | **Do not adopt as Surge has it.** Landing pages stay light; the homepage alone has a black hero, and red is a thin line only (§10.1, 2027-01-02) | Existing design system | Don't |
 | SEO setup | **Do not copy.** CLAUDE.md's minimum is stricter | CLAUDE.md "SEO & AEO" | Don't |
 
 ---
@@ -681,10 +681,12 @@ one secondary CTA sits below the primary, at the foot of the page.
 
 ### 10.1 Keep the Providence look
 
-Light surfaces, zinc text, the black primary CTA, the sky→violet accent
-(`SectionRule`, `.pa-cta-secondary`, `GradientMesh`). Surge's red and black do
-not transfer. A dark hero is not a site-wide change; it may only be tried as
-an A/B test on `/b2b-inquiry` (decided 2026-10-09).
+Light surfaces, zinc text, the lacquer-black primary CTA (`.pa-gloss`), silver,
+and the blue and violet accents. Since 2027-01-02 the homepage, and only the
+homepage, has a black hero, and the shared finishes carry a thin red line
+(`SectionRule`, the metal shape). Red is a line or a light, never a block, a
+button or a form colour. A dark hero on any other page is still not a site-wide
+change (decided 2026-10-09). The finishes are in CLAUDE.md "Finishes".
 
 ### 10.2 Type
 
@@ -924,7 +926,8 @@ The seven questions raised on 2026-10-08, and the business's answers. Recorded i
    that destination's reviewed claims.
 4. **The import-plan builder (P11): yes, to be scoped** once P3 has shipped,
    from the destinations already marked `depth: "full"`.
-5. **A dark hero: no site-wide change.** If one is tried, it is a single A/B
+5. **A dark hero: no site-wide change.** (The homepage has had one since
+   2027-01-02, by business decision; see §10.1.) If one is tried, it is a single A/B
    test on `/b2b-inquiry`.
 6. **CTA-source attribution: yes.** Leads record which on-page button led to
    the form.

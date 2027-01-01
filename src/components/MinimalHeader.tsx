@@ -32,7 +32,7 @@ export default function MinimalHeader() {
   return (
     <header className="fixed top-0 inset-x-0 z-50">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mt-3 flex justify-between items-center rounded-2xl border border-black/5 bg-white/85 backdrop-blur-sm px-4 sm:px-5 py-2.5 shadow-[0_8px_30px_rgba(2,6,23,0.06)]">
+        <div className="mt-3 flex justify-between items-center rounded-2xl border border-white/15 bg-lacquer-soft/85 backdrop-blur-sm px-4 sm:px-5 py-2.5 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5)]">
           <Link href="/" className="flex items-center gap-0">
             <img
               src="/logo.png"
@@ -42,10 +42,10 @@ export default function MinimalHeader() {
             />
 
             <div className="flex flex-col justify-center">
-              <span className="font-sans text-sm font-regular tracking-tight text-[#474646] drop-shadow-md leading-none mb-0.5">
+              <span className="font-sans text-sm font-regular tracking-tight text-silver leading-none mb-0.5">
                 Providence
               </span>
-              <span className="font-sans text-sm font-regular tracking-tight text-[#474646] drop-shadow-md leading-none">
+              <span className="font-sans text-sm font-regular tracking-tight text-silver leading-none">
                 Auto
               </span>
             </div>
@@ -53,7 +53,7 @@ export default function MinimalHeader() {
 
           <button
             onClick={handleBeginInquiry}
-            className="px-6 py-2 text-sm font-medium text-white bg-sky-400/60 backdrop-blur-xl border border-sky-400/30 shadow-[0_8px_32px_rgba(14,165,233,0.25)] hover:bg-sky-500/60 hover:shadow-[0_8px_12px_rgba(14,165,233,0.4)] rounded-full transition-feedback active:scale-95"
+            className="pa-chrome min-h-10 px-6 py-2 text-sm font-semibold rounded-full transition-feedback"
           >
             Begin Inquiry
           </button>

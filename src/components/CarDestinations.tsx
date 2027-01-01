@@ -274,7 +274,7 @@ export function DestinationBrief({
           carries the context for a screen reader. */}
       <span
         aria-hidden
-        className="mb-4 block h-px w-10 bg-gradient-to-r from-sky-500 to-violet-500"
+        className="mb-4 block h-0.5 w-10 rounded-full bg-gradient-to-r from-zinc-900 via-steel via-60% to-racing"
       />
 
       <h2 className="text-xl md:text-2xl font-bold tracking-tighter text-black mb-3">
@@ -299,7 +299,7 @@ export function DestinationBrief({
       <div className="flex flex-wrap items-center gap-3">
         <a
           href={inquiryHref}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black text-white text-xs font-bold hover:bg-zinc-800 transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full pa-gloss text-white text-xs font-bold transition-feedback"
         >
           Start your {destination.name} inquiry
           <ArrowRight size={14} />
@@ -376,7 +376,7 @@ export function DestinationGuides({
         action={
           <Link
             href={`/blog/${lead.slug}`}
-            className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-zinc-800"
+            className="inline-flex items-center gap-2 rounded-full pa-gloss px-6 py-3 text-sm font-bold text-white transition-feedback"
           >
             Read the guide
             <ArrowRight size={16} />

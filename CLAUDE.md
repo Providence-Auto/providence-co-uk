@@ -202,7 +202,7 @@ The rules:
 - **Keep it short enough to set at `text-5xl`** — one line of thought, usually
   under twelve words.
 - **Replace the eyebrow's visual job with a rule, not with more text.**
-  `/about-us` uses a 48 px sky→violet hairline (`SectionRule` in that page) above
+  `SectionRule` is a 48 px metal line with a red tip, used above
   each H2 to keep the visual step down from one section to the next.
 - **The one exception is an AEO direct-answer block**, where the eyebrow is the
   *question* a reader or an LLM would ask ("What is Providence Auto?") and the
@@ -217,6 +217,31 @@ sentence, the second clause set in muted ink (`zinc-400` on white) —
 "You choose the exact car, *and see the landed figure first.*" It is still
 one heading with no eyebrow, so every rule above applies to it. Never on the
 `/import-cars-from` keyword H1s. See `landing-page-playbook.md` recipe R1.
+
+### Finishes: lacquer, silver, and one thin red
+
+The site is painted like a car (business decision 2027-01-02). The finishes are
+classes in `globals.css` — use them, never a hand-written gradient:
+
+- **`.pa-gloss`** — the primary button on a light section. **`.pa-chrome`** —
+  the primary button on a black one. **`.pa-lacquer`** — a black section or
+  block. **`.pa-silver`** — a light panel. They are paint only: padding, radius
+  and `transition-feedback` stay on the element.
+- **Red (`racing`) is one line or light per screen.** Never a button, a form, a
+  price or a background: red already means "error" in the forms.
+- **Silver is never text on white.** It is too faint to read.
+- **The black hero is the homepage's alone.** Other pages stay mostly light.
+- **Scroll-linked motion** is the `.pa-scroll-*` classes. Every clipping ancestor
+  must use `.pa-clip`, never `overflow-hidden`: that makes a scroll container,
+  the timeline attaches to it, and the animation silently stands still. Only
+  `-approach` and `-sweep` are exempt, because they follow the page's own scroll
+  (`scroll(root)`) — which is why `GradientMesh` can keep `overflow-hidden`.
+
+The homepage is `src/app/page.tsx` plus `src/components/home/`, with its logos,
+tiles and globe colours in `src/config/home.ts`. The destination list and the four
+headline figures are in `src/config/destination-markets.ts`, shared with
+`/about-us`. `src/components/home/__tests__/home.test.tsx` holds the content the
+page must never lose.
 
 ### Secondary CTAs: one style, and always below the primary
 

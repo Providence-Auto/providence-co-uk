@@ -396,7 +396,7 @@ export default function ImportCarsFromPage() {
               </p>
               <Link
                 href="/request"
-                className="group inline-flex items-center justify-center gap-2 px-10 py-5 text-lg font-bold text-white bg-black rounded-full transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
+                className="group inline-flex items-center justify-center gap-2 px-10 py-5 text-lg font-bold text-white pa-gloss rounded-full transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
               >
                 Start your inquiry
                 <ArrowRight

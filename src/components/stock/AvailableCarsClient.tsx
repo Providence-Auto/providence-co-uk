@@ -783,7 +783,7 @@ export default function AvailableCarsClient({
             <button
               type="submit"
               disabled={busy || blocked}
-              className="mt-8 inline-flex h-12 w-full items-center justify-center rounded-full bg-black px-8 text-[15px] font-semibold text-white transition-feedback hover:bg-zinc-800 active:scale-[0.98] active:duration-0 disabled:opacity-50 sm:w-auto"
+              className="mt-8 inline-flex h-12 w-full items-center justify-center rounded-full pa-gloss px-8 text-[15px] font-semibold text-white transition-feedback active:scale-[0.98] active:duration-0 disabled:opacity-50 sm:w-auto"
             >
               {busy
                 ? "Sending…"

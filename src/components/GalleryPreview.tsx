@@ -31,6 +31,11 @@ type GalleryPreviewProps = {
    * catalogue, as the home page does.
    */
   tags?: string[];
+  /**
+   * A tag from vehicle-tags.ts whose cars lead the strip, before the newest.
+   * A string, not an array: it sits in the effect's dependencies.
+   */
+  featuredTag?: string;
   /** Small uppercase kicker above the heading. */
   eyebrow?: string;
   /** Section heading. */
@@ -41,6 +46,7 @@ type GalleryPreviewProps = {
 
 export default function GalleryPreview({
   tags,
+  featuredTag,
   eyebrow = "Portfolio",
   title = "The Gallery",
   subtitle = "A curated selection of globally-sourced vehicles, ready to be commissioned to your exact specification.",
@@ -53,7 +59,7 @@ export default function GalleryPreview({
     // Lean, purpose-built read: filters to Active and caps at 12 in SQL, and
     // only selects the columns a preview card renders — see
     // getGalleryPreviewCars for why that matters.
-    getGalleryPreviewCars(tags, 12)
+    getGalleryPreviewCars(tags, 12, featuredTag)
       .then((res) => {
         if (!active) return;
         setCars(res.success ? (res.data as PreviewCar[]) : []);
@@ -65,7 +71,7 @@ export default function GalleryPreview({
     return () => {
       active = false;
     };
-  }, [tags]);
+  }, [tags, featuredTag]);
 
   // Don't render an empty band when there's nothing published to show.
   if (!loading && cars.length === 0) return null;
@@ -77,7 +83,7 @@ export default function GalleryPreview({
           <div>
             <div className="flex items-center gap-3 mb-3">
               <Images className="text-sky-500 h-5 w-5" />
-              <span className="text-zinc-400 font-bold tracking-[0.2em] uppercase text-xs">
+              <span className="text-zinc-500 font-bold tracking-[0.2em] uppercase text-xs">
                 {eyebrow}
               </span>
             </div>
@@ -90,7 +96,7 @@ export default function GalleryPreview({
           </div>
           <Link
             href="/b2c/gallery"
-            className="hidden md:inline-flex shrink-0 items-center gap-2 px-6 py-3 rounded-full bg-black text-white font-bold text-sm hover:bg-sky-500 transition-colors duration-300 group"
+            className="hidden md:inline-flex shrink-0 items-center gap-2 px-6 py-3 rounded-full pa-gloss font-bold text-sm transition-feedback group"
           >
             View Collection
             <ArrowRight
@@ -128,7 +134,7 @@ export default function GalleryPreview({
                   href={`/b2c/gallery/${car.slug || car._id}`}
                   className="snap-start shrink-0 w-[260px] md:w-[320px] group"
                 >
-                  <div className="relative aspect-[4/3] rounded-[1.75rem] overflow-hidden bg-zinc-100 border border-black/[0.07]">
+                  <div className="relative aspect-[4/3] rounded-[1.75rem] overflow-hidden bg-silver border border-silver-line">
                     {img ? (
                       <img
                         src={img}

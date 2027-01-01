@@ -197,7 +197,7 @@ export default function TeamProfileClient({
                 )}
                 <a
                   href="#inquiry"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black text-white font-bold text-sm hover:bg-sky-500 transition-colors group"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full pa-gloss text-white font-bold text-sm transition-feedback group"
                 >
                   Start an inquiry
                   <ArrowRight
@@ -357,7 +357,7 @@ export default function TeamProfileClient({
         {/* ── TRACK RECORD ─────────────────────────────────────── */}
         {profile.trackRecord && profile.trackRecord.length > 0 && (
           <section className="py-16 px-4 max-w-5xl mx-auto w-full">
-            <Reveal className="grid grid-cols-1 sm:grid-cols-3 gap-6 rounded-[2.5rem] bg-black text-white p-10">
+            <Reveal className="grid grid-cols-1 sm:grid-cols-3 gap-6 rounded-[2.5rem] pa-lacquer text-white p-10">
               {profile.trackRecord.slice(0, 3).map((s, i) => (
                 <div key={i} className="text-center">
                   <div className="text-4xl md:text-5xl font-bold tracking-tighter mb-2">

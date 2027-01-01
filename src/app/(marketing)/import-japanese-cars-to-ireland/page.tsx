@@ -245,7 +245,7 @@ export default function ImportJapaneseCarsIreland() {
             >
               <a
                 href="#inquiry"
-                className="group relative inline-flex items-center justify-center px-10 py-5 text-lg font-bold text-white bg-black rounded-full overflow-hidden transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.15)]"
+                className="group relative inline-flex items-center justify-center px-10 py-5 text-lg font-bold text-white pa-gloss rounded-full overflow-hidden transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.15)]"
               >
                 <span className="relative z-10 flex items-center gap-2">
                   Begin Your Import Inquiry{" "}
@@ -566,7 +566,7 @@ export default function ImportJapaneseCarsIreland() {
         </section>
 
         {/* ── EV URGENCY ──────────────────────────────── */}
-        <section className="py-14 px-6 bg-black relative z-10">
+        <section className="py-14 px-6 pa-lacquer relative z-10">
           <div className="max-w-5xl mx-auto">
             <Reveal
               y={20}

@@ -87,6 +87,17 @@ html {
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+  /* Finishes (2027-01-02, brand-position.md §11.3 Q28): lacquer black, liquid
+     silver and one thin racing red. Red is a line or a light — never a button,
+     a form, a price or a background, because red already means "error" in the
+     forms. Silver is never text on white: it is too faint to read. */
+  --color-lacquer: #08090a;
+  --color-lacquer-soft: #121316;
+  --color-silver-mist: #f4f5f6;
+  --color-silver: #d9dce0;
+  --color-silver-line: #c9cdd3;
+  --color-steel: #9ea3ab;
+  --color-racing: #c8102e;
 }
 
 :root {
@@ -169,30 +180,31 @@ html {
 
 /* ── Design system: gradient mesh, grid overlay, gradient headline, hover lift ── */
 
-/* Stripe-style soft gradient mesh — use as a hero/section background layer */
+/* Soft metal light — a hero/section background layer. Silver first, with the
+   brand's blue and violet as reflections in it (2027-01-02; it was a pastel
+   sky/violet/pink/teal mesh). <GradientMesh> adds the metal shape on top. */
 .pa-mesh {
   background:
     radial-gradient(
-      40% 50% at 12% 18%,
-      rgba(56, 189, 248, 0.3),
+      45% 55% at 12% 14%,
+      rgba(176, 181, 189, 0.34),
       transparent 70%
     ),
     radial-gradient(
-      45% 55% at 82% 12%,
-      rgba(139, 92, 246, 0.26),
+      45% 55% at 84% 12%,
+      rgba(139, 92, 246, 0.13),
       transparent 70%
     ),
     radial-gradient(
-      50% 60% at 65% 88%,
-      rgba(236, 72, 153, 0.18),
+      55% 60% at 68% 88%,
+      rgba(176, 181, 189, 0.3),
       transparent 70%
     ),
     radial-gradient(
-      40% 50% at 25% 80%,
-      rgba(45, 212, 191, 0.22),
+      40% 50% at 22% 82%,
+      rgba(14, 165, 233, 0.13),
       transparent 70%
     );
-  filter: saturate(1.1);
 }
 
 /* Animated variant of the mesh (GradientMesh `animated`). The static .pa-mesh
@@ -660,16 +672,21 @@ html {
     0 1px 2px rgba(255, 255, 255, 0.9);
 }
 
-/* Gradient-accent headline — clips a sky→violet→pink gradient to text.
+/* Lacquer headline — near-black paint with the brand's blue and violet as
+   reflections in it (2027-01-02; it was a sky→violet→pink gradient). Every stop
+   clears 4.5:1 on white.
    NB: `color: transparent` means text-shadow would paint over the clipped
    gradient, so headlines using this class take their halo from a drop-shadow
    filter (which follows the glyph alpha) instead of .pa-text-scrim. */
 .pa-headline-gradient {
   background-image: linear-gradient(
     100deg,
-    #0ea5e9 0%,
-    #8b5cf6 50%,
-    #ec4899 100%
+    #08090a 0%,
+    #26303f 26%,
+    #14557d 44%,
+    #4c3a92 62%,
+    #1c1a2b 80%,
+    #08090a 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -752,6 +769,297 @@ input[type="range"].pa-range::-moz-range-track {
   .pa-lift:hover {
     transform: translateY(-6px);
     box-shadow: 0 30px 60px rgba(2, 6, 23, 0.08);
+  }
+}
+
+/* ── Metal finishes ─────────────────────────────────────────────────────────
+   Buttons and dark blocks painted like a car (2027-01-02). The hard step at
+   46–50% is the horizon line you see reflected in polished bodywork.
+
+     .pa-gloss    black lacquer — the main button on a light section
+     .pa-chrome   liquid silver — the main button on a black section
+     .pa-lacquer  a black section or block
+     .pa-silver   a light panel
+
+   A finish is paint only. Padding, radius and `transition-feedback` stay on the
+   element. The gradient covers any background-color underneath, so the hover is
+   a brightness change, on a fine pointer only. */
+.pa-gloss {
+  color: #fff;
+  background-color: var(--color-lacquer);
+  background-image: linear-gradient(
+    180deg,
+    #4b4e55 0%,
+    #1b1c1f 46%,
+    #050506 50%,
+    #17181b 100%
+  );
+  box-shadow:
+    inset 0 1px 0 #8f939b,
+    0 12px 26px -14px rgb(0 0 0 / 0.8);
+}
+.pa-chrome {
+  color: #0b0b0c;
+  background-color: var(--color-silver);
+  background-image: linear-gradient(
+    180deg,
+    #fff 0%,
+    #dfe2e6 46%,
+    #b4b9c0 50%,
+    #eceef0 100%
+  );
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 12px 28px -14px #000;
+}
+.pa-lacquer {
+  background-color: var(--color-lacquer);
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgb(217 220 224 / 0.38) 30%,
+      rgb(217 220 224 / 0.12) 70%,
+      transparent
+    ),
+    radial-gradient(
+      90% 120% at 85% 0%,
+      rgb(75 78 85 / 0.34),
+      transparent 60%
+    );
+  background-size:
+    100% 1px,
+    100% 100%;
+  background-repeat: no-repeat;
+}
+.pa-silver {
+  background-image: linear-gradient(165deg, #fff 0%, #f1f2f4 48%, #e3e6e9 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 26px 44px -36px rgb(0 0 0 / 0.55);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pa-gloss:not(:disabled):hover {
+    filter: brightness(1.35);
+  }
+  .pa-chrome:not(:disabled):hover {
+    filter: brightness(1.06);
+  }
+}
+/* A focus ring that shows on both finishes: the brand's blue, set off the edge. */
+:is(.pa-gloss, .pa-chrome):focus-visible {
+  outline: 2px solid var(--color-sky-500, #0ea5e9);
+  outline-offset: 3px;
+}
+
+/* Clips to the box without becoming a scroll container. `overflow: hidden`
+   makes one, and a view() timeline attaches to the NEAREST scroll container —
+   so a scroll-linked child of an overflow-hidden box watches a box that never
+   scrolls and stands still. Use this around anything with a .pa-scroll-* class. */
+.pa-clip {
+  overflow: hidden;
+}
+@supports (overflow: clip) {
+  .pa-clip {
+    overflow: clip;
+  }
+}
+
+/* ── Scroll-linked motion ───────────────────────────────────────────────────
+   Kind F (rule book §5.5): tied to the scroll position, compositor-only, and
+   never holding the page in place. Rules for using these:
+
+   - Every ancestor that clips uses .pa-clip, never overflow-hidden (above).
+   - Never on a .pa-reveal element, whose transform the reveal runtime owns, and
+     never inside a data-pa-loop container, which pauses every animation in it.
+   - The state without the animation is the finished state: a browser with no
+     scroll timelines, and a reader who asked for reduced motion, get a still,
+     complete page. The global reduced-motion block below can't stop a scroll
+     timeline (it only shortens durations), so the guard is here. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The hero car comes closer while the metal shape sweeps away. */
+    .pa-scroll-approach {
+      animation: pa-approach linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 110vh;
+    }
+    .pa-scroll-sweep {
+      animation: pa-sweep linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 110vh;
+    }
+    /* A photo easing back inside its frame as it crosses the screen. */
+    .pa-scroll-settle {
+      animation: pa-settle linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 70%;
+    }
+    /* A wide picture gliding sideways inside its frame. */
+    .pa-scroll-pan {
+      animation: pa-pan linear both;
+      animation-timeline: view();
+      animation-range: cover 5% cover 95%;
+    }
+    /* A card or panel sliding into place from the side. */
+    .pa-scroll-slide {
+      animation: pa-slide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    /* The globe growing in. */
+    .pa-scroll-grow {
+      animation: pa-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    /* A metal shape drifting behind a section. */
+    .pa-scroll-drift {
+      animation: pa-drift-x linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    /* A line drawing itself from the left. */
+    .pa-scroll-draw {
+      transform-origin: 0 50%;
+      animation: pa-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 78%;
+    }
+  }
+}
+@keyframes pa-approach {
+  to {
+    transform: translate3d(0, 9%, 0) scale(1.1);
+  }
+}
+@keyframes pa-sweep {
+  to {
+    transform: translate3d(9%, -16%, 0) rotate(-5deg);
+  }
+}
+@keyframes pa-settle {
+  from {
+    transform: scale(1.16);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes pa-pan {
+  from {
+    transform: translate3d(var(--pa-pan-from, 0%), 0, 0);
+  }
+  to {
+    transform: translate3d(var(--pa-pan-to, -18%), 0, 0);
+  }
+}
+@keyframes pa-slide {
+  from {
+    transform: translate3d(var(--pa-slide-x, 22%), 0, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes pa-grow {
+  from {
+    transform: scale(0.8) rotate(-12deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes pa-drift-x {
+  from {
+    transform: translate3d(-8%, 0, 0);
+  }
+  to {
+    transform: translate3d(8%, 0, 0);
+  }
+}
+@keyframes pa-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ── Marquee ────────────────────────────────────────────────────────────────
+   Two copies of the row, each sliding by its own width plus one gap, so the
+   loop has no seam at any screen size. Mark the container data-pa-loop so it
+   rests while off screen. */
+.marquee-container {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: 2rem;
+  padding: 2rem 0;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+.marquee-content {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 2rem;
+  min-width: 100%;
+  animation: pa-marquee 40s linear infinite;
+}
+.marquee-content.reverse {
+  animation-direction: reverse;
+}
+.marquee-item {
+  width: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.marquee-item img {
+  max-width: 100%;
+  max-height: 50px;
+  object-fit: contain;
+  filter: grayscale(100%) opacity(75%);
+  transition: filter 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (min-width: 768px) {
+  .marquee-item {
+    width: 140px;
+  }
+  .marquee-item img {
+    max-height: 60px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+  }
+  .marquee-item img:hover {
+    filter: none;
+  }
+}
+@keyframes pa-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - 2rem));
   }
 }
 

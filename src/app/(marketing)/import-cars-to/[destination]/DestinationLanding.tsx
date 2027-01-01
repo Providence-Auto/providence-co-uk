@@ -142,7 +142,7 @@ export default function DestinationLanding({
               >
                 <a
                   href="#inquiry"
-                  className="group inline-flex items-center justify-center gap-2 px-10 py-5 text-lg font-bold text-white bg-black rounded-full transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
+                  className="group inline-flex items-center justify-center gap-2 px-10 py-5 text-lg font-bold text-white pa-gloss rounded-full transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
                 >
                   Get your landed quote
                   <ArrowRight
@@ -214,7 +214,7 @@ export default function DestinationLanding({
           </section>
 
           {/* ── 3 · STEPS ────────────────────────────────── */}
-          <section className="py-20 md:py-28 px-6 bg-black text-white">
+          <section className="py-20 md:py-28 px-6 pa-lacquer text-white">
             <div className="max-w-4xl mx-auto">
               <SectionTitle>
                 Import your car to {place} in {numberWord(page.steps.length)}{" "}

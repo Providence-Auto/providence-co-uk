@@ -28,6 +28,11 @@ import {
   OFFICE_COUNTRY_NAMES,
   SOURCE_COUNTRY_PAGES,
 } from "@/config/countries";
+import {
+  COMPANY_FIGURES,
+  DESTINATION_COUNT,
+  DESTINATION_REGIONS,
+} from "@/config/destination-markets";
 
 const SITE = "https://www.providenceauto.co.uk";
 const PATH = "/about-us";
@@ -236,76 +241,10 @@ const AUDIENCES = [
 // country here has a marker in src/config/globe.ts — destinations that are
 // also source countries sit under their source/hub marker — so add one there
 // when adding one here, and update the hand-typed /b2c hero stat.
-const DESTINATION_REGIONS = [
-  {
-    region: "Europe",
-    countries: [
-      "Ireland",
-      "United Kingdom",
-      "Germany",
-      "Malta",
-      "Cyprus",
-      "Jersey",
-    ],
-  },
-  {
-    region: "Africa",
-    countries: [
-      "Kenya",
-      "Uganda",
-      "Zimbabwe",
-      "Botswana",
-      "Zambia",
-      "South Africa",
-      "Tanzania",
-      "Mauritius",
-      "Seychelles",
-    ],
-  },
-  {
-    region: "Caribbean",
-    countries: [
-      "Jamaica",
-      "Trinidad & Tobago",
-      "Grenada",
-      "Barbados",
-      "Guyana",
-      "Bahamas",
-    ],
-  },
-  {
-    region: "Asia-Pacific",
-    countries: [
-      "Australia",
-      "New Zealand",
-      "Hong Kong",
-      "Malaysia",
-      "Indonesia",
-      "Thailand",
-      "Pakistan",
-      "Bangladesh",
-      "Nepal",
-      "India",
-      "Singapore",
-      "Fiji",
-      "Sri Lanka",
-    ],
-  },
-];
-
 // ── Stats — real figures, shared by the hero row and the full grid below. ──
-// The presence and destination counts are derived from their lists, so a
-// country added to either can't leave a stale number on the page.
-const DESTINATION_COUNT = DESTINATION_REGIONS.reduce(
-  (n, r) => n + r.countries.length,
-  0,
-);
-
-const STATS = [
-  { value: 15, suffix: "+", label: "Years trading history" },
-  { value: OFFICE_COUNTRY_NAMES.length, label: "Countries with our own teams" },
-  { value: 200, suffix: "+", label: "Dealership clients globally" },
-  { value: DESTINATION_COUNT, label: "Destination markets served" },
+// The first four are also on the home page (src/config/destination-markets.ts).
+const STATS: typeof COMPANY_FIGURES = [
+  ...COMPANY_FIGURES,
   { value: 100, suffix: "+", label: "Dealer sourcing markets" },
   { value: 24, suffix: " hrs", label: "To your first sourcing quote" },
 ];
@@ -731,7 +670,7 @@ export default function AboutUsPage() {
           </section>
 
           {/* ── WHY WE'RE DIFFERENT ─────────────────── */}
-          <section className="relative overflow-hidden py-20 md:py-28 px-6 bg-black">
+          <section className="relative overflow-hidden py-20 md:py-28 px-6 pa-lacquer">
             <Image
               src="/about/coupe-overcast.webp"
               alt=""
@@ -1054,7 +993,7 @@ export default function AboutUsPage() {
               </p>
               <Link
                 href="/request"
-                className="group inline-flex items-center justify-center gap-2 px-10 py-5 text-lg font-bold text-white bg-black rounded-full transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
+                className="group inline-flex items-center justify-center gap-2 px-10 py-5 text-lg font-bold text-white pa-gloss rounded-full transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
               >
                 Start your request
                 <ArrowRight

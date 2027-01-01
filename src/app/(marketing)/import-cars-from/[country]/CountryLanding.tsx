@@ -206,7 +206,7 @@ export default function CountryLanding({ slug }: { slug: string }) {
             >
               <a
                 href="#inquiry"
-                className="group relative inline-flex items-center justify-center px-10 py-5 text-lg font-bold text-white bg-black rounded-full overflow-hidden transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
+                className="group relative inline-flex items-center justify-center px-10 py-5 text-lg font-bold text-white pa-gloss rounded-full overflow-hidden transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
               >
                 <span className="relative z-10 flex items-center gap-2">
                   Get your landed quote
@@ -263,7 +263,7 @@ export default function CountryLanding({ slug }: { slug: string }) {
         </section>
 
         {/* ── STEPS ────────────────────────────────────── */}
-        <section className="py-20 md:py-28 px-6 bg-black text-white relative z-10">
+        <section className="py-20 md:py-28 px-6 pa-lacquer text-white relative z-10">
           <div className="max-w-4xl mx-auto">
             <Reveal y={24} duration={0.7} className="text-center mb-12">
               <SectionRule />

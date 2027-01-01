@@ -1,9 +1,11 @@
 /**
- * Stripe-style gradient-mesh background layer for hero/section backgrounds.
+ * Soft metal light for hero/section backgrounds: silver, with the brand's blue
+ * and violet as reflections, and the liquid metal shape across it.
  * Renders absolutely-positioned, non-interactive layers; drop it inside any
  * `relative` section behind `z-10` content.
  *
- * - `image` (optional): a hero photo to show beneath the mesh.
+ * - `image` (optional): a hero photo to show beneath the mesh. The metal shape
+ *   is left out then, so nothing crosses the photo.
  * - `fade` (default true): adds a bottom fade to white so the hero blends into
  *   the page below.
  * - `overlay` (default "wash"): how the photo is treated for text legibility.
@@ -35,7 +37,7 @@
  */
 const MESH_BLOBS = [
   {
-    colour: "rgba(56, 189, 248, 0.5)",
+    colour: "rgba(190, 195, 203, 0.5)",
     left: "-15%",
     top: "-20%",
     size: "70%",
@@ -44,7 +46,7 @@ const MESH_BLOBS = [
     delay: "0s",
   },
   {
-    colour: "rgba(139, 92, 246, 0.45)",
+    colour: "rgba(139, 92, 246, 0.16)",
     left: "55%",
     top: "-25%",
     size: "75%",
@@ -53,7 +55,7 @@ const MESH_BLOBS = [
     delay: "-3s",
   },
   {
-    colour: "rgba(236, 72, 153, 0.36)",
+    colour: "rgba(190, 195, 203, 0.42)",
     left: "35%",
     top: "45%",
     size: "80%",
@@ -62,7 +64,7 @@ const MESH_BLOBS = [
     delay: "-6s",
   },
   {
-    colour: "rgba(45, 212, 191, 0.4)",
+    colour: "rgba(14, 165, 233, 0.16)",
     left: "-10%",
     top: "40%",
     size: "68%",
@@ -142,6 +144,18 @@ export default function GradientMesh({
       ) : (
         <div
           className={`pa-mesh absolute inset-0 ${image ? (spotlight ? "opacity-30" : "opacity-75") : ""}`}
+        />
+      )}
+      {!image && (
+        <img
+          src="/home/metal-silver.webp"
+          srcSet="/home/metal-silver-900.webp 900w, /home/metal-silver.webp 1600w"
+          sizes="(min-width: 768px) 80vw, 720px"
+          alt=""
+          width={1600}
+          height={1000}
+          decoding="async"
+          className="pa-scroll-sweep absolute top-[4%] right-[-14%] h-auto w-[80%] max-w-none min-w-[720px] opacity-[0.16] md:opacity-35"
         />
       )}
       {fade && (

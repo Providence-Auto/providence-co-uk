@@ -247,7 +247,7 @@ export default async function AuctionCarPage({
                     </p>
                     <a
                       href="#inquiry"
-                      className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-black px-8 py-4 font-bold text-white"
+                      className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full pa-gloss px-8 py-4 font-bold text-white"
                     >
                       {auction.upcoming
                         ? "Get your landed quote"

@@ -1445,7 +1445,7 @@ export default function IrelandCostCalculator() {
                   <button
                     onClick={handleDownloadPdf}
                     disabled={isGeneratingPdf}
-                    className="flex items-center justify-center gap-2 w-full px-5 py-3.5 bg-black text-white rounded-xl font-semibold text-sm transition-feedback hover:bg-zinc-800 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="flex items-center justify-center gap-2 w-full px-5 py-3.5 pa-gloss text-white rounded-xl font-semibold text-sm transition-feedback disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {isGeneratingPdf ? (
                       <>

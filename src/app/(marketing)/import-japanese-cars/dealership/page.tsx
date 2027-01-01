@@ -17,12 +17,12 @@ import GlobalPartnersStrip from "@/components/GlobalPartnersStrip";
 import GradientMesh from "@/components/GradientMesh";
 import MinimalHeader from "@/components/MinimalHeader";
 import PreferredSourceCallout from "@/components/PreferredSourceCallout";
-import { Reveal } from "@/components/Reveal";
 import {
   ConsultantCard,
   ConsultantText,
   RepConsultantProvider,
 } from "@/components/RepConsultant";
+import { Reveal } from "@/components/Reveal";
 import SectionRule from "@/components/SectionRule";
 import ToolDemos from "@/components/tool-demos/ToolDemos";
 import { BLOG_BASE_PATH, getPost } from "@/config/blog";
@@ -298,7 +298,7 @@ export default function JapaneseCarsForDealershipsPage() {
           </section>
 
           {/* ── 5 + 6. Landed figure per car, and how an order runs ──────── */}
-          <section className="relative overflow-hidden bg-zinc-950 px-6 py-20 text-white md:py-28">
+          <section className="relative overflow-hidden pa-lacquer px-6 py-20 text-white md:py-28">
             <div
               aria-hidden
               className="pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(14,165,233,0.22),rgba(139,92,246,0.12),transparent)]"
@@ -307,7 +307,7 @@ export default function JapaneseCarsForDealershipsPage() {
               <Reveal y={24}>
                 <span
                   aria-hidden
-                  className="mb-6 block h-px w-12 bg-gradient-to-r from-sky-400 to-violet-400"
+                  className="mb-6 block h-0.5 w-12 rounded-full bg-gradient-to-r from-white via-steel via-60% to-racing"
                 />
                 <h2 className="text-3xl font-bold tracking-tighter md:text-4xl">
                   Your landed figure per car is itemised before you commit
@@ -342,7 +342,7 @@ export default function JapaneseCarsForDealershipsPage() {
               <Reveal y={24} delay={0.08}>
                 <span
                   aria-hidden
-                  className="mb-6 block h-px w-12 bg-gradient-to-r from-sky-400 to-violet-400"
+                  className="mb-6 block h-0.5 w-12 rounded-full bg-gradient-to-r from-white via-steel via-60% to-racing"
                 />
                 <h2 className="text-3xl font-bold tracking-tighter md:text-4xl">
                   Your dealer order runs in five steps
@@ -372,7 +372,7 @@ export default function JapaneseCarsForDealershipsPage() {
                 </ol>
                 <a
                   href="#inquiry-form"
-                  className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition-feedback hover:scale-[1.03]"
+                  className="mt-8 inline-flex items-center justify-center gap-2 rounded-full pa-chrome px-6 py-3 text-sm font-bold text-black transition-feedback hover:scale-[1.03]"
                 >
                   Start your dealer inquiry
                   <ArrowRight size={16} aria-hidden />
@@ -419,7 +419,7 @@ export default function JapaneseCarsForDealershipsPage() {
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <a
                       href="#inquiry-form"
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-bold text-white transition-feedback hover:scale-[1.03]"
+                      className="inline-flex items-center justify-center gap-2 rounded-full pa-gloss px-6 py-3 text-sm font-bold text-white transition-feedback hover:scale-[1.03]"
                     >
                       <ConsultantText
                         text={`Send your inquiry to ${D.consultant.name}`}

@@ -332,7 +332,7 @@ function QuoteButton({ label }: { label: string }) {
   return (
     <a
       href="#inquiry"
-      className="group inline-flex items-center justify-center gap-2 px-10 py-5 text-lg font-bold text-white bg-black rounded-full transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
+      className="group inline-flex items-center justify-center gap-2 px-10 py-5 text-lg font-bold text-white pa-gloss rounded-full transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
     >
       {label}
       <ArrowRight
@@ -722,11 +722,11 @@ export default function BikesLanding({
                   y={24}
                   delay={0.06}
                   duration={0.6}
-                  className="rounded-[2rem] border border-black/5 bg-black text-white p-8 md:p-10"
+                  className="rounded-[2rem] border border-black/5 pa-lacquer text-white p-8 md:p-10"
                 >
                   <span
                     aria-hidden
-                    className="mb-6 block h-px w-12 bg-gradient-to-r from-sky-400 to-violet-400"
+                    className="mb-6 block h-0.5 w-12 rounded-full bg-gradient-to-r from-white via-steel via-60% to-racing"
                   />
                   <h2 className="text-2xl md:text-4xl font-bold tracking-tighter mb-5">
                     The future is now,{" "}
@@ -848,7 +848,7 @@ export default function BikesLanding({
               action={
                 <Link
                   href="/b2b-inquiry"
-                  className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-zinc-800"
+                  className="inline-flex items-center gap-2 rounded-full pa-gloss px-6 py-3 text-sm font-bold text-white transition-feedback"
                 >
                   Open the dealer form
                   <ArrowRight size={16} />

@@ -2,10 +2,10 @@
 
 import { Globe, Layers, ShieldCheck, Zap } from "lucide-react";
 import Link from "next/link";
+import FAQSection from "@/components/faqSection";
 import GradientMesh from "@/components/GradientMesh";
 import MinimalHeader from "@/components/MinimalHeader";
 import { Reveal } from "@/components/Reveal";
-import FAQSection from "@/components/faqSection";
 import { B2B_FAQS } from "@/config/b2b-faqs";
 
 export default function B2BLanding() {
@@ -52,7 +52,7 @@ export default function B2BLanding() {
             >
               <Link
                 href="/b2b-inquiry"
-                className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-black rounded-full overflow-hidden transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
+                className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white pa-gloss rounded-full overflow-hidden transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
               >
                 <span className="relative z-10">Send a Sourcing Inquiry</span>
               </Link>
