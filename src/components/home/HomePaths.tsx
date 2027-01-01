@@ -19,7 +19,7 @@ const PATHS = [
     href: "/b2b-inquiry",
     image: "/home/path-dealers.webp",
     size: [1300, 812],
-    alt: "A classic Mercedes-Benz SL and a white Bentley Flying Spur in a showroom at night",
+    alt: "A classic Mercedes-Benz and a white Bentley in a showroom at night",
   },
 ];
 

@@ -11,8 +11,8 @@ const DETAILS = [
   {
     label: "Colour",
     image: "/home/request-colour.webp",
-    size: [800, 602],
-    alt: "Red paint and the headlight of a Ferrari, close up",
+    size: [640, 480],
+    alt: "The red bonnet and headlight of the same Ferrari 296",
   },
   {
     label: "Trim",

@@ -86,13 +86,13 @@ export const HOME_GLOBE_PALETTE: GlobePalette = {
 //   export-yard      _Gfb0i7ECpk   @photoken123
 //   shipping-dusk-*  xpnNMW5L-0c   @frontrowsociety_net
 //   tile-luxury      3ARXqTfTy30   @hyundaimotorgroup   Genesis G90
-//   tile-suv         w5HkSArtyow   @lukasparnican       Mercedes-Benz GLE
+//   tile-suv         w5HkSArtyow   @lukasparnican       Mercedes-Benz SUV
 //   tile-electric    r3FdW7wwKqI   @hyundaimotorgroup   Genesis GV60
 //   tile-bikes       HGCzmbaMGqo   @patrickian4         Triumph Thruxton
-//   tile-chinese     4o-2K69J05g   @michael_f           BYD Seal
 //   tile-cars        ko4wl3vRt5o   @esmeraldheqimaj     Porsche 911 Targa 4S
 //
-// request-* are crops of photos already in public/about.
+// request-* are crops of the Ferrari 296 photos already in public/about, and
+// tile-chinese is cut from public/cars/omoda-c9-shs/front-architecture.webp.
 
 /**
  * "Import the car or bike you have in mind." — one tile per class page. `tag`
@@ -109,7 +109,7 @@ export const HOME_TILES = [
   {
     tag: "suvs",
     image: "/home/tile-suv.webp",
-    alt: "The front of a grey Mercedes-Benz GLE",
+    alt: "The front of a grey Mercedes-Benz SUV",
   },
   {
     tag: "electric-cars",
@@ -124,7 +124,7 @@ export const HOME_TILES = [
   {
     tag: "chinese-cars",
     image: "/home/tile-chinese.webp",
-    alt: "The front of a silver BYD Seal",
+    alt: "A silver Omoda C9",
   },
   {
     tag: "cars",

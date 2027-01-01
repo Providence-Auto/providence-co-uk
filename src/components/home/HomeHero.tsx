@@ -18,12 +18,12 @@ export default function HomeHero() {
         y={0}
         scale={1.03}
         duration={1.5}
-        className="pointer-events-none absolute bottom-0 left-[-24.4vw] w-[132vw] md:left-[-12vw] md:w-[112vw] lg:right-[max(0px,calc((100vw-1720px)/2))] lg:left-auto lg:w-[min(76vw,1240px)]"
+        className="pointer-events-none absolute bottom-0 left-[-24.4vw] w-[132vw] md:left-[-12vw] md:w-[112vw] lg:right-[max(0px,calc((100vw-1800px)/2))] lg:left-auto lg:w-[min(76vw,63vw+130px,1240px)]"
       >
         <img
           src="/home/hero-ghost-2400.webp"
           srcSet="/home/hero-ghost-900.webp 900w, /home/hero-ghost-1400.webp 1400w, /home/hero-ghost-2400.webp 2400w"
-          sizes="(min-width: 1632px) 1240px, (min-width: 1024px) 76vw, (min-width: 768px) 112vw, 132vw"
+          sizes="(min-width: 1762px) 1240px, (min-width: 1024px) 74vw, (min-width: 768px) 112vw, 132vw"
           alt="A black Rolls-Royce Ghost under stage lights"
           width={2400}
           height={1739}
