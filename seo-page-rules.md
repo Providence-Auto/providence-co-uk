@@ -525,7 +525,7 @@ order** (what a plan proposes), **must not**, the **indexing minimum**,
 - **Index minimum:** at least **five reviewed, country-specific facts** in the table (drive side alone does not count) and at least one source H2 with a real route fact. Below that: `noindex, follow`, on the gap list. In registry terms, `depth: "full"` is indexed and `depth: "listed"` is not (`src/config/destinations.ts`); a country reaches `full` when its facts are reviewed.
 - **Schema:** `Service` (`areaServed`: the country), `FAQPage`, `BreadcrumbList`.
 - **Links:** up to P-09; down to its P-10 routes, P-14 model pages and P-42 guides; across to neighbouring destinations. Every car page offered into the country links here.
-- **Code:** one registry (extend `src/config/destinations.ts`, which already holds `formCountry`, `rhdOnly`, `depth`, `byOrigin`), one template, one test (T-95). `formCountry` MUST equal the `COUNTRIES` string (`destinations.test.ts`). Ireland's `/import-cars-to-ireland` is the owner for Ireland until its split (`page-types.md` §8); if it then moves under `/import-cars-to/ireland`, it gets a 308.
+- **Code:** one registry (extend `src/config/destinations.ts`, which already holds `formCountry`, `rhdOnly`, `depth`, `byOrigin`), one template, one test (T-95). `formCountry` MUST equal the `COUNTRIES` string (`destinations.test.ts`). Ireland's `/import-cars-to-ireland` is the owner for Ireland and keeps that address (split done 2026-12-29); it renders through the same template.
 
 #### P-10 Route `/import-cars-from/<source>/<destination>`
 
@@ -754,7 +754,7 @@ Found while writing this document; confirm each in the audit.
 | 5 | Static routes and news categories use `lastModified: new Date()` | T-61 | S4 |
 | 6 | `/import-cars-from/japan` ("Import Cars from Japan: Get a Quote") and `/import-japanese-cars` ("Import Japanese Cars — Grade 4 and Above") target the same intent | L-2 | S3 |
 | 6a | `/japanese-luxury-cars-lhd` meta description is about 220 characters, and says "direct from Japan's grade-verified auctions" where Japan copy says dealers and auctions | T-02, C-05 | S4 |
-| 7 | `/import-cars-to-ireland` is a mixed page (`page-types.md` §8) | L-3 | S3 |
+| 7 | ~~`/import-cars-to-ireland` is a mixed page (`page-types.md` §8)~~ **Closed 2027-01-01 — split on 2026-12-29, now a landing page** (Q23) | — | — |
 | 8 | Car pages emit `Product`, not `Car`, so the steering position, body type and fuel are not exposed | T-41 | S4 |
 | 9 | Root layout `ItemList` names five categories with no URLs | T-43 | S4 |
 | 10 | The root `AutoDealer` offer descriptions ("logistical handling", "save on local dealer markups") read in the retired concierge voice. Its "physical offices" line was left on purpose (`brand-position.md` §11.3, closed) — change it only if the business reopens that decision | C-04 | S4 |
