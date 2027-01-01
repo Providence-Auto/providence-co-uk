@@ -235,6 +235,8 @@ classes in `globals.css` — use them, never a hand-written gradient:
   label, button, gradient or second picture on the car. Words go beside or under
   it. The six tiles share one size, one scale and one wheel line, and no car
   appears twice. Sources and licences are listed in `src/config/home.ts`.
+- **A replaced picture gets a new filename.** Cloudflare and browsers keep
+  everything in `public/` for 30 days, so an overwritten file shows the old photo.
 - **Scroll-linked motion** is the `.pa-scroll-*` classes. Every clipping ancestor
   must use `.pa-clip`, never `overflow-hidden`: that makes a scroll container,
   the timeline attaches to it, and the animation silently stands still. Only
