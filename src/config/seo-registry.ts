@@ -28,6 +28,7 @@ import { CHINESE_CARS_PATH } from "@/config/chinese-cars";
 import { COUNTRY_BASE_PATH, SOURCE_COUNTRY_PAGES } from "@/config/countries";
 import { destinationPagePath } from "@/config/destination-page";
 import { DESTINATION_PAGES } from "@/config/destination-pages";
+import { SRI_LANKA_TOOLS } from "@/config/sri-lanka-tools";
 import { TAG_BASE_PATH, TAG_COLLECTIONS } from "@/config/vehicle-tags";
 import { AUCTION_CARS_PATH, B2B_GALLERY_PATH } from "@/lib/listing-audience";
 import { STOCK_PUBLIC_PATH } from "@/lib/stock";
@@ -68,6 +69,9 @@ export const STATIC_KEYWORDS: Record<string, string> = {
   "/import-japanese-cars-to-ireland": "import a Japanese car to Ireland",
   "/indian-manufactured-cars": "Indian manufactured cars",
   "/ireland-cost-calculator": "Ireland car import cost calculator",
+  ...Object.fromEntries(
+    SRI_LANKA_TOOLS.map((tool) => [tool.path, tool.keyword]),
+  ),
   "/import-bikes": "import bikes",
   // Framed on the inquiry, never "dealer car sourcing" — /b2b keeps that phrase
   // (business instruction 2026-09-30).

@@ -31,7 +31,7 @@ const NEWS_WINDOW_MS = 2 * DAY_MS;
 /** How far back the plain-<loc> tail reaches. Our editorial choice, not Google's. */
 const TAIL_WINDOW_MS = 30 * DAY_MS;
 /** Google caps a news sitemap at 1,000 URLs; stay far under it. */
-const TAIL_MAX = 20;
+const TAIL_MAX = 40;
 /** Never emit an empty file while any article exists at all. */
 const TAIL_MIN = 3;
 

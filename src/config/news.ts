@@ -16,6 +16,7 @@
 
 import { ARTICLE_CTAS, type ArticleCta, importFromCta } from "./article-ctas";
 import type { BlogFAQ, BlogTocItem } from "./blog";
+import { SRI_LANKA_NEWS } from "./news-sri-lanka";
 
 export type NewsCategory =
   | "Auctions"
@@ -2035,7 +2036,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     h1: "Sri Lanka Extends the 50% Vehicle Import Duty Surcharge to 31 December 2026",
     seoTitle: "Sri Lanka Vehicle Import Surcharge Extended to 31 Dec 2026",
     description:
-      "Sri Lanka's 50% surcharge on vehicle import duty now runs to 31 December 2026. The LC exemption dies if your bill of lading is dated after 15 November.",
+      "Sri Lanka's 50% surcharge on vehicle import duty ran to 31 December 2026 and was not extended. How it worked, who was exempt and what replaced it.",
     excerpt:
       "Gazette 2501/88 extends the surcharge by four and a half months. It is 50% of the duty, not 50% of the car — and the 90-day registration clock costs dealers more than the surcharge does.",
     category: "Policy & Tax",
@@ -2051,7 +2052,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     ],
     author: AUTHOR,
     publishDate: "2026-08-18",
-    updatedDate: "2026-08-18",
+    updatedDate: "2027-01-01",
     readingTimeMins: 11,
     heroImage:
       "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=2400&auto=format&fit=crop",
@@ -2071,11 +2072,11 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     faqs: [
       {
         q: "How long is Sri Lanka's 50% vehicle import surcharge in place?",
-        a: "Gazette Extraordinary No. 2501/88, issued on 13 August 2026, extends the 50% surcharge on Customs Import Duty for specified motor vehicles from 15 August 2026 to 31 December 2026. The surcharge was first imposed with effect from 16 May 2026 as a three-month measure. Nothing on the record says what happens after 31 December 2026, and it has already been extended once.",
+        a: "Gazette Extraordinary No. 2501/88, issued on 13 August 2026, extends the 50% surcharge on Customs Import Duty for specified motor vehicles from 15 August 2026 to 31 December 2026. The surcharge was first imposed with effect from 16 May 2026 as a three-month measure. It ended on 31 December 2026 and was not extended again. Excise duty on vehicles rose by 10% on 1 January 2027.",
       },
       {
         q: "Is the Sri Lankan surcharge 50% of the car's value?",
-        a: "No. It is 50% of the Customs Import Duty payable, not of the vehicle value. Where a car attracts a 20% duty, a 50% surcharge adds 10 percentage points of CIF and produces an effective duty of 30%. Duty rates vary by HS code, engine capacity and propulsion type, so the correct figure has to be confirmed against your own classification with Sri Lanka Customs.",
+        a: "No. It is 50% of the Customs Import Duty payable, not of the vehicle value. The general customs duty on cars was 30% in 2026, so the surcharge added 15 percentage points of CIF and made an effective duty of 45%. Duty rates vary by HS code, engine capacity and propulsion type, so the correct figure has to be confirmed against your own classification with Sri Lanka Customs.",
       },
       {
         q: "Which vehicles are exempt from the Sri Lankan import surcharge?",
@@ -3472,7 +3473,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     ],
     author: AUTHOR,
     publishDate: "2026-09-06",
-    updatedDate: "2026-09-06",
+    updatedDate: "2027-01-01",
     readingTimeMins: 8,
     heroImage: "/country/sri-lanka.webp",
     heroAlt:
@@ -5000,6 +5001,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       "range-rover-electric-2026",
     ],
   },
+  // ── Sri Lanka import rules, January 2027 ──────────────────────────────────
+  ...SRI_LANKA_NEWS,
 ];
 
 export const NEWS_BASE_PATH = "/latest-news";
