@@ -98,10 +98,18 @@ html {
   --color-silver-line: #c9cdd3;
   --color-steel: #9ea3ab;
   --color-racing: #c8102e;
+  /* The accent (2027-01-02): one deep blue. `sapphire` on light surfaces,
+     `sapphire-light` on black, `sapphire-mid` only for a focus ring that has
+     to show on both. It marks what is chosen, done or moving. */
+  --color-sapphire: #1546c8;
+  --color-sapphire-mid: #3f72ff;
+  --color-sapphire-light: #8aabff;
 }
 
 :root {
   --radius: 0.625rem;
+  /* The height left under the fixed header: what "fits in one screen" means. */
+  --pa-screen: calc(100svh - 5.5rem);
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
   --card: oklch(1 0 0);
@@ -819,9 +827,9 @@ input[type="range"].pa-range::-moz-range-track {
     background-color: #fff;
   }
 }
-/* A focus ring that shows on both finishes: the brand's blue, set off the edge. */
+/* A focus ring that shows on both finishes: the accent blue, set off the edge. */
 :is(.pa-gloss, .pa-chrome):focus-visible {
-  outline: 2px solid var(--color-sky-500, #0ea5e9);
+  outline: 2px solid var(--color-sapphire-mid);
   outline-offset: 3px;
 }
 

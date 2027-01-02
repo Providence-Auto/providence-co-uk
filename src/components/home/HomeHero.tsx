@@ -10,7 +10,8 @@ const HEADLINE = ["World’s", "Largest", "Borderless", "Showroom."];
  * screen and above it on a phone. The stage lights come on as the page opens
  * (.pa-lights-now), by brightening the photo against the black behind it, so
  * nothing is ever laid over the car. The photo fades to the section's own black
- * inside the file, so it needs no gradient.
+ * inside the file, so it needs no gradient. On a laptop the headline also takes
+ * its size from the height of the screen, so the button is always on it.
  */
 export default function HomeHero() {
   return (
@@ -33,8 +34,8 @@ export default function HomeHero() {
 
       <MinimalHeader />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-28 pb-[92vw] sm:px-6 md:pt-36 md:pb-[70vw] lg:pb-16">
-        <p className="text-[clamp(2.25rem,12vw,5.75rem)] leading-[0.96] font-bold tracking-[-0.04em] text-balance lg:max-w-[5em] lg:text-[clamp(3.75rem,6.4vw,6rem)]">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-28 pb-[92vw] sm:px-6 md:pt-36 md:pb-[70vw] lg:pt-[clamp(6.5rem,15svh,9rem)] lg:pb-10">
+        <p className="text-[clamp(2.25rem,12vw,5.75rem)] leading-[0.96] font-bold tracking-[-0.04em] text-balance lg:max-w-[5em] lg:text-[clamp(3.75rem,min(6.4vw,11.5svh),6rem)]">
           {HEADLINE.map((word, i) => (
             <Fragment key={word}>
               {i > 0 && " "}

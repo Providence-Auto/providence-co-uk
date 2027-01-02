@@ -21,7 +21,8 @@ const TOUR: { at: number; view: number; paint: number }[] = [
 
 const CAMERA = [
   "scale-100",
-  "scale-[1.22]",
+  // Less on a laptop, where the frame is wider and the roof would be cut.
+  "scale-[1.22] lg:scale-[1.12]",
   // Towards the door, so the cabin reads as stepping inside.
   "scale-[1.4]",
 ];
@@ -116,7 +117,7 @@ export default function RequestScene() {
 
   return (
     <div ref={root}>
-      <div className="pa-clip relative isolate aspect-[5/4] rounded-[1.5rem] bg-silver md:rounded-[2rem]">
+      <div className="pa-clip relative isolate aspect-[5/4] w-full rounded-[1.5rem] bg-silver md:rounded-[2rem] lg:max-h-[calc(var(--pa-screen)-11.5rem)]">
         <div
           className={`absolute inset-0 origin-[62%_60%] transition-transform duration-(--pa-spring-smooth-duration) ease-(--pa-spring-smooth) ${CAMERA[view]}`}
         >
@@ -138,7 +139,7 @@ export default function RequestScene() {
                 height={1152}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover lg:object-[50%_35%]"
               />
             </div>
           ))}
@@ -164,7 +165,7 @@ export default function RequestScene() {
               type="button"
               aria-pressed={view === i}
               onClick={() => setView(i)}
-              className={`min-h-12 border-b border-silver-line text-left text-lg font-semibold tracking-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${
+              className={`min-h-12 border-b border-silver-line text-left text-lg font-semibold tracking-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sapphire ${
                 view === i ? "text-black" : "text-zinc-500 hover:text-black"
               }`}
             >
@@ -173,7 +174,7 @@ export default function RequestScene() {
           ))}
           <span
             aria-hidden
-            className="absolute bottom-0 left-0 h-0.5 w-1/3 bg-black transition-transform duration-(--pa-spring-snappy-duration) ease-(--pa-spring-snappy)"
+            className="absolute bottom-0 left-0 h-0.5 w-1/3 bg-sapphire transition-transform duration-(--pa-spring-snappy-duration) ease-(--pa-spring-snappy)"
             style={{ transform: `translateX(${view * 100}%)` }}
           />
         </div>
@@ -189,12 +190,12 @@ export default function RequestScene() {
                 setView(COLOUR);
                 repaint(i);
               }}
-              className="group grid size-11 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-sky-500"
+              className="group grid size-11 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-sapphire"
             >
               <span
                 className={`transition-feedback size-7 rounded-full ring-offset-2 ring-offset-white group-active:scale-90 ${
                   paint === i
-                    ? "ring-2 ring-black"
+                    ? "ring-2 ring-sapphire"
                     : "ring-1 ring-silver-line group-hover:ring-zinc-500"
                 }`}
                 style={{ backgroundColor: option.swatch }}

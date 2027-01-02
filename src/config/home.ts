@@ -3,9 +3,9 @@ import { GLOBE_ROUTES } from "@/config/globe";
 
 /** The hero tagline, and the page's H1. `accent` colours the lead word. */
 export const HOME_TAGLINE = [
-  { lead: "Import", rest: "Any Car.", accent: "text-sky-300" },
-  { lead: "From", rest: "Any Country.", accent: "text-indigo-300" },
-  { lead: "To", rest: "Any Port.", accent: "text-violet-300" },
+  { lead: "Import", rest: "Any Car.", accent: "text-sapphire-light" },
+  { lead: "From", rest: "Any Country.", accent: "text-sapphire-light" },
+  { lead: "To", rest: "Any Port.", accent: "text-sapphire-light" },
 ] as const;
 
 /** Files in /public/car_logo. */
@@ -55,20 +55,20 @@ export const FLAG_LOGOS = [
   { src: "zimbabwe.webp", alt: "Zimbabwe" },
 ];
 
-// Silver, blue and violet routes, and exactly one in red: the UK to Kenya,
+// Blue and silver routes, and exactly one in red: the UK to Kenya,
 // which crosses the middle of the globe. Red is one line per screen.
 const RED_ROUTE = GLOBE_ROUTES.findIndex(
   (r) => r.from === "united-kingdom" && r.to === "kenya",
 );
-const ROUTE_COLOURS = ["#38bdf8", "#a78bfa", "#d9dce0"];
+const ROUTE_COLOURS = ["#5c88ff", "#8aabff", "#d9dce0"];
 
-/** GLOBE_PALETTE_DARK with silver for the pink and teal, and one red route. */
+/** GLOBE_PALETTE_DARK in the accent blue and silver, and one red route. */
 export const HOME_GLOBE_PALETTE: GlobePalette = {
   dot: "217, 220, 224",
   ocean: "rgba(24, 25, 29, 0.72)",
   limb: "rgba(158, 163, 171, 0.5)",
-  source: "#38bdf8",
-  hub: "#a78bfa",
+  source: "#5c88ff",
+  hub: "#8aabff",
   destination: "#d9dce0",
   arcs: GLOBE_ROUTES.map((_, i) =>
     i === RED_ROUTE ? "#e02639" : ROUTE_COLOURS[i % ROUTE_COLOURS.length],

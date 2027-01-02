@@ -6,18 +6,19 @@ const STEP_TITLE =
 const STEP_TEXT =
   "mt-4 max-w-[34em] text-lg leading-relaxed text-pretty text-zinc-600";
 
-/** Request, export, ship — each step is a scene of its own. */
+/** Request, export, ship — each step is a scene of its own, and on a laptop each
+    one fits under the header: `--pa-screen` caps the picture, not the words. */
 export default function HomeSteps() {
   return (
-    <section className="bg-white py-20 md:py-32">
+    <section className="bg-white py-20 md:py-32 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <Reveal y={24} duration={0.8}>
-          <h2 className="max-w-[14em] text-4xl leading-[1.04] font-bold tracking-[-0.035em] text-balance text-black md:text-6xl">
+          <h2 className="max-w-[14em] text-4xl leading-[1.04] font-bold tracking-[-0.035em] text-balance text-black md:text-6xl lg:max-w-none lg:text-5xl xl:text-6xl">
             Here’s how it works — request, export, ship.
           </h2>
         </Reveal>
 
-        <div className="mt-12 space-y-20 md:mt-20 md:space-y-32">
+        <div className="mt-12 space-y-20 md:mt-20 md:space-y-32 lg:mt-8 lg:space-y-24">
           {/* ── Request: the car takes the colour you name ── */}
           <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
             <RequestScene />
@@ -37,7 +38,7 @@ export default function HomeSteps() {
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
             {/* The finished picture is the default: with motion off, or no
                 scroll timeline, the one car is already lit. */}
-            <div className="pa-clip pa-yard relative aspect-[5/4] rounded-[1.5rem] bg-lacquer md:rounded-[2rem] lg:order-2">
+            <div className="pa-clip pa-yard relative aspect-[5/4] w-full rounded-[1.5rem] bg-lacquer md:rounded-[2rem] lg:order-2 lg:max-h-[calc(var(--pa-screen)-4rem)]">
               <div className="pa-scroll-push absolute inset-0 origin-[62%_51%] [transform:scale(1.7)]">
                 <img
                   src="/home/export-yard.webp"
@@ -73,7 +74,7 @@ export default function HomeSteps() {
 
           {/* ── Shipping: the scene opens, and the ship crosses it ── */}
           <div className="pa-clip pa-scroll-open rounded-[1.5rem] bg-lacquer text-white md:rounded-[2rem]">
-            <div className="pa-clip relative aspect-[4/3] md:aspect-[21/9]">
+            <div className="pa-clip relative aspect-[4/3] w-full md:aspect-[21/9] lg:max-h-[calc(var(--pa-screen)-14rem)]">
               <img
                 src="/home/shipping-dusk-2200.webp"
                 srcSet="/home/shipping-dusk-1200.webp 1200w, /home/shipping-dusk-2200.webp 2200w"
@@ -93,7 +94,7 @@ export default function HomeSteps() {
             </div>
             <Reveal
               y={20}
-              className="grid gap-4 px-6 py-9 md:grid-cols-[1fr_1.35fr] md:gap-16 md:px-12 md:py-14"
+              className="grid gap-4 px-6 py-9 md:grid-cols-[1fr_1.35fr] md:gap-16 md:px-12 md:py-14 lg:py-10"
             >
               <h3 className={STEP_TITLE}>Shipping</h3>
               <p className="max-w-[36em] text-lg leading-relaxed text-pretty text-zinc-300">

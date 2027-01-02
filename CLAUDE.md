@@ -218,7 +218,7 @@ sentence, the second clause set in muted ink (`zinc-400` on white) —
 one heading with no eyebrow, so every rule above applies to it. Never on the
 `/import-cars-from` keyword H1s. See `landing-page-playbook.md` recipe R1.
 
-### Finishes: lacquer, silver, and one thin red
+### Finishes: lacquer, silver, one blue accent, and one thin red
 
 The site is painted like a car (business decision 2027-01-02). The finishes are
 classes in `globals.css` — use them, never a hand-written gradient:
@@ -230,6 +230,15 @@ classes in `globals.css` — use them, never a hand-written gradient:
   a lit top edge: no reflection stripe or metal gradient (round 3, 2027-01-02).
 - **Red (`racing`) is one line or light per screen.** Never a button, a form, a
   price or a background: red already means "error" in the forms.
+- **Blue (`sapphire`) is the one accent** (business instruction 2027-01-02): what is
+  chosen, done or moving — the selected tab, ticks, progress bars, a finished
+  stamp, link hovers, focus rings. `sapphire` on light, `sapphire-light` on
+  black, `sapphire-mid` only for a ring that must show on both. Not a button or a
+  section background. On the homepage, never `sky-` or `violet-` beside it.
+- **Homepage sections fit in one screen on a laptop.** `--pa-screen` in
+  `globals.css` is the height left under the fixed header; cap the picture with
+  `lg:max-h-[calc(var(--pa-screen)-…)]` plus `w-full` (without it the cap narrows
+  the picture). Check 1536×730 and 1366×650.
 - **Silver is never text on white.** It is too faint to read.
 - **The black hero is the homepage's alone.** Other pages stay mostly light.
 - **Nothing is laid over a photo in `src/components/home/`** (business feedback 2027-01-02): no
