@@ -2140,7 +2140,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
   // ── Nissan Patrol Y63 ─────────────────────────────────────────────────────
   {
     slug: "nissan-patrol-y63-australia-pricing-confirmed",
-    cta: importFromCta("australia", "Australia"),
+    cta: ARTICLE_CTAS.nissanPatrol,
     title:
       "Nissan prices the Y63 Patrol in Australia: six grades, A$98,990 to A$145,990",
     h1: "Nissan Patrol Y63 Australian Pricing Confirmed: Six Grades from A$98,990, First Deliveries December 2026",
@@ -2370,7 +2370,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
   },
   {
     slug: "nissan-patrol-y63-right-hand-drive-markets",
-    cta: importFromCta("australia", "Australia"),
+    cta: ARTICLE_CTAS.nissanPatrol,
     title:
       "The Y63 Patrol's right-hand-drive map: Australia first, Japan in 2027",
     h1: "Which Markets Get the Nissan Patrol Y63, and When",

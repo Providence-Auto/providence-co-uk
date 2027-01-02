@@ -241,7 +241,11 @@ export default function Body() {
         <InlineLink href="/blog/best-cars-to-import-from-australia">
           the best cars to import from Australia
         </InlineLink>
-        .
+        . Once you have chosen a grade, you can{" "}
+        <InlineLink href="/b2c/gallery/nissan-patrol-y63">
+          import a Nissan Patrol
+        </InlineLink>{" "}
+        with a landed figure worked out before you commit.
       </P>
 
       <Disclaimer>

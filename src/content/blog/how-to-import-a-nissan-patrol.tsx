@@ -28,9 +28,10 @@ export default function Body() {
       <KeyTakeaways
         items={[
           <>
-            <Strong>Pick the corridor before the car.</Strong> Gulf Patrols are
-            left-hand drive; Australian and Japanese ones are right-hand drive.
-            That single choice rules out most of the market for you.
+            <Strong>Pick the source country before the car.</Strong> Gulf
+            Patrols are left-hand drive; Australian and Japanese ones are
+            right-hand drive. That single choice rules out most of the market
+            for you.
           </>,
           <>
             <Strong>A new Patrol is not sold in Ireland or the UK</Strong>, so
@@ -92,7 +93,7 @@ export default function Body() {
         brochure.
       </P>
 
-      <H2 id="corridors">The four corridors, and what each one gives you</H2>
+      <H2 id="source-countries">Where to import a Nissan Patrol from</H2>
 
       <UL>
         <CheckLI>
@@ -231,9 +232,13 @@ export default function Body() {
         overrides. Kenya&rsquo;s eight-year rule is the best known of them, set
         through the Kenya Bureau of Standards and enforced at import. A new
         Patrol clears every age limit by definition; a used Y62 may not,
-        depending on the year and the market. Confirm the current position with
-        the standards and revenue authorities in your destination before you
-        bid, not with a forum thread.
+        depending on the year and the market. Our guide to the{" "}
+        <InlineLink href="/blog/nissan-patrol-price-in-kenya">
+          Nissan Patrol price in Kenya
+        </InlineLink>{" "}
+        shows which years qualify there. Confirm the current position with the
+        standards and revenue authorities in your destination before you bid,
+        not with a forum thread.
       </P>
 
       <H3>Type approval and individual approval</H3>
@@ -248,6 +253,16 @@ export default function Body() {
         Irish national IVA. It is a real process with a real failure rate, and
         it is the part of a European Patrol import that goes wrong &mdash; not
         the shipping.
+      </P>
+
+      <P>
+        The United Kingdom adds two rules of its own: a car over ten years old
+        needs no approval, and the new Y63 is heavier than a standard car
+        licence allows. Both are covered in{" "}
+        <InlineLink href="/blog/nissan-patrol-uk">
+          which Nissan Patrols can you import to the UK
+        </InlineLink>
+        .
       </P>
 
       <H3>Modifications</H3>
@@ -335,7 +350,11 @@ export default function Body() {
         For a new Patrol there is a fifth stage before all of these: the
         manufacturer&rsquo;s own delivery queue. A car that has not been built
         cannot be shipped, and order-to-delivery on a newly launched flagship is
-        measured in quarters.
+        measured in quarters. When you have settled on the current car, you can{" "}
+        <InlineLink href="/b2c/gallery/nissan-patrol-y63">
+          import a Nissan Patrol
+        </InlineLink>{" "}
+        with a landed figure worked out before you commit.
       </P>
 
       <Disclaimer>

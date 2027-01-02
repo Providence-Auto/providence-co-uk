@@ -376,14 +376,10 @@ export default function NissanPatrolY63AustraliaPricingConfirmed() {
             Nissan Patrol Y63 page
           </InlineLink>{" "}
           carries the grade ladder and the factory colours, so you can register
-          a specification rather than a general enquiry. If the destination
-          matters more than the grade,{" "}
-          <InlineLink href="/request">
-            tell us where the car is going
-          </InlineLink>{" "}
-          and we will model the landed figure once the CO&#8322; and approval
-          positions are settled &mdash; and tell you if the answer is that it
-          does not work.
+          a specification rather than a general enquiry. Tell us where the car
+          is going and we will model the landed figure once the CO&#8322; and
+          approval positions are settled &mdash; and tell you if the answer is
+          that it does not work.
         </p>
       </Callout>
     </>
