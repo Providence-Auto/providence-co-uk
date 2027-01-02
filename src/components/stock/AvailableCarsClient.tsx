@@ -60,7 +60,7 @@ type Success = {
 };
 
 const inputClass =
-  "h-11 w-full rounded-xl border bg-white px-3.5 text-[15px] text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-4 focus:ring-sapphire/15";
+  "h-13 w-full rounded-xl border bg-white px-4 text-base text-black transition-[border-color,box-shadow] placeholder:text-zinc-500 focus:border-sapphire focus:outline-none focus:ring-4 focus:ring-sapphire/15";
 
 export default function AvailableCarsClient({
   cars,
@@ -359,7 +359,7 @@ export default function AvailableCarsClient({
         onChange={(e) => set(name, e.target.value)}
         onFocus={() => loadPhoneLib().catch(() => undefined)}
         aria-invalid={Boolean(errors[name])}
-        className={`${inputClass} ${errors[name] ? "border-red-400" : "border-zinc-200"}`}
+        className={`${inputClass} ${errors[name] ? "border-red-500" : "border-black/15 hover:border-black/35"}`}
       />
       {errors[name] && (
         <span className="mt-1 block text-sm text-red-600">{errors[name]}</span>
@@ -452,7 +452,7 @@ export default function AvailableCarsClient({
             className={`mt-4 hidden overflow-x-auto rounded-2xl border border-zinc-200 bg-white ${shown.length > 0 ? "md:block" : ""}`}
           >
             <table className="w-full min-w-[60rem] text-left text-sm">
-              <thead className="border-b border-zinc-200 bg-zinc-50 text-xs font-semibold uppercase tracking-wide text-zinc-500">
+              <thead className="bg-lacquer text-sm font-semibold text-white">
                 <tr>
                   <th scope="col" className="w-12 px-4 py-3">
                     <span className="sr-only">Select</span>
@@ -507,7 +507,9 @@ export default function AvailableCarsClient({
                     <td className="px-4 py-3">{pageLink(car, car.model)}</td>
                     <td className="px-4 py-3 tabular-nums">{car.year}</td>
                     <td className="min-w-64 px-4 py-3">{choice(car)}</td>
-                    <td className="px-4 py-3">{car.engine}</td>
+                    <td className="whitespace-nowrap px-4 py-3">
+                      {car.engine}
+                    </td>
                     <td className="px-4 py-3">{car.steering}</td>
                     <td className="whitespace-nowrap px-4 py-3 text-right font-semibold tabular-nums">
                       {formatFob(car.fobPrice, car.fobCurrency)}
@@ -616,7 +618,7 @@ export default function AvailableCarsClient({
                   {picked.map((car) => (
                     <li
                       key={car.id}
-                      className="flex items-center gap-1.5 rounded-full bg-zinc-900 py-1.5 pl-3.5 pr-1.5 text-sm font-medium text-white"
+                      className="flex items-center gap-1.5 rounded-full bg-sapphire py-1.5 pl-3.5 pr-1.5 text-sm font-medium text-white"
                     >
                       {carName(car)}
                       {(colors[car.id] ?? []).length > 0 && (
@@ -656,7 +658,7 @@ export default function AvailableCarsClient({
                     setErrors(({ country: _, whatsapp: __, ...rest }) => rest);
                   }}
                   aria-invalid={Boolean(errors.country)}
-                  className={`${inputClass} ${errors.country ? "border-red-400" : "border-zinc-200"}`}
+                  className={`${inputClass} ${errors.country ? "border-red-500" : "border-black/15 hover:border-black/35"}`}
                 >
                   <option value="" disabled>
                     Choose a country
@@ -750,7 +752,7 @@ export default function AvailableCarsClient({
                   onChange={(e) => set("notes", e.target.value)}
                   rows={3}
                   aria-invalid={Boolean(errors.notes)}
-                  className={`w-full rounded-xl border bg-white px-3.5 py-3 text-[15px] text-zinc-900 focus:outline-none focus:ring-4 focus:ring-sapphire/15 ${
+                  className={`w-full rounded-xl border bg-white px-3.5 py-3 text-base text-black focus:border-sapphire focus:outline-none focus:ring-4 focus:ring-sapphire/15 ${
                     errors.notes ? "border-red-400" : "border-zinc-200"
                   }`}
                 />
@@ -783,7 +785,7 @@ export default function AvailableCarsClient({
             <button
               type="submit"
               disabled={busy || blocked}
-              className="mt-8 inline-flex h-12 w-full items-center justify-center rounded-full pa-gloss px-8 text-[15px] font-semibold text-white transition-feedback active:scale-[0.98] active:duration-0 disabled:opacity-50 sm:w-auto"
+              className="mt-8 inline-flex h-12 w-full items-center justify-center rounded-full pa-gloss px-8 text-base font-semibold text-white transition-feedback active:scale-[0.98] active:duration-0 disabled:opacity-50 sm:w-auto"
             >
               {busy
                 ? "Sending…"
@@ -799,7 +801,7 @@ export default function AvailableCarsClient({
           never over the form itself. */}
       {selected.length > 0 && !success && !formInView && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white/95 px-4 py-3 backdrop-blur sm:px-6">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
             <p className="text-sm font-medium text-zinc-800">
               {selected.length} {selected.length === 1 ? "car" : "cars"}{" "}
               selected

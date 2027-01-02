@@ -4,14 +4,11 @@ import { Loader2 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+  AuthLayout,
+  authButtonClass,
+  authFieldClass,
+} from "@/components/authLayout";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
@@ -28,17 +25,18 @@ function ResetPasswordForm() {
   if (!token) {
     return (
       <div className="flex flex-col items-center justify-center space-y-4 text-center p-4">
-        <div className="text-red-500 font-semibold">Invalid Link</div>
-        <p className="text-sm text-muted-foreground">
+        <div className="font-semibold text-red-600">Invalid Link</div>
+        <p className="text-sm text-zinc-600">
           This password reset link is missing the required token. Please request
           a new one.
         </p>
-        <Button
-          variant="outline"
+        <button
+          type="button"
+          className="text-sm font-semibold text-sapphire underline underline-offset-4"
           onClick={() => router.push("/auth/forgot-password")}
         >
           Back to Forgot Password
-        </Button>
+        </button>
       </div>
     );
   }
@@ -83,6 +81,7 @@ function ResetPasswordForm() {
           onChange={(e) => setPassword(e.target.value)}
           required
           minLength={8}
+          className={authFieldClass}
           placeholder="Min. 8 characters"
         />
       </div>
@@ -95,39 +94,33 @@ function ResetPasswordForm() {
           onChange={(e) => setConfirmPassword(e.target.value)}
           required
           placeholder="Re-enter password"
+          className={authFieldClass}
         />
       </div>
-      <Button type="submit" className="w-full" disabled={isLoading}>
-        {isLoading ? <Loader2 className="animate-spin mr-2 h-4 w-4" /> : null}
+      <button type="submit" className={authButtonClass} disabled={isLoading}>
+        {isLoading ? <Loader2 className="size-5 animate-spin" /> : null}
         Reset Password
-      </Button>
+      </button>
     </form>
   );
 }
 
 export default function ResetPasswordPage() {
   return (
-    <div className="container flex items-center justify-center min-h-[80vh] py-12">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle>Set new password</CardTitle>
-          <CardDescription>
-            Please enter your new password below.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          {/* Suspense is required here because useSearchParams needs client-side context */}
-          <Suspense
-            fallback={
-              <div className="flex justify-center p-8">
-                <Loader2 className="animate-spin" />
-              </div>
-            }
-          >
-            <ResetPasswordForm />
-          </Suspense>
-        </CardContent>
-      </Card>
-    </div>
+    <AuthLayout
+      title="Set new password"
+      subtitle="Please enter your new password below."
+    >
+      {/* Suspense is required here because useSearchParams needs client-side context */}
+      <Suspense
+        fallback={
+          <div className="flex justify-center p-8">
+            <Loader2 className="animate-spin" />
+          </div>
+        }
+      >
+        <ResetPasswordForm />
+      </Suspense>
+    </AuthLayout>
   );
 }

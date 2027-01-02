@@ -5,8 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
-import { AuthLayout } from "@/components/authLayout";
-import { Button } from "@/components/ui/button";
+import {
+  AuthLayout,
+  authButtonClass,
+  authFieldClass,
+} from "@/components/authLayout";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { signUp } from "@/lib/auth-client";
@@ -48,12 +51,8 @@ export default function SignUp() {
   }
 
   return (
-    <AuthLayout
-      title="Create an Account"
-      subtitle="Join the community to RSVP for events"
-      image="https://images.unsplash.com/photo-1541562232579-512a21360020?q=80&w=2670&auto=format&fit=crop"
-    >
-      <div className="grid gap-6" style={{ maxHeight: "100vh" }}>
+    <AuthLayout title="Create an Account">
+      <div className="grid gap-6">
         <form onSubmit={handleSignUp}>
           <div className="grid gap-4">
             <div className="grid gap-2">
@@ -65,6 +64,7 @@ export default function SignUp() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 disabled={isLoading}
+                className={authFieldClass}
               />
             </div>
             <div className="grid gap-2">
@@ -77,6 +77,7 @@ export default function SignUp() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isLoading}
+                className={authFieldClass}
               />
             </div>
             <div className="grid gap-2">
@@ -88,12 +89,17 @@ export default function SignUp() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={isLoading}
+                className={authFieldClass}
               />
             </div>
-            <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading && <Loader2 className="mr-2 size-4 animate-spin" />}
+            <button
+              type="submit"
+              className={authButtonClass}
+              disabled={isLoading}
+            >
+              {isLoading && <Loader2 className="size-5 animate-spin" />}
               Create Account
-            </Button>
+            </button>
           </div>
         </form>
 
@@ -101,7 +107,7 @@ export default function SignUp() {
           Already have an account?{" "}
           <Link
             href="/auth/sign-in"
-            className="underline underline-offset-4 hover:text-primary"
+            className="font-semibold text-sapphire underline underline-offset-4"
           >
             Sign in
           </Link>

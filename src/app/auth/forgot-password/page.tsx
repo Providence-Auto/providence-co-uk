@@ -4,15 +4,11 @@ import { ArrowLeft, Loader2, Mail } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+  AuthLayout,
+  authButtonClass,
+  authFieldClass,
+} from "@/components/authLayout";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
@@ -42,74 +38,62 @@ export default function ForgotPasswordPage() {
 
   if (isSubmitted) {
     return (
-      <div className="container flex items-center justify-center min-h-[80vh] py-12">
-        <Card className="w-full max-w-md text-center">
-          <CardHeader>
-            <div className="mx-auto bg-green-100 p-3 rounded-full w-fit mb-4">
-              <Mail className="h-6 w-6 text-green-600" />
-            </div>
-            <CardTitle>Check your email</CardTitle>
-            <CardDescription>
-              We have sent a password reset link to{" "}
-              <span className="font-medium text-foreground">{email}</span>.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground">
-              Didn't receive the email? Check your spam folder or try again.
-            </p>
-          </CardContent>
-          <CardFooter className="flex justify-center">
-            <Button variant="outline" onClick={() => setIsSubmitted(false)}>
-              Try another email
-            </Button>
-          </CardFooter>
-        </Card>
-      </div>
+      <AuthLayout
+        title="Check your email"
+        subtitle={
+          <>
+            We have sent a password reset link to{" "}
+            <span className="font-medium text-black">{email}</span>.
+          </>
+        }
+      >
+        <div className="text-center">
+          <Mail className="mx-auto mb-5 size-8 text-sapphire" aria-hidden />
+          <p className="mb-6 text-sm text-zinc-600">
+            Didn't receive the email? Check your spam folder or try again.
+          </p>
+          <button
+            type="button"
+            onClick={() => setIsSubmitted(false)}
+            className="text-sm font-semibold text-sapphire underline underline-offset-4"
+          >
+            Try another email
+          </button>
+        </div>
+      </AuthLayout>
     );
   }
 
   return (
-    <div className="container flex items-center justify-center min-h-[80vh] py-12">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle>Forgot Password</CardTitle>
-          <CardDescription>
-            Enter your email address and we'll send you a link to reset your
-            password.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="reset-email">Email</Label>
-              <Input
-                id="reset-email"
-                type="email"
-                placeholder="name@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-            <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              ) : null}
-              Send Reset Link
-            </Button>
-          </form>
-        </CardContent>
-        <CardFooter className="flex justify-center border-t p-4">
-          <Link
-            href="/auth/sign-in"
-            className="flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Sign In
-          </Link>
-        </CardFooter>
-      </Card>
-    </div>
+    <AuthLayout
+      title="Forgot Password"
+      subtitle="Enter your email address and we'll send you a link to reset your password."
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="reset-email">Email</Label>
+          <Input
+            id="reset-email"
+            type="email"
+            placeholder="name@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            className={authFieldClass}
+          />
+        </div>
+        <button type="submit" className={authButtonClass} disabled={isLoading}>
+          {isLoading ? <Loader2 className="size-5 animate-spin" /> : null}
+          Send Reset Link
+        </button>
+      </form>
+      <Link
+        href="/auth/sign-in"
+        className="mt-6 flex items-center justify-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-black"
+      >
+        <ArrowLeft className="size-4" />
+        Back to Sign In
+      </Link>
+    </AuthLayout>
   );
 }

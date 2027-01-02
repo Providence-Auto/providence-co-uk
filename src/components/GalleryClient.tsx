@@ -16,8 +16,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import FAQSection from "@/components/faqSection";
 import MinimalHeader from "@/components/MinimalHeader";
-import ValueProps from "@/components/ValueProps";
 import { Reveal } from "@/components/Reveal";
+import ValueProps from "@/components/ValueProps";
 import {
   formatLeadPrice as formatLeadPriceFor,
   formatVehicleTitle,
@@ -83,18 +83,15 @@ function isNewArrival(car: Dossier): boolean {
   return Date.now() - created < FOURTEEN_DAYS;
 }
 
-// Card image with a soft blur-up fade-in once the asset loads.
+// Visible from the start: a photo hidden until its load event stays blank for
+// good when it finishes loading before the page's code has started.
 function CardImage({ src, alt }: { src: string; alt: string }) {
-  const [loaded, setLoaded] = useState(false);
   return (
     <img
       src={src}
       alt={alt}
       loading="lazy"
-      onLoad={() => setLoaded(true)}
-      className={`w-full h-full object-cover group-hover:scale-[1.03] transition-feedback ${
-        loaded ? "opacity-100 blur-0 scale-100" : "opacity-0 blur-md scale-105"
-      }`}
+      className="h-full w-full object-cover transition-feedback group-hover:scale-[1.03]"
     />
   );
 }
@@ -336,32 +333,28 @@ export default function GalleryClient({
                           </div>
                         );
                       })()}
-
-                      {/* Coming Soon wins over New Arrival: an upcoming car is
-                        always newly created, and showing both reads as a
-                        contradiction ("arrived" vs "not out yet"). */}
-                      {car.isUpcoming ? (
-                        <div className="absolute top-4 left-4 flex items-center gap-1.5 rounded-full bg-sapphire px-3 py-1.5 text-xs font-semibold text-white">
-                          <CalendarClock size={12} /> Coming Soon
-                        </div>
-                      ) : (
-                        isNewArrival(car) && (
-                          <div className="absolute top-4 left-4 flex items-center gap-1.5 rounded-full bg-black px-3 py-1.5 text-xs font-semibold text-white">
-                            <Sparkles size={12} /> New Arrival
-                          </div>
-                        )
-                      )}
-
-                      {formatLeadPrice(car) && (
-                        <div className="absolute bottom-4 right-4 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-black">
-                          {formatLeadPrice(car)}
-                        </div>
-                      )}
                     </div>
 
                     {/* Content Container */}
                     <div className="flex flex-grow flex-col p-5">
                       <div className="mb-4 flex-grow">
+                        {/* Coming Soon wins over New Arrival: an upcoming car is
+                            always newly created, and showing both reads as a
+                            contradiction ("arrived" vs "not out yet"). Kept off
+                            the photo, like the price. */}
+                        {(car.isUpcoming || isNewArrival(car)) && (
+                          <p className="mb-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-sapphire">
+                            {car.isUpcoming ? (
+                              <>
+                                <CalendarClock size={12} /> Coming Soon
+                              </>
+                            ) : (
+                              <>
+                                <Sparkles size={12} /> New Arrival
+                              </>
+                            )}
+                          </p>
+                        )}
                         <h2 className="mb-1 text-lg font-bold tracking-tight text-black group-hover:text-sapphire transition-colors line-clamp-1">
                           {formatTitle(car)}
                         </h2>
@@ -370,6 +363,11 @@ export default function GalleryClient({
                             car.trim ||
                             "Standard Specification"}
                         </p>
+                        {formatLeadPrice(car) && (
+                          <p className="mt-2 text-sm font-semibold text-black">
+                            {formatLeadPrice(car)}
+                          </p>
+                        )}
                         {car.isUpcoming && car.expectedAvailability && (
                           <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-sapphire">
                             <CalendarClock size={12} />
