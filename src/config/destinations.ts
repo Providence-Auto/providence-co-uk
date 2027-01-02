@@ -919,6 +919,22 @@ export function splitDestinations(destinations: DestinationConfig[]): {
   return { featured, more };
 }
 
+/**
+ * The country whose duty rules a car may be described with. A preference needs
+ * the car to be made in the country that ships it: a German car exported from
+ * Japan gets nothing from Japan's trade deals, and nor, by default, does a
+ * Japan-built car exported from Australia. When the two differ no origin is
+ * claimed, and the destination's base copy is used.
+ */
+export function dutyOrigin(car: {
+  countryOfOrigin?: string | null;
+  builtIn?: string | null;
+}): string {
+  const exported = car.countryOfOrigin ?? "";
+  const built = car.builtIn?.trim() ?? "";
+  return !built || originKey(built) === originKey(exported) ? exported : "";
+}
+
 /** The copy for a destination, with the source country's overrides applied. */
 export function destinationCopy(
   destination: DestinationConfig,

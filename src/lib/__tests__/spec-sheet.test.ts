@@ -28,6 +28,31 @@ describe("carSpecRows", () => {
     expect(rows.some((r) => /target market/i.test(r.label))).toBe(false);
   });
 
+  it("names both countries when the car was built somewhere else", () => {
+    const rows = carSpecRows(
+      { ...car, builtIn: "Japan", grossWeightKg: 3550 },
+      undefined,
+      "RHD",
+    );
+    const value = (label: string) => rows.find((r) => r.label === label)?.value;
+    expect(value("Built in")).toBe("Japan");
+    expect(value("Exported from")).toBe("Australia");
+    expect(value("Origin")).toBeUndefined();
+    expect(value("Rated weight, fully loaded")).toBe("3,550 kg");
+  });
+
+  it("leaves a car with neither field exactly as it was", () => {
+    const labels = carSpecRows(
+      { ...car, builtIn: "", grossWeightKg: null },
+      undefined,
+      "RHD",
+    ).map((r) => r.label);
+    expect(labels).toEqual(
+      carSpecRows(car, undefined, "RHD").map((r) => r.label),
+    );
+    expect(labels).toContain("Origin");
+  });
+
   it("drops empty fields instead of printing a dash", () => {
     const labels = carSpecRows(car, undefined, "RHD").map((r) => r.label);
     expect(labels).not.toContain("Max Torque");

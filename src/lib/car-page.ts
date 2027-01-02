@@ -12,7 +12,11 @@
 import type { Metadata } from "next";
 import { CHINESE_CARS_TAG } from "@/config/chinese-cars";
 import type { DestinationConfig } from "@/config/destinations";
-import { destinationCopy, destinationPath } from "@/config/destinations";
+import {
+  destinationCopy,
+  destinationPath,
+  dutyOrigin,
+} from "@/config/destinations";
 import {
   type AudienceSide,
   auctionCarPath,
@@ -230,7 +234,7 @@ export function buildCarMetadata(
   // and a link preview that contradicted the heading underneath them. Exactly
   // the error `byOrigin` exists to prevent, reintroduced one layer up.
   const headline = destination
-    ? destinationCopy(destination, car.countryOfOrigin ?? "").headline
+    ? destinationCopy(destination, dutyOrigin(car)).headline
     : "";
 
   // Under the 155-character limit, and preferring the destination's own rule
@@ -398,14 +402,16 @@ export function buildCarJsonLd(
         // Same rule as the meta description above: the origin-resolved
         // headline, never the registry's base one.
         description: destination
-          ? destinationCopy(destination, car.countryOfOrigin ?? "").headline
+          ? destinationCopy(destination, dutyOrigin(car)).headline
           : car.notes?.trim() ||
             `Specifications, gallery and sourcing details for the ${vehicle}.`,
-        ...(car.countryOfOrigin
+        // schema.org's countryOfOrigin is where the product was made, so the
+        // factory's country wins when the dossier states one.
+        ...(car.builtIn || car.countryOfOrigin
           ? {
               countryOfOrigin: {
                 "@type": "Country",
-                name: car.countryOfOrigin,
+                name: car.builtIn || car.countryOfOrigin,
               },
             }
           : {}),

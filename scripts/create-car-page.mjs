@@ -26,7 +26,14 @@ import path from "node:path";
 import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
-import { boolean, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import {
+  boolean,
+  integer,
+  jsonb,
+  pgTable,
+  text,
+  timestamp,
+} from "drizzle-orm/pg-core";
 import pg from "pg";
 
 // The schema module is TypeScript with `@/` path aliases, which plain node
@@ -41,6 +48,8 @@ const specDossiers = pgTable("specdossier", {
   condition: text("condition").default("New").notNull(),
   mileage: text("mileage").default("").notNull(),
   countryOfOrigin: text("countryOfOrigin").default("Japan").notNull(),
+  builtIn: text("builtIn").default("").notNull(),
+  grossWeightKg: integer("grossWeightKg"),
   engineConfig: text("engineConfig").default("").notNull(),
   displacement: text("displacement").default("").notNull(),
   maxPower: text("maxPower").default("").notNull(),
@@ -562,6 +571,11 @@ async function run() {
     condition: brief.condition === "Used" ? "Used" : "New",
     mileage: String(brief.mileage ?? ""),
     countryOfOrigin: String(brief.countryOfOrigin ?? "Japan"),
+    // Only when the factory's country differs from the one we export from.
+    builtIn: String(brief.builtIn ?? "").trim(),
+    grossWeightKg: Number.isInteger(brief.grossWeightKg)
+      ? brief.grossWeightKg
+      : null,
     engineConfig: String(brief.engineConfig ?? ""),
     displacement: String(brief.displacement ?? ""),
     maxPower: String(brief.maxPower ?? ""),

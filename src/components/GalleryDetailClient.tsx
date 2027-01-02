@@ -33,6 +33,7 @@ import {
   destinationCopy,
   destinationFromSegment,
   destinationPath,
+  dutyOrigin,
   splitDestinations,
 } from "@/config/destinations";
 import { carSpecRows } from "@/lib/car-spec-rows";
@@ -45,6 +46,7 @@ import {
 } from "@/lib/listing-audience";
 import { getLogoFilename } from "@/lib/logo-utils";
 import { repSearch } from "@/lib/rep-link";
+import { ukLicenceNote } from "@/lib/uk-licence";
 import {
   formatVehicleTitle,
   parseSteeringOptions,
@@ -94,6 +96,8 @@ type Dossier = {
   condition?: string;
   mileage?: string;
   countryOfOrigin: string;
+  builtIn?: string;
+  grossWeightKg?: number | null;
   engineConfig: string;
   displacement: string;
   heroImageUrl?: string;
@@ -293,9 +297,9 @@ export default function GalleryDetailClient({
   const destinationBrief = useMemo(
     () =>
       selectedDestination
-        ? destinationCopy(selectedDestination, car.countryOfOrigin)
+        ? destinationCopy(selectedDestination, dutyOrigin(car))
         : null,
-    [selectedDestination, car.countryOfOrigin],
+    [selectedDestination, car],
   );
 
   /**
@@ -626,6 +630,11 @@ export default function GalleryDetailClient({
                           copy={destinationBrief}
                           vehicle={formatVehicleTitle(car.make, car.model)}
                           isUsed={isUsed}
+                          licenceNote={
+                            selectedDestination.slug === "united-kingdom"
+                              ? ukLicenceNote(car.grossWeightKg, car.fuelSystem)
+                              : null
+                          }
                         />
                       )}
                     </div>

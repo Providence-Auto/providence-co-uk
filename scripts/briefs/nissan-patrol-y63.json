@@ -1,5 +1,5 @@
 {
-  "_comment": "Nissan Patrol Y63, Australian spec, right-hand drive. Coming soon. Each environment has its own database, so publishing this page on one does not create it on the others. Recreate it with: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/nissan-patrol-y63.json --env staging --publish (or --env production). Sources: nissan.com.au all-new-patrol (grade equipment, colours, engine, towing); nissan.com.au news 2026/august, 'Nissan announces pricing and key specifications for all-new Patrol in Australia', 27 August 2026 (the six-grade ladder and the MSRPs); australia.nissannews.com, 'Weighed, measured and ready to go', 19 November 2026 (first deliveries from December 2026) and the 2027 Patrol press kit (up to eight seats in every grade). Images: the ten real-*.webp files under public/cars/nissan-patrol-y63/ are photographs of one actual black, right-hand-drive Y63 taken in Australia, supplied by the business on 24 December 2026 (WhatsApp). They replaced the Nissan Australia press shots, whose licence is editorial; those files stay in the folder because three news articles use them. No number plate is fitted to the car, so nothing was blurred; the front photo is cropped to leave out a bystander and business signage, the engine photo to leave out the photographer's reflection. The trim shown matches neither listed interior colour, so no interior swatch is linked to a photo; only Black Onyx is linked outside.",
+  "_comment": "Nissan Patrol Y63, Australian spec, right-hand drive. On sale in Australia since December 2026, so no longer a coming-soon page. Each environment has its own database, so publishing this page on one does not create it on the others. Recreate it with: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/nissan-patrol-y63.json --env staging --publish (or --env production). Sources: nissan.com.au all-new-patrol (grade equipment, colours, engine, towing); nissan.com.au news 2026/august, 'Nissan announces pricing and key specifications for all-new Patrol in Australia', 27 August 2026 (the six-grade ladder and the MSRPs); australia.nissannews.com, 'Weighed, measured and ready to go', 19 November 2026 (first deliveries from December 2026) and the 2027 Patrol press kit (up to eight seats in every grade). Images: the ten real-*.webp files under public/cars/nissan-patrol-y63/ are photographs of one actual black, right-hand-drive Y63 taken in Australia, supplied by the business on 24 December 2026 (WhatsApp). They replaced the Nissan Australia press shots, whose licence is editorial; those files stay in the folder because three news articles use them. No number plate is fitted to the car, so nothing was blurred; the front photo is cropped to leave out a bystander and business signage, the engine photo to leave out the photographer's reflection. The trim shown matches neither listed interior colour, so no interior swatch is linked to a photo; only Black Onyx is linked outside.",
 
   "make": "Nissan",
   "model": "Patrol",
@@ -7,6 +7,9 @@
   "trim": "",
   "condition": "New",
   "countryOfOrigin": "Australia",
+  "_builtInComment": "Built in Japan, exported from Australia. grossWeightKg is the 3,550 kg GVM of all six Australian grades (Nissan Australia, 19 November 2026); it puts the licence note under the UK option.",
+  "builtIn": "Japan",
+  "grossWeightKg": 3550,
   "slug": "nissan-patrol-y63",
 
   "engineConfig": "Twin-turbo V6 petrol",
@@ -26,14 +29,18 @@
     "jamaica",
     "sri-lanka",
     "malaysia",
-    "tanzania"
+    "tanzania",
+    "uganda",
+    "mauritius",
+    "seychelles",
+    "trinidad-and-tobago",
+    "grenada"
   ],
 
   "upholstery": "Synthetic leather on Ti, Ti+ and Ti-L; genuine leather on Ti-L+ and Ti-L Reserve",
   "infotainment": "Dual 12.3-inch displays on Ti and Ti+, dual 14.3-inch from Ti-L up, NissanConnect with Google built-in",
 
-  "isUpcoming": true,
-  "expectedAvailability": "First Australian deliveries from December 2026",
+  "isUpcoming": false,
 
   "grades": [
     {
@@ -161,14 +168,14 @@
   ],
 
   "features": [
-    "Up to eight seats",
     "3.7-tonne braked towing capacity",
     "Four-wheel drive, dual-range transfer case",
     "Eight drive and terrain modes",
     "Electronic locking rear differential",
     "Tri-zone automatic climate control",
     "NissanConnect with Google built-in",
-    "ProPILOT"
+    "ProPILOT",
+    "Up to eight seats"
   ],
 
   "customData": [
@@ -203,10 +210,10 @@
     "suv",
     "8-seater",
     "4wd",
-    "australia",
-    "upcoming",
-    "coming-soon"
+    "australia"
   ],
+
+  "tags": ["suvs", "luxury-cars", "nissan"],
 
   "notes": "The Y63 Patrol drops the V8 for a 317 kW twin-turbo V6 — order it in Australian spec, right-hand drive, in Ti, Ti+, Ti-L, Ti-L+, PRO-4X or Ti-L Reserve. It is the same 3.5-litre engine and nine-speed automatic in all of them, on a dual-range transfer case and rated to tow 3.7 tonnes braked, so the ladder from Ti to Ti-L Reserve is about wheels, screens and suspension rather than what is under the bonnet. Pick a grade above and the specification below follows it. Australia is one of the seven countries we buy in, so you can order this one at Australian retail and ship it to your own market. Register your interest and we will come back with a landed cost for your country. Nissan states that Australian specifications, features, design elements and availability are subject to change without notice."
 }

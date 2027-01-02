@@ -14,6 +14,8 @@ export type SpecRow = { label: string; value: string };
 type SpecSource = {
   trim?: string;
   countryOfOrigin?: string;
+  builtIn?: string;
+  grossWeightKg?: number | null;
   engineConfig?: string;
   displacement?: string;
   maxPower?: string;
@@ -66,7 +68,14 @@ export function carSpecRows(
     grade
       ? { label: "Grade", value: grade.name }
       : { label: "Variant / Trim", value: car.trim ?? "" },
-    { label: "Origin", value: car.countryOfOrigin ?? "" },
+    // One country answers "Origin". Two need naming: a car built in Japan and
+    // exported from Australia is neither an Australian nor a Japanese export.
+    ...(car.builtIn?.trim()
+      ? [
+          { label: "Built in", value: car.builtIn.trim() },
+          { label: "Exported from", value: car.countryOfOrigin ?? "" },
+        ]
+      : [{ label: "Origin", value: car.countryOfOrigin ?? "" }]),
     {
       label: "Engine",
       value: `${specs.displacement} ${specs.engineConfig}`.trim(),
@@ -77,6 +86,12 @@ export function carSpecRows(
     { label: "Fuel System", value: specs.fuelSystem },
     { label: "Steering", value: steering ? steeringLabel(steering) : "" },
     { label: "Emissions", value: specs.emissions },
+    {
+      label: "Rated weight, fully loaded",
+      value: car.grossWeightKg
+        ? `${car.grossWeightKg.toLocaleString("en-GB")} kg`
+        : "",
+    },
     ...(car.customData ?? []).map((c) => ({
       label: c.label ?? "",
       value: c.value ?? "",

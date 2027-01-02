@@ -33,7 +33,9 @@ Fill these fields where the sources support them:
 | `displacement`, `maxPower`, `maxTorque` | Quote the manufacturer's units, don't convert silently |
 | `transmission`, `fuelSystem`, `steering` | `steering` is `RHD` unless the car is LHD-only |
 | `emissions` | e.g. `Euro 6e` |
-| `countryOfOrigin` | Where it's built, not where it's sold |
+| `countryOfOrigin` | The country we export it from. It drives the duty copy and the guides |
+| `builtIn` | The factory's country, only when it differs from `countryOfOrigin` |
+| `grossWeightKg` | Rated weight fully loaded, a whole number from the manufacturer. Over 3500 adds a UK licence note |
 | `features` | Trim-specific hardware, 6–12 items |
 | `upholstery`, `infotainment` | Standard fit for this trim |
 | `exteriorColors`, `interiorColors` | The factory palette — see below |
