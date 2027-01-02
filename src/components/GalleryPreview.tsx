@@ -1,10 +1,17 @@
 "use client";
 
-import { ArrowRight, CalendarClock, ImageOff, Images } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CalendarClock,
+  ImageOff,
+  Images,
+} from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getGalleryPreviewCars } from "@/actions/spec-actions";
 import { Reveal } from "@/components/Reveal";
+import { scrollBehavior } from "@/lib/fluid";
 import {
   formatLeadPrice,
   formatVehicleTitle,
@@ -36,6 +43,8 @@ type GalleryPreviewProps = {
    * A string, not an array: it sits in the effect's dependencies.
    */
   featuredTag?: string;
+  /** Run the strip to the right edge of the window. The section must clip. */
+  bleed?: boolean;
   /** Small uppercase kicker above the heading. */
   eyebrow?: string;
   /** Section heading. */
@@ -47,12 +56,21 @@ type GalleryPreviewProps = {
 export default function GalleryPreview({
   tags,
   featuredTag,
+  bleed = false,
   eyebrow = "Portfolio",
   title = "The Gallery",
   subtitle = "A curated selection of globally-sourced vehicles, ready to be commissioned to your exact specification.",
 }: GalleryPreviewProps = {}) {
   const [cars, setCars] = useState<PreviewCar[]>([]);
   const [loading, setLoading] = useState(true);
+  const strip = useRef<HTMLDivElement>(null);
+
+  // The browser's own scroll, so a swipe or a second press redirects it.
+  const page = (direction: 1 | -1) =>
+    strip.current?.scrollBy({
+      left: direction * strip.current.clientWidth * 0.8,
+      behavior: scrollBehavior(),
+    });
 
   useEffect(() => {
     let active = true;
@@ -94,16 +112,33 @@ export default function GalleryPreview({
               {subtitle}
             </p>
           </div>
-          <Link
-            href="/b2c/gallery"
-            className="hidden md:inline-flex shrink-0 items-center gap-2 px-6 py-3 rounded-full pa-gloss font-bold text-sm transition-feedback group"
-          >
-            View Collection
-            <ArrowRight
-              size={16}
-              className="group-hover:translate-x-1 transition-feedback"
-            />
-          </Link>
+          <div className="hidden shrink-0 items-center gap-2 md:flex">
+            {([-1, 1] as const).map((direction) => (
+              <button
+                key={direction}
+                type="button"
+                aria-label={direction < 0 ? "Previous cars" : "Next cars"}
+                onClick={() => page(direction)}
+                className="transition-feedback grid size-11 place-items-center rounded-full border border-silver-line text-black hover:border-black active:scale-95"
+              >
+                {direction < 0 ? (
+                  <ArrowLeft size={18} />
+                ) : (
+                  <ArrowRight size={18} />
+                )}
+              </button>
+            ))}
+            <Link
+              href="/b2c/gallery"
+              className="ml-2 inline-flex shrink-0 items-center gap-2 px-6 py-3 rounded-full pa-gloss font-bold text-sm transition-feedback group"
+            >
+              View Collection
+              <ArrowRight
+                size={16}
+                className="group-hover:translate-x-1 transition-feedback"
+              />
+            </Link>
+          </div>
         </div>
       </Reveal>
 
@@ -113,7 +148,10 @@ export default function GalleryPreview({
           every card. Proximity still aligns cards once you stop near one.
           overscroll-x-contain stops the gesture from bubbling into page
           scroll once the strip hits its end. */}
-      <div className="flex gap-5 overflow-x-auto overscroll-x-contain pb-6 -mx-4 px-4 sm:-mx-6 sm:px-6 snap-x snap-proximity scroll-px-4 sm:scroll-px-6 hide-scrollbar">
+      <div
+        ref={strip}
+        className={`flex gap-5 overflow-x-auto overscroll-x-contain pb-6 -mx-4 px-4 sm:-mx-6 sm:px-6 snap-x snap-proximity scroll-px-4 sm:scroll-px-6 hide-scrollbar ${bleed ? "lg:mr-[calc(50%-50vw)]" : ""}`}
+      >
         {loading
           ? ["s1", "s2", "s3", "s4"].map((sk) => (
               <div

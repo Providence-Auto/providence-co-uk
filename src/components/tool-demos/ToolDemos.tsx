@@ -93,10 +93,11 @@ export default function ToolDemos({
           </h2>
         </Reveal>
 
-        {/* items-start: each card is as tall as its own demo, rather than
+        {/* The home page sets the three cards to one height, with the stamp at
+            the foot of each. Elsewhere, items-start: each card is as tall as its own demo, rather than
             stretching to the tallest and leaving a blank panel of white. */}
         <div
-          className={`grid grid-cols-1 items-start gap-6 ${
+          className={`grid grid-cols-1 gap-6 ${wide ? "" : "items-start"} ${
             shown.length % 3 === 0 ? "lg:grid-cols-3" : "md:grid-cols-2"
           }`}
         >
@@ -106,12 +107,12 @@ export default function ToolDemos({
               y={24}
               delay={index * 0.08}
               duration={0.6}
-              className="rounded-[2rem] border border-black/5 bg-white p-6 shadow-[0_20px_40px_rgba(0,0,0,0.03)] md:p-8"
+              className="flex flex-col rounded-[2rem] border border-black/5 bg-white p-6 shadow-[0_20px_40px_rgba(0,0,0,0.03)] md:p-8"
             >
               <h3 className="mb-6 text-xl font-bold tracking-tight text-balance text-black">
                 {TOOL_DEMO_TITLES[kind]}
               </h3>
-              {demo(kind)}
+              <div className="grid flex-1">{demo(kind)}</div>
             </Reveal>
           ))}
         </div>

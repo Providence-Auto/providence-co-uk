@@ -226,7 +226,8 @@ classes in `globals.css` — use them, never a hand-written gradient:
 - **`.pa-gloss`** — the primary button on a light section. **`.pa-chrome`** —
   the primary button on a black one. **`.pa-lacquer`** — a black section or
   block. **`.pa-silver`** — a light panel. They are paint only: padding, radius
-  and `transition-feedback` stay on the element.
+  and `transition-feedback` stay on the element. Each is one even satin tone with
+  a lit top edge: no reflection stripe or metal gradient (round 3, 2027-01-02).
 - **Red (`racing`) is one line or light per screen.** Never a button, a form, a
   price or a background: red already means "error" in the forms.
 - **Silver is never text on white.** It is too faint to read.
@@ -235,6 +236,14 @@ classes in `globals.css` — use them, never a hand-written gradient:
   label, button, gradient or second picture on the car. Words go beside or under
   it. The six tiles share one size, one scale and one wheel line, and no car
   appears twice. Sources and licences are listed in `src/config/home.ts`.
+- **The homepage has one motion idea: the showroom lights come on.** A photo
+  brightens against the black behind it (`.pa-lights-now`, `.pa-lights`), a group
+  dims around the item you rest on (`.pa-spotlight`), and the Export yard goes
+  dark around one car (`.pa-yard`). Dim the picture itself, never lay a layer
+  over it. New homepage motion extends this idea; it is not another fade-up.
+- **The Request step's paints** are one photo recoloured in the file
+  (`REQUEST_PAINTS` in `src/config/home.ts`). Resting on a country turns the
+  globe to it through `DotGlobe`'s `focus` prop.
 - **A replaced picture gets a new filename.** Cloudflare and browsers keep
   everything in `public/` for 30 days, so an overwritten file shows the old photo.
 - **Scroll-linked motion** is the `.pa-scroll-*` classes. Every clipping ancestor

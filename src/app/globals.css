@@ -772,65 +772,38 @@ input[type="range"].pa-range::-moz-range-track {
   }
 }
 
-/* ── Metal finishes ─────────────────────────────────────────────────────────
-   Buttons and dark blocks painted like a car (2027-01-02). The hard step at
-   46–50% is the horizon line you see reflected in polished bodywork.
+/* ── Finishes ───────────────────────────────────────────────────────────────
+   Buttons and dark blocks in satin, not chrome (2027-01-02, round 3). The first
+   version had a hard reflection line across the middle of every button; at
+   button size that reads as clip art, so a finish is now one even tone with a
+   single lit top edge.
 
-     .pa-gloss    black lacquer — the main button on a light section
-     .pa-chrome   liquid silver — the main button on a black section
+     .pa-gloss    satin black — the main button on a light section
+     .pa-chrome   satin silver — the main button on a black section
      .pa-lacquer  a black section or block
      .pa-silver   a light panel
 
    A finish is paint only. Padding, radius and `transition-feedback` stay on the
-   element. The gradient covers any background-color underneath, so the hover is
-   a brightness change, on a fine pointer only. */
+   element. The hover is a colour change, on a fine pointer only. */
 .pa-gloss {
   color: #fff;
-  background-color: var(--color-lacquer);
-  background-image: linear-gradient(
-    180deg,
-    #4b4e55 0%,
-    #1b1c1f 46%,
-    #050506 50%,
-    #17181b 100%
-  );
+  background-color: #0e0f11;
   box-shadow:
-    inset 0 1px 0 #8f939b,
-    0 12px 26px -14px rgb(0 0 0 / 0.8);
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 1px 2px rgb(8 9 10 / 0.3);
 }
 .pa-chrome {
-  color: #0b0b0c;
-  background-color: var(--color-silver);
-  background-image: linear-gradient(
-    180deg,
-    #fff 0%,
-    #dfe2e6 46%,
-    #b4b9c0 50%,
-    #eceef0 100%
-  );
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 12px 28px -14px #000;
+  color: #08090a;
+  background-color: #eceef0;
+  box-shadow: inset 0 1px 0 #fff;
 }
 .pa-lacquer {
   background-color: var(--color-lacquer);
-  background-image:
-    linear-gradient(
-      90deg,
-      transparent,
-      rgb(217 220 224 / 0.38) 30%,
-      rgb(217 220 224 / 0.12) 70%,
-      transparent
-    ),
-    radial-gradient(
-      90% 120% at 85% 0%,
-      rgb(75 78 85 / 0.34),
-      transparent 60%
-    );
-  background-size:
-    100% 1px,
-    100% 100%;
-  background-repeat: no-repeat;
+  background-image: radial-gradient(
+    120% 90% at 50% -20%,
+    rgb(75 78 85 / 0.26),
+    transparent 62%
+  );
 }
 .pa-silver {
   background-image: linear-gradient(165deg, #fff 0%, #f1f2f4 48%, #e3e6e9 100%);
@@ -840,10 +813,10 @@ input[type="range"].pa-range::-moz-range-track {
 }
 @media (hover: hover) and (pointer: fine) {
   .pa-gloss:not(:disabled):hover {
-    filter: brightness(1.35);
+    background-color: #2a2c31;
   }
   .pa-chrome:not(:disabled):hover {
-    filter: brightness(1.06);
+    background-color: #fff;
   }
 }
 /* A focus ring that shows on both finishes: the brand's blue, set off the edge. */
@@ -878,7 +851,7 @@ input[type="range"].pa-range::-moz-range-track {
      timeline (it only shortens durations), so the guard is here. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    /* The hero car comes closer while the metal shape sweeps away. */
+    /* The hero car comes closer; on other pages the metal shape sweeps away. */
     .pa-scroll-approach {
       animation: pa-approach linear both;
       animation-timeline: scroll(root);
@@ -901,11 +874,27 @@ input[type="range"].pa-range::-moz-range-track {
       animation-timeline: view();
       animation-range: cover 5% cover 95%;
     }
-    /* A card or panel sliding into place from the side. */
-    .pa-scroll-slide {
-      animation: pa-slide linear both;
+    /* The Export yard: every other car goes dark, and the camera moves in on
+       the one that is left. Both halves of the photo share one timeline
+       (.pa-yard), so the lit car never slips off its place in the row. */
+    .pa-yard {
+      view-timeline: --pa-yard;
+    }
+    .pa-scroll-push {
+      animation: pa-push linear both;
+      animation-timeline: --pa-yard;
+      animation-range: cover 22% cover 56%;
+    }
+    .pa-scroll-dim {
+      animation: pa-dim linear both;
+      animation-timeline: --pa-yard;
+      animation-range: cover 26% cover 48%;
+    }
+    /* A wide block opening to its full width as it arrives. */
+    .pa-scroll-open {
+      animation: pa-open linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 45%;
+      animation-range: entry 0% entry 100%;
     }
     /* The globe growing in. */
     .pa-scroll-grow {
@@ -913,18 +902,12 @@ input[type="range"].pa-range::-moz-range-track {
       animation-timeline: view();
       animation-range: entry 0% cover 45%;
     }
-    /* A metal shape drifting behind a section. */
-    .pa-scroll-drift {
-      animation: pa-drift-x linear both;
+    /* The voyage: a line running in from the left. It slides rather than
+       stretches, so the bright end stays the same length all the way. */
+    .pa-scroll-voyage {
+      animation: pa-voyage linear both;
       animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
-    /* A line drawing itself from the left. */
-    .pa-scroll-draw {
-      transform-origin: 0 50%;
-      animation: pa-draw linear both;
-      animation-timeline: view();
-      animation-range: entry 60% cover 78%;
+      animation-range: entry 100% cover 76%;
     }
   }
 }
@@ -954,36 +937,110 @@ input[type="range"].pa-range::-moz-range-track {
     transform: translate3d(var(--pa-pan-to, -18%), 0, 0);
   }
 }
-@keyframes pa-slide {
-  from {
-    transform: translate3d(var(--pa-slide-x, 22%), 0, 0);
-  }
-  to {
-    transform: none;
-  }
-}
 @keyframes pa-grow {
   from {
-    transform: scale(0.8) rotate(-12deg);
+    transform: scale(0.86);
   }
   to {
     transform: none;
   }
 }
-@keyframes pa-drift-x {
+@keyframes pa-voyage {
   from {
-    transform: translate3d(-8%, 0, 0);
+    transform: translate3d(-100%, 0, 0);
   }
   to {
-    transform: translate3d(8%, 0, 0);
+    transform: none;
   }
 }
-@keyframes pa-draw {
+@keyframes pa-push {
   from {
-    transform: scaleX(0);
+    transform: scale(1.02);
   }
   to {
-    transform: scaleX(1);
+    transform: scale(1.7);
+  }
+}
+@keyframes pa-dim {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.2;
+  }
+}
+@keyframes pa-open {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ── Showroom lights ────────────────────────────────────────────────────────
+   The one motion idea on the home page (2027-01-02, round 3): a photo's lights
+   come on. It is the picture itself brightening against the black behind it,
+   never a layer over the car, so it always needs a .bg-lacquer parent.
+
+     .pa-lights-now   on load (the hero)
+     .pa-lights       when the nearest <Reveal> arrives; --pa-lights-delay staggers
+     .pa-spotlight    a group where resting on one .pa-spot dims the others'
+                      .pa-spot-light — the picture or words inside the item,
+                      never the item, or the page would show through its black
+
+   One-shot (rule book §5.6), and the finished state is the default: without the
+   animation the photo is simply lit. The start is never opacity 0, which would
+   hold back Largest Contentful Paint (see .pa-reveal-immediate). */
+@media (prefers-reduced-motion: no-preference) {
+  .pa-lights-now {
+    animation: pa-lights 1700ms cubic-bezier(0.45, 0, 0.2, 1) both;
+  }
+  .pa-revealed .pa-lights {
+    animation: pa-lights 1300ms cubic-bezier(0.45, 0, 0.2, 1)
+      var(--pa-lights-delay, 0ms) both;
+  }
+}
+@keyframes pa-lights {
+  from {
+    opacity: 0.1;
+  }
+  38% {
+    opacity: 0.34;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .pa-spot-light {
+    transition: opacity 260ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .pa-spotlight:has(.pa-spot:hover) .pa-spot:not(:hover) .pa-spot-light {
+    opacity: 0.34;
+  }
+}
+
+/* The hero line rising word by word behind its own baseline. It starts part
+   risen, never hidden, for the same Largest Contentful Paint reason. */
+.pa-word {
+  display: inline-block;
+  overflow: hidden;
+  margin-block: -0.1em -0.16em;
+  padding-block: 0.1em 0.16em;
+  vertical-align: top;
+}
+.pa-word > span {
+  display: inline-block;
+  animation: pa-word-rise 900ms cubic-bezier(0.16, 1, 0.3, 1)
+    var(--pa-word-delay, 0ms) both;
+}
+@keyframes pa-word-rise {
+  from {
+    transform: translate3d(0, 64%, 0);
+  }
+  to {
+    transform: none;
   }
 }
 
@@ -1053,6 +1110,22 @@ input[type="range"].pa-range::-moz-range-track {
   .marquee-item img:hover {
     filter: none;
   }
+}
+/* A flag and the country's name, in colour and at reading size. */
+.marquee-named .marquee-item {
+  width: auto;
+  gap: 0.625rem;
+  color: var(--color-silver);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.marquee-named .marquee-item img {
+  height: 18px;
+  width: auto;
+  max-width: none;
+  border-radius: 2px;
+  filter: none;
 }
 @keyframes pa-marquee {
   from {

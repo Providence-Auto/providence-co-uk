@@ -25,7 +25,7 @@ export default function Footer() {
   // No z-index on the footer: it is the last element in normal flow, so raising
   // it only lets it paint over `fixed` chrome (e.g. the admin sidebar).
   return (
-    <footer className="w-full pa-lacquer pt-16 pb-8 relative">
+    <footer className="w-full font-sans pa-lacquer pt-16 pb-8 relative">
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-x-8 gap-y-12 mb-16">
         {/* Brand */}
         <div className="flex flex-col justify-start col-span-2 sm:col-span-1">
