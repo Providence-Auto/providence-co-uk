@@ -30,7 +30,7 @@ export default function Page() {
   return (
     // No overflow on <main> or on a wrapper: each section clips itself with
     // .pa-clip, which is what lets the scroll-linked motion follow the page.
-    <main className="min-h-screen w-full bg-white font-sans text-black selection:bg-sky-200 selection:text-black">
+    <main className="min-h-screen w-full bg-white font-sans text-black selection:bg-sapphire selection:text-white">
       <HomeHero />
       <HomeIntro />
       <HomeCountries />

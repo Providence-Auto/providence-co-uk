@@ -32,7 +32,7 @@ export default function HomeTiles() {
             >
               <Link
                 href={tagPath(tile.tag)}
-                className="pa-clip group block rounded-[1.25rem] bg-lacquer text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500 md:rounded-[1.75rem]"
+                className="pa-clip group block rounded-[1.25rem] bg-lacquer text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sapphire md:rounded-[1.75rem]"
               >
                 <span className="pa-lights block">
                   <img
@@ -49,7 +49,7 @@ export default function HomeTiles() {
                   {resolveTag(tile.tag).label}
                   <ArrowRight
                     aria-hidden
-                    className="transition-feedback size-4 shrink-0 text-silver group-hover:translate-x-1 md:size-5"
+                    className="transition-feedback size-4 shrink-0 text-silver group-hover:translate-x-1 group-hover:text-sapphire-light md:size-5"
                   />
                 </span>
               </Link>

@@ -100,7 +100,7 @@ export default function GalleryPreview({
         <div className="flex items-end justify-between gap-6 mb-8 md:mb-10">
           <div>
             <div className="flex items-center gap-3 mb-3">
-              <Images className="text-sky-500 h-5 w-5" />
+              <Images className="text-sapphire h-5 w-5" />
               <span className="text-zinc-500 font-bold tracking-[0.2em] uppercase text-xs">
                 {eyebrow}
               </span>
@@ -189,7 +189,7 @@ export default function GalleryPreview({
                         strip — a "From £X" badge on a car nobody can order
                         yet is the misleading combination. */}
                     {car.isUpcoming && (
-                      <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-sky-700/95 text-white text-xs font-semibold px-2.5 py-1.5 rounded-full backdrop-blur-sm">
+                      <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-sapphire/95 text-white text-xs font-semibold px-2.5 py-1.5 rounded-full backdrop-blur-sm">
                         <CalendarClock size={11} /> Coming Soon
                       </div>
                     )}
@@ -200,7 +200,7 @@ export default function GalleryPreview({
                     )}
                   </div>
                   <div className="mt-4">
-                    <h3 className="font-bold text-black tracking-tight group-hover:text-sky-500 transition-colors duration-300 line-clamp-1">
+                    <h3 className="font-bold text-black tracking-tight group-hover:text-sapphire transition-colors duration-300 line-clamp-1">
                       {title}
                     </h3>
                     <p className="text-zinc-500 text-sm">{car.year || ""}</p>

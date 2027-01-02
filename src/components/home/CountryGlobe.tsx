@@ -43,14 +43,14 @@ export default function CountryGlobe({
                   if (event.pointerType === "mouse") setFocus(country.slug);
                 }}
                 onFocus={() => setFocus(country.slug)}
-                className="pa-spot group flex min-h-14 items-center justify-between gap-4 border-b border-white/15 text-xl font-medium tracking-tight text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 md:text-2xl"
+                className="pa-spot group flex min-h-14 items-center justify-between gap-4 border-b border-white/15 text-xl font-medium tracking-tight text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sapphire-light md:text-2xl"
               >
                 <span className="pa-spot-light transition-feedback group-hover:translate-x-2">
                   {country.name}
                 </span>
                 <ArrowRight
                   aria-hidden
-                  className="pa-spot-light transition-feedback size-5 text-steel group-hover:translate-x-1 group-hover:text-white"
+                  className="pa-spot-light transition-feedback size-5 text-steel group-hover:translate-x-1 group-hover:text-sapphire-light"
                 />
               </Link>
             </Reveal>

@@ -47,7 +47,7 @@ export default function HomePaths() {
           >
             <Link
               href={path.href}
-              className="pa-lift pa-clip group flex h-full flex-col rounded-[1.75rem] bg-lacquer text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500 md:rounded-[2.25rem]"
+              className="pa-lift pa-clip group flex h-full flex-col rounded-[1.75rem] bg-lacquer text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sapphire md:rounded-[2.25rem]"
             >
               {/* The picture keeps its own frame: no words or wash over it. */}
               <div className="pa-clip pa-lights aspect-[16/10]">

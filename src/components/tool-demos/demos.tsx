@@ -42,7 +42,7 @@ function stamp(frame: LoopFrame): number {
 
 function Panel({ children }: { children: ReactNode }) {
   return (
-    <div className="flex h-full flex-col rounded-2xl bg-zinc-50 p-5 ring-1 ring-black/5">
+    <div className="flex h-full flex-col rounded-2xl bg-zinc-50 p-5 ring-1 ring-black/5 lg:in-data-compact:p-4">
       {children}
     </div>
   );
@@ -80,7 +80,7 @@ function Counter({ levels, noun }: { levels: number[]; noun: string }) {
   );
 }
 
-/** The stamp a demo lands on: grey while working, black once done. */
+/** The stamp a demo lands on: grey while working, the accent blue once done. */
 function Stamp({
   level,
   done,
@@ -94,13 +94,13 @@ function Stamp({
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors duration-300 ${
-        finished ? "bg-lacquer text-white" : "bg-zinc-200/70 text-zinc-600"
+        finished ? "bg-sapphire text-white" : "bg-zinc-200/70 text-zinc-600"
       }`}
     >
       {finished ? (
         <Check className="size-3" strokeWidth={3} />
       ) : (
-        <span className="size-1.5 rounded-full bg-sky-500" />
+        <span className="size-1.5 rounded-full bg-sapphire" />
       )}
       {finished ? done : working}
     </span>
@@ -127,7 +127,7 @@ function StepMark({ level }: { level: number }) {
         cy="10"
         r="8"
         fill="none"
-        stroke="#08090a"
+        stroke="var(--color-sapphire)"
         strokeWidth="2"
         strokeLinecap="round"
         strokeDasharray={circumference}
@@ -135,7 +135,7 @@ function StepMark({ level }: { level: number }) {
         transform="rotate(-90 10 10)"
       />
       <g style={{ opacity: ticked }}>
-        <circle cx="10" cy="10" r="9" fill="#08090a" />
+        <circle cx="10" cy="10" r="9" fill="var(--color-sapphire)" />
         <path
           d="M6 10.4l2.6 2.6L14 7.6"
           fill="none"
@@ -183,7 +183,10 @@ export function InspectionDemo({
             const level = levels[index];
             const local = index === points.length;
             return (
-              <li key={row} className="flex items-center gap-3 py-2">
+              <li
+                key={row}
+                className="flex items-center gap-3 py-2 lg:in-data-compact:py-1.5"
+              >
                 <StepMark level={level} />
                 <span
                   className={
@@ -207,7 +210,7 @@ export function InspectionDemo({
         <div className="mt-auto pt-3">
           <Stamp level={stamp(frame)} done={stampLabel} working="Checking" />
         </div>
-        <p className="mt-3 border-t border-black/5 pt-3 text-xs leading-relaxed text-zinc-600">
+        <p className="mt-3 border-t border-black/5 pt-3 lg:in-data-compact:mt-2.5 lg:in-data-compact:pt-2.5 text-xs leading-relaxed text-zinc-600">
           {guarantee}
         </p>
       </Panel>
@@ -231,7 +234,7 @@ function AmountBar({ level, wide = false }: { level: number; wide?: boolean }) {
       }`}
     >
       <span
-        className="absolute inset-0 rounded-full bg-lacquer"
+        className="absolute inset-0 rounded-full bg-sapphire"
         style={{ transform: `translateX(${(level - 1) * 100}%)` }}
       />
     </span>
@@ -353,7 +356,7 @@ export function DocumentPackDemo({
                 <Check
                   aria-hidden
                   strokeWidth={3}
-                  className="ml-auto mt-0.5 size-3.5 shrink-0 text-black"
+                  className="ml-auto mt-0.5 size-3.5 shrink-0 text-sapphire"
                   style={{ opacity: clamp01((level - 0.75) / 0.25) }}
                 />
               </li>
