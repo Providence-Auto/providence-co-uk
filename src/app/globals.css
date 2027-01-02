@@ -962,6 +962,9 @@ input[type="range"].pa-range::-moz-range-track {
   }
 }
 @keyframes pa-dim {
+  from {
+    opacity: 1;
+  }
   to {
     opacity: 0.2;
   }

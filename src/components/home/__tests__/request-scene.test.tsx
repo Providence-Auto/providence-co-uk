@@ -47,6 +47,8 @@ describe("the Request step", () => {
     await press("Blue");
     expect(button("Colour").getAttribute("aria-pressed")).toBe("true");
     expect(layer("Blue").style.visibility).toBe("visible");
+    expect(layer("Blue").querySelector("img")?.alt).toContain("Ferrari");
+    expect(layer("Red").querySelector("img")?.alt).toBe("");
     expect(Number(layer("Blue").style.zIndex)).toBeGreaterThan(
       Number(layer("Red").style.zIndex),
     );

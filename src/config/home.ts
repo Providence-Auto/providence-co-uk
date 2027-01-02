@@ -87,9 +87,9 @@ export const REQUEST_PAINTS = [
     image: "/home/paint-red",
     alt: "A Ferrari 296 with a Providence Auto plate, in the colour chosen",
   },
-  { name: "Black", swatch: "#111214", image: "/home/paint-black", alt: "" },
-  { name: "Grey", swatch: "#666a71", image: "/home/paint-grey", alt: "" },
-  { name: "Blue", swatch: "#1c3f9c", image: "/home/paint-blue", alt: "" },
+  { name: "Black", swatch: "#111214", image: "/home/paint-black" },
+  { name: "Grey", swatch: "#666a71", image: "/home/paint-grey" },
+  { name: "Blue", swatch: "#1c3f9c", image: "/home/paint-blue" },
 ] as const;
 
 export const REQUEST_TRIM = {

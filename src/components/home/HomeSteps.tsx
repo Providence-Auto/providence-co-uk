@@ -35,8 +35,10 @@ export default function HomeSteps() {
               The lit car is the same photograph with the rest cut away, in
               register over it, so the others can go dark without touching it. */}
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+            {/* The finished picture is the default: with motion off, or no
+                scroll timeline, the one car is already lit. */}
             <div className="pa-clip pa-yard relative aspect-[5/4] rounded-[1.5rem] bg-lacquer md:rounded-[2rem] lg:order-2">
-              <div className="pa-scroll-push absolute inset-0 origin-[62%_51%]">
+              <div className="pa-scroll-push absolute inset-0 origin-[62%_51%] [transform:scale(1.7)]">
                 <img
                   src="/home/export-yard.webp"
                   alt="Rows of cars parked in a yard, seen from above"
@@ -44,7 +46,7 @@ export default function HomeSteps() {
                   height={867}
                   loading="lazy"
                   decoding="async"
-                  className="pa-scroll-dim absolute inset-0 h-full w-full object-cover object-[78%_50%]"
+                  className="pa-scroll-dim absolute inset-0 opacity-20 h-full w-full object-cover object-[78%_50%]"
                 />
                 <img
                   src="/home/export-yard-one.webp"

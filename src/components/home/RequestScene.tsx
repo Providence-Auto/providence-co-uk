@@ -133,7 +133,7 @@ export default function RequestScene() {
                 src={`${option.image}.webp`}
                 srcSet={`${option.image}-900.webp 900w, ${option.image}.webp 1440w`}
                 sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 100vw"
-                alt={i === 0 ? option.alt : ""}
+                alt={i === paint ? REQUEST_PAINTS[0].alt : ""}
                 width={1440}
                 height={1152}
                 loading="lazy"
