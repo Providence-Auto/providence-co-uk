@@ -148,6 +148,12 @@ describe("the home page's pictures and motion", () => {
     }
   });
 
+  // public/ is cached for 30 days. tile-* and studio-* have both held other
+  // pictures, so a visitor who saw those would be shown the old ones.
+  it("never brings back a tile filename that has been used before", () => {
+    expect(html).not.toMatch(/\/home\/(?:tile|studio)-/);
+  });
+
   // The uneven tiles were sent back on 2027-01-02: six equal pictures, no repeats.
   it("cuts all six tiles to one size", async () => {
     expect(new Set(HOME_TILES.map((t) => t.image)).size).toBe(6);

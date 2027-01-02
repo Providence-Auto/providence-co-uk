@@ -246,6 +246,9 @@ classes in `globals.css` — use them, never a hand-written gradient:
   globe to it through `DotGlobe`'s `focus` prop.
 - **A replaced picture gets a new filename.** Cloudflare and browsers keep
   everything in `public/` for 30 days, so an overwritten file shows the old photo.
+  A name used in the past and since deleted counts too: `git log --all -- <file>`
+  must be empty. Reusing `tile-*` put round 1's rejected photos back on screen
+  (2027-01-02).
 - **Scroll-linked motion** is the `.pa-scroll-*` classes. Every clipping ancestor
   must use `.pa-clip`, never `overflow-hidden`: that makes a scroll container,
   the timeline attaches to it, and the animation silently stands still. Only
