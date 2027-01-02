@@ -33,7 +33,7 @@ export default function VehicleListingGrid({
   vehicles: ListingVehicle[];
 }) {
   return (
-    <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-8">
       {vehicles.map((vehicle, index) => {
         const img = vehicle.heroImageUrl || vehicle.images?.[0];
         const title = formatVehicleTitle(vehicle.make, vehicle.model);
@@ -60,24 +60,26 @@ export default function VehicleListingGrid({
                     <ImageOff size={28} />
                   </div>
                 )}
-                {vehicle.isUpcoming && (
-                  <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-sky-600/95 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-full">
-                    <CalendarClock size={11} /> Coming Soon
-                  </div>
-                )}
-                {price && (
-                  <div className="absolute bottom-3 right-3 bg-white/95 text-black text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
-                    {price}
-                  </div>
-                )}
               </div>
               <div className="mt-4 px-1">
-                <h3 className="font-bold text-black tracking-tight group-hover:text-sky-600 transition-colors line-clamp-1">
+                <h3 className="font-bold text-black tracking-tight group-hover:text-sapphire transition-colors line-clamp-1">
                   Import the {title}
                 </h3>
-                <p className="text-zinc-500 text-sm font-light">
+                <p className="text-zinc-600 text-sm">
                   {[vehicle.year, vehicle.trim].filter(Boolean).join(" · ")}
                 </p>
+                {(price || vehicle.isUpcoming) && (
+                  <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                    {price && (
+                      <span className="font-semibold text-black">{price}</span>
+                    )}
+                    {vehicle.isUpcoming && (
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-sapphire">
+                        <CalendarClock size={14} /> Coming Soon
+                      </span>
+                    )}
+                  </p>
+                )}
               </div>
             </Link>
           </Reveal>

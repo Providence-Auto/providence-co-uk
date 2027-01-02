@@ -761,10 +761,10 @@ export default function DealerInquiryForm({
       <div
         ref={rootRef}
         id="inquiry-form"
-        className="relative scroll-mt-28 rounded-[2rem] border border-black/5 bg-white/90 p-6 shadow-[0_40px_100px_rgba(2,6,23,0.10)] backdrop-blur-xl sm:p-10"
+        className="relative scroll-mt-28 rounded-[2rem] border border-black/8 bg-white p-6 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.28)] sm:p-10"
       >
         <div className="flex flex-col items-center text-center">
-          <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+          <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
             <CircleCheckBig size={28} />
           </span>
           <h2
@@ -782,7 +782,7 @@ export default function DealerInquiryForm({
           </p>
 
           <div className="mt-8 flex w-full max-w-sm items-center gap-4 rounded-2xl border border-black/5 bg-zinc-50 p-4 text-left">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sky-50">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sapphire/5">
               {success.consultant?.image ? (
                 // biome-ignore lint/performance/noImgElement: a remote profile photo of unknown host
                 <img
@@ -791,7 +791,7 @@ export default function DealerInquiryForm({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <UserRound size={26} className="text-sky-600" />
+                <UserRound size={26} className="text-sapphire" />
               )}
             </span>
             <p className="text-sm leading-relaxed text-zinc-700">
@@ -824,7 +824,7 @@ export default function DealerInquiryForm({
           <button
             type="button"
             onClick={startAnother}
-            className="mt-8 inline-flex items-center gap-2 rounded-full border border-black/10 px-6 py-3 text-sm font-semibold text-zinc-800 transition-colors hover:border-black/40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500/20"
+            className="mt-8 inline-flex items-center gap-2 rounded-full border border-black/10 px-6 py-3 text-sm font-semibold text-zinc-800 transition-colors hover:border-black/40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sapphire/20"
           >
             <Plus size={16} />
             Send another request
@@ -842,7 +842,7 @@ export default function DealerInquiryForm({
     <div
       ref={rootRef}
       id="inquiry-form"
-      className="relative scroll-mt-28 rounded-[2rem] border border-black/5 bg-white/90 shadow-[0_40px_100px_rgba(2,6,23,0.10)] backdrop-blur-xl"
+      className="relative scroll-mt-28 rounded-[2rem] border border-black/8 bg-white shadow-[0_24px_50px_-28px_rgba(0,0,0,0.28)]"
     >
       {/* Progress: one segment per step, each a way back to a step already done. */}
       <nav aria-label="Form progress" className="px-5 pt-5 sm:px-8 sm:pt-7">
@@ -861,9 +861,9 @@ export default function DealerInquiryForm({
                   className="group w-full text-left disabled:cursor-default"
                 >
                   <span
-                    className={`block h-1.5 rounded-full transition-colors ${
+                    className={`block h-[3px] rounded-full transition-colors ${
                       current
-                        ? "bg-gradient-to-r from-sky-500 to-violet-500"
+                        ? "bg-sapphire"
                         : done || i <= furthest
                           ? "bg-black"
                           : "bg-black/10"
@@ -875,7 +875,7 @@ export default function DealerInquiryForm({
                         ? "text-black"
                         : reachable
                           ? "text-zinc-500 group-hover:text-black"
-                          : "text-zinc-400"
+                          : "text-zinc-500"
                     }`}
                   >
                     {s.label}
@@ -888,7 +888,7 @@ export default function DealerInquiryForm({
       </nav>
 
       <div className="px-5 pb-6 pt-6 sm:px-8 sm:pb-8">
-        <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+        <p className="text-sm font-medium text-zinc-500">
           Step {step + 1} of {STEPS.length}
         </p>
         <h2
@@ -1029,7 +1029,7 @@ export default function DealerInquiryForm({
                           For left-hand-drive markets, see{" "}
                           <Link
                             href={LHD_ALTERNATIVE.href}
-                            className="font-medium text-sky-700 underline decoration-sky-300 underline-offset-4 hover:decoration-sky-600"
+                            className="font-medium text-sapphire underline decoration-sapphire/30 underline-offset-4 hover:decoration-sapphire"
                           >
                             {LHD_ALTERNATIVE.label}
                           </Link>
@@ -1126,7 +1126,7 @@ export default function DealerInquiryForm({
                   }
                 >
                   <div
-                    className={`flex h-13 items-stretch overflow-hidden rounded-2xl border transition-[border-color,box-shadow] focus-within:border-sky-500 focus-within:shadow-[0_0_0_4px_rgba(14,165,233,0.12)] ${
+                    className={`flex h-13 items-stretch overflow-hidden rounded-2xl border transition-[border-color,box-shadow] focus-within:border-sapphire focus-within:shadow-[0_0_0_4px_rgba(21,70,200,0.12)] ${
                       errors.whatsapp
                         ? "border-red-400 bg-red-50/40"
                         : "border-black/10 bg-zinc-50/80"
@@ -1143,7 +1143,7 @@ export default function DealerInquiryForm({
                           <ChevronDown
                             size={14}
                             aria-hidden
-                            className="-ml-1 text-zinc-400"
+                            className="-ml-1 text-zinc-500"
                           />
                           <select
                             aria-label="WhatsApp country code"
@@ -1233,7 +1233,7 @@ export default function DealerInquiryForm({
                 <fieldset className="space-y-3">
                   <legend className="mb-2 block text-sm font-medium text-zinc-800">
                     Social media page
-                    <span className="ml-1.5 font-normal text-zinc-400">
+                    <span className="ml-1.5 font-normal text-zinc-500">
                       optional
                     </span>
                   </legend>
@@ -1257,7 +1257,7 @@ export default function DealerInquiryForm({
                           href={socialCheck.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-medium text-sky-700 underline-offset-2 hover:underline"
+                          className="inline-flex items-center gap-1 font-medium text-sapphire underline-offset-2 hover:underline"
                         >
                           {socialCheck.url.replace(/^https:\/\/(www\.)?/, "")}
                           <ExternalLink size={13} aria-hidden />
@@ -1271,7 +1271,7 @@ export default function DealerInquiryForm({
                         !form.socialMedia.includes("/") && (
                           <span
                             aria-hidden
-                            className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-base text-zinc-400"
+                            className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-base text-zinc-500"
                           >
                             @
                           </span>
@@ -1395,11 +1395,11 @@ export default function DealerInquiryForm({
                         type="button"
                         ref={addCarRef}
                         onClick={addCar}
-                        className="flex w-full items-center justify-center gap-2 rounded-[1.5rem] border border-dashed border-black/15 px-4 py-4 text-sm font-semibold text-zinc-700 transition-colors hover:border-black/40 hover:text-black focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500/20"
+                        className="flex w-full items-center justify-center gap-2 rounded-[1.5rem] border border-dashed border-black/15 px-4 py-4 text-sm font-semibold text-zinc-700 transition-colors hover:border-black/40 hover:text-black focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sapphire/20"
                       >
                         <Plus size={16} />
                         Add another car
-                        <span className="font-normal text-zinc-400">
+                        <span className="font-normal text-zinc-500">
                           {cars.length} of {MAX_DEALER_CARS}
                         </span>
                       </button>

@@ -30,15 +30,14 @@ export default function BlogCTA({
       duration={0.7}
       className="my-14 overflow-hidden rounded-[2rem] pa-lacquer p-8 md:p-12 relative"
     >
-      <div className="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-sky-500/20 blur-[90px] pointer-events-none" />
       <div className="relative z-10 max-w-2xl">
-        <p className="text-xs font-bold tracking-[0.2em] uppercase text-sky-400 mb-3">
+        <p className="mb-3 text-sm font-semibold text-sapphire-light">
           Free · No commitment
         </p>
         <h2 className="text-2xl md:text-4xl font-bold tracking-tight text-white mb-4">
           {heading}
         </h2>
-        <p className="text-white/60 font-light leading-relaxed mb-8 text-base md:text-lg">
+        <p className="text-white/70 leading-relaxed mb-8 text-base md:text-lg">
           {body}
         </p>
         <div className="flex flex-col sm:flex-row gap-3">
@@ -57,7 +56,7 @@ export default function BlogCTA({
               href="/ireland-cost-calculator"
               className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-white/10"
             >
-              <Calculator size={16} className="text-sky-400" />
+              <Calculator size={16} className="text-sapphire-light" />
               Estimate the cost yourself
             </a>
           )}

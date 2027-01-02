@@ -60,7 +60,7 @@ export default function UpcomingCarCard({
       y={24}
       delay={(index % 3) * 0.06}
       duration={0.6}
-      className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-black/8 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:border-sky-500/25 hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)]"
+      className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-black/8 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:border-sapphire/25 hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)]"
     >
       <Link href={carHref} className="block outline-none">
         <div className="relative aspect-[16/10] bg-zinc-100 overflow-hidden">
@@ -75,13 +75,11 @@ export default function UpcomingCarCard({
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center text-zinc-300">
               <ImageOff size={26} className="mb-1.5 opacity-50" />
-              <span className="text-[11px] font-medium uppercase tracking-widest">
-                No image
-              </span>
+              <span className="text-xs font-semibold">No image</span>
             </div>
           )}
           {isUpcoming && (
-            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-sky-600/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-sapphire/95 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
               <CalendarClock size={11} /> Coming Soon
             </span>
           )}
@@ -95,17 +93,17 @@ export default function UpcomingCarCard({
 
       <div className="flex flex-1 flex-col p-6">
         <Link href={carHref} className="outline-none">
-          <h3 className="text-lg font-bold tracking-tight text-black transition-colors group-hover:text-sky-600 line-clamp-1">
+          <h3 className="text-lg font-bold tracking-tight text-black transition-colors group-hover:text-sapphire line-clamp-1">
             {title}
           </h3>
-          <p className="mt-0.5 text-sm font-light text-zinc-500 line-clamp-1">
+          <p className="mt-0.5 text-sm text-zinc-500 line-clamp-1">
             {[car.year, car.trim].filter(Boolean).join(" · ") ||
               "Specification to be confirmed"}
           </p>
         </Link>
 
         {isUpcoming && car.expectedAvailability && (
-          <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-600">
+          <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-sapphire">
             <CalendarClock size={12} />
             {car.expectedAvailability}
           </p>
@@ -114,7 +112,7 @@ export default function UpcomingCarCard({
         <div className="mt-5 flex flex-1 flex-col justify-end gap-2.5 border-t border-black/5 pt-4">
           <Link
             href={carHref}
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-sky-600 transition-colors hover:text-sky-700"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-sapphire transition-colors hover:text-sapphire-deep"
           >
             {isUpcoming ? "Register interest" : "View the car"}
             <ArrowRight

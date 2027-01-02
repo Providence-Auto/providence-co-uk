@@ -75,7 +75,7 @@ export const lhdCampaignConfig: LandingPageConfig = {
         icon: FileSearch,
         title: "Complete Verification",
         desc: "Every vehicle is verified through original Japanese auction sheets and full service history where available.",
-        glowColor: "group-hover:bg-blue-500/15",
+        glowColor: "group-hover:bg-sapphire/15",
       },
       {
         icon: ShieldCheck,
@@ -87,7 +87,7 @@ export const lhdCampaignConfig: LandingPageConfig = {
         icon: Landmark,
         title: "Tax & Compliance, Mapped",
         desc: "We map the duty, tax and registration position for your country before you commit — so you can see the real landed number and decide on it, rather than discovering it at the port.",
-        glowColor: "group-hover:bg-indigo-500/15",
+        glowColor: "group-hover:bg-sapphire/15",
       },
       {
         icon: Ship,
@@ -187,7 +187,7 @@ export const japanImportCampaignConfig: LandingPageConfig = {
         icon: FileSearch,
         title: "Grade 4 and Above, Verified",
         desc: "We only export cars graded 4 or above. Japanese owners drive little and most cars never see a salted road, so they come to market clean and low-mileage. We check the odometer against Japan's inspection records, and if a car doesn't match its grade, we don't export it.",
-        glowColor: "group-hover:bg-blue-500/15",
+        glowColor: "group-hover:bg-sapphire/15",
       },
       {
         icon: Compass,
@@ -199,7 +199,7 @@ export const japanImportCampaignConfig: LandingPageConfig = {
         icon: Landmark,
         title: "One Honest Landed Price",
         desc: "Before you commit anything, you get the whole landed figure, itemised in two halves: the CNF price you pay us — the car, any auction fees, freight and marine cover to your port — and the duty and local taxes you pay your own customs authority when it lands, worked out for your exact car and country. You see both numbers before any money moves.",
-        glowColor: "group-hover:bg-indigo-500/15",
+        glowColor: "group-hover:bg-sapphire/15",
       },
       {
         icon: Ship,
@@ -310,7 +310,7 @@ export const indianCampaignConfig: LandingPageConfig = {
     subtitle:
       "Import the badges you already trust — Suzuki, Toyota, Kia, Nissan — direct from India's most efficient factories for around 30% less. Safety-inspected by our own team before your money moves, and quoted as one landed price.",
     backgroundImage:
-      "https://images.unsplash.com/photo-1663852408695-f57f4d75a536?q=80&w=3000&auto=format&fit=cover",
+      "https://images.unsplash.com/photo-1663852408695-f57f4d75a536?q=80&w=1800&auto=format&fit=cover",
   },
   intro: {
     highlight: "The saving never comes at the cost of safety.",
@@ -324,7 +324,7 @@ export const indianCampaignConfig: LandingPageConfig = {
         icon: Handshake,
         title: "Direct India Network",
         desc: "We've spent years building direct relationships with India's largest dealer networks. Exporting from closer to the source means we find your car faster, negotiate harder, and land it cheaper.",
-        glowColor: "group-hover:bg-blue-500/15",
+        glowColor: "group-hover:bg-sapphire/15",
       },
       {
         icon: ShieldCheck,
@@ -336,7 +336,7 @@ export const indianCampaignConfig: LandingPageConfig = {
         icon: Landmark,
         title: "One Honest Price",
         desc: "Before you commit a penny, you get the whole landed cost itemised in two halves: the CNF price you pay us — car, freight and marine cover to your port — and the duty and VAT you pay your own customs authority on arrival. The India price advantage lands in your pocket, not in hidden fees.",
-        glowColor: "group-hover:bg-indigo-500/15",
+        glowColor: "group-hover:bg-sapphire/15",
       },
       {
         icon: Ship,

@@ -93,7 +93,7 @@ function Stamp({
   const finished = level > 0.5;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors duration-300 ${
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-300 ${
         finished ? "bg-sapphire text-white" : "bg-zinc-200/70 text-zinc-600"
       }`}
     >
@@ -412,7 +412,7 @@ export function TrackingDemo({ stages }: { stages: VoyageStage[] }) {
                 <span
                   key={stage.label}
                   className={`size-2 rounded-full transition-colors duration-300 ${
-                    stage.at <= t + 1e-6 ? "bg-violet-500" : "bg-zinc-300"
+                    stage.at <= t + 1e-6 ? "bg-sapphire" : "bg-zinc-300"
                   }`}
                 />
               ))}

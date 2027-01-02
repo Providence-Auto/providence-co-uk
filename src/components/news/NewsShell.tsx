@@ -92,17 +92,17 @@ export default function NewsShell({
             {categoryMeta ? (
               <Link
                 href={`${NEWS_CATEGORY_BASE_PATH}/${categoryMeta.slug}`}
-                className="text-xs font-bold tracking-[0.2em] uppercase text-sky-600 hover:underline underline-offset-4"
+                className="text-xs font-bold tracking-[0.2em] uppercase text-sapphire hover:underline underline-offset-4"
               >
                 {article.category}
               </Link>
             ) : (
-              <span className="text-xs font-bold tracking-[0.2em] uppercase text-sky-600">
+              <span className="text-xs font-bold tracking-[0.2em] uppercase text-sapphire">
                 {article.category}
               </span>
             )}
             <span className="text-zinc-300">·</span>
-            <span className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-400">
+            <span className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-500">
               {article.dateline}
             </span>
           </Reveal>
@@ -122,7 +122,7 @@ export default function NewsShell({
             y={16}
             delay={0.1}
             duration={0.6}
-            className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500 font-light"
+            className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500"
           >
             <span className="font-medium text-zinc-700">{article.author}</span>
             <span className="text-zinc-300">·</span>
@@ -142,7 +142,7 @@ export default function NewsShell({
             )}
             <span className="text-zinc-300">·</span>
             <span className="inline-flex items-center gap-1">
-              <Clock size={13} className="text-zinc-400" />
+              <Clock size={13} className="text-zinc-500" />
               {article.readingTimeMins} min read
             </span>
           </Reveal>
@@ -160,7 +160,7 @@ export default function NewsShell({
               className="w-full aspect-[16/9] object-cover rounded-[2rem] shadow-[0_30px_60px_rgba(0,0,0,0.12)]"
             />
             {article.heroCaption && (
-              <figcaption className="mt-3 px-2 text-xs text-zinc-400 font-light leading-relaxed">
+              <figcaption className="mt-3 px-2 text-xs text-zinc-500 leading-relaxed">
                 {article.heroCaption}
               </figcaption>
             )}
@@ -199,7 +199,7 @@ export default function NewsShell({
                   ? "The car in this story"
                   : "The cars in this story"}
               </h2>
-              <p className="text-zinc-500 font-light leading-relaxed max-w-2xl">
+              <p className="text-zinc-500 leading-relaxed max-w-2xl">
                 Full specification, colour options and a landed cost for your
                 country &mdash; register interest and we&rsquo;ll confirm
                 pricing as soon as it&rsquo;s announced.
@@ -236,18 +236,18 @@ export default function NewsShell({
                   >
                     <Link
                       href={`${BLOG_BASE_PATH}/${post.slug}`}
-                      className="group flex h-full flex-col rounded-[1.5rem] border border-black/5 bg-white p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:border-sky-500/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)]"
+                      className="group flex h-full flex-col rounded-[1.5rem] border border-black/5 bg-white p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:border-sapphire/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)]"
                     >
-                      <p className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-400 mb-2">
+                      <p className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-500 mb-2">
                         {post.cluster}
                       </p>
-                      <h3 className="text-lg font-bold text-black group-hover:text-sky-600 transition-colors mb-2">
+                      <h3 className="text-lg font-bold text-black group-hover:text-sapphire transition-colors mb-2">
                         {post.title}
                       </h3>
-                      <p className="text-sm text-zinc-500 font-light leading-relaxed flex-1">
+                      <p className="text-sm text-zinc-500 leading-relaxed flex-1">
                         {post.excerpt}
                       </p>
-                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-sky-600">
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-sapphire">
                         Read guide
                         <ArrowRight
                           size={14}

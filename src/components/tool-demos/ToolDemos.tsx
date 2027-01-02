@@ -77,21 +77,23 @@ export default function ToolDemos({
 
   return (
     <section
-      data-compact={wide || undefined}
-      className={`relative z-10 border-y border-black/5 ${background} py-24 md:py-32 ${wide ? "px-5 sm:px-6 lg:py-24" : "px-6"}`}
+      data-compact
+      className={`relative z-10 border-y border-black/5 ${background} ${wide ? "px-5 py-24 sm:px-6 md:py-32 lg:py-24" : "px-6 py-16 md:py-20"}`}
     >
-      <div className={`mx-auto ${wide ? "max-w-[77rem]" : "max-w-6xl"}`}>
+      <div
+        className={`mx-auto ${wide ? "max-w-[77rem]" : shown.length === 4 ? "max-w-[88rem]" : "max-w-7xl"}`}
+      >
         <Reveal
           y={30}
           duration={0.7}
-          className={`mb-12 max-w-3xl md:mb-16 ${wide ? "lg:mb-7 lg:max-w-none" : "mx-auto text-center"}`}
+          className={`${wide ? "mb-12 max-w-3xl md:mb-16 lg:mb-7 lg:max-w-none" : "mb-10 max-w-3xl mx-auto text-center lg:mb-8"}`}
         >
           {/* One sentence per line, so the break never splits the first. The
               home page has room for both on one line. */}
-          <h2 className="text-4xl font-bold tracking-tighter md:text-6xl">
-            <span
-              className={`block ${wide ? "text-zinc-500 lg:inline" : "text-zinc-400"}`}
-            >
+          <h2
+            className={`font-bold tracking-tighter ${wide ? "text-4xl md:text-6xl" : "text-3xl md:text-5xl"}`}
+          >
+            <span className={`block text-zinc-500 ${wide ? "lg:inline" : ""}`}>
               {TOOL_DEMOS_HEADING.lead}
             </span>{" "}
             <span className={`block text-black ${wide ? "lg:inline" : ""}`}>
@@ -101,11 +103,14 @@ export default function ToolDemos({
         </Reveal>
 
         {/* The home page sets the three cards to one height, with the stamp at
-            the foot of each. Elsewhere, items-start: each card is as tall as its own demo, rather than
-            stretching to the tallest and leaving a blank panel of white. */}
+            the foot of each; the landing pages do the same, four across. */}
         <div
-          className={`grid grid-cols-1 gap-6 ${wide ? "" : "items-start"} ${
-            shown.length % 3 === 0 ? "lg:grid-cols-3" : "md:grid-cols-2"
+          className={`grid grid-cols-1 gap-5 ${
+            shown.length % 3 === 0
+              ? "lg:grid-cols-3"
+              : shown.length === 4
+                ? "md:grid-cols-2 xl:grid-cols-4"
+                : "md:grid-cols-2"
           }`}
         >
           {shown.map((kind, index) => (

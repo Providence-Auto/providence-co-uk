@@ -336,7 +336,7 @@ export default function AboutUsPage() {
                 y={16}
                 delay={0.1}
                 duration={0.6}
-                className="text-xl md:text-2xl text-zinc-500 font-light max-w-3xl mx-auto"
+                className="text-xl md:text-2xl text-zinc-500 max-w-3xl mx-auto"
               >
                 Providence Auto is a global vehicle sourcing group with our own
                 people in{" "}
@@ -382,7 +382,7 @@ export default function AboutUsPage() {
                 className="text-center mb-10 lg:mb-14"
               >
                 <SectionRule />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                   Our values.
                 </h2>
               </Reveal>
@@ -483,7 +483,7 @@ export default function AboutUsPage() {
                         phone never paints it at all. */}
                       <div className="pa-fan-scrim-open absolute inset-0 hidden lg:block" />
                       <div className="absolute inset-x-0 bottom-0 p-4">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/45">
+                        <p className="text-xs font-bold uppercase tracking-[0.25em] text-white/70">
                           {v.n}
                         </p>
                         <p className="mt-1.5 text-lg font-bold tracking-tight text-white">
@@ -492,7 +492,7 @@ export default function AboutUsPage() {
                         {/* On the deck the cards overlap, so the line is held
                           back until the card is hovered. In the row below lg
                           nothing covers it, so it just shows. */}
-                        <p className="pa-fan-line mt-1.5 text-[12px] font-light leading-snug text-zinc-200">
+                        <p className="pa-fan-line mt-1.5 text-[12px] leading-snug text-zinc-200">
                           {v.line}
                         </p>
                       </div>
@@ -510,10 +510,10 @@ export default function AboutUsPage() {
               duration={0.6}
               className="rounded-[1.75rem] border border-black/5 bg-[#FAFAFA] p-8 md:p-10"
             >
-              <p className="text-xs font-bold tracking-[0.25em] text-zinc-400 uppercase mb-3">
+              <p className="text-sm font-medium text-zinc-500 mb-3">
                 What is Providence Auto?
               </p>
-              <p className="text-lg text-zinc-700 font-light leading-relaxed">
+              <p className="text-lg text-zinc-700 leading-relaxed">
                 Providence Auto is a global vehicle sourcing and export group
                 serving 200+ dealership clients. Our own teams in{" "}
                 {OFFICE_COUNTRIES_SENTENCE} find, inspect and export cars to{" "}
@@ -524,14 +524,14 @@ export default function AboutUsPage() {
           </section>
 
           {/* ── THE FRICTION ─────────────────────────── */}
-          <section className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-y border-black/5">
+          <section className="py-16 md:py-20 px-6 bg-[#FAFAFA] border-y border-black/5">
             <div className="max-w-4xl mx-auto">
               <Reveal y={24} duration={0.6} className="mb-12">
                 <SectionRule align="left" />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
                   The problem is, buying a car still means settling.
                 </h2>
-                <p className="text-lg text-zinc-500 font-light">
+                <p className="text-lg text-zinc-500">
                   Local lots only show what's already sitting on them. Going
                   abroad looks like a maze of duty, paperwork and sellers you
                   can't verify.
@@ -561,9 +561,7 @@ export default function AboutUsPage() {
                     className="rounded-[1.75rem] bg-white border border-black/5 p-7"
                   >
                     <h3 className="text-lg font-bold mb-2">{item.title}</h3>
-                    <p className="text-zinc-500 font-light leading-relaxed">
-                      {item.desc}
-                    </p>
+                    <p className="text-zinc-500 leading-relaxed">{item.desc}</p>
                   </Reveal>
                 ))}
               </div>
@@ -571,7 +569,7 @@ export default function AboutUsPage() {
           </section>
 
           {/* ── WHO WE ARE ────────────────────────────── */}
-          <section className="py-20 md:py-28 px-6">
+          <section className="py-16 md:py-20 px-6">
             <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-10 lg:gap-16 items-center">
               <Reveal
                 as="figure"
@@ -603,10 +601,10 @@ export default function AboutUsPage() {
 
               <Reveal y={24} duration={0.6} className="order-1 lg:order-2">
                 <SectionRule align="left" />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
                   We are not a marketplace, and not a broker network.
                 </h2>
-                <p className="text-lg text-zinc-500 font-light">
+                <p className="text-lg text-zinc-500">
                   For 15+ years we've found, inspected and exported every car
                   ourselves — through our own people in the source country,
                   never a chain of intermediaries who never see the vehicle.
@@ -614,7 +612,7 @@ export default function AboutUsPage() {
                 {/* The limits, in plain text, so an assistant asked "does
                     Providence deliver to my door?" finds the answer rather
                     than guessing (seo-page-rules.md T-82). */}
-                <p className="text-lg text-zinc-500 font-light mt-4">
+                <p className="text-lg text-zinc-500 mt-4">
                   We ship CNF to your destination port and support the clearance
                   there with the documents; the import entry, the duty and the
                   taxes are in your name. Auction bidding is in Japan only, and
@@ -625,18 +623,14 @@ export default function AboutUsPage() {
           </section>
 
           {/* ── HOW IT WORKS ─────────────────────────── */}
-          <section className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-y border-black/5">
-            <div className="max-w-5xl mx-auto">
-              <Reveal
-                y={24}
-                duration={0.6}
-                className="text-center mb-12 max-w-2xl mx-auto"
-              >
-                <SectionRule />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
+          <section className="py-16 md:py-20 px-6 bg-[#FAFAFA] border-y border-black/5">
+            <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-2 lg:gap-x-14">
+              <Reveal y={24} duration={0.6}>
+                <SectionRule align="left" />
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
                   Here's how it works — you request it, we export it, it ships.
                 </h2>
-                <p className="text-lg text-zinc-500 font-light">
+                <p className="text-lg text-zinc-500">
                   Tell us the exact car — a full sourcing quote comes back in 24
                   hours. We find it through our own team in the source country,
                   verify it and export it to your port, where we support your
@@ -648,7 +642,7 @@ export default function AboutUsPage() {
               <Reveal
                 y={24}
                 duration={0.7}
-                className="relative mb-6 aspect-[1297/556] overflow-hidden rounded-[2rem] ring-1 ring-black/5"
+                className="relative aspect-[16/9] overflow-hidden rounded-[2rem] ring-1 ring-black/5"
               >
                 <Image
                   src="/about/in-motion.webp"
@@ -662,7 +656,7 @@ export default function AboutUsPage() {
               <Reveal
                 y={20}
                 duration={0.6}
-                className="rounded-[2rem] bg-white border border-black/5 p-6 md:p-10"
+                className="rounded-[2rem] border border-black/5 bg-white p-6 md:px-10 md:py-7 lg:col-span-2"
               >
                 <VoyageTrack stages={IMPORT_STAGES} />
               </Reveal>
@@ -670,16 +664,7 @@ export default function AboutUsPage() {
           </section>
 
           {/* ── WHY WE'RE DIFFERENT ─────────────────── */}
-          <section className="relative overflow-hidden py-20 md:py-28 px-6 pa-lacquer">
-            <Image
-              src="/about/coupe-overcast.webp"
-              alt=""
-              aria-hidden="true"
-              fill
-              sizes="100vw"
-              className="object-cover opacity-40"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-black via-black/75 to-black" />
+          <section className="relative overflow-hidden py-16 md:py-20 px-6 pa-lacquer">
             <div className="relative z-10 max-w-6xl mx-auto">
               <Reveal
                 y={24}
@@ -687,10 +672,10 @@ export default function AboutUsPage() {
                 className="text-center mb-12 max-w-3xl mx-auto"
               >
                 <SectionRule />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-white mb-5">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-white mb-5">
                   The difference is that people on the ground beat an inbox.
                 </h2>
-                <p className="text-lg text-zinc-400 font-light">
+                <p className="text-lg text-zinc-300">
                   Almost everything that goes wrong with a vehicle import goes
                   wrong in the source country, thousands of miles from the
                   buyer. So that's where we put our people.
@@ -706,13 +691,13 @@ export default function AboutUsPage() {
                     duration={0.5}
                     className="group flex flex-col items-start p-7 rounded-[1.75rem] bg-white/[0.06] border border-white/10 sm:bg-white/[0.04] sm:backdrop-blur-sm hover:border-white/25 hover:bg-white/[0.09] sm:hover:bg-white/[0.07] transition-feedback"
                   >
-                    <div className="p-3 bg-white/10 border border-white/15 rounded-2xl group-hover:bg-white group-hover:border-white transition-colors duration-500 mb-5">
-                      <pillar.icon className="text-white h-5 w-5 group-hover:text-black transition-colors duration-500" />
+                    <div className="p-3 bg-white/10 border border-white/15 rounded-2xl group-hover:bg-white group-hover:border-white transition-colors mb-5">
+                      <pillar.icon className="text-white h-5 w-5 group-hover:text-black transition-colors" />
                     </div>
                     <h3 className="text-base font-bold text-white mb-2">
                       {pillar.title}
                     </h3>
-                    <p className="text-zinc-400 text-sm leading-relaxed font-light">
+                    <p className="text-sm leading-relaxed text-zinc-300">
                       {pillar.desc}
                     </p>
                   </Reveal>
@@ -722,7 +707,7 @@ export default function AboutUsPage() {
           </section>
 
           {/* ── OUR NETWORK ───────────────────────────── */}
-          <section className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-y border-black/5">
+          <section className="py-16 md:py-20 px-6 bg-[#FAFAFA] border-y border-black/5">
             <div className="max-w-6xl mx-auto">
               <Reveal
                 y={24}
@@ -730,28 +715,28 @@ export default function AboutUsPage() {
                 className="text-center mb-10 max-w-3xl mx-auto"
               >
                 <SectionRule />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
                   Our network is seven countries on the ground and{" "}
                   {DESTINATION_COUNT} destination markets.
                 </h2>
-                <p className="text-lg text-zinc-500 font-light">
+                <p className="text-lg text-zinc-500">
                   Our own teams export from seven countries and search many
                   more. Every route below is a real shipping lane — drag to spin
                   it.
                 </p>
               </Reveal>
 
-              <Reveal
-                y={20}
-                duration={0.6}
-                className="mx-auto max-w-xl rounded-[2rem] border border-black/5 bg-white p-4 md:p-6"
-              >
-                <DotGlobe palette={GLOBE_PALETTE_LIGHT} />
-              </Reveal>
+              <div className="grid items-center gap-10 lg:grid-cols-2">
+                <Reveal
+                  y={20}
+                  duration={0.6}
+                  className="mx-auto w-full max-w-lg"
+                >
+                  <DotGlobe palette={GLOBE_PALETTE_LIGHT} />
+                </Reveal>
 
-              <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-10">
                 <div>
-                  <p className="text-xs font-bold tracking-[0.2em] text-sky-600 uppercase mb-4">
+                  <p className="mb-4 text-base font-bold text-black">
                     Where we export from
                   </p>
                   <ul className="flex flex-col divide-y divide-black/5 rounded-[1.5rem] border border-black/5 bg-white overflow-hidden">
@@ -759,19 +744,19 @@ export default function AboutUsPage() {
                       <li key={c.slug}>
                         <Link
                           href={`${COUNTRY_BASE_PATH}/${c.slug}`}
-                          className="group flex items-start justify-between gap-4 px-5 py-4 hover:bg-[#FAFAFA] transition-colors"
+                          className="group flex items-start justify-between gap-4 px-5 py-3 hover:bg-[#FAFAFA] transition-colors"
                         >
                           <div>
                             <span className="font-bold text-sm">
                               {c.shortName}
                             </span>
-                            <p className="text-sm text-zinc-500 font-light mt-0.5">
+                            <p className="text-sm text-zinc-500 mt-0.5">
                               {c.cardBlurb}
                             </p>
                           </div>
                           <ArrowRight
                             size={14}
-                            className="mt-1 shrink-0 text-zinc-300 group-hover:text-sky-600 group-hover:translate-x-1 transition-feedback"
+                            className="mt-1 shrink-0 text-zinc-300 group-hover:text-sapphire group-hover:translate-x-1 transition-feedback"
                           />
                         </Link>
                       </li>
@@ -779,7 +764,7 @@ export default function AboutUsPage() {
                   </ul>
                   <Link
                     href={COUNTRY_BASE_PATH}
-                    className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-black hover:text-sky-600 transition-colors group"
+                    className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-black hover:text-sapphire transition-colors group"
                   >
                     Explore the full network
                     <ArrowRight
@@ -789,17 +774,17 @@ export default function AboutUsPage() {
                   </Link>
                 </div>
 
-                <div>
-                  <p className="text-xs font-bold tracking-[0.2em] text-sky-600 uppercase mb-4">
+                <div className="lg:col-span-2">
+                  <p className="mb-4 text-base font-bold text-black">
                     Where we ship
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {DESTINATION_REGIONS.map((r) => (
                       <div
                         key={r.region}
                         className="rounded-[1.5rem] bg-white border border-black/5 p-5"
                       >
-                        <p className="text-xs font-bold tracking-[0.15em] text-zinc-400 uppercase mb-3">
+                        <p className="mb-3 text-sm font-semibold text-zinc-600">
                           {r.region}
                         </p>
                         <div className="flex flex-wrap gap-1.5">
@@ -815,11 +800,11 @@ export default function AboutUsPage() {
                       </div>
                     ))}
                   </div>
-                  <p className="mt-5 text-sm text-zinc-500 font-light">
+                  <p className="mt-5 text-sm text-zinc-500">
                     Importing a left-hand-drive luxury marque?{" "}
                     <Link
                       href="/japanese-luxury-cars-lhd"
-                      className="font-bold text-black hover:text-sky-600 transition-colors"
+                      className="font-bold text-black hover:text-sapphire transition-colors"
                     >
                       See our LHD sourcing route
                     </Link>
@@ -831,11 +816,11 @@ export default function AboutUsPage() {
           </section>
 
           {/* ── PROTECTING YOUR MONEY ─────────────────── */}
-          <section className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-y border-black/5">
+          <section className="py-16 md:py-20 px-6 bg-[#FAFAFA] border-y border-black/5">
             <div className="max-w-3xl mx-auto">
               <Reveal y={24} duration={0.6} className="text-center mb-10">
                 <SectionRule />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                   We protect your money by showing you the car before it is
                   released.
                 </h2>
@@ -876,9 +861,7 @@ export default function AboutUsPage() {
                     </div>
                     <div>
                       <p className="font-bold text-sm">{item.title}</p>
-                      <p className="text-zinc-500 text-sm font-light">
-                        {item.desc}
-                      </p>
+                      <p className="text-zinc-500 text-sm">{item.desc}</p>
                     </div>
                   </Reveal>
                 ))}
@@ -886,7 +869,7 @@ export default function AboutUsPage() {
               <div className="text-center mt-8">
                 <Link
                   href="/team"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-black hover:text-sky-600 transition-colors group"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-black hover:text-sapphire transition-colors group"
                 >
                   Meet the sales team
                   <ArrowRight
@@ -913,7 +896,7 @@ export default function AboutUsPage() {
                 <p className="text-2xl md:text-4xl font-bold tracking-tighter text-white leading-[1.15]">
                   Powered by trust. Driven by value.
                 </p>
-                <p className="mt-3 text-sm font-light text-zinc-300">
+                <p className="mt-3 text-sm text-zinc-300">
                   The line printed on the mat we lay in every car we handle.
                 </p>
               </Reveal>
@@ -921,7 +904,7 @@ export default function AboutUsPage() {
           </section>
 
           {/* ── WHO WE SERVE ─────────────────────────── */}
-          <section className="py-20 md:py-28 px-6">
+          <section className="py-16 md:py-20 px-6">
             <div className="max-w-6xl mx-auto">
               <Reveal
                 y={24}
@@ -929,7 +912,7 @@ export default function AboutUsPage() {
                 className="text-center mb-12 max-w-3xl mx-auto"
               >
                 <SectionRule />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
                   We serve three kinds of buyer, through one network.
                 </h2>
               </Reveal>
@@ -939,18 +922,18 @@ export default function AboutUsPage() {
                   <Reveal key={a.title} y={24} delay={i * 0.08} duration={0.5}>
                     <Link
                       href={a.href}
-                      className="group flex h-full flex-col items-start p-8 rounded-[2rem] bg-[#FAFAFA] border border-black/5 hover:border-sky-500/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] transition-feedback"
+                      className="group flex h-full flex-col items-start p-8 rounded-[2rem] bg-[#FAFAFA] border border-black/5 hover:border-sapphire/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] transition-feedback"
                     >
-                      <div className="p-3 bg-black/5 border border-black/10 rounded-2xl group-hover:bg-black group-hover:border-black transition-colors duration-500 mb-5">
-                        <a.icon className="text-black h-6 w-6 group-hover:text-white transition-colors duration-500" />
+                      <div className="p-3 bg-black/5 border border-black/10 rounded-2xl group-hover:bg-black group-hover:border-black transition-colors mb-5">
+                        <a.icon className="text-black h-6 w-6 group-hover:text-white transition-colors" />
                       </div>
                       <h3 className="text-xl font-bold text-black mb-3">
                         {a.title}
                       </h3>
-                      <p className="text-zinc-500 text-base leading-relaxed font-light flex-1">
+                      <p className="text-zinc-500 text-base leading-relaxed flex-1">
                         {a.desc}
                       </p>
-                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-sky-600">
+                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-sapphire">
                         {a.cta}
                         <ArrowRight
                           size={14}
@@ -965,7 +948,7 @@ export default function AboutUsPage() {
           </section>
 
           {/* ── CLOSING CTA ──────────────────────────── */}
-          <section className="relative overflow-hidden py-24 md:py-32 px-6 text-center">
+          <section className="relative overflow-hidden py-16 md:py-24 px-6 text-center">
             {/* RadialBurst's own root is hard-coded `relative` — passing
               `absolute inset-0` straight into its className loses that
               cascade fight (Tailwind compiles `.relative` after `.absolute`,
@@ -975,7 +958,7 @@ export default function AboutUsPage() {
             <div className="absolute inset-0">
               <RadialBurst
                 className="h-full w-full"
-                colours={["#0ea5e9", "#8b5cf6"]}
+                colours={["#1546c8", "#8aabff"]}
               />
             </div>
             <Reveal
@@ -984,10 +967,10 @@ export default function AboutUsPage() {
               className="relative z-10 max-w-3xl mx-auto"
             >
               <SectionRule />
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
+              <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
                 Any car. Any country. Any port.
               </h2>
-              <p className="text-lg text-zinc-500 font-light mb-8">
+              <p className="text-lg text-zinc-500 mb-8">
                 Tell us the car. A named consultant sends back the full landed
                 cost — one number, before you commit.
               </p>

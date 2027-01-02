@@ -153,7 +153,7 @@ export default async function TrackingPage({
 
           {/* Header Section */}
           <div className="text-center mb-20">
-            <p className="text-xs font-bold tracking-[0.3em] text-zinc-400 uppercase mb-4 drop-shadow-sm">
+            <p className="text-sm font-medium text-zinc-500 mb-4">
               Requested Vehicle
             </p>
             <h1 className="text-5xl md:text-6xl font-black tracking-tighter text-black mb-4">
@@ -166,8 +166,8 @@ export default async function TrackingPage({
 
             <div className="inline-flex items-center gap-3 mt-10 px-6 py-3 rounded-full bg-zinc-50 border border-black/5 shadow-sm">
               <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sapphire opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-sapphire"></span>
               </span>
               <span className="text-sm font-bold text-black tracking-wide">
                 Status: {TIMELINE_STEPS[activeIndex].label}
@@ -213,7 +213,7 @@ export default async function TrackingPage({
                                         `}
                       >
                         <step.icon
-                          className={`h-6 w-6 transition-colors duration-500 ${isActive ? "text-white" : isCompleted ? "text-black" : "text-zinc-300"}`}
+                          className={`h-6 w-6 transition-colors ${isActive ? "text-white" : isCompleted ? "text-black" : "text-zinc-300"}`}
                         />
 
                         {isCompleted && (
@@ -226,14 +226,14 @@ export default async function TrackingPage({
 
                     {/* Step Content */}
                     <div
-                      className={`pt-3 pb-6 transition-opacity duration-500 w-full ${isFuture ? "opacity-40" : "opacity-100"}`}
+                      className={`pt-3 pb-6 transition-opacity w-full ${isFuture ? "opacity-40" : "opacity-100"}`}
                     >
                       <h3
                         className={`text-2xl font-bold tracking-tight mb-2 ${isActive ? "text-black" : "text-zinc-800"}`}
                       >
                         {step.label}
                       </h3>
-                      <p className="text-zinc-500 text-lg font-light leading-relaxed mb-4">
+                      <p className="text-zinc-500 text-lg leading-relaxed mb-4">
                         {step.desc}
                       </p>
 
@@ -248,7 +248,7 @@ export default async function TrackingPage({
                                   <span className="block text-zinc-800 font-bold mb-2">
                                     Proposed Options & Links:
                                   </span>
-                                  <span className="text-zinc-600 font-light whitespace-pre-wrap">
+                                  <span className="text-zinc-600 whitespace-pre-wrap">
                                     {renderTextWithLinks(requestData.options)}
                                   </span>
                                 </div>
@@ -258,7 +258,7 @@ export default async function TrackingPage({
                               {requestData.dossierIds &&
                                 requestData.dossierIds.length > 0 && (
                                   <div className="space-y-2 pt-2">
-                                    <span className="block text-zinc-400 text-[10px] uppercase tracking-widest font-bold px-1">
+                                    <span className="block text-zinc-500 text-xs uppercase tracking-widest font-bold px-1">
                                       Linked Vehicle Specifications
                                     </span>
                                     <div className="grid gap-2 grid-cols-1 sm:grid-cols-2">
@@ -285,7 +285,7 @@ export default async function TrackingPage({
                                                   <p className="text-xs font-bold text-black truncate">
                                                     {title}
                                                   </p>
-                                                  <p className="text-[9px] text-zinc-400 font-bold uppercase tracking-wider mt-0.5">
+                                                  <p className="text-xs text-zinc-500 font-bold uppercase tracking-wider mt-0.5">
                                                     Official Blueprint
                                                   </p>
                                                 </div>
@@ -335,7 +335,7 @@ export default async function TrackingPage({
                                 </div>
                                 {requestData.transactionId && (
                                   <div className="flex justify-between items-center mt-2 pt-2 border-t border-black/5">
-                                    <span className="text-zinc-400">
+                                    <span className="text-zinc-500">
                                       Transaction ID:
                                     </span>
                                     <span className="text-zinc-600 font-mono text-xs">
@@ -364,7 +364,7 @@ export default async function TrackingPage({
                                 <span className="block text-zinc-800 font-bold mb-2">
                                   Garage Update:
                                 </span>
-                                <span className="text-zinc-600 font-light italic">
+                                <span className="text-zinc-600 italic">
                                   "{requestData.inspectionNotes}"
                                 </span>
                               </div>
@@ -372,14 +372,14 @@ export default async function TrackingPage({
 
                           {step.id === "Shipped" &&
                             requestData.trackingNumber && (
-                              <div className="p-5 rounded-2xl bg-blue-50 border border-blue-100 text-sm">
+                              <div className="p-5 rounded-2xl bg-sapphire/5 border border-sapphire/20 text-sm">
                                 <div className="flex justify-between items-center mb-3">
-                                  <span className="text-blue-800 font-bold">
+                                  <span className="text-sapphire font-bold">
                                     Ocean Freight Active
                                   </span>
-                                  <Ship className="h-4 w-4 text-blue-500" />
+                                  <Ship className="h-4 w-4 text-sapphire" />
                                 </div>
-                                <div className="space-y-2 text-blue-900/80">
+                                <div className="space-y-2 text-sapphire/80">
                                   <div className="flex justify-between">
                                     <span className="opacity-70">
                                       Tracking / BOL:
@@ -430,7 +430,7 @@ export default async function TrackingPage({
                                 <span className="block text-emerald-800 font-bold mb-2">
                                   Release Notes:
                                 </span>
-                                <span className="text-emerald-700 font-light">
+                                <span className="text-emerald-700">
                                   "{requestData.customsNotes}"
                                 </span>
                               </div>
@@ -458,7 +458,7 @@ export default async function TrackingPage({
                                     <p className="text-sm font-semibold text-black truncate">
                                       {doc.fieldName}
                                     </p>
-                                    <p className="text-[10px] text-zinc-400 mt-0.5">
+                                    <p className="text-xs text-zinc-500 mt-0.5">
                                       Click to view document
                                     </p>
                                   </div>
@@ -498,7 +498,7 @@ function renderTextWithLinks(text: string) {
           href={part}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-blue-600 hover:text-blue-800 underline decoration-blue-300 underline-offset-2 transition-colors break-all"
+          className="text-sapphire hover:text-sapphire-deep underline decoration-sapphire/30 underline-offset-2 transition-colors break-all"
         >
           {part}
         </a>

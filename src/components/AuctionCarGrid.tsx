@@ -76,13 +76,11 @@ export default function AuctionCarGrid({ cars }: { cars: AuctionCar[] }) {
                 ) : null}
               </div>
               <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-bold tracking-tight text-black group-hover:text-sky-600 transition-colors">
+                <h3 className="font-bold tracking-tight text-black group-hover:text-sapphire transition-colors">
                   {name}
                 </h3>
                 {detail ? (
-                  <p className="mt-1 text-sm font-light text-zinc-500">
-                    {detail}
-                  </p>
+                  <p className="mt-1 text-sm text-zinc-500">{detail}</p>
                 ) : null}
                 <dl className="mt-4 flex items-end justify-between gap-4 border-t border-black/5 pt-4">
                   <div>

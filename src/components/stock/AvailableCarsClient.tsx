@@ -60,7 +60,7 @@ type Success = {
 };
 
 const inputClass =
-  "h-11 w-full rounded-xl border bg-white px-3.5 text-[15px] text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-4 focus:ring-sky-500/15";
+  "h-11 w-full rounded-xl border bg-white px-3.5 text-[15px] text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-4 focus:ring-sapphire/15";
 
 export default function AvailableCarsClient({
   cars,
@@ -302,15 +302,15 @@ export default function AvailableCarsClient({
       <Link
         href={car.page.path}
         target="_blank"
-        className="group/page flex w-fit shrink-0 flex-col items-center gap-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+        className="group/page flex w-fit shrink-0 flex-col items-center gap-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sapphire"
         aria-label={`View more: ${car.page.title} (opens in a new tab)`}
       >
         {car.page.image && (
-          <span className="block overflow-hidden rounded-md ring-1 ring-black/10 transition-colors group-hover/page:ring-2 group-hover/page:ring-sky-600">
+          <span className="block overflow-hidden rounded-md ring-1 ring-black/10 transition-colors group-hover/page:ring-2 group-hover/page:ring-sapphire">
             <StockThumb src={car.page.image} alt="" />
           </span>
         )}
-        <span className="inline-flex items-center gap-0.5 whitespace-nowrap text-xs font-semibold text-sky-700 underline decoration-sky-300 underline-offset-2 group-hover/page:decoration-sky-700">
+        <span className="inline-flex items-center gap-0.5 whitespace-nowrap text-xs font-semibold text-sapphire underline decoration-sapphire/30 underline-offset-2 group-hover/page:decoration-sapphire">
           View more
           <ArrowUpRight size={13} aria-hidden />
         </span>
@@ -322,7 +322,7 @@ export default function AvailableCarsClient({
       <Link
         href={car.page.path}
         target="_blank"
-        className="text-sky-700 underline decoration-sky-300 underline-offset-4 hover:decoration-sky-700"
+        className="text-sapphire underline decoration-sapphire/30 underline-offset-4 hover:decoration-sapphire"
       >
         {text}
       </Link>
@@ -390,7 +390,7 @@ export default function AvailableCarsClient({
               <button
                 type="button"
                 onClick={() => setFilters(NO_FILTERS)}
-                className="font-semibold text-sky-700 underline decoration-sky-300 underline-offset-4"
+                className="font-semibold text-sapphire underline decoration-sapphire/30 underline-offset-4"
               >
                 Show every car
               </button>
@@ -495,7 +495,7 @@ export default function AvailableCarsClient({
                     onClick={(e) => pickByRow(e, car.id)}
                     className={`cursor-pointer ${
                       selected.includes(car.id)
-                        ? "bg-sky-50"
+                        ? "bg-sapphire/5"
                         : "hover:bg-zinc-50"
                     }`}
                   >
@@ -549,7 +549,7 @@ export default function AvailableCarsClient({
               </span>
             </p>
             <div className="mt-8 flex w-full max-w-sm items-center gap-4 rounded-2xl border border-black/5 bg-zinc-50 p-4 text-left">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sky-50">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sapphire/5">
                 {success.consultant?.image ? (
                   // biome-ignore lint/performance/noImgElement: a remote profile photo of unknown host
                   <img
@@ -558,7 +558,7 @@ export default function AvailableCarsClient({
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <UserRound size={26} className="text-sky-600" aria-hidden />
+                  <UserRound size={26} className="text-sapphire" aria-hidden />
                 )}
               </span>
               <p className="text-sm leading-relaxed text-zinc-700">
@@ -702,7 +702,7 @@ export default function AvailableCarsClient({
                     Also see{" "}
                     <Link
                       href={LHD_ALTERNATIVE.href}
-                      className="font-medium text-sky-700 underline decoration-sky-300 underline-offset-4 hover:decoration-sky-600"
+                      className="font-medium text-sapphire underline decoration-sapphire/30 underline-offset-4 hover:decoration-sapphire"
                     >
                       {LHD_ALTERNATIVE.label}
                     </Link>
@@ -750,7 +750,7 @@ export default function AvailableCarsClient({
                   onChange={(e) => set("notes", e.target.value)}
                   rows={3}
                   aria-invalid={Boolean(errors.notes)}
-                  className={`w-full rounded-xl border bg-white px-3.5 py-3 text-[15px] text-zinc-900 focus:outline-none focus:ring-4 focus:ring-sky-500/15 ${
+                  className={`w-full rounded-xl border bg-white px-3.5 py-3 text-[15px] text-zinc-900 focus:outline-none focus:ring-4 focus:ring-sapphire/15 ${
                     errors.notes ? "border-red-400" : "border-zinc-200"
                   }`}
                 />

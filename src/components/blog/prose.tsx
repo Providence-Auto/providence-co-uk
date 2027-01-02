@@ -35,16 +35,14 @@ export function H3({ id, children }: { id?: string; children: ReactNode }) {
 
 export function P({ children }: { children: ReactNode }) {
   return (
-    <p className="text-lg leading-relaxed text-zinc-600 font-light mb-5">
-      {children}
-    </p>
+    <p className="text-lg leading-relaxed text-zinc-600 mb-5">{children}</p>
   );
 }
 
 /** Larger intro paragraph used right under the H1. */
 export function Lead({ children }: { children: ReactNode }) {
   return (
-    <p className="text-xl md:text-2xl leading-relaxed text-zinc-700 font-light mb-8">
+    <p className="text-xl md:text-2xl leading-relaxed text-zinc-700 mb-8">
       {children}
     </p>
   );
@@ -56,7 +54,7 @@ export function UL({ children }: { children: ReactNode }) {
 
 export function OL({ children }: { children: ReactNode }) {
   return (
-    <ol className="mb-6 space-y-3 list-decimal pl-5 marker:text-sky-500 marker:font-bold">
+    <ol className="mb-6 space-y-3 list-decimal pl-5 marker:text-sapphire marker:font-bold">
       {children}
     </ol>
   );
@@ -64,17 +62,15 @@ export function OL({ children }: { children: ReactNode }) {
 
 export function LI({ children }: { children: ReactNode }) {
   return (
-    <li className="text-lg leading-relaxed text-zinc-600 font-light pl-1">
-      {children}
-    </li>
+    <li className="text-lg leading-relaxed text-zinc-600 pl-1">{children}</li>
   );
 }
 
 /** Bulleted list item with a sky check/dot — for unordered lists. */
 export function CheckLI({ children }: { children: ReactNode }) {
   return (
-    <li className="flex gap-3 text-lg leading-relaxed text-zinc-600 font-light">
-      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
+    <li className="flex gap-3 text-lg leading-relaxed text-zinc-600">
+      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sapphire" />
       <span>{children}</span>
     </li>
   );
@@ -94,7 +90,7 @@ export function InlineLink({
 }) {
   const external = href.startsWith("http");
   const cls =
-    "font-medium text-sky-600 underline decoration-sky-600/30 hover:decoration-sky-600 underline-offset-2 transition";
+    "font-medium text-sapphire underline decoration-sapphire/30 hover:decoration-sapphire underline-offset-2 transition";
   if (external) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
@@ -120,12 +116,12 @@ export function Callout({
   children: ReactNode;
 }) {
   const tones = {
-    sky: "bg-sky-50 border-sky-200/70",
+    sky: "bg-sapphire/5 border-sapphire/20/70",
     amber: "bg-amber-50 border-amber-200/70",
     emerald: "bg-emerald-50 border-emerald-200/70",
   } as const;
   const titleTones = {
-    sky: "text-sky-700",
+    sky: "text-sapphire",
     amber: "text-amber-700",
     emerald: "text-emerald-700",
   } as const;
@@ -142,7 +138,7 @@ export function Callout({
           {title}
         </p>
       )}
-      <div className="text-base leading-relaxed text-zinc-700 font-light [&>p:last-child]:mb-0 [&_p]:mb-3">
+      <div className="text-base leading-relaxed text-zinc-700 [&>p:last-child]:mb-0 [&_p]:mb-3">
         {children}
       </div>
     </Reveal>
@@ -157,16 +153,16 @@ export function KeyTakeaways({ items }: { items: ReactNode[] }) {
       duration={0.6}
       className="my-10 rounded-[1.75rem] border border-black/8 bg-zinc-50 p-7 md:p-8"
     >
-      <p className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-400 mb-5">
+      <p className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-500 mb-5">
         The short version
       </p>
       <ul className="space-y-3">
         {items.map((item, i) => (
           <li
             key={i}
-            className="flex gap-3 text-base md:text-lg leading-relaxed text-zinc-700 font-light"
+            className="flex gap-3 text-base md:text-lg leading-relaxed text-zinc-700"
           >
-            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sapphire" />
             <span>{item}</span>
           </li>
         ))}
@@ -194,7 +190,7 @@ export function StatGrid({
           <p className="text-3xl md:text-4xl font-bold tracking-tight text-black">
             {s.value}
           </p>
-          <p className="mt-1 text-sm text-zinc-500 font-light">{s.label}</p>
+          <p className="mt-1 text-sm text-zinc-500">{s.label}</p>
         </Reveal>
       ))}
     </div>
@@ -216,11 +212,11 @@ export function Table({
       <div className="overflow-x-auto rounded-2xl border border-black/8 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="bg-black text-white">
+            <tr className="bg-lacquer text-white">
               {head.map((h, i) => (
                 <th
                   key={i}
-                  className="px-4 py-3.5 font-semibold tracking-tight whitespace-nowrap"
+                  className="px-4 py-3 font-semibold tracking-tight whitespace-nowrap"
                 >
                   {h}
                 </th>
@@ -236,7 +232,7 @@ export function Table({
                 {row.map((cell, ci) => (
                   <td
                     key={ci}
-                    className="px-4 py-3.5 text-zinc-700 font-light align-top"
+                    className="px-4 py-2.5 align-top text-zinc-700 tabular-nums"
                   >
                     {cell}
                   </td>
@@ -246,9 +242,7 @@ export function Table({
           </tbody>
         </table>
       </div>
-      {caption && (
-        <p className="mt-2 px-1 text-xs text-zinc-400 font-light">{caption}</p>
-      )}
+      {caption && <p className="mt-2 px-1 text-xs text-zinc-500">{caption}</p>}
     </Reveal>
   );
 }
@@ -303,7 +297,7 @@ export function CostTable({
 /** Indicative-figures / verify-with-Revenue disclaimer. */
 export function Disclaimer({ children }: { children?: ReactNode }) {
   return (
-    <p className="my-8 rounded-xl border border-black/5 bg-zinc-50 px-5 py-4 text-sm text-zinc-500 font-light leading-relaxed">
+    <p className="my-8 rounded-xl border border-black/5 bg-zinc-50 px-5 py-4 text-sm text-zinc-500 leading-relaxed">
       {children ?? (
         <>
           Figures are indicative and for guidance only. Actual VRT is charged on

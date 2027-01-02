@@ -7,6 +7,7 @@
 // landing pages item 9). It is used by the blog and news templates, the
 // campaign landings, /b2c, the gallery and every car page, so keep it static.
 
+import { cardColumns } from "@/lib/card-columns";
 import { Reveal } from "@/components/Reveal";
 import type { LandingPageConfig } from "@/config/landing-pages";
 
@@ -112,20 +113,18 @@ export default function FAQSection({
   data = DEFAULT_FAQ_CONFIG,
 }: FAQSectionProps) {
   return (
-    <section className="py-32 px-6 bg-[#FAFAFA] border-t border-black/5">
-      <div className="max-w-4xl mx-auto">
+    <section className="bg-[#FAFAFA] px-6 py-16 md:py-20 border-t border-black/5">
+      <div className="mx-auto max-w-7xl">
         {/* Header */}
-        <Reveal y={30} duration={0.8} className="text-center mb-16">
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6 uppercase">
+        <Reveal y={30} duration={0.8} className="mb-10 text-center">
+          <h2 className="mb-3 text-3xl font-bold tracking-tighter text-balance md:text-5xl">
             {data.title}
           </h2>
-          <p className="text-zinc-500 font-light text-lg md:text-xl">
-            {data.subtitle}
-          </p>
+          <p className="text-lg text-zinc-600">{data.subtitle}</p>
         </Reveal>
 
         {/* Categories */}
-        <div className="space-y-16">
+        <div className="space-y-12">
           {data.categories.map((section, idx) => (
             <Reveal
               key={section.category}
@@ -135,22 +134,21 @@ export default function FAQSection({
             >
               {/* A label, not a heading: the questions are the H3s under the
                   section's H2, so the outline never skips a level. */}
-              <p className="text-xs font-bold tracking-[0.3em] uppercase text-zinc-400 mb-8 ml-2">
+              <p className="mb-4 text-sm font-medium text-zinc-600">
                 {section.category}
               </p>
 
-              <div className="bg-white rounded-[2rem] border border-black/5 p-2 md:p-6 shadow-[0_20px_40px_rgba(0,0,0,0.02)]">
-                {section.items.map((faq, i) => (
-                  <div key={faq.q} className="px-4">
-                    <h3 className="pt-6 pb-3 text-lg font-medium text-zinc-900">
+              <div
+                className={`grid gap-x-10 gap-y-7 ${cardColumns(section.items.length)}`}
+              >
+                {section.items.map((faq) => (
+                  <div key={faq.q} className="border-t border-black/15 pt-5">
+                    <h3 className="mb-2 text-lg font-bold tracking-tight text-pretty text-black">
                       {faq.q}
                     </h3>
-                    <p className="text-zinc-500 font-light leading-relaxed text-base pb-6">
+                    <p className="text-base leading-relaxed text-zinc-600">
                       {faq.a}
                     </p>
-                    {i !== section.items.length - 1 && (
-                      <div className="h-px bg-black/5 mx-auto" />
-                    )}
                   </div>
                 ))}
               </div>

@@ -187,7 +187,7 @@ export default async function AuctionCarsPage() {
               y={20}
               delay={0.29}
               duration={0.8}
-              className="text-lg md:text-xl text-zinc-700 font-light tracking-tight max-w-3xl mx-auto"
+              className="text-lg md:text-xl text-zinc-700 tracking-tight max-w-3xl mx-auto"
             >
               {AUCTION_CARS_ANSWER}
             </Reveal>
@@ -218,11 +218,11 @@ export default async function AuctionCarsPage() {
         </section>
 
         {/* ── THE FACTS ────────────────────────────────── */}
-        <section className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-t border-black/5">
-          <div className="max-w-4xl mx-auto">
+        <section className="py-16 md:py-20 px-6 bg-[#FAFAFA] border-t border-black/5">
+          <div className="max-w-6xl mx-auto">
             <Reveal y={24} duration={0.7} className="text-center mb-10">
               <SectionRule />
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+              <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                 What you know about a Japanese auction car before you bid
               </h2>
             </Reveal>
@@ -236,11 +236,11 @@ export default async function AuctionCarsPage() {
                     <tr key={row.label} className="align-top">
                       <th
                         scope="row"
-                        className="w-[38%] md:w-1/3 px-5 md:px-7 py-4 md:py-5 text-sm font-bold text-black"
+                        className="w-[38%] md:w-1/3 px-5 py-3.5 md:px-7 text-sm font-bold text-black"
                       >
                         {row.label}
                       </th>
-                      <td className="px-5 md:px-7 py-4 md:py-5 text-sm md:text-base text-zinc-600 font-light leading-relaxed">
+                      <td className="px-5 py-3.5 md:px-7 text-sm md:text-base text-zinc-600 leading-relaxed">
                         {row.value}
                       </td>
                     </tr>
@@ -252,15 +252,15 @@ export default async function AuctionCarsPage() {
         </section>
 
         {/* ── THE STEPS ────────────────────────────────── */}
-        <section className="py-20 md:py-28 px-6 pa-lacquer text-white">
-          <div className="max-w-4xl mx-auto">
+        <section className="py-16 md:py-20 px-6 pa-lacquer text-white">
+          <div className="max-w-7xl mx-auto">
             <Reveal y={24} duration={0.7} className="text-center mb-12">
               <SectionRule />
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter">
+              <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter">
                 Import a Japanese auction car in five steps
               </h2>
             </Reveal>
-            <ol className="space-y-4">
+            <ol className="grid gap-6 lg:auto-cols-fr lg:grid-flow-col lg:gap-6">
               {AUCTION_CARS_STEPS.map((step, index) => (
                 <Reveal
                   as="li"
@@ -268,11 +268,11 @@ export default async function AuctionCarsPage() {
                   y={20}
                   delay={index * 0.05}
                   duration={0.5}
-                  className="flex gap-5 md:gap-7 rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6 md:p-8"
+                  className="flex gap-5 border-t border-white/20 pt-5 lg:flex-col lg:gap-4 lg:pt-6"
                 >
                   <span
                     aria-hidden="true"
-                    className="text-3xl md:text-4xl font-bold tracking-tighter text-white/25 shrink-0 w-10 md:w-12"
+                    className="w-10 shrink-0 text-3xl font-bold tracking-tighter text-silver tabular-nums lg:text-4xl"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
@@ -280,7 +280,7 @@ export default async function AuctionCarsPage() {
                     <h3 className="text-lg md:text-xl font-bold tracking-tight mb-2">
                       {step.title}
                     </h3>
-                    <p className="text-white/60 text-base leading-relaxed font-light">
+                    <p className="text-[0.9375rem] leading-relaxed text-white/70">
                       {step.desc}
                     </p>
                   </div>
@@ -293,7 +293,7 @@ export default async function AuctionCarsPage() {
         {/* ── THE INQUIRY: the primary CTA ─────────────── */}
         <section
           id="inquiry"
-          className="py-24 md:py-32 px-6 bg-zinc-50 border-t border-black/5 scroll-mt-20"
+          className="py-16 md:py-24 px-6 bg-zinc-50 border-t border-black/5 scroll-mt-20"
         >
           <Reveal
             y={24}
@@ -301,9 +301,9 @@ export default async function AuctionCarsPage() {
             className="max-w-3xl mx-auto text-center mb-12"
           >
             <SectionRule />
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+            <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
               Tell us the Japanese auction car you want,{" "}
-              <span className="text-zinc-400">
+              <span className="text-zinc-500">
                 and get your landed quote before you commit.
               </span>
             </h2>
@@ -331,21 +331,21 @@ export default async function AuctionCarsPage() {
         </section>
 
         {/* ── FAQ: plain text, read by the FAQPage JSON-LD ── */}
-        <section className="py-20 md:py-28 px-6 bg-white border-t border-black/5">
-          <div className="max-w-3xl mx-auto">
+        <section className="py-16 md:py-20 px-6 bg-white border-t border-black/5">
+          <div className="max-w-6xl mx-auto">
             <Reveal y={24} duration={0.7} className="text-center mb-12">
               <SectionRule />
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+              <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                 Your questions about Japanese auction cars, answered
               </h2>
             </Reveal>
-            <div className="divide-y divide-black/5 rounded-[1.5rem] border border-black/5 bg-white">
+            <div className="grid gap-x-10 gap-y-7 md:grid-cols-2 lg:grid-cols-3">
               {AUCTION_CARS_FAQS.map((faq) => (
-                <div key={faq.q} className="px-6 md:px-8 py-6">
+                <div key={faq.q} className="border-t border-black/15 pt-5">
                   <h3 className="text-lg font-bold tracking-tight text-black mb-2">
                     {faq.q}
                   </h3>
-                  <p className="text-base text-zinc-600 font-light leading-relaxed">
+                  <p className="text-base text-zinc-600 leading-relaxed">
                     {faq.a}
                   </p>
                 </div>

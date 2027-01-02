@@ -22,7 +22,7 @@ export default function Flag({
     return (
       <span
         aria-hidden
-        className={`inline-flex items-center justify-center rounded-[3px] bg-zinc-100 text-zinc-400 ${className}`}
+        className={`inline-flex items-center justify-center rounded-[3px] bg-zinc-100 text-zinc-500 ${className}`}
         style={{ width: size, height }}
       >
         <Globe size={Math.round(height * 0.8)} />

@@ -122,7 +122,7 @@ export default function OdometerCounter({
         )}
       </div>
       {label && (
-        <p className="mt-1 text-xs uppercase tracking-[0.18em] text-zinc-400">
+        <p className="mt-1 text-xs uppercase tracking-[0.18em] text-zinc-500">
           {label}
         </p>
       )}

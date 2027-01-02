@@ -20,12 +20,12 @@ export function PullQuote({
 }) {
   return (
     <Reveal y={20} duration={0.6} className="my-10">
-      <figure className="border-l-4 border-sky-500 pl-6 md:pl-8">
+      <figure className="border-l-4 border-sapphire pl-6 md:pl-8">
         <blockquote className="text-2xl md:text-3xl font-bold tracking-tight leading-snug text-black">
           {children}
         </blockquote>
         {cite && (
-          <figcaption className="mt-3 text-sm text-zinc-500 font-light">
+          <figcaption className="mt-3 text-sm text-zinc-500">
             &mdash; {cite}
           </figcaption>
         )}
@@ -52,14 +52,14 @@ export function Timeline({
             duration={0.5}
             className="relative"
           >
-            <span className="absolute -left-[35px] md:-left-[39px] mt-1.5 h-3 w-3 rounded-full border-2 border-white bg-sky-500 shadow-[0_0_0_3px_rgba(14,165,233,0.15)]" />
-            <p className="text-xs font-bold tracking-[0.2em] uppercase text-sky-600 mb-1.5">
+            <span className="absolute -left-[35px] md:-left-[39px] mt-1.5 h-3 w-3 rounded-full border-2 border-white bg-sapphire shadow-[0_0_0_3px_rgba(21,70,200,0.15)]" />
+            <p className="text-xs font-bold tracking-[0.2em] uppercase text-sapphire mb-1.5">
               {item.time}
             </p>
             <p className="text-lg font-bold tracking-tight text-black mb-1.5">
               {item.title}
             </p>
-            <div className="text-base leading-relaxed text-zinc-600 font-light">
+            <div className="text-base leading-relaxed text-zinc-600">
               {item.body}
             </div>
           </Reveal>
@@ -92,9 +92,7 @@ export function ProfileCard({
           Who he is
         </p>
         <p className="text-2xl font-bold tracking-tight text-white">{name}</p>
-        {subtitle && (
-          <p className="text-white/50 text-sm mt-1 font-light">{subtitle}</p>
-        )}
+        {subtitle && <p className="text-white/50 text-sm mt-1">{subtitle}</p>}
       </div>
       <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 px-7 py-2">
         {facts.map((f, i) => (
@@ -102,9 +100,7 @@ export function ProfileCard({
             key={i}
             className="flex justify-between items-baseline gap-4 py-3.5 border-b border-black/5"
           >
-            <dt className="text-sm text-zinc-500 font-light shrink-0">
-              {f.label}
-            </dt>
+            <dt className="text-sm text-zinc-500 shrink-0">{f.label}</dt>
             <dd className="text-sm font-bold text-black text-right">
               {f.value}
             </dd>
@@ -112,7 +108,7 @@ export function ProfileCard({
         ))}
       </dl>
       {children && (
-        <div className="px-7 py-6 text-base leading-relaxed text-zinc-600 font-light [&>p:last-child]:mb-0 [&_p]:mb-3">
+        <div className="px-7 py-6 text-base leading-relaxed text-zinc-600 [&>p:last-child]:mb-0 [&_p]:mb-3">
           {children}
         </div>
       )}
@@ -146,7 +142,7 @@ export function ConfirmedLedger({
           {confirmed.map((item, i) => (
             <li
               key={i}
-              className="flex gap-3 text-base leading-relaxed text-zinc-700 font-light"
+              className="flex gap-3 text-base leading-relaxed text-zinc-700"
             >
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
               <span>{item}</span>
@@ -167,7 +163,7 @@ export function ConfirmedLedger({
           {unconfirmed.map((item, i) => (
             <li
               key={i}
-              className="flex gap-3 text-base leading-relaxed text-zinc-700 font-light"
+              className="flex gap-3 text-base leading-relaxed text-zinc-700"
             >
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
               <span>{item}</span>

@@ -192,7 +192,7 @@ function FactsTable({
               <th
                 key={label}
                 scope="col"
-                className="px-7 py-4 text-sm font-bold text-zinc-500"
+                className="px-7 py-3 text-sm font-semibold text-zinc-600"
               >
                 {label}
               </th>
@@ -204,11 +204,11 @@ function FactsTable({
             <tr key={row.key} className="block align-top md:table-row">
               <th
                 scope="row"
-                className="block px-5 pt-5 text-base font-bold text-black md:table-cell md:w-1/3 md:px-7 md:py-5"
+                className="block px-5 pt-5 text-base font-bold text-black md:table-cell md:w-1/5 md:px-7 md:py-3"
               >
                 {row.name}
               </th>
-              <td className="block px-5 pb-5 pt-1 text-base font-light leading-relaxed text-zinc-600 md:table-cell md:px-7 md:py-5">
+              <td className="block px-5 pb-5 pt-1 text-base leading-relaxed text-zinc-600 md:table-cell md:px-7 md:py-3">
                 {row.detail}
               </td>
             </tr>
@@ -396,7 +396,7 @@ export default async function TeamIndexPage() {
               y={16}
               delay={0.1}
               duration={0.6}
-              className="mx-auto max-w-3xl text-lg font-light text-zinc-600 md:text-2xl"
+              className="mx-auto max-w-3xl text-lg text-zinc-600 md:text-2xl"
             >
               {TEAM_ANSWER}
             </Reveal>
@@ -449,12 +449,12 @@ export default async function TeamIndexPage() {
               <SectionHeading>
                 Choose the automotive export consultant you want to import with
               </SectionHeading>
-              <p className="mx-auto -mt-4 mb-10 max-w-3xl text-center text-base font-light leading-relaxed text-zinc-600 md:-mt-6 md:mb-12 md:text-lg">
+              <p className="mx-auto -mt-4 mb-10 max-w-3xl text-center text-base leading-relaxed text-zinc-600 md:-mt-6 md:mb-12 md:text-lg">
                 {TEAM_COVERAGE}
               </p>
               {members.length === 0 ? (
                 <div className="mx-auto max-w-xl rounded-[2rem] border border-black/5 bg-[#FAFAFA] p-8 text-center md:p-12">
-                  <p className="text-lg font-light text-zinc-600">
+                  <p className="text-lg text-zinc-600">
                     Our consultant profiles are being published shortly. In the
                     meantime, send us what you're looking for and we'll put the
                     right person on it.
@@ -472,7 +472,7 @@ export default async function TeamIndexPage() {
                     >
                       <Link
                         href={`${TEAM_PATH}/${m.slug}`}
-                        className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-black/5 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:-translate-y-1 hover:border-sky-500/20 hover:shadow-[0_24px_50px_rgba(0,0,0,0.08)]"
+                        className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-black/5 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:-translate-y-1 hover:border-sapphire/20 hover:shadow-[0_24px_50px_rgba(0,0,0,0.08)]"
                       >
                         <div className="relative aspect-[4/3] overflow-hidden bg-zinc-100">
                           {m.photoUrl ? (
@@ -494,7 +494,7 @@ export default async function TeamIndexPage() {
                           <h3 className="mb-1 text-xl font-bold tracking-tight">
                             {m.displayName}
                           </h3>
-                          <p className="flex-1 text-sm font-light leading-relaxed text-zinc-600">
+                          <p className="flex-1 text-sm leading-relaxed text-zinc-600">
                             {m.tagline || m.headline}
                           </p>
 
@@ -502,20 +502,20 @@ export default async function TeamIndexPage() {
                               profile page hero. */}
                           <div className="mt-4 flex flex-wrap gap-1.5">
                             {m.yearsExperience ? (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-black/5 px-2.5 py-1 text-[11px] font-semibold">
-                                <Award size={11} className="text-sky-500" />
+                              <span className="inline-flex items-center gap-1 rounded-full bg-black/5 px-2.5 py-1 text-xs font-semibold">
+                                <Award size={11} className="text-sapphire" />
                                 {m.yearsExperience}+ yrs
                               </span>
                             ) : null}
                             {m.languages.length > 0 && (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-black/5 px-2.5 py-1 text-[11px] font-semibold">
-                                <Globe size={11} className="text-sky-500" />
+                              <span className="inline-flex items-center gap-1 rounded-full bg-black/5 px-2.5 py-1 text-xs font-semibold">
+                                <Globe size={11} className="text-sapphire" />
                                 {m.languages.join(" · ")}
                               </span>
                             )}
                           </div>
 
-                          <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-sky-700">
+                          <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-sapphire">
                             Work with {m.displayName.split(" ")[0]}
                             <ArrowRight
                               size={14}
@@ -534,7 +534,7 @@ export default async function TeamIndexPage() {
           {/* ── FREE CONSULTATION ────────────────────── */}
           <section
             id="consultation"
-            className="scroll-mt-24 border-t border-black/5 bg-[#FAFAFA] px-6 py-20 md:py-28"
+            className="scroll-mt-24 border-t border-black/5 bg-[#FAFAFA] px-6 py-16 md:py-20"
           >
             <div className="mx-auto max-w-6xl">
               <SectionHeading>Start with a free consultation</SectionHeading>
@@ -551,7 +551,7 @@ export default async function TeamIndexPage() {
                     <h3 className="mb-3 text-xl font-bold tracking-tight text-black">
                       {c.title}
                     </h3>
-                    <p className="text-base font-light leading-relaxed text-zinc-600">
+                    <p className="text-base leading-relaxed text-zinc-600">
                       {c.body}
                     </p>
                   </Reveal>
@@ -561,8 +561,8 @@ export default async function TeamIndexPage() {
           </section>
 
           {/* ── TO A COUNTRY ─────────────────────────── */}
-          <section id="to" className="scroll-mt-24 px-6 py-20 md:py-28">
-            <div className="mx-auto max-w-5xl">
+          <section id="to" className="scroll-mt-24 px-6 py-16 md:py-20">
+            <div className="mx-auto max-w-7xl">
               <SectionHeading>
                 Import a car to your country with its rules checked first
               </SectionHeading>
@@ -571,7 +571,7 @@ export default async function TeamIndexPage() {
                 head={["Importing to", "What your consultant checks first"]}
                 rows={destinations}
               />
-              <p className="mt-8 text-center text-base font-light leading-relaxed text-zinc-600">
+              <p className="mt-8 text-center text-base leading-relaxed text-zinc-600">
                 We ship to {DESTINATIONS.length} countries. The others are{" "}
                 {listSentence(otherDestinations().map((d) => d.name))}.
               </p>
@@ -581,9 +581,9 @@ export default async function TeamIndexPage() {
           {/* ── FROM A COUNTRY ───────────────────────── */}
           <section
             id="from"
-            className="scroll-mt-24 border-y border-black/5 bg-[#FAFAFA] px-6 py-20 md:py-28"
+            className="scroll-mt-24 border-y border-black/5 bg-[#FAFAFA] px-6 py-16 md:py-20"
           >
-            <div className="mx-auto max-w-5xl">
+            <div className="mx-auto max-w-7xl">
               <SectionHeading>
                 Import a car from seven countries, with our own team in each
               </SectionHeading>
@@ -596,7 +596,7 @@ export default async function TeamIndexPage() {
           </section>
 
           {/* ── BY TYPE OF CAR ───────────────────────── */}
-          <section id="type" className="scroll-mt-24 px-6 py-20 md:py-28">
+          <section id="type" className="scroll-mt-24 px-6 py-16 md:py-20">
             <div className="mx-auto max-w-5xl">
               <SectionHeading>
                 Import the type of car you're looking for
@@ -610,15 +610,15 @@ export default async function TeamIndexPage() {
           </section>
 
           {/* ── STEPS ────────────────────────────────── */}
-          <section className="pa-lacquer px-6 py-20 text-white md:py-28">
-            <div className="mx-auto max-w-4xl">
+          <section className="pa-lacquer px-6 py-16 text-white md:py-20">
+            <div className="mx-auto max-w-7xl">
               <Reveal y={24} duration={0.7} className="mb-12 text-center">
                 <SectionRule />
                 <h2 className="text-balance text-3xl font-bold tracking-tighter md:text-5xl">
                   Your consultant stays with you through five steps
                 </h2>
               </Reveal>
-              <ol className="space-y-4">
+              <ol className="grid gap-6 lg:auto-cols-fr lg:grid-flow-col lg:gap-6">
                 {TEAM_STEPS.map((step, index) => (
                   <Reveal
                     as="li"
@@ -626,11 +626,11 @@ export default async function TeamIndexPage() {
                     y={20}
                     delay={index * 0.05}
                     duration={0.5}
-                    className="flex gap-5 rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6 md:gap-7 md:p-8"
+                    className="flex gap-5 border-t border-white/20 pt-5 lg:flex-col lg:gap-4 lg:pt-6"
                   >
                     <span
                       aria-hidden="true"
-                      className="w-10 shrink-0 text-3xl font-bold tracking-tighter text-white/25 md:w-12 md:text-4xl"
+                      className="w-10 shrink-0 text-3xl font-bold tracking-tighter text-silver tabular-nums lg:text-4xl"
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -638,7 +638,7 @@ export default async function TeamIndexPage() {
                       <h3 className="mb-2 text-lg font-bold tracking-tight md:text-xl">
                         {step.title}
                       </h3>
-                      <p className="text-base font-light leading-relaxed text-white/70">
+                      <p className="text-base leading-relaxed text-white/70">
                         {step.desc}
                       </p>
                     </div>
@@ -649,18 +649,18 @@ export default async function TeamIndexPage() {
           </section>
 
           {/* ── FAQ ──────────────────────────────────── */}
-          <section id="faq" className="scroll-mt-24 px-6 py-20 md:py-28">
-            <div className="mx-auto max-w-3xl">
+          <section id="faq" className="scroll-mt-24 px-6 py-16 md:py-20">
+            <div className="mx-auto max-w-7xl">
               <SectionHeading>
                 Questions to ask before you choose a car import consultant
               </SectionHeading>
-              <div className="divide-y divide-black/5">
+              <div className="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
                 {TEAM_FAQS.map((item) => (
-                  <div key={item.q} className="py-7">
-                    <h3 className="mb-3 text-lg font-bold tracking-tight text-black md:text-xl">
+                  <div key={item.q} className="border-t border-black/15 pt-5">
+                    <h3 className="mb-2 text-lg font-bold tracking-tight text-pretty text-black">
                       {item.q}
                     </h3>
-                    <p className="text-base font-light leading-relaxed text-zinc-600">
+                    <p className="text-base leading-relaxed text-zinc-600">
                       {item.a}
                     </p>
                   </div>
@@ -679,7 +679,7 @@ export default async function TeamIndexPage() {
               <h2 className="mb-5 text-balance text-3xl font-bold tracking-tighter md:text-5xl">
                 Tell us the car, and talk to a consultant for free
               </h2>
-              <p className="mx-auto mb-8 max-w-2xl text-lg font-light text-white/70">
+              <p className="mx-auto mb-8 max-w-2xl text-lg text-white/70">
                 Send the car and the country it's going to. One named consultant
                 replies, and you deal with them directly from there.
               </p>

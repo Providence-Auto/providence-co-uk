@@ -102,6 +102,18 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+/** Each region takes as many of the four columns as it has countries. */
+const REGION_SPAN: Record<number, string> = {
+  1: "lg:col-span-1",
+  2: "lg:col-span-2",
+  3: "lg:col-span-3",
+};
+const REGION_COLUMNS: Record<number, string> = {
+  1: "",
+  2: "sm:grid-cols-2",
+  3: "sm:grid-cols-2 lg:grid-cols-3",
+};
+
 export default function ImportCarsFromPage() {
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -188,13 +200,13 @@ export default function ImportCarsFromPage() {
           <MinimalHeader />
 
           {/* ── HERO ─────────────────────────────────── */}
-          <section className="px-6 pt-36 md:pt-40 pb-16 max-w-5xl mx-auto text-center">
+          <section className="mx-auto max-w-4xl px-6 pt-32 pb-10 text-center">
             <Reveal
               as="h1"
               immediate
               y={20}
               duration={0.8}
-              className="pa-headline-gradient text-4xl md:text-7xl font-bold tracking-tighter leading-[1.05] mb-6"
+              className="pa-headline-gradient mb-5 text-4xl leading-[1.02] font-bold tracking-tighter text-balance md:text-6xl"
             >
               Import cars from seven countries, through our own teams
             </Reveal>
@@ -204,7 +216,7 @@ export default function ImportCarsFromPage() {
               y={16}
               delay={0.1}
               duration={0.6}
-              className="text-xl md:text-2xl text-zinc-500 font-light max-w-3xl mx-auto"
+              className="mx-auto max-w-3xl text-lg leading-relaxed text-zinc-600 md:text-xl"
             >
               You can import a car from{" "}
               <span className="text-black font-medium">
@@ -219,60 +231,66 @@ export default function ImportCarsFromPage() {
           {/* ── COUNTRY GRID, BY REGION ────────────────
               One H2 per region carrying the region query ("import cars from
               Asia"), each country an H3 under it (seo-page-rules.md P-07). */}
-          {SOURCE_REGIONS.map((region) => (
-            <section key={region.name} className="px-6 max-w-6xl mx-auto pb-12">
-              <h2 className="text-2xl md:text-3xl font-bold tracking-tighter text-black mb-6">
-                Import cars from {region.name}
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {region.countries.map((c, i) => (
-                  <Reveal
-                    as="div"
-                    key={c.slug}
-                    y={24}
-                    delay={i * 0.05}
-                    duration={0.5}
-                  >
-                    <Link
-                      href={`${COUNTRY_BASE_PATH}/${c.slug}`}
-                      className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-black/5 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:border-sky-500/20 hover:shadow-[0_24px_50px_rgba(0,0,0,0.08)] hover:-translate-y-1"
+          <div className="mx-auto grid max-w-7xl gap-x-5 gap-y-10 px-6 lg:grid-cols-4">
+            {SOURCE_REGIONS.map((region) => (
+              <section
+                key={region.name}
+                className={
+                  REGION_SPAN[region.countries.length] ?? "lg:col-span-4"
+                }
+              >
+                <h2 className="mb-4 text-xl font-bold tracking-tight text-black">
+                  Import cars from {region.name}
+                </h2>
+                <div
+                  className={`grid gap-5 ${REGION_COLUMNS[region.countries.length] ?? "sm:grid-cols-2"}`}
+                >
+                  {region.countries.map((c, i) => (
+                    <Reveal
+                      as="div"
+                      key={c.slug}
+                      y={24}
+                      delay={i * 0.05}
+                      duration={0.5}
                     >
-                      <div className="relative h-44 overflow-hidden bg-zinc-900">
-                        {/* biome-ignore lint/performance/noImgElement: static hero image, intentional <img> per site convention */}
-                        <img
-                          src={c.hero.backgroundImage}
-                          alt={c.hero.imageAlt}
-                          loading="lazy"
-                          className="absolute inset-0 h-full w-full object-cover opacity-90 transition-feedback group-hover:scale-[1.03]"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                        <div className="absolute inset-x-0 bottom-0 p-5">
-                          <h3 className="text-2xl font-bold tracking-tight text-white drop-shadow-sm">
+                      <Link
+                        href={`${COUNTRY_BASE_PATH}/${c.slug}`}
+                        className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-black/5 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:border-sapphire/20 hover:shadow-[0_24px_50px_rgba(0,0,0,0.08)] hover:-translate-y-1"
+                      >
+                        <div className="aspect-[16/10] overflow-hidden bg-zinc-100">
+                          {/* biome-ignore lint/performance/noImgElement: static hero image, intentional <img> per site convention */}
+                          <img
+                            src={c.hero.backgroundImage}
+                            alt={c.hero.imageAlt}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-feedback group-hover:scale-[1.03]"
+                          />
+                        </div>
+                        <div className="flex flex-1 flex-col p-5">
+                          <h3 className="mb-1.5 text-xl font-bold tracking-tight text-black">
                             {c.shortName}
                           </h3>
+                          <p className="flex-1 text-[0.9375rem] leading-relaxed text-zinc-600">
+                            {c.cardBlurb}
+                          </p>
+                          <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-sapphire">
+                            Import cars from {c.country}
+                            <ArrowRight
+                              size={14}
+                              className="group-hover:translate-x-1 transition-feedback"
+                            />
+                          </span>
                         </div>
-                      </div>
-                      <div className="flex flex-1 flex-col p-6">
-                        <p className="text-base text-zinc-500 font-light leading-relaxed flex-1">
-                          {c.cardBlurb}
-                        </p>
-                        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-sky-600">
-                          Import cars from {c.country}
-                          <ArrowRight
-                            size={14}
-                            className="group-hover:translate-x-1 transition-feedback"
-                          />
-                        </span>
-                      </div>
-                    </Link>
-                  </Reveal>
-                ))}
-              </div>
-            </section>
-          ))}
+                      </Link>
+                    </Reveal>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
 
           {/* ── WHICH COUNTRY: the direct answer + the comparison table ── */}
-          <section className="py-20 md:py-28 px-6 mt-16">
+          <section className="mt-4 px-6 py-16 md:py-20">
             <div className="max-w-6xl mx-auto">
               <Reveal
                 y={24}
@@ -280,12 +298,10 @@ export default function ImportCarsFromPage() {
                 className="text-center mb-10 max-w-3xl mx-auto"
               >
                 <SectionRule />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
                   Which country should you import your car from?
                 </h2>
-                <p className="text-lg text-zinc-500 font-light">
-                  {CHOOSE_ANSWER}
-                </p>
+                <p className="text-lg text-zinc-500">{CHOOSE_ANSWER}</p>
               </Reveal>
 
               {/* A plain div, not <Reveal>: a transformed ancestor breaks
@@ -295,18 +311,18 @@ export default function ImportCarsFromPage() {
                   <caption className="sr-only">
                     The seven countries you can import cars from, compared
                   </caption>
-                  <thead className="bg-[#FAFAFA] text-xs font-bold tracking-[0.12em] uppercase text-zinc-500">
+                  <thead className="bg-[#FAFAFA] text-sm font-semibold text-zinc-600">
                     <tr>
-                      <th scope="col" className="px-5 py-4">
+                      <th scope="col" className="px-5 py-3">
                         Country
                       </th>
-                      <th scope="col" className="px-5 py-4">
+                      <th scope="col" className="px-5 py-3">
                         Drive side
                       </th>
-                      <th scope="col" className="px-5 py-4">
+                      <th scope="col" className="px-5 py-3">
                         Export ports
                       </th>
-                      <th scope="col" className="px-5 py-4">
+                      <th scope="col" className="px-5 py-3">
                         Typical sea transit
                       </th>
                     </tr>
@@ -314,21 +330,21 @@ export default function ImportCarsFromPage() {
                   <tbody className="divide-y divide-black/5">
                     {SOURCE_COUNTRY_PAGES.map((c) => (
                       <tr key={c.slug} className="align-top">
-                        <th scope="row" className="px-5 py-4 font-bold">
+                        <th scope="row" className="px-5 py-3 font-bold">
                           <Link
                             href={`${COUNTRY_BASE_PATH}/${c.slug}`}
-                            className="text-black hover:text-sky-600 transition-colors"
+                            className="text-black hover:text-sapphire transition-colors"
                           >
                             {c.shortName}
                           </Link>
                         </th>
-                        <td className="px-5 py-4 text-zinc-600 font-light">
+                        <td className="px-5 py-3 text-zinc-600">
                           {c.facts.steering}
                         </td>
-                        <td className="px-5 py-4 text-zinc-600 font-light">
+                        <td className="px-5 py-3 text-zinc-600">
                           {c.logistics.ports.join(", ")}
                         </td>
-                        <td className="px-5 py-4 text-zinc-600 font-light">
+                        <td className="px-5 py-3 text-zinc-600">
                           {c.logistics.transit}
                         </td>
                       </tr>
@@ -340,7 +356,7 @@ export default function ImportCarsFromPage() {
           </section>
 
           {/* ── HOW THE NETWORK WORKS ────────────────── */}
-          <section className="py-24 md:py-32 px-6 bg-[#FAFAFA] border-y border-black/5">
+          <section className="py-16 md:py-20 px-6 bg-[#FAFAFA] border-y border-black/5">
             <div className="max-w-6xl mx-auto">
               <Reveal
                 y={30}
@@ -348,32 +364,34 @@ export default function ImportCarsFromPage() {
                 className="text-center mb-14 max-w-3xl mx-auto"
               >
                 <SectionRule />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
                   People on the ground beat an inbox.
                 </h2>
-                <p className="text-lg text-zinc-500 font-light">
+                <p className="text-lg text-zinc-500">
                   Almost everything that goes wrong with a vehicle import goes
                   wrong in the source country, thousands of miles from the
                   buyer. So that is where we put our people.
                 </p>
               </Reveal>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+              <div className="grid grid-cols-1 gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
                 {PILLARS.map((pillar, i) => (
                   <Reveal
                     key={pillar.title}
                     y={24}
                     delay={(i % 2) * 0.08}
                     duration={0.5}
-                    className="group flex flex-col items-start p-8 md:p-10 rounded-[2rem] bg-white border border-black/5 hover:border-black/10 hover:shadow-[0_20px_40px_rgba(0,0,0,0.05)] transition-feedback"
+                    className="border-t border-black/15 pt-5"
                   >
-                    <div className="p-3 bg-black/5 border border-black/10 rounded-2xl group-hover:bg-black group-hover:border-black transition-colors duration-500 mb-5">
-                      <pillar.icon className="text-black h-6 w-6 group-hover:text-white transition-colors duration-500" />
-                    </div>
-                    <h3 className="text-xl font-bold text-black mb-3">
+                    <pillar.icon
+                      aria-hidden
+                      strokeWidth={1.75}
+                      className="mb-4 h-6 w-6 text-sapphire"
+                    />
+                    <h3 className="mb-2 text-lg leading-snug font-bold tracking-tight text-black">
                       {pillar.title}
                     </h3>
-                    <p className="text-zinc-500 text-base leading-relaxed font-light">
+                    <p className="text-[0.9375rem] leading-relaxed text-zinc-600">
                       {pillar.desc}
                     </p>
                   </Reveal>
@@ -383,13 +401,13 @@ export default function ImportCarsFromPage() {
           </section>
 
           {/* ── CTA ──────────────────────────────────── */}
-          <section className="py-24 md:py-32 px-6 text-center max-w-3xl mx-auto">
+          <section className="py-16 md:py-20 px-6 text-center max-w-3xl mx-auto">
             <Reveal y={24} duration={0.7}>
               <SectionRule />
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
+              <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
                 Not sure which country is the cheapest to import from?
               </h2>
-              <p className="text-lg text-zinc-500 font-light mb-8">
+              <p className="text-lg text-zinc-500 mb-8">
                 Tell us the car. We will compare the landed cost from every
                 country that can supply it and come back with one all-in figure
                 — before you commit anything.

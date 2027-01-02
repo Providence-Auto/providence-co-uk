@@ -26,9 +26,10 @@ import {
 import FAQSection from "@/components/faqSection";
 import GalleryPreview from "@/components/GalleryPreview";
 import GlobalPartnersStrip from "@/components/GlobalPartnersStrip";
-import GradientMesh from "@/components/GradientMesh";
 import MinimalHeader from "@/components/MinimalHeader";
+import PageHero, { heroPrimary } from "@/components/PageHero";
 import PreferredSourceCallout from "@/components/PreferredSourceCallout";
+import ValueProps from "@/components/ValueProps";
 import { Reveal } from "@/components/Reveal";
 import RequestForm from "@/components/requestForm";
 import { indianCampaignConfig } from "@/config/landing-pages";
@@ -396,96 +397,56 @@ export default function IndianCarsLanding() {
         <MinimalHeader />
 
         {/* ── HERO ─────────────────────────────────────── */}
-        <section className="relative min-h-screen flex flex-col justify-center items-start px-6 pt-20 bg-white overflow-hidden">
-          <GradientMesh image={config.hero.backgroundImage} />
-
-          <div className="relative z-10 text-center max-w-5xl mx-auto flex flex-col items-center mt-0">
-            <Reveal
-              immediate
-              as="p"
-              y={20}
-              delay={0.12}
-              duration={0.8}
-              className="text-sm font-bold tracking-[0.4em] text-zinc-500 uppercase mb-8"
-            >
-              {config.hero.tagline}
-            </Reveal>
-            <Reveal
-              immediate
-              as="h1"
-              y={30}
-              scale={0.95}
-              delay={0.18}
-              duration={1}
-              className="pa-headline-gradient text-4xl md:text-8xl lg:text-9xl font-bold tracking-tighter mb-6 leading-[1.1] drop-shadow-[0_0_15px_rgba(255,255,255,1)] whitespace-pre-line"
-            >
-              {config.hero.title}
-            </Reveal>
-            <Reveal
-              immediate
-              as="p"
-              y={20}
-              delay={0.31}
-              duration={0.8}
-              className="text-xl md:text-3xl text-zinc-600 font-medium tracking-tight mb-10 max-w-2xl drop-shadow-[0_0_10px_rgba(255,255,255,1)]"
-            >
-              {config.hero.subtitle}
-            </Reveal>
-
-            {/* Trust signals — quick, scannable proof for AEO + humans */}
-            <Reveal
-              immediate
-              y={20}
-              delay={0.34}
-              duration={0.8}
-              className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-10 text-sm font-medium text-zinc-600"
-            >
-              <span className="flex items-center gap-2">
-                <ShieldCheck size={16} className="text-black" />{" "}
-                Safety-inspected before export
-              </span>
-              <span className="flex items-center gap-2">
-                <Handshake size={16} className="text-black" /> Direct India
-                dealer network
-              </span>
-              <span className="flex items-center gap-2">
-                <BadgePercent size={16} className="text-black" /> Full landed
-                cost up front
-              </span>
-            </Reveal>
-
-            {/* Country selector — drives the destination panel + form prefill */}
-            <Reveal immediate y={20} delay={0.36} duration={0.8}>
-              <DestinationChips
-                destinations={DESTINATIONS}
-                selected={destination}
-                onSelect={handleDestinationSelect}
-                labelClassName="text-xs font-bold tracking-[0.25em] text-zinc-500 uppercase mb-4 drop-shadow-[0_0_10px_rgba(255,255,255,1)]"
+        <PageHero
+          compact
+          tagline={config.hero.tagline}
+          title={config.hero.title}
+          intro={config.hero.subtitle}
+          image={config.hero.backgroundImage}
+        >
+          {/* Trust signals — quick, scannable proof for AEO + humans */}
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-zinc-600">
+            <li className="flex items-center gap-2">
+              <ShieldCheck
+                size={16}
+                className="text-sapphire"
+                aria-hidden="true"
               />
-            </Reveal>
-
-            <Reveal
-              immediate
-              y={20}
-              delay={0.4}
-              duration={0.8}
-              className="mt-10"
-            >
-              <a
-                href="#brands"
-                className="group relative inline-flex items-center justify-center px-10 py-5 text-lg font-bold text-white pa-gloss rounded-full overflow-hidden transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
-              >
-                <span className="relative z-10 flex items-center gap-2">
-                  Choose Your Brand
-                  <ArrowRight
-                    size={18}
-                    className="group-hover:translate-x-1 transition-feedback"
-                  />
-                </span>
-              </a>
-            </Reveal>
+              Safety-inspected before export
+            </li>
+            <li className="flex items-center gap-2">
+              <Handshake
+                size={16}
+                className="text-sapphire"
+                aria-hidden="true"
+              />
+              Direct India dealer network
+            </li>
+            <li className="flex items-center gap-2">
+              <BadgePercent
+                size={16}
+                className="text-sapphire"
+                aria-hidden="true"
+              />
+              Full landed cost up front
+            </li>
+          </ul>
+          {/* Country selector — drives the destination panel + form prefill */}
+          <div className="mt-6">
+            <DestinationChips
+              destinations={DESTINATIONS}
+              selected={destination}
+              onSelect={handleDestinationSelect}
+            />
           </div>
-        </section>
+          <a href="#brands" className={`${heroPrimary} mt-7`}>
+            Choose Your Brand
+            <ArrowRight
+              size={18}
+              className="transition-feedback group-hover:translate-x-1"
+            />
+          </a>
+        </PageHero>
 
         {/* ── DESTINATION PANEL ────────────────────────── */}
         <DestinationPanel
@@ -497,7 +458,7 @@ export default function IndianCarsLanding() {
         {/* ── BRAND CARDS ──────────────────────────────── */}
         <section
           id="brands"
-          className="py-24 md:py-32 px-6 bg-white relative z-10 border-t border-black/5 scroll-mt-24"
+          className="py-16 md:py-24 px-6 bg-white relative z-10 border-t border-black/5 scroll-mt-24"
         >
           <div className="max-w-[1400px] mx-auto">
             <Reveal
@@ -505,13 +466,13 @@ export default function IndianCarsLanding() {
               duration={0.7}
               className="text-center mb-14 md:mb-20 max-w-3xl mx-auto"
             >
-              <p className="text-xs font-bold tracking-[0.25em] text-zinc-400 uppercase mb-4">
+              <p className="text-sm font-medium text-zinc-500 mb-4">
                 Select a brand to begin
               </p>
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
+              <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
                 India builds for the world's biggest badges.
               </h2>
-              <p className="text-lg text-zinc-500 font-light">
+              <p className="text-lg text-zinc-500">
                 Tap any brand and we'll open your inquiry with it pre-selected —
                 then just tell us the model and spec you're after.
               </p>
@@ -556,7 +517,7 @@ export default function IndianCarsLanding() {
             </div>
 
             <Reveal y={20} duration={0.6} className="text-center mt-12">
-              <p className="text-zinc-500 font-light">
+              <p className="text-zinc-500">
                 Don't see your brand?{" "}
                 <a
                   href="#inquiry"
@@ -584,42 +545,44 @@ export default function IndianCarsLanding() {
         </div>
 
         {/* ── WHY INDIA-BUILT COSTS LESS ───────────────── */}
-        <section className="py-24 md:py-32 px-6 bg-[#FAFAFA] border-t border-black/5 relative z-10">
+        <section className="py-16 md:py-24 px-6 bg-[#FAFAFA] border-t border-black/5 relative z-10">
           <div className="max-w-[1400px] mx-auto">
             <Reveal
               y={30}
               duration={0.7}
               className="text-center mb-14 md:mb-20 max-w-3xl mx-auto"
             >
-              <p className="text-xs font-bold tracking-[0.25em] text-zinc-400 uppercase mb-4">
+              <p className="text-sm font-medium text-zinc-500 mb-4">
                 The honest economics
               </p>
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
+              <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
                 Why do India-built cars cost less?
               </h2>
-              <p className="text-lg text-zinc-500 font-light">
+              <p className="text-lg text-zinc-500">
                 It's not a catch — it's an ecosystem. India's comparative
                 vehicle price index sits around 70 against a global benchmark of
                 100, and every point of that gap has a reason.
               </p>
             </Reveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+            <div className="grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-5">
               {COST_FACTORS.map((factor, index) => (
                 <Reveal
                   key={factor.title}
                   y={24}
                   delay={(index % 3) * 0.08}
                   duration={0.5}
-                  className="group flex flex-col items-start p-8 rounded-[2rem] bg-white border border-black/5 hover:border-black/10 hover:shadow-[0_20px_40px_rgba(0,0,0,0.05)] transition-feedback"
+                  className="border-t border-black/15 pt-5"
                 >
-                  <div className="p-3 bg-black/5 border border-black/10 rounded-2xl group-hover:bg-black group-hover:border-black transition-colors duration-500 mb-5">
-                    <factor.icon className="text-black h-6 w-6 group-hover:text-white transition-colors duration-500" />
-                  </div>
-                  <h3 className="text-xl font-bold text-black mb-3">
+                  <factor.icon
+                    aria-hidden
+                    strokeWidth={1.75}
+                    className="mb-4 h-6 w-6 text-sapphire"
+                  />
+                  <h3 className="mb-2 text-lg leading-snug font-bold tracking-tight text-black">
                     {factor.title}
                   </h3>
-                  <p className="text-zinc-500 text-base leading-relaxed font-light">
+                  <p className="text-[0.9375rem] leading-relaxed text-zinc-600">
                     {factor.desc}
                   </p>
                 </Reveal>
@@ -631,7 +594,7 @@ export default function IndianCarsLanding() {
               duration={0.6}
               className="text-center mt-12 max-w-2xl mx-auto"
             >
-              <p className="text-zinc-500 font-light">
+              <p className="text-zinc-500">
                 Lower cost to build — not lower standards to hit. The full
                 story, including the honest answer on quality, is in our guide
                 below.
@@ -657,14 +620,14 @@ export default function IndianCarsLanding() {
                   className="h-56 md:h-full w-full object-cover"
                 />
                 <div className="p-8 md:p-10 flex flex-col justify-center">
-                  <p className="text-xs font-bold tracking-[0.2em] uppercase text-sky-600 mb-3">
+                  <p className="text-sm font-semibold text-sapphire mb-3">
                     From our guides
                   </p>
-                  <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-black group-hover:text-sky-600 transition-colors mb-3">
+                  <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-black group-hover:text-sapphire transition-colors mb-3">
                     Why Are Indian-Manufactured Cars So Much Cheaper? (And Is
                     the Quality Low?)
                   </h2>
-                  <p className="text-zinc-500 font-light leading-relaxed mb-5">
+                  <p className="text-zinc-500 leading-relaxed mb-5">
                     Indian-built cars run roughly 30% below the global average
                     price — and it has nothing to do with cutting corners. From
                     the famous "sub-4-metre" tax rule to 95% local supply chains
@@ -672,7 +635,7 @@ export default function IndianCarsLanding() {
                     down exactly where the saving comes from, and give you the
                     straight answer on the quality question.
                   </p>
-                  <span className="inline-flex items-center gap-2 text-sm font-bold text-sky-600">
+                  <span className="inline-flex items-center gap-2 text-sm font-bold text-sapphire">
                     Read the full guide
                     <ArrowRight
                       size={15}
@@ -686,88 +649,42 @@ export default function IndianCarsLanding() {
         </section>
 
         {/* ── MANIFESTO / INTRO ────────────────────────── */}
-        <section className="py-32 md:py-48 px-6 bg-white border-y border-black/5 relative z-10 overflow-hidden">
+        <section className="py-16 md:py-20 px-6 bg-white border-y border-black/5 relative z-10 overflow-hidden">
           <div className="max-w-5xl mx-auto text-center">
             <Reveal
               as="p"
-              className="text-3xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-tight text-zinc-400"
+              className="text-2xl md:text-4xl lg:text-[2.75rem] font-medium text-balance tracking-tight leading-tight text-zinc-500"
             >
               {config.intro.text.replace(config.intro.highlight, "")}{" "}
-              <span className="text-black drop-shadow-sm">
-                {config.intro.highlight}
-              </span>
+              <span className="text-black">{config.intro.highlight}</span>
             </Reveal>
           </div>
         </section>
 
         {/* ── VALUE PROPS ──────────────────────────────── */}
-        <section className="py-32 px-6 max-w-[1400px] mx-auto bg-white relative z-10">
-          <Reveal y={40} duration={0.8} className="text-center mb-24">
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter text-black mb-6 uppercase">
-              {config.valueProps.title}
-            </h2>
-          </Reveal>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center mb-24">
-            <div className="space-y-6">
-              {config.valueProps.features.map((feature, index) => (
-                <Reveal
-                  key={index}
-                  y={40}
-                  x={-20}
-                  delay={index * 0.1}
-                  duration={0.8}
-                  className="relative overflow-hidden group flex flex-col items-start p-8 rounded-[2rem] bg-transparent hover:bg-zinc-50 transition-feedback border border-transparent hover:border-black/5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)]"
-                >
-                  <div
-                    className={`absolute -bottom-24 -right-24 w-64 h-64 rounded-full blur-[80px] bg-transparent transition-colors duration-700 ${feature.glowColor}`}
-                  />
-                  <div className="relative z-10">
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className="p-3 bg-black/5 border border-black/10 rounded-2xl group-hover:bg-black group-hover:border-black transition-colors duration-500">
-                        <feature.icon className="text-black h-6 w-6 group-hover:text-white transition-colors duration-500" />
-                      </div>
-                      <h3 className="text-2xl font-bold text-black group-hover:translate-x-1.5 transition-feedback">
-                        {feature.title}
-                      </h3>
-                    </div>
-                    <p className="text-zinc-500 text-lg leading-relaxed font-light pl-16">
-                      {feature.desc}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-
-            <Reveal
-              y={0}
-              scale={0.95}
-              duration={1}
-              className="relative h-[600px] lg:h-[800px] rounded-[2.5rem] overflow-hidden bg-zinc-200"
-            >
-              <img
-                src={config.valueProps.containerImage}
-                alt="Providence Auto global logistics for India-built car imports"
-                className="w-full h-full object-cover"
-              />
-            </Reveal>
-          </div>
-        </section>
+        <ValueProps
+          title={config.valueProps.title}
+          features={config.valueProps.features}
+          image={{
+            src: config.valueProps.containerImage,
+            alt: "Providence Auto global logistics for India-built car imports",
+          }}
+        />
 
         {/* ── INQUIRY FORM + FAQ ───────────────────────── */}
         <section
           id="inquiry"
-          className="py-32 px-6 relative flex flex-col justify-center items-center bg-zinc-50 border-t border-black/5 z-10 overflow-hidden scroll-mt-20"
+          className="py-16 md:py-24 px-6 relative flex flex-col justify-center items-center bg-zinc-50 border-t border-black/5 z-10 overflow-hidden scroll-mt-20"
         >
           <Reveal
             y={40}
             duration={1}
             className="relative z-10 text-center max-w-4xl mx-auto mb-10"
           >
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-black mb-6">
+            <h2 className="text-balance text-4xl md:text-5xl font-bold tracking-tighter text-black mb-6">
               Tell us exactly what you want.
             </h2>
-            <p className="text-xl md:text-2xl text-zinc-500 font-light max-w-2xl mx-auto">
+            <p className="text-xl md:text-2xl text-zinc-500 max-w-2xl mx-auto">
               Your car,{" "}
               <span className="text-black font-medium">built in India</span> —
               we'll find the exact spec through our dealer network and come back
@@ -784,7 +701,7 @@ export default function IndianCarsLanding() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 8 }}
                 transition={springTransition()}
-                className="w-full max-w-3xl mx-auto mb-4 px-6 py-3 bg-sky-500/10 border border-sky-500/20 rounded-2xl text-sky-700 text-sm font-medium text-center relative z-20"
+                className="w-full max-w-3xl mx-auto mb-4 px-6 py-3 bg-sapphire/10 border border-sapphire/20 rounded-2xl text-sapphire text-sm font-medium text-center relative z-20"
               >
                 Inquiry pre-filled with <strong>{selectedMake}</strong>. Now
                 pick your model and spec below.
@@ -795,7 +712,7 @@ export default function IndianCarsLanding() {
           <div className="w-full relative z-20">
             <Suspense
               fallback={
-                <div className="w-full max-w-3xl mx-auto h-[550px] flex items-center justify-center bg-white/80 backdrop-blur-xl rounded-[2.5rem] border border-black/5 text-zinc-500">
+                <div className="w-full max-w-3xl mx-auto h-[550px] flex items-center justify-center bg-white rounded-[2rem] border border-black/5 text-zinc-500">
                   Loading form...
                 </div>
               }
@@ -807,12 +724,10 @@ export default function IndianCarsLanding() {
           <div className="mt-24 w-full relative z-20">
             <FAQSection data={config.faqs} />
           </div>
-
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-black/5 blur-[120px] rounded-full pointer-events-none" />
         </section>
 
         {/* ── PARTNERS / AFFILIATES ────────────────────── */}
-        <section className="py-24 md:py-32 px-6 bg-white">
+        <section className="py-16 md:py-24 px-6 bg-white">
           <GlobalPartnersStrip className="mt-0" />
         </section>
 

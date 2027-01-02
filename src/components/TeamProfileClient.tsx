@@ -104,12 +104,7 @@ export default function TeamProfileClient({
 
   return (
     <div className="min-h-screen bg-white text-black flex flex-col relative overflow-x-hidden font-sans selection:bg-black/10 selection:text-black">
-      <GradientMesh
-        image={
-          profile.coverImageUrl ||
-          "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=3000&auto=format&fit=crop"
-        }
-      />
+      <GradientMesh />
       <MinimalHeader />
 
       <main className="flex-1 relative z-10 w-full">
@@ -121,10 +116,10 @@ export default function TeamProfileClient({
                   title ("Automotive Consultant."), which on its own left the
                   page's H1 without the name people search for. */}
               <Reveal immediate as="h1" y={20} delay={0.05} className="mb-5">
-                <span className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-zinc-500">
+                <span className="mb-5 flex items-center gap-2 text-sm font-semibold text-zinc-600">
                   <span
                     aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-sky-500"
+                    className="h-1.5 w-1.5 rounded-full bg-sapphire"
                   />
                   {profile.displayName?.trim() || "Providence Auto"} · Sales
                   Consultant
@@ -138,7 +133,7 @@ export default function TeamProfileClient({
                 as="p"
                 y={20}
                 delay={0.12}
-                className="text-zinc-600 text-lg md:text-xl font-light max-w-xl mb-8"
+                className="text-zinc-600 text-lg md:text-xl max-w-xl mb-8"
               >
                 {profile.tagline}
               </Reveal>
@@ -152,13 +147,13 @@ export default function TeamProfileClient({
               >
                 {profile.yearsExperience ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-black/5 px-4 py-2 text-sm font-semibold">
-                    <Award size={14} className="text-sky-500" />{" "}
+                    <Award size={14} className="text-sapphire" />{" "}
                     {profile.yearsExperience}+ years exporting
                   </span>
                 ) : null}
                 {profile.languages && profile.languages.length > 0 && (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-black/5 px-4 py-2 text-sm font-semibold">
-                    <Globe size={14} className="text-sky-500" />{" "}
+                    <Globe size={14} className="text-sapphire" />{" "}
                     {profile.languages.join(" · ")}
                   </span>
                 )}
@@ -172,7 +167,7 @@ export default function TeamProfileClient({
                     {c.flag ? (
                       <span className="text-base leading-none">{c.flag}</span>
                     ) : (
-                      <MapPin size={14} className="text-sky-500" />
+                      <MapPin size={14} className="text-sapphire" />
                     )}
                     {c.country}
                   </span>
@@ -190,7 +185,7 @@ export default function TeamProfileClient({
                     href={wa}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-600 transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-700 text-white font-bold text-sm hover:bg-emerald-800 transition-colors"
                   >
                     <MessageCircle size={16} /> Message me on WhatsApp
                   </a>
@@ -216,7 +211,7 @@ export default function TeamProfileClient({
                         rel="noopener noreferrer me"
                         aria-label={`${firstName} on ${s.label}`}
                         title={s.label}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/5 text-zinc-700 hover:bg-black hover:text-white transition-colors"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/5 text-zinc-700 hover:bg-sapphire hover:text-white transition-colors"
                       >
                         <SocialIcon platform={s.key} size={17} />
                       </a>
@@ -224,7 +219,7 @@ export default function TeamProfileClient({
                   ))}
                 </ul>
               )}
-              <p className="text-xs text-zinc-400 mt-5">
+              <p className="text-xs text-zinc-500 mt-5">
                 Backed by Providence Auto — a global vehicle sourcing &amp;
                 export group with our own teams in seven countries.
               </p>
@@ -232,7 +227,7 @@ export default function TeamProfileClient({
 
             {/* Portrait */}
             <Reveal immediate scale={0.96} delay={0.1} className="relative">
-              <div className="aspect-[4/5] rounded-[2.5rem] overflow-hidden bg-zinc-100 border border-black/[0.07] shadow-[0_40px_100px_rgba(0,0,0,0.12)]">
+              <div className="aspect-[4/5] rounded-[2rem] overflow-hidden bg-zinc-100 border border-black/[0.07] shadow-[0_24px_50px_-28px_rgba(0,0,0,0.28)]">
                 {profile.photoUrl ? (
                   // biome-ignore lint/performance/noImgElement: R2-hosted portrait, no next/image loader configured
                   <img
@@ -256,11 +251,11 @@ export default function TeamProfileClient({
             <Reveal
               as="h2"
               y={20}
-              className="text-2xl md:text-3xl font-bold tracking-tight mb-6"
+              className="text-3xl font-bold tracking-tighter text-balance md:text-4xl mb-6"
             >
               Who you're dealing with
             </Reveal>
-            <div className="space-y-5 text-zinc-600 text-lg font-light leading-relaxed">
+            <div className="space-y-5 text-zinc-600 text-lg leading-relaxed">
               {bioParagraphs.map((p, i) => (
                 <Reveal key={i} as="p" y={16} delay={0.05 * i}>
                   {p}
@@ -281,7 +276,7 @@ export default function TeamProfileClient({
             <Reveal
               as="h2"
               y={20}
-              className="text-2xl md:text-3xl font-bold tracking-tight mb-10"
+              className="text-3xl font-bold tracking-tighter text-balance md:text-4xl mb-10"
             >
               What I'm good at
             </Reveal>
@@ -293,15 +288,15 @@ export default function TeamProfileClient({
                     key={i}
                     y={20}
                     delay={0.05 * i}
-                    className="group rounded-[2rem] border border-black/[0.07] bg-white p-6 shadow-sm hover:shadow-md transition-shadow"
+                    className="border-t border-black/15 pt-5"
                   >
-                    <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-black text-white">
+                    <div className="mb-4 text-sapphire">
                       <Icon size={20} />
                     </div>
                     <h3 className="font-bold text-lg tracking-tight mb-2">
                       {e.title}
                     </h3>
-                    <p className="text-zinc-500 text-sm font-light leading-relaxed">
+                    <p className="text-[0.9375rem] leading-relaxed text-zinc-600">
                       {e.desc}
                     </p>
                   </Reveal>
@@ -317,7 +312,7 @@ export default function TeamProfileClient({
             <Reveal
               as="h2"
               y={20}
-              className="text-2xl md:text-3xl font-bold tracking-tight mb-3"
+              className="text-3xl font-bold tracking-tighter text-balance md:text-4xl mb-3"
             >
               Where I export from
             </Reveal>
@@ -325,7 +320,7 @@ export default function TeamProfileClient({
               as="p"
               y={16}
               delay={0.05}
-              className="text-zinc-500 font-light mb-10 max-w-xl"
+              className="text-zinc-500 mb-10 max-w-xl"
             >
               The markets I know inside out — and the edge I bring in each one.
             </Reveal>
@@ -344,7 +339,7 @@ export default function TeamProfileClient({
                     <h3 className="font-bold text-lg tracking-tight mb-1">
                       {c.country}
                     </h3>
-                    <p className="text-zinc-500 text-sm font-light leading-relaxed">
+                    <p className="text-[0.9375rem] leading-relaxed text-zinc-600">
                       {c.note}
                     </p>
                   </div>
@@ -357,13 +352,13 @@ export default function TeamProfileClient({
         {/* ── TRACK RECORD ─────────────────────────────────────── */}
         {profile.trackRecord && profile.trackRecord.length > 0 && (
           <section className="py-16 px-4 max-w-5xl mx-auto w-full">
-            <Reveal className="grid grid-cols-1 sm:grid-cols-3 gap-6 rounded-[2.5rem] pa-lacquer text-white p-10">
+            <Reveal className="grid grid-cols-1 sm:grid-cols-3 gap-6 rounded-[2rem] pa-lacquer text-white p-10">
               {profile.trackRecord.slice(0, 3).map((s, i) => (
                 <div key={i} className="text-center">
                   <div className="text-4xl md:text-5xl font-bold tracking-tighter mb-2">
                     {s.value}
                   </div>
-                  <div className="text-zinc-400 text-sm font-medium uppercase tracking-wider">
+                  <div className="text-sm font-medium text-zinc-300">
                     {s.label}
                   </div>
                 </div>
@@ -378,7 +373,7 @@ export default function TeamProfileClient({
             <Reveal
               as="h2"
               y={20}
-              className="text-2xl md:text-3xl font-bold tracking-tight mb-3"
+              className="text-3xl font-bold tracking-tighter text-balance md:text-4xl mb-3"
             >
               Cars I'm exporting right now
             </Reveal>
@@ -386,7 +381,7 @@ export default function TeamProfileClient({
               as="p"
               y={16}
               delay={0.05}
-              className="text-zinc-500 font-light mb-10 max-w-xl"
+              className="text-zinc-500 mb-10 max-w-xl"
             >
               A hand-picked selection from my current stock. Ask me about any of
               them.
@@ -423,12 +418,10 @@ export default function TeamProfileClient({
                       )}
                     </div>
                     <div className="mt-4 px-1">
-                      <h3 className="font-bold text-black tracking-tight group-hover:text-sky-500 transition-colors line-clamp-1">
+                      <h3 className="font-bold text-black tracking-tight group-hover:text-sapphire transition-colors line-clamp-1">
                         {title}
                       </h3>
-                      <p className="text-zinc-400 text-sm font-light">
-                        {car.year || ""}
-                      </p>
+                      <p className="text-zinc-500 text-sm">{car.year || ""}</p>
                     </div>
                   </Link>
                 );
@@ -443,7 +436,7 @@ export default function TeamProfileClient({
             <Reveal
               as="h2"
               y={20}
-              className="text-2xl md:text-3xl font-bold tracking-tight mb-10"
+              className="text-3xl font-bold tracking-tighter text-balance md:text-4xl mb-10"
             >
               Clients I've helped
             </Reveal>
@@ -455,7 +448,7 @@ export default function TeamProfileClient({
                   delay={0.05 * i}
                   className="rounded-[2rem] border border-black/[0.07] bg-white p-6 shadow-sm flex flex-col"
                 >
-                  <Quote size={24} className="text-sky-500 mb-3" />
+                  <Quote size={24} className="text-sapphire mb-3" />
                   <div className="flex gap-0.5 mb-3">
                     {Array.from({ length: t.rating || 5 }).map((_, s) => (
                       <Star
@@ -468,7 +461,7 @@ export default function TeamProfileClient({
                   {t.title && (
                     <p className="font-bold tracking-tight mb-2">{t.title}</p>
                   )}
-                  <p className="text-zinc-500 text-sm font-light leading-relaxed flex-1">
+                  <p className="text-[0.9375rem] leading-relaxed text-zinc-600 flex-1">
                     {t.text}
                   </p>
                   <p className="mt-4 text-sm font-semibold text-zinc-900">
@@ -486,7 +479,7 @@ export default function TeamProfileClient({
             <Reveal
               as="h2"
               y={20}
-              className="text-3xl md:text-5xl font-bold tracking-tighter mb-4"
+              className="text-balance text-3xl md:text-5xl font-bold tracking-tighter mb-4"
             >
               Work with {firstName} directly
             </Reveal>
@@ -494,7 +487,7 @@ export default function TeamProfileClient({
               as="p"
               y={16}
               delay={0.05}
-              className="text-zinc-500 text-lg font-light"
+              className="text-zinc-500 text-lg"
             >
               This form comes straight to me — no queue, no handoffs. Tell me
               what you're looking for and I'll come back with real options and a
@@ -504,7 +497,7 @@ export default function TeamProfileClient({
           <div className="w-full max-w-3xl mx-auto">
             <Suspense
               fallback={
-                <div className="h-[550px] flex items-center justify-center text-zinc-400">
+                <div className="h-[550px] flex items-center justify-center text-zinc-500">
                   Loading form…
                 </div>
               }
@@ -521,10 +514,10 @@ export default function TeamProfileClient({
         <footer className="border-t border-black/5 py-10 px-4">
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500">
             <p className="font-semibold text-zinc-900">Providence Auto</p>
-            <p className="font-light">Global vehicle sourcing &amp; export.</p>
+            <p className="">Global vehicle sourcing &amp; export.</p>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 font-semibold text-zinc-900 hover:text-sky-500 transition-colors"
+              className="inline-flex items-center gap-1.5 font-semibold text-zinc-900 hover:text-sapphire transition-colors"
             >
               Visit providenceauto.co.uk <ArrowRight size={14} />
             </Link>

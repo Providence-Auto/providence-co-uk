@@ -179,13 +179,13 @@ export default async function LatestNewsIndexPage() {
           <MinimalHeader />
 
           {/* ── HERO ─────────────────────────────────── */}
-          <section className="px-6 pt-36 md:pt-40 pb-10 max-w-5xl mx-auto text-center">
+          <section className="px-6 pt-32 pb-10 max-w-5xl mx-auto text-center">
             <Reveal
               as="p"
               immediate
               y={16}
               duration={0.6}
-              className="text-sm font-bold tracking-[0.3em] text-zinc-400 uppercase mb-5"
+              className="text-sm font-medium text-zinc-600 mb-5"
             >
               Automotive News
             </Reveal>
@@ -194,7 +194,7 @@ export default async function LatestNewsIndexPage() {
               immediate
               y={20}
               duration={0.8}
-              className="text-4xl md:text-6xl font-bold tracking-tighter leading-[1.1] mb-6"
+              className="text-balance text-4xl md:text-5xl font-bold tracking-tighter leading-[1.1] mb-6"
             >
               The industry,
               <br className="hidden md:block" /> read properly.
@@ -204,7 +204,7 @@ export default async function LatestNewsIndexPage() {
               y={16}
               delay={0.1}
               duration={0.6}
-              className="text-xl text-zinc-500 font-light max-w-2xl mx-auto"
+              className="text-xl text-zinc-500 max-w-2xl mx-auto"
             >
               New model launches, manufacturer moves, auction records, market
               data and the tax changes that decide what a car really costs
@@ -218,7 +218,7 @@ export default async function LatestNewsIndexPage() {
                 y={12}
                 delay={0.2}
                 duration={0.5}
-                className="mt-6 text-xs font-medium tracking-wide text-zinc-400"
+                className="mt-6 text-xs font-medium tracking-wide text-zinc-500"
               >
                 Last updated{" "}
                 <time dateTime={latestDate}>{formatDate(latestDate)}</time>
@@ -241,7 +241,7 @@ export default async function LatestNewsIndexPage() {
                   <Link
                     key={c.slug}
                     href={`${NEWS_CATEGORY_BASE_PATH}/${c.slug}`}
-                    className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-zinc-600 transition-colors hover:border-sky-500/40 hover:text-sky-600"
+                    className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-zinc-600 transition-colors hover:border-sapphire/40 hover:text-sapphire"
                   >
                     {c.chip}
                   </Link>
@@ -268,19 +268,19 @@ export default async function LatestNewsIndexPage() {
                     className="h-56 md:h-full w-full object-cover"
                   />
                   <div className="p-8 md:p-10 flex flex-col justify-center">
-                    <p className="text-xs font-bold tracking-[0.2em] uppercase text-sky-600 mb-3">
+                    <p className="text-sm font-semibold text-sapphire mb-3">
                       {lead.category} &middot;{" "}
                       <time dateTime={lead.publishDate}>
                         {formatDate(lead.publishDate)}
                       </time>
                     </p>
-                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-black group-hover:text-sky-600 transition-colors mb-3">
+                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-black group-hover:text-sapphire transition-colors mb-3">
                       {lead.title}
                     </h2>
-                    <p className="text-zinc-500 font-light leading-relaxed mb-5">
+                    <p className="text-zinc-500 leading-relaxed mb-5">
                       {lead.excerpt}
                     </p>
-                    <span className="inline-flex items-center gap-2 text-sm font-bold text-sky-600">
+                    <span className="inline-flex items-center gap-2 text-sm font-bold text-sapphire">
                       Read the story
                       <ArrowRight
                         size={15}
@@ -297,11 +297,11 @@ export default async function LatestNewsIndexPage() {
           {hasUpcomingSection && (
             <section
               id="upcoming-cars"
-              className="px-6 max-w-6xl mx-auto mb-16 scroll-mt-28"
+              className="mx-auto max-w-[88rem] px-6 mb-16 scroll-mt-28"
             >
               <Reveal y={20} duration={0.5} className="mb-8">
                 <div className="flex items-center gap-4 mb-4">
-                  <p className="flex shrink-0 items-center gap-2 text-xs font-bold tracking-[0.3em] text-sky-600 uppercase">
+                  <p className="flex shrink-0 items-center gap-2 text-sm font-semibold text-sapphire">
                     <CalendarClock size={14} /> Upcoming cars
                   </p>
                   <div className="flex-1 h-px bg-black/5" />
@@ -309,7 +309,7 @@ export default async function LatestNewsIndexPage() {
                 <h2 className="text-2xl md:text-3xl font-bold tracking-tighter text-black mb-2">
                   Upcoming cars &amp; new model releases
                 </h2>
-                <p className="text-zinc-500 font-light leading-relaxed max-w-2xl">
+                <p className="text-zinc-500 leading-relaxed max-w-2xl">
                   Models that have been announced but aren&rsquo;t on sale yet.
                   Register interest now and we&rsquo;ll come back with a landed
                   cost for your country as soon as specification and pricing are
@@ -318,7 +318,7 @@ export default async function LatestNewsIndexPage() {
               </Reveal>
 
               {upcomingCars.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {upcomingCars.map((car, i) => (
                     <UpcomingCarCard key={car._id} car={car} index={i} />
                   ))}
@@ -335,12 +335,12 @@ export default async function LatestNewsIndexPage() {
                     duration={0.5}
                     className="flex items-center gap-4 mb-5"
                   >
-                    <p className="text-xs font-bold tracking-[0.3em] text-zinc-400 uppercase shrink-0">
+                    <p className="text-sm font-medium text-zinc-500 shrink-0">
                       Latest launch reporting
                     </p>
                     <div className="flex-1 h-px bg-black/5" />
                   </Reveal>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {releaseArticles.map((article, i) => (
                       <NewsCard
                         key={article.slug}
@@ -358,7 +358,7 @@ export default async function LatestNewsIndexPage() {
                 <Reveal y={16} duration={0.5} className="mt-8">
                   <Link
                     href={`${NEWS_CATEGORY_BASE_PATH}/releases`}
-                    className="group inline-flex items-center gap-2 text-sm font-bold text-sky-600 hover:text-sky-700 transition-colors"
+                    className="group inline-flex items-center gap-2 text-sm font-bold text-sapphire hover:text-sapphire-deep transition-colors"
                   >
                     All new car releases
                     <ArrowRight
@@ -373,18 +373,18 @@ export default async function LatestNewsIndexPage() {
 
           {/* ── MORE STORIES ─────────────────────────── */}
           {rest.length > 0 && (
-            <section className="px-6 max-w-6xl mx-auto pb-12">
+            <section className="mx-auto max-w-[88rem] px-6 pb-12">
               <Reveal
                 y={20}
                 duration={0.5}
                 className="flex items-center gap-4 mb-6"
               >
-                <p className="text-xs font-bold tracking-[0.3em] text-zinc-400 uppercase shrink-0">
+                <p className="text-sm font-medium text-zinc-500 shrink-0">
                   More stories
                 </p>
                 <div className="flex-1 h-px bg-black/5" />
               </Reveal>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {rest.map((article, i) => (
                   <NewsCard key={article.slug} article={article} index={i} />
                 ))}
@@ -400,7 +400,7 @@ export default async function LatestNewsIndexPage() {
                 duration={0.5}
                 className="flex items-center gap-4 mb-6"
               >
-                <p className="text-xs font-bold tracking-[0.3em] text-zinc-400 uppercase shrink-0">
+                <p className="text-sm font-medium text-zinc-500 shrink-0">
                   Browse by topic
                 </p>
                 <div className="flex-1 h-px bg-black/5" />
@@ -416,19 +416,19 @@ export default async function LatestNewsIndexPage() {
                   >
                     <Link
                       href={`${NEWS_CATEGORY_BASE_PATH}/${c.slug}`}
-                      className="group flex h-full items-start justify-between gap-4 rounded-[1.5rem] border border-black/8 bg-zinc-50 px-6 py-5 transition-colors hover:border-sky-500/25"
+                      className="group flex h-full items-start justify-between gap-4 rounded-[1.5rem] border border-black/8 bg-zinc-50 px-6 py-5 transition-colors hover:border-sapphire/25"
                     >
                       <div>
-                        <p className="text-base font-bold tracking-tight text-black group-hover:text-sky-600 transition-colors mb-1">
+                        <p className="text-base font-bold tracking-tight text-black group-hover:text-sapphire transition-colors mb-1">
                           {c.h1}
                         </p>
-                        <p className="text-sm text-zinc-500 font-light leading-relaxed">
+                        <p className="text-sm text-zinc-500 leading-relaxed">
                           {c.blurb}
                         </p>
                       </div>
                       <ArrowRight
                         size={16}
-                        className="mt-1 shrink-0 text-zinc-400 group-hover:translate-x-1 group-hover:text-sky-600 transition-feedback"
+                        className="mt-1 shrink-0 text-zinc-500 group-hover:translate-x-1 group-hover:text-sapphire transition-feedback"
                       />
                     </Link>
                   </Reveal>
@@ -442,17 +442,17 @@ export default async function LatestNewsIndexPage() {
             <Reveal y={20} duration={0.6}>
               <Link
                 href={BLOG_BASE_PATH}
-                className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[1.75rem] border border-black/8 bg-zinc-50 px-7 py-6 transition-colors hover:border-sky-500/25"
+                className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[1.75rem] border border-black/8 bg-zinc-50 px-7 py-6 transition-colors hover:border-sapphire/25"
               >
                 <div>
-                  <p className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-400 mb-1.5">
+                  <p className="text-sm font-semibold text-sapphire mb-1.5">
                     Looking for the how-to?
                   </p>
                   <p className="text-lg font-bold tracking-tight text-black">
                     Our import guides cover every country we export from
                   </p>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-sky-600">
+                <span className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-sapphire">
                   Browse the guides
                   <ArrowRight
                     size={15}
@@ -465,7 +465,7 @@ export default async function LatestNewsIndexPage() {
 
           {/* ── FEED ─────────────────────────────────── */}
           <section className="px-6 max-w-3xl mx-auto pb-8">
-            <p className="text-center text-xs text-zinc-400 font-light">
+            <p className="text-center text-xs text-zinc-500">
               <Clock size={11} className="inline mr-1.5 -mt-0.5" />
               Updated as stories break.{" "}
               <a

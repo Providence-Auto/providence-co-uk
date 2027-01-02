@@ -10,7 +10,7 @@ export default function TableOfContents({ items }: { items: BlogTocItem[] }) {
       aria-label="On this page"
       className="hidden lg:block sticky top-28 self-start"
     >
-      <p className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-400 mb-4">
+      <p className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-500 mb-4">
         On this page
       </p>
       <ul className="space-y-2.5 border-l border-black/10 pl-4">
@@ -18,7 +18,7 @@ export default function TableOfContents({ items }: { items: BlogTocItem[] }) {
           <li key={item.id}>
             <a
               href={`#${item.id}`}
-              className="block text-sm font-light text-zinc-500 hover:text-sky-600 transition-colors leading-snug"
+              className="block text-sm text-zinc-500 hover:text-sapphire transition-colors leading-snug"
             >
               {item.label}
             </a>

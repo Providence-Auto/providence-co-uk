@@ -125,7 +125,7 @@ export function TaxComparison() {
                   type="button"
                   onClick={() => setCars(cars.filter((c) => c.key !== key))}
                   aria-label={`Remove car ${i + 1}`}
-                  className="flex h-11 w-11 items-center justify-center rounded-full text-zinc-400 transition-feedback hover:bg-zinc-100 hover:text-black active:scale-95"
+                  className="flex h-11 w-11 items-center justify-center rounded-full text-zinc-500 transition-feedback hover:bg-zinc-100 hover:text-black active:scale-95"
                 >
                   <X size={18} aria-hidden />
                 </button>

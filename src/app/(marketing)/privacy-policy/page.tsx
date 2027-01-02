@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/seo";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import JsonLd from "@/components/JsonLd";
 import MinimalHeader from "@/components/MinimalHeader";
 import { OFFICE_COUNTRIES_SENTENCE } from "@/config/countries";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 const SITE = "https://www.providenceauto.co.uk";
 const PATH = "/privacy-policy";
@@ -155,7 +155,7 @@ function Section({
       <h2 className="text-2xl font-semibold tracking-tight text-black sm:text-3xl">
         {title}
       </h2>
-      <div className="mt-5 space-y-4 text-base font-light leading-relaxed text-zinc-700">
+      <div className="mt-5 space-y-4 text-base leading-relaxed text-zinc-700">
         {children}
       </div>
     </section>
@@ -192,11 +192,11 @@ export default function PrivacyPolicyPage() {
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
           Privacy policy
         </h1>
-        <p className="mt-3 text-sm font-light text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-500">
           Last updated <time dateTime={UPDATED_ISO}>{UPDATED_LABEL}</time>
         </p>
 
-        <p className="mt-8 text-lg font-light leading-relaxed text-zinc-700">
+        <p className="mt-8 text-lg leading-relaxed text-zinc-700">
           Providence Trading Limited, trading as Providence Auto, collects the
           details you give us when you send an inquiry, open an account or
           import a car, and uses them to answer you and run your import. This

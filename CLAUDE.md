@@ -279,8 +279,8 @@ equivalents) or the inquiry form. Everything else that asks the reader to act
 — is a **secondary CTA**, and there is exactly one treatment for it.
 
 **Use `<SecondaryCTA>`** (`src/components/SecondaryCTA.tsx`), which applies the
-`.pa-cta-secondary` surface defined in `globals.css`: a sky→violet accent bar,
-a tinted wash and a coloured lift shadow. Do not hand-roll another bordered
+`.pa-cta-secondary` surface defined in `globals.css`: a silver wash, a
+sapphire hairline and a soft lift shadow. Do not hand-roll another bordered
 `bg-zinc-50` panel — that is what the surrounding prose cards already look
 like, so a secondary CTA built that way reads as body content and is skipped.
 That is the exact failure this style was introduced to fix.
@@ -409,6 +409,26 @@ run it through `car-imagery-checklist.md` at the repo root. The short version:
 - **A visible number plate must match the page's country, or be removed** —
   dealer placards, trade plates and background cars included. Remove one with
   `scripts/blur-plate.mjs`, on every size of the image.
+
+### The look: one accent, one opening, sections that fit a laptop
+
+Agreed on the homepage and applied to the whole public site on 2027-01-02:
+
+- **One accent: sapphire** (`--color-sapphire`, `-deep` for its hover,
+  `-light` on black). Selected states, links and icons use it; primary buttons
+  stay black (`.pa-gloss`), or `.pa-chrome` on a black section. No purple,
+  sky blue or amber as decoration, no gradient text, no glow blobs, no glass.
+- **A landing page opens with `<PageHero>`** (words left, one clean photo right;
+  `compact` when the opening also holds a country picker). **Nothing is laid
+  over a photograph** — no wash, text or colour. Its alt text and focal point
+  live in `src/config/hero-photos.ts`.
+- **A heading and its content fit one laptop screen (1536×730)** wherever the
+  content allows: lists of equal items go in one or two rows of columns, never a
+  tall single column. `cardColumns()` (`src/lib/card-columns.ts`) picks the
+  columns so no card is left alone on the last row; `<ValueProps>` is the
+  reasons-to-import block.
+- **Text is at least 12 px and 4.5:1**: `zinc-500` or darker on white,
+  `zinc-400` or lighter on black. Labels are sentence case, not spaced capitals.
 
 ### Motion and interaction: read the rule book first
 

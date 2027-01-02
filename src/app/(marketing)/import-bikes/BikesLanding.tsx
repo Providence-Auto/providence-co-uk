@@ -31,8 +31,8 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getLiveVehicles } from "@/actions/spec-actions";
-import GradientMesh from "@/components/GradientMesh";
 import MinimalHeader from "@/components/MinimalHeader";
+import PageHero from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import SecondaryCTA from "@/components/SecondaryCTA";
 import SectionRule from "@/components/SectionRule";
@@ -460,93 +460,59 @@ export default function BikesLanding({
           <MinimalHeader />
 
           {/* ── HERO: the H1, the direct answer, the country picker ── */}
-          <section className="relative min-h-screen flex flex-col justify-center items-center px-6 pt-28 pb-16 bg-white overflow-hidden">
-            <GradientMesh image={HERO_IMAGE} overlay="spotlight" />
-            <div className="relative z-10 text-center max-w-5xl mx-auto flex flex-col items-center">
-              <Reveal
-                immediate
-                as="h1"
-                y={30}
-                scale={0.95}
-                delay={0.15}
-                duration={1}
-                className="pa-headline-gradient text-4xl md:text-7xl font-bold tracking-tighter mb-8 leading-[1.05] [filter:drop-shadow(0_0_10px_rgba(255,255,255,0.95))_drop-shadow(0_0_28px_rgba(255,255,255,0.85))]"
-              >
-                {where ? (
-                  <>
-                    Import bikes{where},{" "}
-                    <span className="text-zinc-400">
-                      from Honda to Harley and everything in between.
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    Import bikes from Honda to Harley,{" "}
-                    <span className="text-zinc-400">
-                      and everything in between.
-                    </span>
-                  </>
-                )}
-              </Reveal>
-              <Reveal
-                immediate
-                as="p"
-                y={20}
-                delay={0.29}
-                duration={0.8}
-                className="pa-text-scrim text-lg md:text-2xl text-zinc-700 font-light tracking-tight mb-10 max-w-3xl"
-              >
-                {answer}
-              </Reveal>
-              <Reveal immediate y={20} delay={0.34} duration={0.8}>
-                <BikeDestinationChips
-                  destinations={featuredBikeDestinations().map(
-                    toBikeDestination,
-                  )}
-                />
-              </Reveal>
-              <Reveal
-                immediate
-                y={20}
-                delay={0.4}
-                duration={0.8}
-                className="mt-10"
-              >
-                <QuoteButton label="See your landed figure" />
-              </Reveal>
-              <Reveal
-                immediate
-                as="ul"
-                y={12}
-                delay={0.5}
-                duration={0.8}
-                className="pa-text-scrim mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-zinc-600"
-              >
-                {PROOF.map((item) => (
-                  <li key={item} className="flex items-center gap-2">
-                    <Check
-                      size={14}
-                      strokeWidth={3}
-                      className="text-sky-500"
-                      aria-hidden="true"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </Reveal>
+          <PageHero
+            compact
+            title={
+              where ? (
+                <>
+                  Import bikes{where},{" "}
+                  <span className="text-zinc-500">
+                    from Honda to Harley and everything in between.
+                  </span>
+                </>
+              ) : (
+                <>
+                  Import bikes from Honda to Harley,{" "}
+                  <span className="text-zinc-500">
+                    and everything in between.
+                  </span>
+                </>
+              )
+            }
+            intro={answer}
+            image={HERO_IMAGE}
+          >
+            <BikeDestinationChips
+              destinations={featuredBikeDestinations().map(toBikeDestination)}
+            />
+            <div className="mt-6">
+              <QuoteButton label="See your landed figure" />
             </div>
-          </section>
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-600">
+              {PROOF.map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <Check
+                    size={14}
+                    strokeWidth={3}
+                    className="text-sapphire"
+                    aria-hidden="true"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </PageHero>
 
           {/* ── THE CHOSEN COUNTRY: rises in under the hero ── */}
           <BikeDestinationPanel />
 
           {/* ── THE SOURCE COUNTRY'S FACTS (source pages only) ── */}
           {source && (
-            <section className="py-20 md:py-28 px-6 bg-white border-t border-black/5">
+            <section className="py-16 md:py-20 px-6 bg-white border-t border-black/5">
               <div className="max-w-4xl mx-auto">
                 <Reveal y={24} duration={0.7} className="mb-10">
                   <SectionRule align="left" />
-                  <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+                  <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                     Import bikes from {source.country}: the route at a glance
                   </h2>
                 </Reveal>
@@ -556,7 +522,7 @@ export default function BikesLanding({
                       <th className="py-4 pr-6 font-bold text-black align-top">
                         Loading ports
                       </th>
-                      <td className="py-4 text-zinc-600 font-light">
+                      <td className="py-4 text-zinc-600">
                         {source.logistics.ports.join(", ")}
                       </td>
                     </tr>
@@ -564,7 +530,7 @@ export default function BikesLanding({
                       <th className="py-4 pr-6 font-bold text-black align-top">
                         Sea transit
                       </th>
-                      <td className="py-4 text-zinc-600 font-light">
+                      <td className="py-4 text-zinc-600">
                         {source.logistics.transit}
                       </td>
                     </tr>
@@ -573,7 +539,7 @@ export default function BikesLanding({
                         <th className="py-4 pr-6 font-bold text-black align-top">
                           Makes built in {source.country}
                         </th>
-                        <td className="py-4 text-zinc-600 font-light">
+                        <td className="py-4 text-zinc-600">
                           {sourceMakes.join(", ")}
                         </td>
                       </tr>
@@ -582,7 +548,7 @@ export default function BikesLanding({
                       <th className="py-4 pr-6 font-bold text-black align-top">
                         Exporter of record
                       </th>
-                      <td className="py-4 text-zinc-600 font-light">
+                      <td className="py-4 text-zinc-600">
                         Our own office in {source.country}
                       </td>
                     </tr>
@@ -593,13 +559,13 @@ export default function BikesLanding({
           )}
 
           {/* ── WHO IT IS FOR: one proposition, three second lines ── */}
-          <section className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-t border-black/5">
+          <section className="py-16 md:py-20 px-6 bg-[#FAFAFA] border-t border-black/5">
             <div className="max-w-6xl mx-auto">
               <Reveal y={24} duration={0.7} className="max-w-3xl mb-12">
                 <SectionRule align="left" />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                   Stock a showroom, serve a fleet or ride your own,{" "}
-                  <span className="text-zinc-400">and import it direct.</span>
+                  <span className="text-zinc-500">and import it direct.</span>
                 </h2>
               </Reveal>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -614,7 +580,7 @@ export default function BikesLanding({
                     <h3 className="text-xl md:text-2xl font-bold tracking-tight text-black mb-4">
                       {audience.title}
                     </h3>
-                    <p className="text-base text-zinc-600 font-light leading-relaxed">
+                    <p className="text-base text-zinc-600 leading-relaxed">
                       {audience.body}
                     </p>
                   </Reveal>
@@ -624,18 +590,18 @@ export default function BikesLanding({
           </section>
 
           {/* ── WHAT EVERY IMPORT INCLUDES: the four pillars ── */}
-          <section className="py-20 md:py-28 px-6 bg-white">
+          <section className="py-16 md:py-20 px-6 bg-white">
             <div className="max-w-6xl mx-auto">
               <Reveal y={24} duration={0.7} className="max-w-3xl mb-12">
                 <SectionRule align="left" />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                   Every bike you import comes with one landed figure,{" "}
-                  <span className="text-zinc-400">
+                  <span className="text-zinc-500">
                     the paperwork and a named consultant.
                   </span>
                 </h2>
               </Reveal>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
                 {INCLUDED.map((item, index) => {
                   const Icon = item.icon;
                   return (
@@ -644,17 +610,15 @@ export default function BikesLanding({
                       y={24}
                       delay={(index % 3) * 0.06}
                       duration={0.6}
-                      className="group relative overflow-hidden rounded-[2rem] border border-black/5 bg-[#FAFAFA] p-8 transition-feedback hover:border-black/10 hover:bg-white hover:shadow-[0_20px_40px_rgba(0,0,0,0.05)]"
+                      className="border-t border-black/15 pt-5"
                     >
-                      <div className="mb-6 inline-flex rounded-2xl border border-black/10 bg-black/5 p-3 transition-colors duration-500 group-hover:border-black group-hover:bg-black">
-                        <Icon
-                          size={24}
-                          strokeWidth={1.75}
-                          className="text-sky-500 transition-colors duration-500 group-hover:text-white"
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <p className="text-base text-zinc-600 font-light leading-relaxed">
+                      <Icon
+                        size={24}
+                        strokeWidth={1.75}
+                        className="mb-4 text-sapphire"
+                        aria-hidden="true"
+                      />
+                      <p className="text-base text-zinc-600 leading-relaxed">
                         <strong className="font-bold text-black">
                           {item.title}
                         </strong>{" "}
@@ -673,45 +637,47 @@ export default function BikesLanding({
           {/* ── THE RANGES, as pitched, with photo cards that fill the form ── */}
           <section
             id="models"
-            className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-t border-black/5 scroll-mt-24"
+            className="py-16 md:py-20 px-6 bg-[#FAFAFA] border-t border-black/5 scroll-mt-24"
           >
             <div className="max-w-6xl mx-auto space-y-6">
               <Reveal
                 y={24}
                 duration={0.6}
-                className="rounded-[2rem] border border-black/5 bg-white p-8 md:p-12"
+                className="grid items-center gap-8 rounded-[2rem] border border-black/5 bg-white p-7 md:p-9 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12"
               >
-                <SectionRule align="left" />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black mb-6">
-                  Heritage, sport and adventure,{" "}
-                  <span className="text-zinc-400">
-                    from American cruisers to proven adventure machines.
-                  </span>
-                </h2>
-                <p className="text-lg text-zinc-600 font-light leading-relaxed max-w-3xl mb-8">
-                  Few names carry the weight of Harley-Davidson. Its American
-                  cruisers deliver the sound, presence and open-road character
-                  that riders around the world still ask for. Alongside them,
-                  you can import established marques like BMW, Ducati, MV Agusta
-                  and many others.
-                </p>
+                <div>
+                  <SectionRule align="left" />
+                  <h2 className="mb-5 text-3xl font-bold tracking-tighter text-balance text-black md:text-4xl">
+                    Heritage, sport and adventure,{" "}
+                    <span className="text-zinc-500">
+                      from American cruisers to proven adventure machines.
+                    </span>
+                  </h2>
+                  <p className="text-base leading-relaxed text-zinc-600">
+                    Few names carry the weight of Harley-Davidson. Its American
+                    cruisers deliver the sound, presence and open-road character
+                    that riders around the world still ask for. Alongside them,
+                    you can import established marques like BMW, Ducati, MV
+                    Agusta and many others.
+                  </p>
+                </div>
                 <BikeModelCards cards={HERITAGE_CARDS} />
               </Reveal>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.8fr_1.2fr]">
                 <Reveal
                   y={24}
                   duration={0.6}
-                  className="rounded-[2rem] border border-black/5 bg-white p-8 md:p-10"
+                  className="rounded-[2rem] border border-black/5 bg-white p-7 md:p-9"
                 >
                   <SectionRule align="left" />
-                  <h2 className="text-2xl md:text-4xl font-bold tracking-tighter text-black mb-5">
+                  <h2 className="mb-4 text-2xl font-bold tracking-tighter text-balance text-black md:text-3xl">
                     Urban mobility that is efficient, agile,{" "}
-                    <span className="text-zinc-400">
+                    <span className="text-zinc-500">
                       and built for the daily commute.
                     </span>
                   </h2>
-                  <p className="text-base text-zinc-600 font-light leading-relaxed mb-5">
+                  <p className="text-base text-zinc-600 leading-relaxed mb-5">
                     City riders want economy, comfort and easy handling, and
                     these models deliver:
                   </p>
@@ -722,22 +688,24 @@ export default function BikesLanding({
                   y={24}
                   delay={0.06}
                   duration={0.6}
-                  className="rounded-[2rem] border border-black/5 pa-lacquer text-white p-8 md:p-10"
+                  className="grid items-center gap-7 rounded-[2rem] pa-lacquer p-7 text-white md:p-9 lg:grid-cols-2"
                 >
-                  <span
-                    aria-hidden
-                    className="mb-6 block h-0.5 w-12 rounded-full bg-gradient-to-r from-white via-steel via-60% to-racing"
-                  />
-                  <h2 className="text-2xl md:text-4xl font-bold tracking-tighter mb-5">
-                    The future is now,{" "}
-                    <span className="text-white/50">
-                      and electric riding is arriving.
-                    </span>
-                  </h2>
-                  <p className="text-base text-white/70 font-light leading-relaxed mb-6">
-                    Limited stock available for LiveWire, the electric
-                    motorcycle brand born from Harley-Davidson heritage.
-                  </p>
+                  <div>
+                    <span
+                      aria-hidden
+                      className="mb-6 block h-0.5 w-12 rounded-full bg-gradient-to-r from-white via-steel via-60% to-racing"
+                    />
+                    <h2 className="mb-4 text-2xl font-bold tracking-tighter text-balance md:text-3xl">
+                      The future is now,{" "}
+                      <span className="text-silver/70">
+                        and electric riding is arriving.
+                      </span>
+                    </h2>
+                    <p className="text-base leading-relaxed text-white/75">
+                      Limited stock available for LiveWire, the electric
+                      motorcycle brand born from Harley-Davidson heritage.
+                    </p>
+                  </div>
                   <BikeModelCards
                     cards={ELECTRIC_CARDS}
                     className="grid grid-cols-1"
@@ -746,7 +714,7 @@ export default function BikesLanding({
               </div>
 
               <Reveal y={16} duration={0.6}>
-                <p className="text-base text-zinc-500 font-light leading-relaxed text-center max-w-4xl mx-auto pt-4">
+                <p className="text-base text-zinc-500 leading-relaxed text-center max-w-4xl mx-auto pt-4">
                   You can import any make, including {MAKES_SENTENCE}.
                 </p>
               </Reveal>
@@ -755,11 +723,11 @@ export default function BikesLanding({
 
           {/* ── THE LIVE BIKE LISTINGS ───────────────────── */}
           {bikes.length > 0 && (
-            <section className="py-20 md:py-28 px-6 bg-white">
+            <section className="py-16 md:py-20 px-6 bg-white">
               <div className="max-w-6xl mx-auto">
                 <Reveal y={24} duration={0.7} className="text-center mb-12">
                   <SectionRule />
-                  <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+                  <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                     Choose the bike you want to import
                   </h2>
                 </Reveal>
@@ -775,18 +743,18 @@ export default function BikesLanding({
           />
 
           {/* ── THE FIVE STEPS, boundary stated ──────────── */}
-          <section className="py-20 md:py-28 px-6 bg-white">
-            <div className="max-w-5xl mx-auto">
+          <section className="py-16 md:py-20 px-6 bg-white">
+            <div className="max-w-7xl mx-auto">
               <Reveal y={24} duration={0.7} className="max-w-3xl mb-12">
                 <SectionRule align="left" />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                   Import your bike{where} in five steps,{" "}
-                  <span className="text-zinc-400">
+                  <span className="text-zinc-500">
                     from your first message to your port.
                   </span>
                 </h2>
               </Reveal>
-              <ol className="space-y-4">
+              <ol className="grid gap-6 lg:auto-cols-fr lg:grid-flow-col lg:gap-6">
                 {STEPS.map((step, index) => (
                   <Reveal
                     key={step.title}
@@ -794,16 +762,16 @@ export default function BikesLanding({
                     y={20}
                     delay={index * 0.05}
                     duration={0.6}
-                    className="flex gap-6 rounded-[1.5rem] border border-black/5 bg-[#FAFAFA] p-6 md:p-8"
+                    className="flex gap-5 border-t border-black/15 pt-5 lg:flex-col lg:gap-3 lg:pt-6"
                   >
                     <span
                       aria-hidden="true"
-                      className="shrink-0 text-3xl md:text-4xl font-bold tracking-tighter text-zinc-300 tabular-nums"
+                      className="w-10 shrink-0 text-3xl font-bold tracking-tighter text-zinc-500 tabular-nums lg:text-4xl"
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <p className="text-base md:text-lg text-zinc-600 font-light leading-relaxed self-center">
-                      <strong className="font-bold text-black">
+                    <p className="text-[0.9375rem] leading-relaxed text-zinc-600">
+                      <strong className="mb-2 block text-lg leading-snug font-bold tracking-tight text-black">
                         {step.title}
                       </strong>{" "}
                       {step.body}
@@ -817,7 +785,7 @@ export default function BikesLanding({
           {/* ── THE INQUIRY: the primary CTA ─────────────── */}
           <section
             id="inquiry"
-            className="py-24 md:py-32 px-6 bg-zinc-50 border-t border-black/5 scroll-mt-20"
+            className="py-16 md:py-24 px-6 bg-zinc-50 border-t border-black/5 scroll-mt-20"
           >
             <Reveal
               y={24}
@@ -825,13 +793,13 @@ export default function BikesLanding({
               className="max-w-3xl mx-auto text-center mb-12"
             >
               <SectionRule />
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
+              <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
                 Tell us your market and the bikes you want,{" "}
-                <span className="text-zinc-400">
+                <span className="text-zinc-500">
                   and see your landed figure first.
                 </span>
               </h2>
-              <p className="text-lg text-zinc-500 font-light">
+              <p className="text-lg text-zinc-500">
                 Importing for a fleet or your clients? Add the models and
                 quantities under Specification requests.
               </p>
@@ -858,27 +826,27 @@ export default function BikesLanding({
           </section>
 
           {/* ── FAQ: pre-purchase, plain h3 + p ──────────── */}
-          <section className="py-20 md:py-28 px-6 bg-white border-t border-black/5">
-            <div className="max-w-3xl mx-auto">
+          <section className="py-16 md:py-20 px-6 bg-white border-t border-black/5">
+            <div className="max-w-[88rem] mx-auto">
               <Reveal y={24} duration={0.7} className="mb-12">
                 <SectionRule align="left" />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                   Questions riders and dealers ask before they import
                 </h2>
               </Reveal>
-              <div className="space-y-10">
+              <div className="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-5">
                 {FAQS.map((faq) => (
-                  <div key={faq.q}>
-                    <h3 className="text-xl md:text-2xl font-bold tracking-tight text-black mb-3">
+                  <div key={faq.q} className="border-t border-black/15 pt-5">
+                    <h3 className="mb-2 text-lg font-bold tracking-tight text-pretty text-black">
                       {faq.q}
                     </h3>
-                    <p className="text-base md:text-lg text-zinc-600 font-light leading-relaxed">
+                    <p className="text-base leading-relaxed text-zinc-600">
                       {faq.a}
                     </p>
                   </div>
                 ))}
               </div>
-              <p className="mt-14 text-zinc-500 font-light">
+              <p className="mt-14 text-zinc-500">
                 Researching first? Read our guide,{" "}
                 <Link
                   href={`${BLOG_BASE_PATH}/${GUIDE_SLUG}`}
@@ -892,13 +860,13 @@ export default function BikesLanding({
           </section>
 
           {/* ── WHERE TO, AND WHERE FROM: every country, as a link ── */}
-          <section className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-t border-black/5">
+          <section className="py-16 md:py-20 px-6 bg-[#FAFAFA] border-t border-black/5">
             <div className="max-w-6xl mx-auto">
               <Reveal y={24} duration={0.7} className="max-w-3xl mb-12">
                 <SectionRule align="left" />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                   Import bikes to your country,{" "}
-                  <span className="text-zinc-400">
+                  <span className="text-zinc-500">
                     in any of {destinationCount} markets.
                   </span>
                 </h2>
@@ -906,7 +874,7 @@ export default function BikesLanding({
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                 {regions.map((group) => (
                   <div key={group.region}>
-                    <h3 className="text-sm font-bold tracking-[0.2em] uppercase text-zinc-400 mb-4">
+                    <h3 className="text-sm font-bold tracking-[0.2em] uppercase text-zinc-500 mb-4">
                       {group.region}
                     </h3>
                     <ul className="space-y-2">
@@ -956,7 +924,7 @@ export default function BikesLanding({
               )}
 
               {where && (
-                <p className="mt-14 text-zinc-500 font-light">
+                <p className="mt-14 text-zinc-500">
                   <Link
                     href={BIKES_BASE_PATH}
                     className="text-black font-medium underline decoration-black/20 underline-offset-4 hover:decoration-black"
@@ -986,7 +954,7 @@ function UrbanList() {
           <Check
             size={18}
             strokeWidth={3}
-            className="mt-1 shrink-0 text-sky-500"
+            className="mt-1 shrink-0 text-sapphire"
             aria-hidden="true"
           />
           <span>

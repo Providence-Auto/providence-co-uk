@@ -535,7 +535,7 @@ export default function IrelandCostCalculator() {
         <MinimalHeader />
 
         {/* ── Sticky "calculating for" summary bar ──────────────────────── */}
-        <div className="fixed top-16 left-0 right-0 z-40 bg-white/95 backdrop-blur-sm border-b border-black/[0.07]">
+        <div className="fixed top-16 right-0 left-0 z-40 border-b border-black/8 bg-white lg:hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[56px] flex items-center justify-between gap-3">
             {/* Left: stacked label+value items, swipeable for editable fields */}
             <div className="flex items-center gap-3 sm:gap-4 min-w-0 overflow-hidden">
@@ -554,7 +554,7 @@ export default function IrelandCostCalculator() {
                 onPointerUp={handleSwipeEnd}
                 onPointerCancel={handleSwipeEnd}
               >
-                <span className="text-[9px] font-semibold tracking-normal sm:tracking-[0.1em] uppercase text-zinc-400 leading-none mb-[3px]">
+                <span className="text-xs font-medium text-zinc-600 leading-none mb-[3px]">
                   <span className="sm:hidden">Price</span>
                   <span className="hidden sm:inline">Purchase</span>
                 </span>
@@ -578,7 +578,7 @@ export default function IrelandCostCalculator() {
                 onPointerUp={handleSwipeEnd}
                 onPointerCancel={handleSwipeEnd}
               >
-                <span className="text-[9px] font-semibold tracking-normal sm:tracking-[0.1em] uppercase text-zinc-400 leading-none mb-[3px]">
+                <span className="text-xs font-medium text-zinc-600 leading-none mb-[3px]">
                   <span className="sm:hidden">Ship</span>
                   <span className="hidden sm:inline">Shipping</span>
                 </span>
@@ -609,7 +609,7 @@ export default function IrelandCostCalculator() {
                 onPointerUp={form.estimateOmsp ? undefined : handleSwipeEnd}
                 onPointerCancel={form.estimateOmsp ? undefined : handleSwipeEnd}
               >
-                <span className="text-[9px] font-semibold tracking-normal sm:tracking-[0.1em] uppercase text-zinc-400 leading-none mb-[3px]">
+                <span className="text-xs font-medium text-zinc-600 leading-none mb-[3px]">
                   OMSP
                 </span>
                 <span className="text-[13px] sm:text-sm font-bold text-black leading-none">
@@ -619,10 +619,10 @@ export default function IrelandCostCalculator() {
 
               {/* Total Landed — read-only */}
               <div className="flex flex-col items-start shrink-0">
-                <span className="text-[9px] font-semibold tracking-normal sm:tracking-[0.1em] uppercase text-zinc-400 leading-none mb-[3px]">
+                <span className="text-xs font-medium text-zinc-600 leading-none mb-[3px]">
                   <span className="hidden sm:inline">Total </span>Landed
                 </span>
-                <span className="text-[13px] sm:text-sm font-bold text-[#4da8da] leading-none">
+                <span className="text-[13px] sm:text-sm font-bold text-sapphire leading-none">
                   {fmt(calc.totalLanded)}
                 </span>
               </div>
@@ -631,7 +631,7 @@ export default function IrelandCostCalculator() {
             {/* Right: Change button */}
             <button
               onClick={scrollToForm}
-              className="flex items-center gap-1 text-[11px] font-bold text-sky-500 hover:text-white hover:bg-sky-500 border border-sky-400/40 hover:border-sky-500 rounded-lg px-3 py-1.5 transition-feedback shrink-0"
+              className="flex items-center gap-1 text-xs font-bold text-sapphire hover:text-white hover:bg-sapphire border border-sapphire/40 hover:border-sapphire rounded-lg px-3 py-1.5 transition-feedback shrink-0"
             >
               Change <ChevronDown size={12} />
             </button>
@@ -645,7 +645,7 @@ export default function IrelandCostCalculator() {
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={springTransition()}
-                className="overflow-hidden bg-sky-500"
+                className="overflow-hidden bg-sapphire"
               >
                 <div className="flex items-center justify-center gap-3 py-2">
                   <motion.span
@@ -659,7 +659,7 @@ export default function IrelandCostCalculator() {
                   >
                     ←
                   </motion.span>
-                  <span className="text-[11px] text-white font-semibold tracking-widest uppercase">
+                  <span className="text-xs text-white font-semibold">
                     swipe values to adjust
                   </span>
                   <motion.span
@@ -680,20 +680,20 @@ export default function IrelandCostCalculator() {
         </div>
 
         {/* ── Hero ────────────────────────────────────────────────────────── */}
-        <section className="relative pt-36 pb-16 px-6 bg-white overflow-hidden">
+        <section className="relative overflow-hidden bg-white px-6 pt-44 pb-16 lg:pt-32">
           <div className="max-w-7xl mx-auto">
             <Reveal
               immediate
               y={30}
               duration={0.8}
-              className="text-center mb-16"
+              className="mb-10 text-center"
             >
-              <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-black mb-6 leading-[0.95]">
+              <h1 className="mb-4 text-4xl leading-none font-bold tracking-tighter text-black md:text-6xl">
                 Ireland Landed
                 <br />
                 Cost Calculator
               </h1>
-              <p className="text-xl text-zinc-500 font-light max-w-2xl mx-auto leading-relaxed">
+              <p className="mx-auto max-w-2xl text-lg leading-relaxed text-zinc-600">
                 Calculate the exact customs duty, VAT and VRT you'll pay to
                 import any car into Ireland — based on {calc.vrtRatesYear} VRT
                 rates and current EU trade agreements.
@@ -710,7 +710,7 @@ export default function IrelandCostCalculator() {
                 y={0}
                 delay={0.2}
                 duration={0.8}
-                className="space-y-5 scroll-mt-36"
+                className="scroll-mt-36 space-y-4"
               >
                 {/* Card: Vehicle Details */}
                 <Card title="Vehicle Details">
@@ -722,10 +722,10 @@ export default function IrelandCostCalculator() {
                           <button
                             key={ft}
                             onClick={() => set("fuelType", ft)}
-                            className={`py-3 rounded-xl text-sm font-semibold capitalize transition-feedback ${
+                            className={`min-h-12 cursor-pointer rounded-xl border text-sm font-semibold capitalize transition-feedback ${
                               form.fuelType === ft
-                                ? "bg-black text-white shadow-sm"
-                                : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200"
+                                ? "border-sapphire bg-sapphire text-white"
+                                : "border-black/15 bg-white text-zinc-700 hover:border-sapphire hover:text-sapphire"
                             }`}
                           >
                             {ft === "ev"
@@ -779,12 +779,12 @@ export default function IrelandCostCalculator() {
                   {!calc.isEV && (
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <label className="text-xs font-bold tracking-widest text-zinc-400 uppercase">
+                        <label className="text-sm font-medium text-zinc-800">
                           NOx Emissions (mg/km)
                         </label>
                         <button
                           onClick={() => set("hasNoxData", !form.hasNoxData)}
-                          className="text-xs font-medium text-sky-500 hover:text-sky-600 transition-colors"
+                          className="text-xs font-medium text-sapphire hover:text-sapphire-deep transition-colors"
                         >
                           {form.hasNoxData ? "Use default" : "I have this data"}
                         </button>
@@ -798,7 +798,7 @@ export default function IrelandCostCalculator() {
                         max={500}
                       />
                       {!form.hasNoxData && (
-                        <p className="text-xs text-zinc-400">
+                        <p className="text-xs text-zinc-500">
                           Using default for {form.fuelType} (
                           {DEFAULT_NOX[form.fuelType]} mg/km). Enter your value
                           for a precise NOx levy.
@@ -847,7 +847,7 @@ export default function IrelandCostCalculator() {
                         {calc.ageMonths}{" "}
                         {calc.ageMonths === 1 ? "month" : "months"}
                       </span>
-                      <span className="text-xs text-zinc-400">
+                      <span className="text-xs text-zinc-600">
                         {MONTH_NAMES[form.monthFirstReg - 1]}{" "}
                         {form.yearFirstReg} → today · auto-calculated
                       </span>
@@ -873,8 +873,8 @@ export default function IrelandCostCalculator() {
                             onClick={() => set("evBeforeDeadline", v)}
                             className={`py-3 rounded-xl text-sm font-semibold transition-feedback ${
                               form.evBeforeDeadline === v
-                                ? "bg-black text-white shadow-sm"
-                                : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200"
+                                ? "border-sapphire bg-sapphire text-white"
+                                : "border-black/15 bg-white text-zinc-700 hover:border-sapphire hover:text-sapphire"
                             }`}
                           >
                             {v ? "Yes — claim €5,000 relief" : "No"}
@@ -1013,14 +1013,14 @@ export default function IrelandCostCalculator() {
 
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-bold tracking-widest text-zinc-400 uppercase">
+                      <label className="text-sm font-medium text-zinc-800">
                         Shipping & Transport (€)
                       </label>
                       <button
                         onClick={() =>
                           set("useEstShipping", !form.useEstShipping)
                         }
-                        className="text-xs font-medium text-sky-500 hover:text-sky-600 transition-colors"
+                        className="text-xs font-medium text-sapphire hover:text-sapphire-deep transition-colors"
                       >
                         {form.useEstShipping
                           ? "Enter exact amount"
@@ -1035,7 +1035,7 @@ export default function IrelandCostCalculator() {
                       min={0}
                     />
                     {form.useEstShipping && (
-                      <p className="text-xs text-zinc-400">
+                      <p className="text-xs text-zinc-500">
                         Typical shipping for{" "}
                         {form.sourceCountry.replace("_", " / ")}, including port
                         charges and marine insurance. Switch to "Enter exact
@@ -1048,14 +1048,14 @@ export default function IrelandCostCalculator() {
                 {/* Card: Irish Market Value */}
                 <Card title="Irish Market Value (OMSP)">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold tracking-widest text-zinc-400 uppercase">
+                    <label className="text-sm font-medium text-zinc-800">
                       {form.estimateOmsp
                         ? "Estimate OMSP from price when new"
                         : "Irish Open Market Selling Price (€)"}
                     </label>
                     <button
                       onClick={() => set("estimateOmsp", !form.estimateOmsp)}
-                      className="text-xs font-medium text-sky-500 hover:text-sky-600 transition-colors"
+                      className="text-xs font-medium text-sapphire hover:text-sapphire-deep transition-colors"
                     >
                       {form.estimateOmsp
                         ? "I know the OMSP"
@@ -1072,7 +1072,7 @@ export default function IrelandCostCalculator() {
                         min={0}
                       />
                       <div className="flex items-start gap-3 p-4 bg-zinc-50 border border-black/5 rounded-xl">
-                        <Info className="h-4 w-4 text-zinc-400 flex-shrink-0 mt-0.5" />
+                        <Info className="h-4 w-4 text-zinc-500 flex-shrink-0 mt-0.5" />
                         <p className="text-xs text-zinc-500 leading-relaxed">
                           VRT is charged on the car's{" "}
                           <strong className="text-zinc-700">OMSP</strong> —
@@ -1083,7 +1083,7 @@ export default function IrelandCostCalculator() {
                             href="https://www.revenue.ie/en/importing-vehicles-duty-free-allowances/guide-to-vrt/index.aspx"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-sky-500 hover:text-sky-600 underline underline-offset-2 transition-colors"
+                            className="text-sapphire hover:text-sapphire-deep underline underline-offset-2 transition-colors"
                           >
                             Revenue VRT estimator
                           </a>{" "}
@@ -1092,7 +1092,7 @@ export default function IrelandCostCalculator() {
                             href="https://www.carzone.ie"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-sky-500 hover:text-sky-600 underline underline-offset-2 transition-colors"
+                            className="text-sapphire hover:text-sapphire-deep underline underline-offset-2 transition-colors"
                           >
                             carzone.ie
                           </a>
@@ -1117,14 +1117,14 @@ export default function IrelandCostCalculator() {
 
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">
-                          <label className="text-xs font-bold tracking-widest text-zinc-400 uppercase">
+                          <label className="text-sm font-medium text-zinc-800">
                             How well it holds value
                           </label>
                           <button
                             onClick={() =>
                               set("useAdvancedCode", !form.useAdvancedCode)
                             }
-                            className="text-xs font-medium text-sky-500 hover:text-sky-600 transition-colors"
+                            className="text-xs font-medium text-sapphire hover:text-sapphire-deep transition-colors"
                           >
                             {form.useAdvancedCode
                               ? "Use simple groups"
@@ -1141,7 +1141,7 @@ export default function IrelandCostCalculator() {
                                 label: g.label,
                               }))}
                             />
-                            <p className="text-xs text-zinc-400">
+                            <p className="text-xs text-zinc-500">
                               {
                                 DEPRECIATION_GROUPS.find(
                                   (g) => g.key === form.depGroup,
@@ -1160,7 +1160,7 @@ export default function IrelandCostCalculator() {
                                 (c) => ({ value: c, label: `Table ${c}` }),
                               )}
                             />
-                            <p className="text-xs text-zinc-400">
+                            <p className="text-xs text-zinc-500">
                               Revenue depreciation table (A* holds value best →
                               K* depreciates fastest).
                             </p>
@@ -1192,7 +1192,7 @@ export default function IrelandCostCalculator() {
                       {calc.omspEstimate && (
                         <div className="p-4 bg-zinc-50 border border-black/5 rounded-xl space-y-2">
                           <div className="flex items-end justify-between">
-                            <span className="text-xs font-bold tracking-widest text-zinc-400 uppercase">
+                            <span className="text-sm font-medium text-zinc-800">
                               Estimated OMSP
                             </span>
                             <span className="text-2xl font-bold text-black tracking-tight">
@@ -1246,7 +1246,7 @@ export default function IrelandCostCalculator() {
                       )}
 
                       <div className="flex items-start gap-3 p-4 bg-zinc-50 border border-black/5 rounded-xl">
-                        <Info className="h-4 w-4 text-zinc-400 flex-shrink-0 mt-0.5" />
+                        <Info className="h-4 w-4 text-zinc-500 flex-shrink-0 mt-0.5" />
                         <p className="text-xs text-zinc-500 leading-relaxed">
                           This follows Revenue's own method (VRT Manual Part 8):
                           we take the car's price when new, apply the age-based
@@ -1270,9 +1270,9 @@ export default function IrelandCostCalculator() {
                 duration={0.8}
                 className="lg:sticky lg:top-24 space-y-4"
               >
-                <div className="bg-zinc-50 border border-black/5 rounded-[2rem] p-7 shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+                <div className="rounded-[1.75rem] border border-black/8 bg-zinc-50 p-6">
                   {/* Header */}
-                  <div className="flex items-center gap-3 mb-7">
+                  <div className="flex items-center mb-5 gap-3">
                     <div className="p-3 bg-black text-white rounded-2xl">
                       <Calculator className="h-5 w-5" />
                     </div>
@@ -1280,7 +1280,7 @@ export default function IrelandCostCalculator() {
                       <h2 className="text-lg font-bold text-black tracking-tight">
                         Cost Breakdown
                       </h2>
-                      <p className="text-xs text-zinc-400">
+                      <p className="text-xs text-zinc-500">
                         Indicative figures on {calc.vrtRatesYear} VRT rates
                       </p>
                     </div>
@@ -1314,7 +1314,7 @@ export default function IrelandCostCalculator() {
 
                     {/* Tax section */}
                     <div className="border-t border-black/8 pt-3 space-y-3">
-                      <p className="text-[10px] font-bold tracking-[0.25em] text-zinc-400 uppercase">
+                      <p className="text-sm font-semibold text-black">
                         Irish Import Taxes
                       </p>
 
@@ -1398,10 +1398,10 @@ export default function IrelandCostCalculator() {
                     </div>
 
                     {/* Grand total */}
-                    <div className="bg-black text-white rounded-2xl p-5 mt-2">
+                    <div className="pa-lacquer mt-2 rounded-2xl p-5 text-white">
                       <div className="flex items-end justify-between">
                         <div>
-                          <p className="text-white/50 text-xs font-medium mb-1 uppercase tracking-widest">
+                          <p className="mb-1 text-sm font-medium text-white/70">
                             Total Landed in Ireland
                           </p>
                           <p className="text-3xl font-bold tracking-tight">
@@ -1409,18 +1409,18 @@ export default function IrelandCostCalculator() {
                           </p>
                         </div>
                         <div className="text-right">
-                          <p className="text-white/50 text-xs mb-1">
+                          <p className="mb-1 text-sm text-white/70">
                             Tax burden
                           </p>
                           <p className="text-2xl font-bold">{taxPct}%</p>
-                          <p className="text-white/40 text-xs">of CIF</p>
+                          <p className="text-xs text-white/70">of CIF</p>
                         </div>
                       </div>
                     </div>
 
                     {/* Service fees not included in the landed total */}
                     <div className="flex items-start gap-2.5 pt-1">
-                      <Info className="h-3.5 w-3.5 text-zinc-400 flex-shrink-0 mt-0.5" />
+                      <Info className="h-3.5 w-3.5 text-zinc-500 flex-shrink-0 mt-0.5" />
                       <p className="text-xs text-zinc-500 leading-relaxed">
                         This figure covers taxes and shipping to an Irish port
                         only. Our clearance support, and any onward transport
@@ -1437,7 +1437,7 @@ export default function IrelandCostCalculator() {
 
                 {/* Export & share */}
                 <div className="bg-white border border-black/5 rounded-[1.5rem] p-5 shadow-[0_4px_20px_rgba(0,0,0,0.03)] space-y-4">
-                  <p className="text-[10px] font-bold tracking-[0.3em] text-zinc-400 uppercase">
+                  <p className="text-sm font-semibold text-black">
                     Save & Share
                   </p>
 
@@ -1462,7 +1462,7 @@ export default function IrelandCostCalculator() {
 
                   {/* Email it */}
                   <div className="space-y-2">
-                    <label className="text-xs font-bold tracking-widest text-zinc-400 uppercase block">
+                    <label className="text-sm font-medium text-zinc-800 block">
                       Email this breakdown
                     </label>
                     <div className="flex gap-2">
@@ -1479,12 +1479,12 @@ export default function IrelandCostCalculator() {
                           if (e.key === "Enter" && !isSendingEmail)
                             handleSendEmail();
                         }}
-                        className="flex-1 min-w-0 px-4 py-3 bg-zinc-50 border border-black/10 rounded-xl text-black font-medium focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400/30 transition-feedback hover:border-black/20"
+                        className="flex-1 min-w-0 px-4 py-3 bg-zinc-50 border border-black/10 rounded-xl text-black font-medium focus:outline-none focus:border-sapphire focus:ring-1 focus:ring-sapphire-light/30 transition-feedback hover:border-black/20"
                       />
                       <button
                         onClick={handleSendEmail}
                         disabled={isSendingEmail || !emailValid}
-                        className="flex items-center justify-center gap-2 px-4 py-3 bg-sky-500 text-white rounded-xl font-semibold text-sm transition-feedback hover:bg-sky-600 disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+                        className="flex items-center justify-center gap-2 px-4 py-3 pa-gloss rounded-xl font-semibold text-sm transition-feedback disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
                       >
                         {isSendingEmail ? (
                           <Loader2 className="h-4 w-4 animate-spin" />
@@ -1497,12 +1497,12 @@ export default function IrelandCostCalculator() {
                     </div>
                     {emailStatus && (
                       <p
-                        className={`text-xs font-medium ${emailStatus.ok ? "text-emerald-600" : "text-red-500"}`}
+                        className={`text-xs font-medium ${emailStatus.ok ? "text-emerald-700" : "text-red-500"}`}
                       >
                         {emailStatus.msg}
                       </p>
                     )}
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-zinc-500">
                       We'll email the full cost breakdown with a branded PDF
                       attached.
                     </p>
@@ -1518,12 +1518,12 @@ export default function IrelandCostCalculator() {
                   the page. */}
                 <Link
                   href="/import-cars-to-ireland#inquiry"
-                  className="group flex items-center justify-between w-full px-7 py-5 bg-sky-500 hover:bg-sky-600 text-white rounded-2xl font-bold text-base transition-feedback shadow-[0_10px_40px_rgba(14,165,233,0.25)]"
+                  className="group flex items-center justify-between w-full px-7 py-5 pa-gloss text-white rounded-2xl font-bold text-base transition-feedback shadow-[0_10px_40px_rgba(21,70,200,0.25)]"
                 >
                   <span>Import This Vehicle With Providence</span>
                   <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-feedback" />
                 </Link>
-                <p className="text-center text-xs text-zinc-400">
+                <p className="text-center text-xs text-zinc-500">
                   Shipped to an Irish port, with the customs, VRT and NCTS
                   paperwork prepared for you
                 </p>
@@ -1533,26 +1533,23 @@ export default function IrelandCostCalculator() {
         </section>
 
         {/* ── How Irish import tax works ───────────────────────────────────── */}
-        <section className="py-24 px-6 bg-zinc-50 border-t border-black/5 relative z-10">
-          <div className="max-w-5xl mx-auto">
-            <Reveal y={30} duration={0.8} className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-black mb-4">
+        <section className="relative z-10 border-t border-black/5 bg-zinc-50 px-6 py-16 md:py-20">
+          <div className="max-w-6xl mx-auto">
+            <Reveal y={30} duration={0.6} className="mb-10 text-center">
+              <h2 className="mb-4 text-3xl font-bold tracking-tighter text-balance text-black md:text-5xl">
                 How Irish import tax works
               </h2>
-              <p className="text-lg text-zinc-500 font-light max-w-xl mx-auto">
+              <p className="text-lg text-zinc-500 max-w-xl mx-auto">
                 Three charges stack in order. Each is calculated on top of the
                 last.
               </p>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
               {[
                 {
                   num: "01",
                   title: "Customs Duty",
-                  color: "bg-blue-50 border-blue-100",
-                  dot: "bg-blue-500",
-                  numColor: "text-blue-400",
                   items: [
                     "0% for Japan-built cars (EU–Japan EPA, from Feb 2026)",
                     "0% for UK-built cars with proof of UK origin (TCA)",
@@ -1566,9 +1563,6 @@ export default function IrelandCostCalculator() {
                 {
                   num: "02",
                   title: "VAT — 23%",
-                  color: "bg-purple-50 border-purple-100",
-                  dot: "bg-purple-500",
-                  numColor: "text-purple-300",
                   items: [
                     "Always applies to Japan, UK/GB, India, AU, NZ imports",
                     "EU/NI: only if under 6 months old OR under 6,000 km",
@@ -1580,9 +1574,6 @@ export default function IrelandCostCalculator() {
                 {
                   num: "03",
                   title: "VRT",
-                  color: "bg-amber-50 border-amber-100",
-                  dot: "bg-amber-500",
-                  numColor: "text-amber-300",
                   items: [
                     "7% to 42% of Revenue's OMSP (Irish retail value), from 1 January 2027",
                     "Calculated on CO₂ emissions band (WLTP figure required)",
@@ -1599,13 +1590,13 @@ export default function IrelandCostCalculator() {
                   y={30}
                   delay={i * 0.1}
                   duration={0.8}
-                  className={`p-6 rounded-[1.5rem] border ${card.color}`}
+                  className="border-t border-black/15 pt-5"
                 >
-                  <div className="flex items-baseline gap-3 mb-5">
-                    <span className={`text-5xl font-black ${card.numColor}`}>
+                  <div className="mb-4 flex items-baseline gap-3">
+                    <span className="text-3xl font-bold tracking-tighter text-zinc-500 tabular-nums">
                       {card.num}
                     </span>
-                    <h3 className="text-lg font-bold text-black">
+                    <h3 className="text-xl font-bold tracking-tight text-black">
                       {card.title}
                     </h3>
                   </div>
@@ -1613,11 +1604,9 @@ export default function IrelandCostCalculator() {
                     {card.items.map((item, idx) => (
                       <li
                         key={idx}
-                        className="flex items-start gap-2.5 text-sm text-zinc-600"
+                        className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-zinc-600"
                       >
-                        <span
-                          className={`mt-[6px] h-1.5 w-1.5 rounded-full flex-shrink-0 ${card.dot}`}
-                        />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sapphire" />
                         {item}
                       </li>
                     ))}
@@ -1629,13 +1618,13 @@ export default function IrelandCostCalculator() {
         </section>
 
         {/* ── Interactive customs-duty flowchart ───────────────────────────── */}
-        <section className="py-24 px-6 bg-white border-t border-black/5">
+        <section className="border-t border-black/5 bg-white px-6 py-16 md:py-20">
           <div className="max-w-3xl mx-auto">
-            <Reveal y={30} duration={0.8} className="text-center mb-12">
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-black mb-4">
+            <Reveal y={30} duration={0.8} className="mb-8 text-center">
+              <h2 className="mb-4 text-3xl font-bold tracking-tighter text-balance text-black md:text-5xl">
                 Will you pay customs duty?
               </h2>
-              <p className="text-lg text-zinc-500 font-light max-w-xl mx-auto">
+              <p className="text-lg text-zinc-500 max-w-xl mx-auto">
                 Duty depends on two things: where the car was built and where
                 you're importing it from. Change either below to see the rate —
                 and your VAT — update.
@@ -1648,13 +1637,13 @@ export default function IrelandCostCalculator() {
         </section>
 
         {/* ── VRT band reference table ─────────────────────────────────────── */}
-        <section className="py-24 px-6 bg-white border-t border-black/5">
+        <section className="border-t border-black/5 bg-white px-6 py-16 md:py-20">
           <div className="max-w-4xl mx-auto">
-            <Reveal y={30} duration={0.8} className="mb-12 text-center">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-black mb-3">
+            <Reveal y={30} duration={0.8} className="mb-8 text-center">
+              <h2 className="mb-3 text-3xl font-bold tracking-tighter text-balance text-black md:text-5xl">
                 VRT CO₂ bands from 1 January 2027
               </h2>
-              <p className="text-zinc-500 font-light">
+              <p className="text-zinc-500">
                 VRT is a percentage of Irish OMSP. Lower emissions =
                 dramatically less tax. Rates checked 29 December 2026 against
                 the Finance (No. 2) Act 2026, section 53. A car registered on or
@@ -1672,16 +1661,16 @@ export default function IrelandCostCalculator() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-zinc-50 border-b border-black/5">
-                    <th className="text-left px-6 py-4 font-bold text-black tracking-tight">
+                    <th className="text-left px-6 py-3 font-semibold text-black tracking-tight">
                       CO₂ (g/km WLTP)
                     </th>
-                    <th className="text-left px-6 py-4 font-bold text-black tracking-tight">
+                    <th className="text-left px-6 py-3 font-semibold text-black tracking-tight">
                       VRT Rate
                     </th>
-                    <th className="text-left px-6 py-4 font-bold text-black tracking-tight hidden sm:table-cell">
+                    <th className="text-left px-6 py-3 font-semibold text-black tracking-tight hidden sm:table-cell">
                       Typical Vehicle
                     </th>
-                    <th className="text-right px-6 py-4 font-bold text-black tracking-tight">
+                    <th className="text-right px-6 py-3 font-semibold text-black tracking-tight">
                       On €20k OMSP
                     </th>
                   </tr>
@@ -1691,21 +1680,17 @@ export default function IrelandCostCalculator() {
                     <tr
                       key={i}
                       className={`border-b border-black/5 last:border-0 transition-colors hover:bg-zinc-50 ${
-                        i < 3
-                          ? "text-emerald-700"
-                          : i < 6
-                            ? "text-zinc-700"
-                            : "text-red-600"
+                        i < 3 ? "text-emerald-700" : "text-black"
                       }`}
                     >
-                      <td className="px-6 py-3.5 font-mono text-xs font-medium">
+                      <td className="px-6 py-2.5 font-medium tabular-nums">
                         {row.co2}
                       </td>
-                      <td className="px-6 py-3.5 font-bold">{row.rate}</td>
-                      <td className="px-6 py-3.5 text-zinc-500 hidden sm:table-cell">
+                      <td className="px-6 py-2.5 font-bold">{row.rate}</td>
+                      <td className="px-6 py-2.5 text-zinc-500 hidden sm:table-cell">
                         {row.typical}
                       </td>
-                      <td className="px-6 py-3.5 font-bold text-right">
+                      <td className="px-6 py-2.5 font-bold text-right">
                         {row.onTwentyK}
                       </td>
                     </tr>
@@ -1719,29 +1704,27 @@ export default function IrelandCostCalculator() {
         {/* ── Related guides ───────────────────────────────────────────────── */}
         <section className="py-14 px-6 bg-white border-t border-black/5">
           <div className="max-w-4xl mx-auto">
-            <p className="text-[10px] font-bold tracking-[0.3em] text-zinc-400 uppercase mb-6">
-              Read next
-            </p>
+            <p className="text-sm font-semibold text-black mb-6">Read next</p>
 
             {/* The pillar guide sits above the three cards, not inside them: a
               calculator answers "how much for this car", and the next question
               is almost always "is this the right car to be importing at all". */}
             <Link
               href="/blog/importing-cars-to-ireland"
-              className="group mb-4 flex flex-col rounded-2xl border border-sky-500/20 bg-sky-50/50 p-6 transition-feedback hover:border-sky-500/40 hover:bg-sky-50"
+              className="group mb-4 flex flex-col rounded-2xl border border-sapphire/20 bg-sapphire/5 p-6 transition-feedback hover:border-sapphire/40 hover:bg-sapphire/5"
             >
-              <span className="text-[10px] font-bold tracking-[0.25em] text-sky-600 uppercase mb-2">
+              <span className="mb-1.5 text-sm font-semibold text-sapphire">
                 Start here
               </span>
-              <span className="text-lg font-bold text-black group-hover:text-sky-600 transition-colors">
+              <span className="text-lg font-bold text-black group-hover:text-sapphire transition-colors">
                 How to import a car to Ireland: the complete guide
               </span>
-              <span className="mt-1.5 text-sm text-zinc-500 font-light max-w-2xl">
+              <span className="mt-1.5 text-sm text-zinc-500 max-w-2xl">
                 How customs duty, VAT, VRT and the NOx levy stack up — plus
                 which source country, age and model actually land cheapest. The
                 context behind every number this calculator produces.
               </span>
-              <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-sky-600">
+              <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-sapphire">
                 Read the guide
                 <ArrowRight
                   size={12}
@@ -1771,15 +1754,13 @@ export default function IrelandCostCalculator() {
                 <Link
                   key={g.href}
                   href={g.href}
-                  className="group flex flex-col rounded-2xl border border-black/5 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-feedback hover:border-sky-500/20 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)]"
+                  className="group flex flex-col rounded-2xl border border-black/5 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-feedback hover:border-sapphire/20 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)]"
                 >
-                  <span className="text-base font-bold text-black group-hover:text-sky-600 transition-colors">
+                  <span className="text-base font-bold text-black group-hover:text-sapphire transition-colors">
                     {g.title}
                   </span>
-                  <span className="mt-1 text-sm text-zinc-500 font-light">
-                    {g.desc}
-                  </span>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-sky-600">
+                  <span className="mt-1 text-sm text-zinc-500">{g.desc}</span>
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-sapphire">
                     Read guide
                     <ArrowRight
                       size={12}
@@ -1803,7 +1784,7 @@ export default function IrelandCostCalculator() {
         <section className="py-10 px-6 bg-zinc-50 border-t border-black/5">
           <div className="max-w-4xl mx-auto">
             <div className="flex items-start gap-4 p-5 bg-white rounded-2xl border border-black/5">
-              <Info className="h-5 w-5 text-zinc-400 flex-shrink-0 mt-0.5" />
+              <Info className="h-5 w-5 text-zinc-500 flex-shrink-0 mt-0.5" />
               <p className="text-sm text-zinc-500 leading-relaxed">
                 <strong className="text-zinc-700">Disclaimer:</strong> This
                 calculator provides indicative estimates based on{" "}
@@ -1840,11 +1821,9 @@ function Card({
   return (
     <div
       id={id}
-      className="bg-white border border-black/5 rounded-[2rem] p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] space-y-5 scroll-mt-32"
+      className="scroll-mt-32 space-y-4 rounded-[1.75rem] border border-black/8 bg-white p-6"
     >
-      <p className="text-[10px] font-bold tracking-[0.3em] text-zinc-400 uppercase">
-        {title}
-      </p>
+      <p className="text-lg font-bold tracking-tight text-black">{title}</p>
       {children}
     </div>
   );
@@ -1859,9 +1838,7 @@ function Field({
 }) {
   return (
     <div className="space-y-2">
-      <label className="text-xs font-bold tracking-widest text-zinc-400 uppercase block">
-        {label}
-      </label>
+      <label className="text-sm font-medium text-zinc-800 block">{label}</label>
       {children}
     </div>
   );
@@ -1890,8 +1867,8 @@ function TextInput({
       disabled={disabled}
       min={min}
       max={max}
-      className={`w-full px-4 py-3 bg-zinc-50 border border-black/10 rounded-xl text-black font-medium focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400/30 transition-feedback
-        ${disabled ? "opacity-50 cursor-not-allowed" : "hover:border-black/20"}`}
+      className={`h-12 w-full rounded-xl border border-black/15 bg-white px-4 font-medium text-black transition-[border-color,box-shadow] focus:border-sapphire focus:ring-4 focus:ring-sapphire/15 focus:outline-none
+        ${disabled ? "opacity-50 cursor-not-allowed" : "hover:border-black/35"}`}
     />
   );
 }
@@ -1909,7 +1886,7 @@ function SelectInput({
     <select
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full px-4 py-3 bg-zinc-50 border border-black/10 rounded-xl text-black font-medium focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400/30 hover:border-black/20 transition-feedback appearance-none cursor-pointer"
+      className="h-12 w-full cursor-pointer rounded-xl border border-black/15 bg-white px-4 font-medium text-black transition-[border-color,box-shadow] hover:border-black/35 focus:border-sapphire focus:ring-4 focus:ring-sapphire/15 focus:outline-none"
     >
       {options.map((o) => (
         <option key={o.value} value={o.value}>
@@ -1978,27 +1955,23 @@ function DutyFlowchart() {
       </div>
 
       {/* Result tiles */}
-      <div className="grid grid-cols-2 gap-3 mb-8">
+      <div className="grid grid-cols-2 gap-3 mb-6">
         <div
           className={`rounded-2xl p-4 border ${dutyRate === 0 ? "bg-emerald-50 border-emerald-200/70" : "bg-amber-50 border-amber-200/70"}`}
         >
-          <p className="text-[10px] font-bold tracking-widest text-zinc-500 uppercase">
-            Customs duty
-          </p>
+          <p className="text-sm font-medium text-zinc-600">Customs duty</p>
           <p
-            className={`text-3xl font-bold ${dutyRate === 0 ? "text-emerald-600" : "text-amber-600"}`}
+            className={`text-3xl font-bold ${dutyRate === 0 ? "text-emerald-700" : "text-amber-600"}`}
           >
             {Math.round(dutyRate * 100)}%
           </p>
         </div>
         <div className="rounded-2xl p-4 border bg-white border-black/5">
-          <p className="text-[10px] font-bold tracking-widest text-zinc-500 uppercase">
-            VAT on import
-          </p>
+          <p className="text-sm font-medium text-zinc-600">VAT on import</p>
           <p className="text-3xl font-bold text-black">
             {isEUNI ? "0 / 23%" : "23%"}
           </p>
-          <p className="text-[11px] text-zinc-400 leading-tight mt-0.5">
+          <p className="text-xs text-zinc-500 leading-tight mt-0.5">
             {isEUNI
               ? "0% if used (>6 mths & >6,000 km), else 23%"
               : "Always applies outside the EU"}
@@ -2017,22 +1990,20 @@ function DutyFlowchart() {
         <div className="mt-4 flex w-full justify-center gap-6 sm:gap-12 items-start">
           {/* YES */}
           <div className="flex-1 max-w-[200px] flex flex-col items-center">
-            <span className="text-[11px] font-bold tracking-widest text-zinc-400 uppercase mb-2">
+            <span className="text-sm font-medium text-zinc-600 mb-2">
               Yes ↓
             </span>
             <div
               className={`w-full text-center rounded-xl border p-3 transition-feedback ${outClass("eu", true)}`}
             >
               <p className="text-xl font-bold text-black">0%</p>
-              <p className="text-[11px] text-zinc-500">EU / NI single market</p>
+              <p className="text-xs text-zinc-500">EU / NI single market</p>
             </div>
           </div>
 
           {/* NO */}
           <div className="flex-1 max-w-[300px] flex flex-col items-center">
-            <span className="text-[11px] font-bold tracking-widest text-zinc-400 uppercase mb-2">
-              No ↓
-            </span>
+            <span className="text-sm font-medium text-zinc-600 mb-2">No ↓</span>
             <div
               className={`w-full px-4 py-3 rounded-2xl border text-sm font-semibold text-center transition-feedback ${isEUNI ? "border-black/5 bg-white opacity-40" : "border-black/10 bg-white text-black"}`}
             >
@@ -2044,19 +2015,19 @@ function DutyFlowchart() {
                 className={`text-center rounded-xl border p-2.5 transition-feedback ${outClass("japan", true)}`}
               >
                 <p className="text-base font-bold text-black">0%</p>
-                <p className="text-[10px] text-zinc-500">Japan · EPA</p>
+                <p className="text-xs text-zinc-500">Japan · EPA</p>
               </div>
               <div
                 className={`text-center rounded-xl border p-2.5 transition-feedback ${outClass("uk", true)}`}
               >
                 <p className="text-base font-bold text-black">0%</p>
-                <p className="text-[10px] text-zinc-500">UK · TCA</p>
+                <p className="text-xs text-zinc-500">UK · TCA</p>
               </div>
               <div
                 className={`text-center rounded-xl border p-2.5 transition-feedback ${outClass("other", false)}`}
               >
                 <p className="text-base font-bold text-black">10%</p>
-                <p className="text-[10px] text-zinc-500">Other · WTO</p>
+                <p className="text-xs text-zinc-500">Other · WTO</p>
               </div>
             </div>
           </div>
@@ -2125,9 +2096,9 @@ function CostLine({
 }) {
   const color =
     accent === "green"
-      ? "text-emerald-600"
+      ? "text-emerald-700"
       : accent === "red"
-        ? "text-red-500"
+        ? "text-red-600"
         : "text-black";
   return (
     <div className="flex items-start justify-between gap-3">
@@ -2138,7 +2109,7 @@ function CostLine({
           {label}
         </p>
         {sub && (
-          <p className="text-xs text-zinc-400 mt-0.5 leading-snug">{sub}</p>
+          <p className="text-xs text-zinc-500 mt-0.5 leading-snug">{sub}</p>
         )}
       </div>
       <p

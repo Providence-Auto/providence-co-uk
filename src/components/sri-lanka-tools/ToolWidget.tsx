@@ -27,11 +27,11 @@ export function ToolEmbed({ id }: { id: SriLankaToolId }) {
   return (
     <div className="my-10">
       <ToolWidget id={id} />
-      <p className="mt-3 px-1 text-sm font-light text-zinc-500">
+      <p className="mt-3 px-1 text-sm text-zinc-500">
         Estimates on the rates checked on 1 January 2027.{" "}
         <Link
           href={tool.path}
-          className="inline-flex items-center gap-1 font-medium text-sky-600 underline decoration-sky-600/30 underline-offset-2 transition hover:decoration-sky-600"
+          className="inline-flex items-center gap-1 font-medium text-sapphire underline decoration-sapphire/30 underline-offset-2 transition hover:decoration-sapphire"
         >
           See the working on the {tool.name} page
           <ArrowRight size={13} aria-hidden />

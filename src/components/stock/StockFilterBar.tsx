@@ -14,7 +14,7 @@ import {
 import { ColorDot } from "./StockColors";
 
 const control =
-  "h-10 w-full rounded-lg border border-zinc-200 bg-white px-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30";
+  "h-10 w-full rounded-lg border border-zinc-200 bg-white px-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-sapphire/30";
 
 /**
  * Search and filters for the stock list, on the public page and the admin
@@ -109,7 +109,7 @@ export default function StockFilterBar({
           <Search
             size={17}
             aria-hidden
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"
           />
           <input
             type="search"

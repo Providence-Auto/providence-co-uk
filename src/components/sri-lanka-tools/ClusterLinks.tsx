@@ -61,7 +61,7 @@ export const SRI_LANKA_NEWS_GROUPS: { heading: string; slugs: string[] }[] = [
 ];
 
 const LINK =
-  "font-medium text-sky-600 underline decoration-sky-600/30 underline-offset-2 transition hover:decoration-sky-600";
+  "font-medium text-sapphire underline decoration-sapphire/30 underline-offset-2 transition hover:decoration-sapphire";
 
 function LinkList({
   items,
@@ -71,10 +71,7 @@ function LinkList({
   return (
     <ul className="mb-6 space-y-4">
       {items.map((item) => (
-        <li
-          key={item.href}
-          className="text-lg font-light leading-relaxed text-zinc-600"
-        >
+        <li key={item.href} className="text-lg leading-relaxed text-zinc-600">
           <Link href={item.href} className={LINK}>
             {item.label}
           </Link>

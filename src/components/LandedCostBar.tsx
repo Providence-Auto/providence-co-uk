@@ -97,22 +97,22 @@ export default function LandedCostBar({
     (inlandTransportOrigin + oceanFreight + marineInsurance) * fxRate;
 
   const segments = [
-    { label: "Vehicle + auction fees", value: carGbp, colour: "#0ea5e9" },
-    { label: "Freight + insurance", value: freightGbp, colour: "#2dd4bf" },
+    { label: "Vehicle + auction fees", value: carGbp, colour: "#08090a" },
+    { label: "Freight + insurance", value: freightGbp, colour: "#71717a" },
     {
       label: `Duty ${(result.dutyRate * 100).toFixed(0)}%`,
       value: result.duty,
-      colour: "#8b5cf6",
+      colour: "#1546c8",
     },
     {
       label: `Import VAT ${(result.vatEffectiveRate * 100).toFixed(0)}%`,
       value: result.vat,
-      colour: "#ec4899",
+      colour: "#8aabff",
     },
     {
       label: "UK-side costs",
       value: result.postBorderTotal,
-      colour: "#f59e0b",
+      colour: "#c7ccd3",
     },
   ].filter((segment) => segment.value > 0);
 
@@ -122,7 +122,7 @@ export default function LandedCostBar({
   return (
     <div ref={ref} className={className}>
       <div className="mb-3 flex items-baseline justify-between gap-4">
-        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-400">
+        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
           Landed in the UK
         </span>
         <span className="font-semibold text-2xl tabular-nums text-zinc-900">
@@ -173,7 +173,7 @@ export default function LandedCostBar({
         })}
       </ul>
 
-      <p className="mt-5 text-xs leading-relaxed text-zinc-400">
+      <p className="mt-5 text-xs leading-relaxed text-zinc-500">
         Indicative. Duty and VAT are charged on the customs valuation basis, not
         the purchase price, and the rate depends on origin and the statement of
         origin held. Confirm against the UK Trade Tariff before committing to a
