@@ -192,30 +192,29 @@ export function BikeModelCards({
           type="button"
           onClick={() => selectModel(card)}
           aria-label={`Start an inquiry to import a ${card.name}`}
-          className="group relative w-full aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-black/10 bg-zinc-900 text-left transition-feedback hover:-translate-y-1 hover:border-black/40 hover:shadow-[0_24px_50px_rgba(0,0,0,0.18)]"
+          className="group flex w-full cursor-pointer flex-col overflow-hidden rounded-[1.5rem] border border-black/8 bg-white text-left transition-feedback hover:-translate-y-1 hover:shadow-[0_24px_40px_-24px_rgba(0,0,0,0.4)]"
         >
           {card.image && (
             <img
               src={card.image}
               alt={card.alt ?? card.name}
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover opacity-90 transition-feedback group-hover:scale-[1.03] group-hover:opacity-100"
+              className="aspect-[16/10] w-full object-cover"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-5">
-            <span className="flex flex-col leading-tight">
-              <span className="text-lg font-bold tracking-tight text-white drop-shadow-sm md:text-xl">
+          <span className="flex items-center justify-between gap-3 p-5">
+            <span className="flex flex-col gap-0.5">
+              <span className="text-lg leading-tight font-bold tracking-tight text-black">
                 {card.name}
               </span>
-              <span className="text-xs font-medium text-white/75 drop-shadow-sm md:text-sm">
-                {card.blurb}
-              </span>
+              <span className="text-sm text-zinc-600">{card.blurb}</span>
             </span>
-            <span className="flex h-9 w-9 shrink-0 -translate-x-1 items-center justify-center rounded-full border border-white/20 bg-white/10 opacity-0 backdrop-blur-sm transition-feedback group-hover:translate-x-0 group-hover:opacity-100">
-              <ArrowRight size={16} className="text-white" />
-            </span>
-          </div>
+            <ArrowRight
+              size={18}
+              aria-hidden
+              className="shrink-0 text-sapphire transition-feedback group-hover:translate-x-1"
+            />
+          </span>
         </button>
       ))}
     </div>
@@ -246,7 +245,7 @@ export function BikeInquiryForm() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={springTransition()}
-            className="relative z-20 mx-auto mb-4 w-full max-w-3xl rounded-2xl border border-sky-500/20 bg-sky-500/10 px-6 py-3 text-center text-sm font-medium text-sky-700"
+            className="relative z-20 mx-auto mb-4 w-full max-w-3xl rounded-2xl border border-sapphire/20 bg-sapphire/10 px-6 py-3 text-center text-sm font-medium text-sapphire"
           >
             Inquiry pre-filled with <strong>{model.name}</strong>
             {destination && (

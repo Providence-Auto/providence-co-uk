@@ -70,7 +70,7 @@ export default function RadialBurst({
   rays = 160,
   spread = 200,
   rotation = -90,
-  colours = ["#8b5cf6", "#ec4899"],
+  colours = ["#1546c8", "#8aabff"],
   speed = 1,
   backdrop = true,
   interactive = true,

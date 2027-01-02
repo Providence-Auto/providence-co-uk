@@ -30,7 +30,7 @@ export default function ClientAgentCard({
     <div className="mb-16 md:mb-24">
       <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-center text-black mb-8">
         Hello {clientFirstName},{" "}
-        <span className="text-zinc-400 font-light">
+        <span className="text-zinc-500">
           thank you for verifying your request.
         </span>
       </h2>
@@ -48,7 +48,7 @@ export default function ClientAgentCard({
               className="w-full h-full object-cover"
             />
           ) : (
-            <User className="h-7 w-7 text-zinc-400" />
+            <User className="h-7 w-7 text-zinc-500" />
           )}
         </div>
 

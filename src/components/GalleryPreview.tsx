@@ -108,7 +108,7 @@ export default function GalleryPreview({
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tighter text-black">
               {title}
             </h2>
-            <p className="text-zinc-500 text-base md:text-lg font-light mt-3 max-w-xl">
+            <p className="text-zinc-500 text-base md:text-lg mt-3 max-w-xl">
               {subtitle}
             </p>
           </div>

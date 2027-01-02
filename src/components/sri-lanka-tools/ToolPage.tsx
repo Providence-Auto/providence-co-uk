@@ -132,7 +132,7 @@ export default function ToolPage({ id }: { id: SriLankaToolId }) {
       <div className="relative w-full overflow-hidden">
         <MinimalHeader />
 
-        <header className="mx-auto max-w-4xl px-6 pb-8 pt-32 md:pt-36">
+        <header className="mx-auto max-w-6xl px-6 pt-28 pb-8 md:pt-32">
           <div className="mb-6">
             <Breadcrumbs
               items={[
@@ -154,20 +154,20 @@ export default function ToolPage({ id }: { id: SriLankaToolId }) {
           >
             {tool.h1}
           </Reveal>
-          <p className="text-lg font-light leading-relaxed text-zinc-600">
+          <p className="max-w-4xl text-lg leading-relaxed text-pretty text-zinc-600">
             {tool.answer}
           </p>
-          <p className="mt-4 text-sm font-light text-zinc-500">
+          <p className="mt-4 text-sm text-zinc-500">
             Rates checked against the gazettes and directions on{" "}
             <time dateTime="2027-01-01">1 January 2027</time>.
           </p>
         </header>
 
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <ToolWidget id={id} />
         </div>
 
-        <div className="mx-auto max-w-4xl px-6">
+        <div className="@container mx-auto max-w-6xl px-6">
           <H2 id="how-it-works">How the sum is worked out, in order</H2>
           <OL>
             {tool.steps.map((step) => (
@@ -199,9 +199,9 @@ export default function ToolPage({ id }: { id: SriLankaToolId }) {
           }}
         />
 
-        <div className="mx-auto max-w-4xl px-6 pb-24">
+        <div className="mx-auto max-w-6xl px-6 pb-20">
           <H2 id="more">Read the rules behind the figures</H2>
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 href: `/blog/${tool.guide.slug}`,
@@ -220,7 +220,7 @@ export default function ToolPage({ id }: { id: SriLankaToolId }) {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="flex min-h-12 items-center rounded-2xl border border-black/8 bg-white px-5 py-4 font-semibold text-black transition-feedback hover:border-sky-400"
+                  className="flex min-h-12 items-center rounded-2xl border border-black/8 bg-white px-5 py-4 font-semibold text-black transition-feedback hover:border-sapphire"
                 >
                   {link.label}
                 </Link>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import FAQSection from "@/components/faqSection";
 import GradientMesh from "@/components/GradientMesh";
 import MinimalHeader from "@/components/MinimalHeader";
+import PageHero, { heroPrimary, heroQuiet } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { B2B_FAQS } from "@/config/b2b-faqs";
 
@@ -18,73 +19,37 @@ export default function B2BLanding() {
         <MinimalHeader />
 
         {/* SECTION 1: The Hero */}
-        <section className="relative min-h-screen flex flex-col justify-center items-center px-6 pt-20 overflow-hidden">
-          {/* === HERO IMAGE + GRADIENT MESH BACKGROUND === */}
-          <GradientMesh image="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=3000&auto=format&fit=crop" />
-
-          <div className="relative z-10 text-center max-w-5xl mx-auto flex flex-col items-center mt-12">
-            {/* Above-the-fold hero content animates on mount so it shows immediately on load. */}
-            <Reveal immediate y={30} scale={0.95} duration={1}>
-              <h1 className="pa-headline-gradient text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-6 leading-[1.05] drop-shadow-[0_0_15px_rgba(255,255,255,0.8)]">
-                Car Sourcing for Dealers.
-                <br />
-                Inventory on Demand.
-              </h1>
-            </Reveal>
-
-            <Reveal
-              immediate
-              as="p"
-              y={20}
-              delay={0.15}
-              duration={0.8}
-              className="text-2xl md:text-3xl text-black font-medium tracking-tight mb-12 max-w-2xl drop-shadow-[0_0_10px_rgba(255,255,255,1)]"
-            >
-              Scale your lot without the overhead.
-            </Reveal>
-
-            <Reveal
-              immediate
-              y={20}
-              delay={0.3}
-              duration={0.8}
-              className="flex flex-col sm:flex-row gap-6 w-full justify-center"
-            >
-              <Link
-                href="/b2b-inquiry"
-                className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white pa-gloss rounded-full overflow-hidden transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
-              >
-                <span className="relative z-10">Send a Sourcing Inquiry</span>
-              </Link>
-              <Link
-                href="/saas"
-                className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-black bg-white border border-black/10 rounded-full backdrop-blur-xl transition-feedback hover:bg-black hover:text-white shadow-md"
-              >
-                Apply for the Platform
-              </Link>
-            </Reveal>
+        <PageHero
+          title={<>Car Sourcing for Dealers. Inventory on Demand.</>}
+          intro="Scale your lot without the overhead."
+          image="/home/path-dealers.webp"
+        >
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link href="/b2b-inquiry" className={heroPrimary}>
+              Send a Sourcing Inquiry
+            </Link>
+            <Link href="/saas" className={heroQuiet}>
+              Apply for the Platform
+            </Link>
           </div>
-        </section>
+        </PageHero>
 
         {/* SECTION 2: The Cinematic Statement */}
-        <section className="py-32 md:py-48 px-6 bg-zinc-50 relative border-y border-black/5">
+        <section className="py-16 md:py-20 px-6 bg-zinc-50 relative border-y border-black/5">
           <div className="max-w-5xl mx-auto text-center">
             <Reveal
               as="p"
               y={40}
               scale={0.98}
               duration={1}
-              className="text-3xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-tight text-zinc-400"
+              className="text-2xl md:text-4xl lg:text-[2.75rem] font-medium text-balance tracking-tight leading-tight text-zinc-500"
             >
               We act as your{" "}
-              <span className="text-black drop-shadow-sm">
-                Virtual Warehouse
-              </span>
-              , giving your dealership the inventory power of a global
-              conglomerate. Import direct from{" "}
-              <span className="text-black drop-shadow-sm">seven countries</span>{" "}
-              — with{" "}
-              <span className="text-black drop-shadow-sm">
+              <span className="text-black">Virtual Warehouse</span>, giving your
+              dealership the inventory power of a global conglomerate. Import
+              direct from <span className="text-black">seven countries</span> —
+              with{" "}
+              <span className="text-black">
                 our own team in every one of them
               </span>{" "}
               — to find the exact trims your customers are begging for.
@@ -99,85 +64,89 @@ export default function B2BLanding() {
             duration={0.8}
             className="mb-16 text-center lg:text-left"
           >
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter text-black">
+            <h2 className="text-balance text-4xl md:text-5xl font-bold tracking-tighter text-black">
               Your Power Advantages.
             </h2>
           </Reveal>
 
-          {/* Uniform Grid: 1 column on mobile, 2 columns on medium screens and up */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 auto-rows-[280px]">
+          {/* One row on a laptop. */}
+          <div className="grid grid-cols-1 gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
             {/* Uniform Item 1 */}
             <Reveal
               y={40}
               duration={0.8}
-              className="bg-zinc-50 border border-black/5 rounded-[2rem] p-10 flex flex-col justify-end relative overflow-hidden group hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] hover:border-black/10 transition-feedback hover:-translate-y-1"
+              className="border-t border-black/15 pt-5"
             >
-              <div className="absolute top-8 left-8 p-4 bg-white border border-black/5 rounded-2xl shadow-sm group-hover:bg-black transition-colors duration-500">
-                <Globe className="text-black h-6 w-6 group-hover:text-white transition-colors duration-500" />
-              </div>
-              <h3 className="text-2xl font-bold text-black mb-2 relative z-10">
+              <Globe
+                aria-hidden
+                strokeWidth={1.75}
+                className="mb-4 h-6 w-6 text-sapphire"
+              />
+              <h3 className="mb-2 text-lg font-bold tracking-tight text-black">
                 Sell Beyond Your Lot
               </h3>
-              <p className="text-zinc-500 text-lg relative z-10 font-light">
+              <p className="text-base leading-relaxed text-zinc-600">
                 You sell cars you don't physically have. Borderless inventory.
               </p>
-              <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-black/5 rounded-full blur-[80px] group-hover:bg-blue-600/10 transition-colors duration-500" />
             </Reveal>
 
             {/* Uniform Item 2 */}
             <Reveal
               y={40}
               duration={0.8}
-              className="bg-zinc-50 border border-black/5 rounded-[2rem] p-10 flex flex-col justify-end relative overflow-hidden group hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] hover:border-black/10 transition-feedback hover:-translate-y-1"
+              className="border-t border-black/15 pt-5"
             >
-              <div className="absolute top-8 left-8 p-4 bg-white border border-black/5 rounded-2xl shadow-sm group-hover:bg-black transition-colors duration-500">
-                <ShieldCheck className="text-black h-6 w-6 group-hover:text-white transition-colors duration-500" />
-              </div>
-              <h3 className="text-2xl font-bold text-black mb-2 relative z-10">
+              <ShieldCheck
+                aria-hidden
+                strokeWidth={1.75}
+                className="mb-4 h-6 w-6 text-sapphire"
+              />
+              <h3 className="mb-2 text-lg font-bold tracking-tight text-black">
                 The Hard Part, Prepared
               </h3>
-              <p className="text-zinc-500 text-lg relative z-10 font-light">
+              <p className="text-base leading-relaxed text-zinc-600">
                 Bill of Lading, HS codes and marine cover — prepared, filed and
                 explained.
               </p>
-              <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-black/5 rounded-full blur-[80px] group-hover:bg-blue-600/10 transition-colors duration-500" />
             </Reveal>
 
             {/* Uniform Item 3 */}
             <Reveal
               y={40}
               duration={0.8}
-              className="bg-zinc-50 border border-black/5 rounded-[2rem] p-10 flex flex-col justify-end relative overflow-hidden group hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] hover:border-black/10 transition-feedback hover:-translate-y-1"
+              className="border-t border-black/15 pt-5"
             >
-              <div className="absolute top-8 left-8 p-4 bg-white border border-black/5 rounded-2xl shadow-sm group-hover:bg-black transition-colors duration-500">
-                <Layers className="text-black h-6 w-6 group-hover:text-white transition-colors duration-500" />
-              </div>
-              <h3 className="text-2xl font-bold text-black mb-2 relative z-10">
+              <Layers
+                aria-hidden
+                strokeWidth={1.75}
+                className="mb-4 h-6 w-6 text-sapphire"
+              />
+              <h3 className="mb-2 text-lg font-bold tracking-tight text-black">
                 Virtual Warehouse
               </h3>
-              <p className="text-zinc-500 text-lg relative z-10 font-light">
+              <p className="text-base leading-relaxed text-zinc-600">
                 Your custom-branded dashboard keeps everything tracked.
               </p>
-              <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-black/5 rounded-full blur-[80px] group-hover:bg-blue-600/10 transition-colors duration-500" />
             </Reveal>
 
             {/* Uniform Item 4 */}
             <Reveal
               y={40}
               duration={0.8}
-              className="bg-zinc-50 border border-black/5 rounded-[2rem] p-10 flex flex-col justify-end relative overflow-hidden group hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] hover:border-black/10 transition-feedback hover:-translate-y-1"
+              className="border-t border-black/15 pt-5"
             >
-              <div className="absolute top-8 left-8 p-4 bg-white border border-black/5 rounded-2xl shadow-sm group-hover:bg-black transition-colors duration-500">
-                <Zap className="text-black h-6 w-6 group-hover:text-white transition-colors duration-500" />
-              </div>
-              <h3 className="text-2xl font-bold text-black mb-2 relative z-10">
+              <Zap
+                aria-hidden
+                strokeWidth={1.75}
+                className="mb-4 h-6 w-6 text-sapphire"
+              />
+              <h3 className="mb-2 text-lg font-bold tracking-tight text-black">
                 Teams On The Ground
               </h3>
-              <p className="text-zinc-500 text-lg relative z-10 font-light">
+              <p className="text-base leading-relaxed text-zinc-600">
                 Our own people in seven source countries — our buyers inspect
                 every unit in person.
               </p>
-              <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-black/5 rounded-full blur-[80px] group-hover:bg-blue-600/10 transition-colors duration-500" />
             </Reveal>
           </div>
         </section>
@@ -190,7 +159,7 @@ export default function B2BLanding() {
           <GradientMesh fade={false} />
           <Reveal y={40} scale={0.95} duration={1} className="relative z-10">
             <Link href="/saas" className="group flex flex-col items-center">
-              <p className="text-zinc-400 font-medium mb-4 group-hover:text-black transition-colors">
+              <p className="text-zinc-500 font-medium mb-4 group-hover:text-black transition-colors">
                 Ready to scale?
               </p>
               <h2 className="pa-headline-gradient text-4xl md:text-6xl font-bold tracking-tighter flex items-center gap-4">

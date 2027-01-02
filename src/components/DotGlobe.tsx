@@ -67,25 +67,25 @@ export type GlobePalette = {
   arcs: string[];
 };
 
-/** Matches .pa-headline-gradient / .pa-mesh in globals.css. */
+/** The site's one accent on a light section: sapphire routes, grey ends. */
 export const GLOBE_PALETTE_LIGHT: GlobePalette = {
   dot: "24, 24, 27",
   ocean: "rgba(244, 244, 245, 0.55)",
   limb: "rgba(161, 161, 170, 0.35)",
-  source: "#0ea5e9",
-  hub: "#8b5cf6",
-  destination: "#ec4899",
-  arcs: ["#0ea5e9", "#8b5cf6", "#ec4899", "#2dd4bf"],
+  source: "#1546c8",
+  hub: "#1546c8",
+  destination: "#3f3f46",
+  arcs: ["#1546c8", "#3f72ff", "#71717a", "#8aabff"],
 };
 
 export const GLOBE_PALETTE_DARK: GlobePalette = {
   dot: "228, 228, 231",
   ocean: "rgba(24, 24, 27, 0.65)",
   limb: "rgba(113, 113, 122, 0.45)",
-  source: "#38bdf8",
-  hub: "#a78bfa",
-  destination: "#f472b6",
-  arcs: ["#38bdf8", "#a78bfa", "#f472b6", "#5eead4"],
+  source: "#5c88ff",
+  hub: "#8aabff",
+  destination: "#d9dce0",
+  arcs: ["#5c88ff", "#8aabff", "#d9dce0", "#3f72ff"],
 };
 
 const MASK_SRC = "/globe/land-mask.png";

@@ -19,9 +19,10 @@ import {
 import FAQSection from "@/components/faqSection";
 import GalleryPreview from "@/components/GalleryPreview";
 import GlobalPartnersStrip from "@/components/GlobalPartnersStrip";
-import GradientMesh from "@/components/GradientMesh";
 import MinimalHeader from "@/components/MinimalHeader";
+import PageHero, { heroPrimary } from "@/components/PageHero";
 import PreferredSourceCallout from "@/components/PreferredSourceCallout";
+import ValueProps from "@/components/ValueProps";
 import { Reveal } from "@/components/Reveal";
 import RequestForm from "@/components/requestForm";
 import { japanImportCampaignConfig } from "@/config/landing-pages";
@@ -451,76 +452,26 @@ export default function JapanImportLanding({
         <MinimalHeader />
 
         {/* ── HERO ─────────────────────────────────────── */}
-        <section className="relative min-h-screen flex flex-col justify-center items-start px-6 pt-24 pb-16 bg-white overflow-hidden">
-          <GradientMesh
-            image={config.hero.backgroundImage}
-            overlay="spotlight"
+        <PageHero
+          tagline={config.hero.tagline}
+          title={config.hero.title}
+          intro={config.hero.subtitle}
+          image={config.hero.backgroundImage}
+        >
+          {/* Country selector — drives the destination panel + form prefill */}
+          <DestinationChips
+            destinations={DESTINATIONS}
+            selected={destination}
+            onSelect={handleDestinationSelect}
           />
-
-          <div className="relative z-10 text-center max-w-6xl mx-auto flex flex-col items-center mt-0">
-            <Reveal
-              immediate
-              as="p"
-              y={20}
-              delay={0.12}
-              duration={0.8}
-              className="pa-text-scrim text-sm font-bold tracking-[0.4em] text-zinc-600 uppercase mb-8"
-            >
-              {config.hero.tagline}
-            </Reveal>
-            <Reveal
-              immediate
-              as="h1"
-              y={30}
-              scale={0.95}
-              delay={0.18}
-              duration={1}
-              className="pa-headline-gradient text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter mb-6 leading-[1.12] [filter:drop-shadow(0_0_10px_rgba(255,255,255,0.95))_drop-shadow(0_0_28px_rgba(255,255,255,0.85))] whitespace-pre-line"
-            >
-              {config.hero.title}
-            </Reveal>
-            <Reveal
-              immediate
-              as="p"
-              y={20}
-              delay={0.31}
-              duration={0.8}
-              className="pa-text-scrim text-xl md:text-2xl text-zinc-700 font-medium tracking-tight mb-10 max-w-2xl"
-            >
-              {config.hero.subtitle}
-            </Reveal>
-
-            {/* Country selector — drives the destination panel + form prefill */}
-            <Reveal immediate y={20} delay={0.34} duration={0.8}>
-              <DestinationChips
-                destinations={DESTINATIONS}
-                selected={destination}
-                onSelect={handleDestinationSelect}
-              />
-            </Reveal>
-
-            <Reveal
-              immediate
-              y={20}
-              delay={0.4}
-              duration={0.8}
-              className="mt-10"
-            >
-              <a
-                href="#models"
-                className="group relative inline-flex items-center justify-center px-10 py-5 text-lg font-bold text-white pa-gloss rounded-full overflow-hidden transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
-              >
-                <span className="relative z-10 flex items-center gap-2">
-                  See the cars we import
-                  <ArrowRight
-                    size={18}
-                    className="group-hover:translate-x-1 transition-feedback"
-                  />
-                </span>
-              </a>
-            </Reveal>
-          </div>
-        </section>
+          <a href="#models" className={`${heroPrimary} mt-7`}>
+            See the cars we import
+            <ArrowRight
+              size={18}
+              className="transition-feedback group-hover:translate-x-1"
+            />
+          </a>
+        </PageHero>
 
         {/* ── DESTINATION PANEL ────────────────────────── */}
         <DestinationPanel
@@ -532,7 +483,7 @@ export default function JapanImportLanding({
         {/* ── MODEL CARDS, BY CATEGORY ─────────────────── */}
         <section
           id="models"
-          className="py-24 md:py-32 px-6 bg-white relative z-10 border-t border-black/5 scroll-mt-24"
+          className="py-16 md:py-24 px-6 bg-white relative z-10 border-t border-black/5 scroll-mt-24"
         >
           <div className="max-w-[1400px] mx-auto">
             <Reveal
@@ -540,13 +491,13 @@ export default function JapanImportLanding({
               duration={0.7}
               className="text-center mb-10 md:mb-14 max-w-3xl mx-auto"
             >
-              <p className="text-xs font-bold tracking-[0.25em] text-zinc-400 uppercase mb-4">
+              <p className="text-sm font-medium text-zinc-500 mb-4">
                 Select a model to begin
               </p>
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
+              <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
                 Choose the car you want to import.
               </h2>
-              <p className="text-lg text-zinc-500 font-light">
+              <p className="text-lg text-zinc-500">
                 Every model below is one we export regularly from Japan. Select
                 one and we will open the inquiry form with it filled in, or use
                 the card at the end to tell us about something else.
@@ -575,21 +526,38 @@ export default function JapanImportLanding({
               <div
                 key={group.id}
                 id={group.id}
-                className="scroll-mt-28 mb-16 md:mb-24 last:mb-0"
+                className="mb-14 scroll-mt-28 last:mb-0"
               >
-                <Reveal y={24} duration={0.6} className="mb-8 md:mb-10">
-                  <p className="text-xs font-bold tracking-[0.25em] text-zinc-400 uppercase mb-3">
-                    {group.label}
-                  </p>
-                  <h3 className="text-2xl md:text-4xl font-bold tracking-tighter text-black mb-3">
-                    {group.title}
-                  </h3>
-                  <p className="text-base md:text-lg text-zinc-500 font-light max-w-3xl">
-                    {group.blurb}
-                  </p>
-                </Reveal>
+                <div className="grid grid-cols-2 gap-4 md:gap-5 lg:grid-cols-4">
+                  <Reveal
+                    y={24}
+                    duration={0.6}
+                    className={`col-span-2 self-center ${
+                      // The words take the cells the cars leave, so every row is full.
+                      {
+                        1: "",
+                        2: "lg:col-span-2",
+                        3: "lg:col-span-1",
+                        0: "lg:col-span-4",
+                      }[
+                        (
+                          group.cars.length +
+                            (groupIndex === MODEL_GROUPS.length - 1 ? 1 : 0)
+                        ) % 4
+                      ]
+                    }`}
+                  >
+                    <p className="text-sm font-medium text-zinc-500 mb-3">
+                      {group.label}
+                    </p>
+                    <h3 className="mb-3 text-2xl font-bold tracking-tighter text-balance text-black md:text-3xl">
+                      {group.title}
+                    </h3>
+                    <p className="max-w-3xl text-[0.9375rem] leading-relaxed text-zinc-600">
+                      {group.blurb}
+                    </p>
+                  </Reveal>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-6">
                   {group.cars.map((model, index) => (
                     <Reveal
                       key={model.name}
@@ -601,32 +569,25 @@ export default function JapanImportLanding({
                         type="button"
                         onClick={() => handleModelSelect(model)}
                         aria-label={`Enquire about importing a ${model.name} from Japan`}
-                        className="group relative w-full aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-black/10 bg-zinc-900 hover:border-black/40 hover:shadow-[0_24px_50px_rgba(0,0,0,0.18)] hover:-translate-y-1 transition-feedback text-left"
+                        className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[1.5rem] border border-black/8 bg-white text-left transition-feedback hover:-translate-y-1 hover:border-black/25 hover:shadow-[0_24px_40px_-24px_rgba(0,0,0,0.35)]"
                       >
-                        {/* The card matches the aspect ratio of the source image,
-                          so object-cover never actually has anything to crop —
-                          the previous fixed-height card cut the wheels off. */}
+                        {/* The frame matches the source image's own 4:3, so
+                          nothing is cropped and nothing sits over the car. */}
+                        {/* biome-ignore lint/performance/noImgElement: studio cut-out, per site convention */}
                         <img
                           src={model.image}
                           alt={`${model.name} exported from Japan by Providence Auto`}
                           loading="lazy"
-                          className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-feedback"
+                          className="aspect-[4/3] w-full bg-zinc-900 object-cover"
                         />
-                        {/* Legibility gradient behind the label */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                        <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-2">
-                          <span className="flex flex-col leading-tight">
-                            <span className="text-white text-base md:text-lg font-bold tracking-tight drop-shadow-sm">
-                              {model.name}
-                            </span>
-                            <span className="text-white/70 text-xs font-medium drop-shadow-sm">
-                              {model.blurb}
-                            </span>
+                        <span className="flex flex-1 flex-col gap-1 p-4">
+                          <span className="text-base leading-tight font-bold tracking-tight text-black">
+                            {model.name}
                           </span>
-                          <span className="shrink-0 w-8 h-8 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-feedback">
-                            <ArrowRight size={15} className="text-white" />
+                          <span className="text-sm leading-snug text-zinc-600">
+                            {model.blurb}
                           </span>
-                        </div>
+                        </span>
                       </button>
                     </Reveal>
                   ))}
@@ -645,9 +606,9 @@ export default function JapanImportLanding({
                         type="button"
                         onClick={handleOpenBlankInquiry}
                         aria-label="Enquire about a model that is not listed"
-                        className="group w-full aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-dashed border-black/20 bg-zinc-50/60 hover:border-black/40 hover:bg-white hover:shadow-[0_24px_50px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-feedback flex flex-col items-center justify-center text-center px-4"
+                        className="group flex h-full min-h-40 w-full cursor-pointer flex-col items-center justify-center rounded-[1.5rem] border border-dashed border-black/25 bg-zinc-50 px-4 text-center transition-feedback hover:-translate-y-1 hover:border-sapphire hover:bg-white"
                       >
-                        <span className="w-11 h-11 rounded-full bg-black text-white flex items-center justify-center mb-3 group-hover:scale-[1.03] transition-feedback">
+                        <span className="pa-gloss mb-3 flex h-11 w-11 items-center justify-center rounded-full">
                           <Plus size={20} />
                         </span>
                         <span className="text-black text-base md:text-lg font-bold tracking-tight">
@@ -664,7 +625,7 @@ export default function JapanImportLanding({
             ))}
 
             <Reveal y={20} duration={0.6} className="text-center mt-12">
-              <p className="text-zinc-500 font-light max-w-3xl mx-auto">
+              <p className="text-zinc-500 max-w-3xl mx-auto">
                 This is a shortlist, not our catalogue. If you are after a kei
                 truck, a Toyota Hiace, a GR-badged model or anything else sold
                 in Japan,{" "}
@@ -693,73 +654,27 @@ export default function JapanImportLanding({
         </div>
 
         {/* ── MANIFESTO / INTRO ────────────────────────── */}
-        <section className="py-32 md:py-48 px-6 bg-white border-y border-black/5 relative z-10 overflow-hidden">
+        <section className="py-16 md:py-20 px-6 bg-white border-y border-black/5 relative z-10 overflow-hidden">
           <div className="max-w-5xl mx-auto text-center">
             <Reveal
               as="p"
-              className="text-3xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-tight text-zinc-400"
+              className="text-2xl md:text-4xl lg:text-[2.75rem] font-medium text-balance tracking-tight leading-tight text-zinc-500"
             >
               {config.intro.text.replace(config.intro.highlight, "")}{" "}
-              <span className="text-black drop-shadow-sm">
-                {config.intro.highlight}
-              </span>
+              <span className="text-black">{config.intro.highlight}</span>
             </Reveal>
           </div>
         </section>
 
         {/* ── VALUE PROPS ──────────────────────────────── */}
-        <section className="py-32 px-6 max-w-[1400px] mx-auto bg-white relative z-10">
-          <Reveal y={40} duration={0.8} className="text-center mb-24">
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter text-black mb-6 uppercase">
-              {config.valueProps.title}
-            </h2>
-          </Reveal>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center mb-24">
-            <div className="space-y-6">
-              {config.valueProps.features.map((feature, index) => (
-                <Reveal
-                  key={index}
-                  y={40}
-                  x={-20}
-                  delay={index * 0.1}
-                  duration={0.8}
-                  className="relative overflow-hidden group flex flex-col items-start p-8 rounded-[2rem] bg-transparent hover:bg-zinc-50 transition-feedback border border-transparent hover:border-black/5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)]"
-                >
-                  <div
-                    className={`absolute -bottom-24 -right-24 w-64 h-64 rounded-full blur-[80px] bg-transparent transition-colors duration-700 ${feature.glowColor}`}
-                  />
-                  <div className="relative z-10">
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className="p-3 bg-black/5 border border-black/10 rounded-2xl group-hover:bg-black group-hover:border-black transition-colors duration-500">
-                        <feature.icon className="text-black h-6 w-6 group-hover:text-white transition-colors duration-500" />
-                      </div>
-                      <h3 className="text-2xl font-bold text-black group-hover:translate-x-1.5 transition-feedback">
-                        {feature.title}
-                      </h3>
-                    </div>
-                    <p className="text-zinc-500 text-lg leading-relaxed font-light pl-16">
-                      {feature.desc}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-
-            <Reveal
-              y={0}
-              scale={0.95}
-              duration={1}
-              className="relative h-[600px] lg:h-[800px] rounded-[2.5rem] overflow-hidden bg-zinc-200"
-            >
-              <img
-                src={config.valueProps.containerImage}
-                alt="A Mercedes-Benz G-Class loaded onto a transporter — Providence Auto global logistics for Japanese car imports"
-                className="w-full h-full object-cover"
-              />
-            </Reveal>
-          </div>
-        </section>
+        <ValueProps
+          title={config.valueProps.title}
+          features={config.valueProps.features}
+          image={{
+            src: config.valueProps.containerImage,
+            alt: "A Mercedes-Benz G-Class loaded onto a transporter — Providence Auto global logistics for Japanese car imports",
+          }}
+        />
 
         {/* ── THE TOOLS, DEMONSTRATED (server-rendered, passed in) ── */}
         {tools}
@@ -767,17 +682,17 @@ export default function JapanImportLanding({
         {/* ── INQUIRY FORM + FAQ ───────────────────────── */}
         <section
           id="inquiry"
-          className="py-32 px-6 relative flex flex-col justify-center items-center bg-zinc-50 border-t border-black/5 z-10 overflow-hidden scroll-mt-20"
+          className="py-16 md:py-24 px-6 relative flex flex-col justify-center items-center bg-zinc-50 border-t border-black/5 z-10 overflow-hidden scroll-mt-20"
         >
           <Reveal
             y={40}
             duration={1}
             className="relative z-10 text-center max-w-4xl mx-auto mb-10"
           >
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-black mb-6">
+            <h2 className="text-balance text-4xl md:text-5xl font-bold tracking-tighter text-black mb-6">
               Tell us exactly what you want.
             </h2>
-            <p className="text-xl md:text-2xl text-zinc-500 font-light max-w-2xl mx-auto">
+            <p className="text-xl md:text-2xl text-zinc-500 max-w-2xl mx-auto">
               Tell us the car you are after and we will find it in Japan,{" "}
               <span className="text-black font-medium">graded 4 or above</span>,
               and come back to you with a full landed-cost quote for{" "}
@@ -795,7 +710,7 @@ export default function JapanImportLanding({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 8 }}
                 transition={springTransition()}
-                className="w-full max-w-3xl mx-auto mb-4 px-6 py-3 bg-sky-500/10 border border-sky-500/20 rounded-2xl text-sky-700 text-sm font-medium text-center relative z-20"
+                className="w-full max-w-3xl mx-auto mb-4 px-6 py-3 bg-sapphire/10 border border-sapphire/20 rounded-2xl text-sapphire text-sm font-medium text-center relative z-20"
               >
                 Inquiry pre-filled with{" "}
                 <strong>
@@ -815,7 +730,7 @@ export default function JapanImportLanding({
           <div className="w-full relative z-20">
             <Suspense
               fallback={
-                <div className="w-full max-w-3xl mx-auto h-[550px] flex items-center justify-center bg-white/80 backdrop-blur-xl rounded-[2.5rem] border border-black/5 text-zinc-500">
+                <div className="w-full max-w-3xl mx-auto h-[550px] flex items-center justify-center bg-white rounded-[2rem] border border-black/5 text-zinc-500">
                   Loading form...
                 </div>
               }
@@ -837,12 +752,10 @@ export default function JapanImportLanding({
           <div className="mt-24 w-full relative z-20">
             <FAQSection data={config.faqs} />
           </div>
-
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-black/5 blur-[120px] rounded-full pointer-events-none" />
         </section>
 
         {/* ── PARTNERS / AFFILIATES ────────────────────── */}
-        <section className="py-24 md:py-32 px-6 bg-white">
+        <section className="py-16 md:py-24 px-6 bg-white">
           <GlobalPartnersStrip className="mt-0" />
         </section>
 

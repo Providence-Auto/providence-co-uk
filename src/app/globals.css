@@ -102,6 +102,7 @@ html {
      `sapphire-light` on black, `sapphire-mid` only for a focus ring that has
      to show on both. It marks what is chosen, done or moving. */
   --color-sapphire: #1546c8;
+  --color-sapphire-deep: #0f3499; /* the hover of a sapphire link */
   --color-sapphire-mid: #3f72ff;
   --color-sapphire-light: #8aabff;
 }
@@ -189,7 +190,7 @@ html {
 /* ── Design system: gradient mesh, grid overlay, gradient headline, hover lift ── */
 
 /* Soft metal light — a hero/section background layer. Silver first, with the
-   brand's blue and violet as reflections in it (2027-01-02; it was a pastel
+   one sapphire accent as a faint reflection in it (2027-01-02; it was a pastel
    sky/violet/pink/teal mesh). <GradientMesh> adds the metal shape on top. */
 .pa-mesh {
   background:
@@ -200,7 +201,7 @@ html {
     ),
     radial-gradient(
       45% 55% at 84% 12%,
-      rgba(139, 92, 246, 0.13),
+      rgba(21, 70, 200, 0.08),
       transparent 70%
     ),
     radial-gradient(
@@ -210,7 +211,7 @@ html {
     ),
     radial-gradient(
       40% 50% at 22% 82%,
-      rgba(14, 165, 233, 0.13),
+      rgba(138, 171, 255, 0.16),
       transparent 70%
     );
 }
@@ -317,25 +318,25 @@ html {
   }
 }
 
-/* Warm wash behind <RadialBurst />. Sits under the canvas, so the rays read as
+/* Silver wash behind <RadialBurst />. Sits under the canvas, so the rays read as
    light coming through it rather than as lines drawn on top of a flat colour. */
 .pa-burst-backdrop {
   background:
     radial-gradient(
       70% 60% at 50% 100%,
-      rgba(236, 72, 153, 0.28),
+      rgba(21, 70, 200, 0.16),
       transparent 70%
     ),
     radial-gradient(
       60% 50% at 20% 90%,
-      rgba(139, 92, 246, 0.24),
+      rgba(138, 171, 255, 0.22),
       transparent 70%
     ),
     linear-gradient(
       180deg,
       rgba(255, 255, 255, 0) 0%,
-      rgba(253, 230, 138, 0.35) 55%,
-      rgba(251, 207, 232, 0.5) 100%
+      rgba(241, 242, 244, 0.6) 55%,
+      rgba(214, 224, 248, 0.6) 100%
     );
 }
 
@@ -423,20 +424,10 @@ html {
 
    The problem this solves: a bordered `bg-zinc-50` panel is exactly what the
    surrounding prose cards already look like, so a secondary CTA rendered that
-   way disappears into the page. It needs to read as a *module*, not a
-   paragraph.
-
-   Three devices, in order of how much work they do:
-
-   1. THE ACCENT BAR is the one that actually separates it from content.
-      Same sky→violet gradient as the `SectionRule` hairline on /about-us, so
-      the site has one accent, not two. It is the reason this reads as a
-      distinct block at a glance.
-   2. A TINTED WASH, not a flat grey — a sky/violet radial bloom from the top
-      left over white. Warm enough to lift off the page, pale enough that the
-      black primary CTA still obviously outranks it.
-   3. A COLOURED LIFT SHADOW rather than a neutral one, which is what stops
-      the panel reading as "another card" in a stack of neutral cards.
+   way disappears into the page. Three devices separate it: a silver finish
+   where the cards are flat white, a sapphire hairline all the way round, and a
+   short sapphire-tinted lift. It was a sky→violet bar and bloom until
+   2027-01-02, before the site had one accent.
 
    Deliberately NOT dark: the primary CTA on every page is the black block
    (`BlogCTA` and its equivalents). A secondary CTA that also went dark would
@@ -449,31 +440,11 @@ html {
   position: relative;
   overflow: hidden;
   border-radius: 1.75rem;
-  border: 1px solid rgb(14 165 233 / 0.18);
-  background:
-    radial-gradient(
-      120% 140% at 0% 0%,
-      rgb(14 165 233 / 0.1) 0%,
-      rgb(139 92 246 / 0.07) 42%,
-      rgb(255 255 255 / 0) 72%
-    ), linear-gradient(180deg, rgb(255 255 255 / 0.92), rgb(250 250 250 / 0.92));
+  border: 1px solid rgb(21 70 200 / 0.28);
+  background: linear-gradient(165deg, #fff 0%, #f4f6fb 55%, #e7ecf8 100%);
   box-shadow:
-    0 18px 40px -20px rgb(14 165 233 / 0.3),
-    0 2px 6px rgb(0 0 0 / 0.03);
-}
-
-/* The accent bar. `::before` rather than a border-top so it keeps the full
-   corner radius and never shifts the content box. */
-.pa-cta-secondary::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--color-sky-500, #0ea5e9),
-    var(--color-violet-500, #8b5cf6)
-  );
+    inset 0 1px 0 #fff,
+    0 18px 36px -24px rgb(21 70 200 / 0.4);
 }
 
 /* ── Values deck (/about-us) ───────────────────────────────────────────────
@@ -651,54 +622,11 @@ html {
   }
 }
 
-/* ── Hero photo legibility (GradientMesh overlay="spotlight") ───────────────
-   The alternative to bleaching a whole hero photo: buy contrast only where the
-   copy sits. An elliptical white scrim sits under the text column and falls off
-   to fully transparent well before the frame edge, so the photo's edges and
-   lower third keep their colour and the subject stays readable. Centred at 42%
-   height to track the copy block, which sits slightly above centre once the
-   tagline and CTA row are laid out. */
-.pa-hero-spotlight {
-  background: radial-gradient(
-    62% 52% at 50% 42%,
-    rgba(255, 255, 255, 0.94) 0%,
-    rgba(255, 255, 255, 0.86) 30%,
-    rgba(255, 255, 255, 0.55) 55%,
-    rgba(255, 255, 255, 0.18) 75%,
-    rgba(255, 255, 255, 0) 100%
-  );
-}
-
-/* Text sitting directly on a photo. The scrim above handles most of the
-   contrast; this covers the rest — a tight white halo that reads as a glow
-   rather than a box, so it works over both the pale sky and the darker subject
-   without introducing a visible panel edge. */
-.pa-text-scrim {
-  text-shadow:
-    0 0 12px rgba(255, 255, 255, 0.95),
-    0 0 32px rgba(255, 255, 255, 0.8),
-    0 1px 2px rgba(255, 255, 255, 0.9);
-}
-
-/* Lacquer headline — near-black paint with the brand's blue and violet as
-   reflections in it (2027-01-02; it was a sky→violet→pink gradient). Every stop
-   clears 4.5:1 on white.
-   NB: `color: transparent` means text-shadow would paint over the clipped
-   gradient, so headlines using this class take their halo from a drop-shadow
-   filter (which follows the glyph alpha) instead of .pa-text-scrim. */
+/* The headline ink. It was a blue-to-violet gradient through the letters until
+   2027-01-02; a headline is one solid near-black now, like the homepage. The
+   class keeps its name because nine pages and the admin sign-in use it. */
 .pa-headline-gradient {
-  background-image: linear-gradient(
-    100deg,
-    #08090a 0%,
-    #26303f 26%,
-    #14557d 44%,
-    #4c3a92 62%,
-    #1c1a2b 80%,
-    #08090a 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-lacquer);
 }
 
 /* ── Dual-range slider (request form mileage selector) ──────────────────────
@@ -728,7 +656,7 @@ input[type="range"].pa-range::-webkit-slider-thumb {
   width: 22px;
   border-radius: 9999px;
   background: #ffffff;
-  border: 3px solid #4da8da;
+  border: 3px solid var(--color-sapphire);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
   cursor: grab;
 }
@@ -740,7 +668,7 @@ input[type="range"].pa-range::-moz-range-thumb {
   pointer-events: all;
   height: 22px;
   width: 22px;
-  border: 3px solid #4da8da;
+  border: 3px solid var(--color-sapphire);
   border-radius: 9999px;
   background: #ffffff;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);

@@ -10,7 +10,7 @@ export const SpecSection = ({
     <div
       className={`flex items-center gap-3 font-bold border-b pb-5 ${dark ? "border-white/10" : "border-black/5"}`}
     >
-      <Icon size={20} className={dark ? "text-zinc-400" : "text-blue-500"} />
+      <Icon size={20} className={dark ? "text-zinc-500" : "text-sapphire"} />
       {title}
     </div>
     <div className="grid gap-5">{children}</div>

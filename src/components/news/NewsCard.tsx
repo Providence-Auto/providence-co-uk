@@ -23,7 +23,7 @@ export default function NewsCard({
     <Reveal as="div" y={20} delay={index * 0.05} duration={0.5}>
       <Link
         href={`${NEWS_BASE_PATH}/${article.slug}`}
-        className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-black/5 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:border-sky-500/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)]"
+        className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-black/5 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:border-sapphire/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)]"
       >
         {/* biome-ignore lint/performance/noImgElement: remote hero image, intentional <img> per site convention */}
         <img
@@ -32,22 +32,22 @@ export default function NewsCard({
           width={800}
           height={450}
           loading="lazy"
-          className="h-40 w-full object-cover"
+          className="aspect-[16/9] w-full object-cover"
         />
-        <div className="p-6 flex flex-1 flex-col">
-          <p className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-400 mb-2">
+        <div className="flex flex-1 flex-col p-5">
+          <p className="mb-1.5 text-sm font-medium text-zinc-600">
             {article.category} &middot;{" "}
             <time dateTime={article.publishDate}>
               {formatDate(article.publishDate)}
             </time>
           </p>
-          <h3 className="text-lg font-bold text-black group-hover:text-sky-600 transition-colors mb-2">
+          <h3 className="mb-2 text-[1.0625rem] leading-snug font-bold tracking-tight text-pretty text-black transition-colors group-hover:text-sapphire">
             {article.title}
           </h3>
-          <p className="text-sm text-zinc-500 font-light leading-relaxed flex-1">
+          <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-zinc-600">
             {article.excerpt}
           </p>
-          <span className="mt-4 inline-flex items-center gap-1.5 text-xs text-zinc-400 font-medium">
+          <span className="mt-4 inline-flex items-center gap-1.5 text-xs text-zinc-500 font-medium">
             <Clock size={12} />
             {article.readingTimeMins} min read
           </span>

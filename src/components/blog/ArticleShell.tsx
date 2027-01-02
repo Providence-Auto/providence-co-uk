@@ -60,7 +60,7 @@ export default function ArticleShell({
             immediate
             y={16}
             duration={0.6}
-            className="text-xs font-bold tracking-[0.2em] uppercase text-sky-600 mb-4"
+            className="text-xs font-bold tracking-[0.2em] uppercase text-sapphire mb-4"
           >
             {post.cluster}
           </Reveal>
@@ -80,7 +80,7 @@ export default function ArticleShell({
             y={16}
             delay={0.1}
             duration={0.6}
-            className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500 font-light"
+            className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500"
           >
             <span className="font-medium text-zinc-700">{post.author}</span>
             <span className="text-zinc-300">·</span>
@@ -89,7 +89,7 @@ export default function ArticleShell({
             </time>
             <span className="text-zinc-300">·</span>
             <span className="inline-flex items-center gap-1">
-              <Clock size={13} className="text-zinc-400" />
+              <Clock size={13} className="text-zinc-500" />
               {post.readingTimeMins} min read
             </span>
           </Reveal>
@@ -112,7 +112,7 @@ export default function ArticleShell({
           />
           {/* Commons photographs are CC-licensed; most require attribution. */}
           {heroCredit && (
-            <figcaption className="mt-3 px-2 text-xs text-zinc-400">
+            <figcaption className="mt-3 px-2 text-xs text-zinc-500">
               Photo:{" "}
               <a
                 href={heroCredit.source}

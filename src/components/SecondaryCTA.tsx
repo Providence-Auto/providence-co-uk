@@ -47,9 +47,7 @@ export default function SecondaryCTA({
       <div>
         <h2 className="text-lg font-bold tracking-tight text-black">{title}</h2>
         {body && (
-          <p className="mt-1.5 text-sm font-light leading-relaxed text-zinc-600">
-            {body}
-          </p>
+          <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{body}</p>
         )}
       </div>
       <div className="shrink-0">{action}</div>

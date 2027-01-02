@@ -238,13 +238,13 @@ export default function Combobox({
       {/* biome-ignore lint/a11y/noStaticElementInteractions: click-to-focus wrapper around the real control */}
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: the input inside handles every key */}
       <div
-        className={`group flex items-center gap-3 rounded-2xl border bg-zinc-50/80 px-4 transition-[border-color,box-shadow,background-color] ${heightClass} ${
+        className={`group flex items-center gap-3 rounded-xl border bg-white px-4 transition-[border-color,box-shadow,background-color] ${heightClass} ${
           disabled ? "cursor-not-allowed opacity-50" : "cursor-text"
         } ${
           invalid
             ? "border-red-400 bg-red-50/40"
             : open
-              ? "border-sky-500 bg-white shadow-[0_0_0_4px_rgba(14,165,233,0.12)]"
+              ? "border-sapphire bg-white shadow-[0_0_0_4px_rgba(21,70,200,0.12)]"
               : "border-black/10 hover:border-black/20"
         }`}
         onClick={() => {
@@ -253,7 +253,7 @@ export default function Combobox({
         }}
       >
         {open ? (
-          <Search size={18} className="shrink-0 text-zinc-400" aria-hidden />
+          <Search size={18} className="shrink-0 text-zinc-500" aria-hidden />
         ) : (
           selected?.leading && (
             <span className="shrink-0" aria-hidden>
@@ -303,16 +303,16 @@ export default function Combobox({
           // w-0 + flex-1: the input takes the row's free space without
           // reporting its ~20-character default width as a minimum, which
           // otherwise widens the whole form past a phone's screen.
-          className="w-0 min-w-0 flex-1 bg-transparent text-black placeholder:text-zinc-400 focus:outline-none disabled:cursor-not-allowed"
+          className="w-0 min-w-0 flex-1 bg-transparent text-black placeholder:text-zinc-500 focus:outline-none disabled:cursor-not-allowed"
         />
         {loading ? (
-          <Loader2 size={18} className="shrink-0 animate-spin text-zinc-400" />
+          <Loader2 size={18} className="shrink-0 animate-spin text-zinc-500" />
         ) : (
           <ChevronDown
             size={18}
             aria-hidden
             className={`shrink-0 transition-transform duration-(--pa-spring-smooth-duration) ease-(--pa-spring-smooth) ${
-              open ? "rotate-180 text-sky-500" : "text-zinc-400"
+              open ? "rotate-180 text-sapphire" : "text-zinc-500"
             }`}
           />
         )}
@@ -346,7 +346,7 @@ export default function Combobox({
                 {showGroup && (
                   <div
                     role="presentation"
-                    className="px-4 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wider text-zinc-400"
+                    className="px-4 pb-1 pt-3 text-xs font-semibold text-zinc-600"
                   >
                     {option.group}
                   </div>
@@ -364,7 +364,7 @@ export default function Combobox({
                   onMouseEnter={() => setActive(index)}
                   onClick={() => choose(option)}
                   className={`mx-2 flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${
-                    isActive ? "bg-sky-50 text-sky-900" : "text-zinc-700"
+                    isActive ? "bg-sapphire/5 text-sapphire" : "text-zinc-700"
                   } ${isSelected ? "font-semibold" : ""}`}
                 >
                   {option.leading && (
@@ -376,12 +376,12 @@ export default function Combobox({
                     {option.label}
                   </span>
                   {option.hint && (
-                    <span className="shrink-0 text-xs text-zinc-400">
+                    <span className="shrink-0 text-xs text-zinc-500">
                       {option.hint}
                     </span>
                   )}
                   {isSelected && (
-                    <Check size={16} className="shrink-0 text-sky-600" />
+                    <Check size={16} className="shrink-0 text-sapphire" />
                   )}
                 </div>
               </div>

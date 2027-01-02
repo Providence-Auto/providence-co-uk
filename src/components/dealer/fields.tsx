@@ -5,10 +5,10 @@ import type { ReactNode } from "react";
 
 /** Shared look for text inputs and textareas in the dealer form. */
 export function inputClass(invalid: boolean, extra = "") {
-  return `w-full rounded-2xl border px-4 text-base text-black placeholder:text-zinc-400 transition-[border-color,box-shadow,background-color] focus:outline-none focus:bg-white focus:border-sky-500 focus:shadow-[0_0_0_4px_rgba(14,165,233,0.12)] ${
+  return `w-full rounded-xl border px-4 text-base text-black placeholder:text-zinc-500 transition-[border-color,box-shadow,background-color] focus:outline-none focus:bg-white focus:border-sapphire focus:shadow-[0_0_0_4px_rgba(21,70,200,0.12)] ${
     invalid
       ? "border-red-400 bg-red-50/40"
-      : "border-black/10 bg-zinc-50/80 hover:border-black/20"
+      : "border-black/15 bg-white hover:border-black/35"
   } ${extra}`;
 }
 
@@ -37,7 +37,7 @@ export function Field({
       >
         {label}
         {optional && (
-          <span className="ml-1.5 font-normal text-zinc-400">optional</span>
+          <span className="ml-1.5 font-normal text-zinc-500">optional</span>
         )}
       </label>
       {children}
@@ -94,10 +94,10 @@ export function Chip({
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition-[background-color,border-color,color,box-shadow] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500/20 ${
+      className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-medium transition-feedback active:scale-[0.97] active:duration-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sapphire/20 ${
         selected
-          ? "border-black bg-black text-white shadow-[0_6px_18px_rgba(0,0,0,0.18)]"
-          : "border-black/10 bg-white text-zinc-700 hover:border-black/30"
+          ? "border-sapphire bg-sapphire text-white"
+          : "border-black/15 bg-white text-zinc-700 hover:border-sapphire hover:text-sapphire"
       }`}
     >
       {selected ? <Check size={14} strokeWidth={3} aria-hidden /> : leading}
@@ -135,9 +135,9 @@ export function Segmented<T extends string>({
 }) {
   return (
     <div
-      className={`grid gap-2 rounded-2xl border p-1.5 ${
+      className={`grid gap-2 ${
         SEGMENT_COLUMNS[options.length] ?? "grid-cols-2"
-      } ${invalid ? "border-red-400 bg-red-50/40" : "border-black/10 bg-zinc-50/80"}`}
+      } ${invalid ? "rounded-xl ring-1 ring-red-500" : ""}`}
     >
       {options.map((option) => (
         <label key={option.value} className="relative cursor-pointer">
@@ -150,7 +150,7 @@ export function Segmented<T extends string>({
             aria-invalid={invalid || undefined}
             className="peer sr-only"
           />
-          <span className="block rounded-xl px-3 py-3 text-center text-sm font-semibold text-zinc-500 transition-[background-color,color,box-shadow] hover:text-zinc-800 peer-checked:bg-white peer-checked:text-black peer-checked:shadow-[0_4px_14px_rgba(2,6,23,0.10)] peer-focus-visible:ring-4 peer-focus-visible:ring-sky-500/20">
+          <span className="flex min-h-12 items-center justify-center rounded-xl border border-black/15 bg-white px-3 text-center text-sm font-semibold text-zinc-700 transition-[background-color,border-color,color] hover:border-sapphire hover:text-sapphire peer-checked:border-sapphire peer-checked:bg-sapphire peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-sapphire/20">
             {option.label}
           </span>
         </label>

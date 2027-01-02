@@ -1,6 +1,5 @@
 import { ArrowRight, Clock } from "lucide-react";
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import Link from "next/link";
 import BlogCTA from "@/components/blog/BlogCTA";
 import MinimalHeader from "@/components/MinimalHeader";
@@ -13,6 +12,7 @@ import {
   getPostsByCluster,
 } from "@/config/blog";
 import { getLeadStory, NEWS_BASE_PATH } from "@/config/news";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 const SITE = "https://www.providenceauto.co.uk";
 const PATH = "/blog";
@@ -102,13 +102,13 @@ export default function BlogIndexPage() {
           <MinimalHeader />
 
           {/* ── HERO ─────────────────────────────────── */}
-          <section className="px-6 pt-36 md:pt-40 pb-12 max-w-5xl mx-auto text-center">
+          <section className="px-6 pt-32 pb-12 max-w-5xl mx-auto text-center">
             <Reveal
               as="p"
               immediate
               y={16}
               duration={0.6}
-              className="text-sm font-bold tracking-[0.3em] text-zinc-400 uppercase mb-5"
+              className="text-sm font-medium text-zinc-600 mb-5"
             >
               Import Guides
             </Reveal>
@@ -117,7 +117,7 @@ export default function BlogIndexPage() {
               immediate
               y={20}
               duration={0.8}
-              className="text-4xl md:text-6xl font-bold tracking-tighter leading-[1.1] mb-6"
+              className="text-balance text-4xl md:text-5xl font-bold tracking-tighter leading-[1.1] mb-6"
             >
               Importing a car,
               <br className="hidden md:block" /> explained properly.
@@ -127,7 +127,7 @@ export default function BlogIndexPage() {
               y={16}
               delay={0.1}
               duration={0.6}
-              className="text-xl text-zinc-500 font-light max-w-2xl mx-auto"
+              className="text-xl text-zinc-500 max-w-2xl mx-auto"
             >
               Clear, current guides to every country we export from — how each
               market actually works, what the documents prove, what a car really
@@ -150,16 +150,16 @@ export default function BlogIndexPage() {
                     className="h-56 md:h-full w-full object-cover"
                   />
                   <div className="p-8 md:p-10 flex flex-col justify-center">
-                    <p className="text-xs font-bold tracking-[0.2em] uppercase text-sky-600 mb-3">
+                    <p className="text-sm font-semibold text-sapphire mb-3">
                       Start here · Complete guide
                     </p>
-                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-black group-hover:text-sky-600 transition-colors mb-3">
+                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-black group-hover:text-sapphire transition-colors mb-3">
                       {pillar.title}
                     </h2>
-                    <p className="text-zinc-500 font-light leading-relaxed mb-5">
+                    <p className="text-zinc-500 leading-relaxed mb-5">
                       {pillar.excerpt}
                     </p>
-                    <span className="inline-flex items-center gap-2 text-sm font-bold text-sky-600">
+                    <span className="inline-flex items-center gap-2 text-sm font-bold text-sapphire">
                       Read the guide
                       <ArrowRight
                         size={15}
@@ -173,7 +173,7 @@ export default function BlogIndexPage() {
           )}
 
           {/* ── CLUSTERS ─────────────────────────────── */}
-          <section className="px-6 max-w-6xl mx-auto pb-12">
+          <section className="mx-auto max-w-[88rem] px-6 pb-12">
             {groups.map((group) => {
               const posts = group.posts.filter((p) => !p.isPillar);
               if (posts.length === 0) return null;
@@ -184,12 +184,14 @@ export default function BlogIndexPage() {
                     duration={0.5}
                     className="flex items-center gap-4 mb-6"
                   >
-                    <p className="text-xs font-bold tracking-[0.3em] text-zinc-400 uppercase shrink-0">
+                    <p className="text-sm font-medium text-zinc-500 shrink-0">
                       {group.cluster}
                     </p>
                     <div className="flex-1 h-px bg-black/5" />
                   </Reveal>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  <div
+                    className={`grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`}
+                  >
                     {posts.map((post, i) => (
                       <Reveal
                         as="div"
@@ -200,22 +202,22 @@ export default function BlogIndexPage() {
                       >
                         <Link
                           href={`${BLOG_BASE_PATH}/${post.slug}`}
-                          className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-black/5 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:border-sky-500/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)]"
+                          className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-black/5 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:border-sapphire/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)]"
                         >
                           {/* biome-ignore lint/performance/noImgElement: remote hero image, intentional <img> per site convention */}
                           <img
                             src={post.heroImage}
                             alt={post.heroAlt}
-                            className="h-40 w-full object-cover"
+                            className="aspect-[2/1] w-full object-cover"
                           />
-                          <div className="p-6 flex flex-1 flex-col">
-                            <h3 className="text-lg font-bold text-black group-hover:text-sky-600 transition-colors mb-2">
+                          <div className="flex flex-1 flex-col p-5">
+                            <h3 className="mb-2 text-[1.0625rem] leading-snug font-bold tracking-tight text-pretty text-black transition-colors group-hover:text-sapphire">
                               {post.title}
                             </h3>
-                            <p className="text-sm text-zinc-500 font-light leading-relaxed flex-1">
+                            <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-zinc-600">
                               {post.excerpt}
                             </p>
-                            <span className="mt-4 inline-flex items-center gap-1.5 text-xs text-zinc-400 font-medium">
+                            <span className="mt-4 inline-flex items-center gap-1.5 text-xs text-zinc-500 font-medium">
                               <Clock size={12} />
                               {post.readingTimeMins} min read
                             </span>
@@ -235,20 +237,18 @@ export default function BlogIndexPage() {
               <Reveal y={20} duration={0.6}>
                 <Link
                   href={`${NEWS_BASE_PATH}/${lead.slug}`}
-                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[1.75rem] border border-black/8 bg-zinc-50 px-7 py-6 transition-colors hover:border-sky-500/25"
+                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[1.75rem] border border-black/8 bg-zinc-50 px-7 py-6 transition-colors hover:border-sapphire/25"
                 >
                   <div>
-                    <p className="text-xs font-bold tracking-[0.2em] uppercase text-sky-600 mb-1.5">
+                    <p className="text-sm font-semibold text-sapphire mb-1.5">
                       Latest news · {lead.category}
                     </p>
                     <p className="text-lg font-bold tracking-tight text-black">
                       {lead.title}
                     </p>
-                    <p className="mt-1 text-sm text-zinc-500 font-light">
-                      {lead.excerpt}
-                    </p>
+                    <p className="mt-1 text-sm text-zinc-500">{lead.excerpt}</p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-sky-600">
+                  <span className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-sapphire">
                     Read the story
                     <ArrowRight
                       size={15}

@@ -13,7 +13,7 @@ import {
 // tall with 16px text, so iOS does not zoom the page on focus.
 
 export const CONTROL =
-  "w-full min-h-12 rounded-xl border border-black/10 bg-white px-4 py-3 text-base font-medium text-black hover:border-black/20 focus:border-sky-400 focus:outline-none focus:ring-1 focus:ring-sky-400/40 transition-feedback";
+  "w-full min-h-12 rounded-xl border border-black/10 bg-white px-4 py-3 text-base font-medium text-black hover:border-black/20 focus:border-sapphire focus:outline-none focus:ring-1 focus:ring-sapphire-light/40 transition-feedback";
 
 export function Field({
   label,
@@ -36,10 +36,7 @@ export function Field({
       </label>
       {children(id, hintId)}
       {hint && (
-        <p
-          id={hintId}
-          className="mt-1.5 text-xs font-light leading-relaxed text-zinc-500"
-        >
+        <p id={hintId} className="mt-1.5 text-xs leading-relaxed text-zinc-500">
           {hint}
         </p>
       )}
@@ -82,7 +79,7 @@ export function NumberField({
             className={`${CONTROL} ${suffix ? "pr-14" : ""}`}
           />
           {suffix && (
-            <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-zinc-400">
+            <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-zinc-500">
               {suffix}
             </span>
           )}
@@ -258,9 +255,7 @@ export function Result({
         {value}
       </p>
       {note && (
-        <div className="mt-2 text-sm font-light leading-relaxed text-zinc-600">
-          {note}
-        </div>
+        <div className="mt-2 text-sm leading-relaxed text-zinc-600">{note}</div>
       )}
     </div>
   );

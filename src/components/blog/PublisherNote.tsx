@@ -28,14 +28,14 @@ export default function PublisherNote({
 }) {
   const count = OFFICE_COUNTRY_NAMES.length;
   return (
-    <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-500 font-light">
+    <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-500">
       <span>
         Published by Providence Auto: our own teams export cars from{" "}
         {WORDS[count] ?? count} countries.
       </span>
       <Link
         href={href}
-        className="inline-flex items-center gap-1 font-medium text-sky-600 underline decoration-sky-600/30 underline-offset-2 hover:decoration-sky-600 transition"
+        className="inline-flex items-center gap-1 font-medium text-sapphire underline decoration-sapphire/30 underline-offset-2 hover:decoration-sapphire transition"
       >
         {label}
         <ArrowRight size={13} aria-hidden />

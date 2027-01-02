@@ -50,7 +50,7 @@ export function DestinationChips({
   selected,
   onSelect,
   label = "Where are we landing it?",
-  labelClassName = "pa-text-scrim text-xs font-bold tracking-[0.25em] text-zinc-600 uppercase mb-4",
+  labelClassName = "mb-3 text-sm font-medium text-zinc-500",
 }: {
   destinations: Destination[];
   selected: Destination | null;
@@ -61,17 +61,17 @@ export function DestinationChips({
   return (
     <>
       <p className={labelClassName}>{label}</p>
-      <div className="flex flex-wrap justify-center gap-2 md:gap-3 max-w-3xl">
+      <div className="flex max-w-2xl flex-wrap gap-2">
         {destinations.map((dest) => (
           <button
             key={dest.key}
             type="button"
             aria-pressed={selected?.key === dest.key}
             onClick={() => onSelect(dest)}
-            className={`px-5 py-2.5 rounded-full text-sm font-bold border transition-feedback backdrop-blur-sm ${
+            className={`min-h-10 cursor-pointer rounded-full border px-3.5 text-sm font-medium transition-feedback active:scale-[0.97] active:duration-0 ${
               selected?.key === dest.key
-                ? "bg-black text-white border-black shadow-[0_10px_30px_rgba(0,0,0,0.2)]"
-                : "bg-white/80 text-black border-black/15 hover:border-black/40 hover:-translate-y-0.5 transition-feedback"
+                ? "border-sapphire bg-sapphire text-white"
+                : "border-black/15 bg-white text-black hover:border-sapphire hover:text-sapphire"
             }`}
           >
             {dest.label}
@@ -117,18 +117,18 @@ export function DestinationPanel({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
               transition={springTransition()}
-              className="rounded-[2.5rem] border border-black/8 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.06)] p-8 md:p-12"
+              className="rounded-[2rem] border border-black/8 bg-white p-7 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.28)] md:p-10"
             >
               <div className="flex items-center gap-2 mb-4 text-zinc-500">
                 <MapPin size={16} className="text-black" />
-                <span className="text-xs font-bold tracking-[0.25em] uppercase">
+                <span className="text-sm font-medium">
                   Importing to {destination.label}
                 </span>
               </div>
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
+              <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black mb-5">
                 {destination.headline}
               </h2>
-              <p className="text-lg text-zinc-500 font-light leading-relaxed mb-8 max-w-3xl">
+              <p className="text-lg text-zinc-500 leading-relaxed mb-8 max-w-3xl">
                 {destination.body}
               </p>
 
@@ -144,7 +144,7 @@ export function DestinationPanel({
                 ))}
               </div>
 
-              <p className="text-sm font-medium text-zinc-400 mb-8">
+              <p className="text-sm font-medium text-zinc-500 mb-8">
                 {destination.popular}
               </p>
 
@@ -177,11 +177,11 @@ export function DestinationPanel({
               transition={springTransition()}
               className="rounded-[2.5rem] border border-dashed border-black/15 bg-zinc-50/60 p-10 md:p-14 text-center"
             >
-              <Globe2 size={28} className="mx-auto mb-4 text-zinc-400" />
+              <Globe2 size={28} className="mx-auto mb-4 text-zinc-500" />
               <h2 className="text-2xl md:text-4xl font-bold tracking-tighter text-black mb-3">
                 {emptyHeadline}
               </h2>
-              <p className="text-lg text-zinc-500 font-light max-w-3xl mx-auto">
+              <p className="text-lg text-zinc-500 max-w-3xl mx-auto">
                 {emptyBody}
               </p>
             </motion.div>

@@ -169,7 +169,7 @@ function MoreButton({
     <button
       type="button"
       onClick={onClick}
-      className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-black transition-colors"
+      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-500 hover:text-black transition-colors"
     >
       {expanded ? "Show less" : `Show ${hiddenCount} more ${label}`}
       <ChevronDown
@@ -450,7 +450,7 @@ export default function GalleryDetailClient({
     : displayImages.slice(0, LIMITS.thumbs);
 
   return (
-    <main className="min-h-screen bg-[#FDFCFB] text-black selection:bg-black/10 selection:text-black font-sans pb-16">
+    <main className="min-h-screen bg-white text-black selection:bg-black/10 selection:text-black font-sans pb-16">
       {/* The horizontal clip lives on this wrapper, not on <main>: on <main> it
           degrades iOS touch-scroll for any horizontal strip on the page
           (motion-interaction-rulebook.md §5.5). */}
@@ -488,12 +488,12 @@ export default function GalleryDetailClient({
                   // the whole column and `w-auto` resolves to that stretched
                   // width. With `h-9` pinning the height, a wordmark like Land
                   // Rover's oval was being smeared to roughly 18:1.
-                  className="h-12 w-auto self-start object-contain opacity-50 grayscale hover:opacity-100 transition-opacity duration-500 mb-4"
+                  className="h-12 w-auto self-start object-contain opacity-50 grayscale hover:opacity-100 transition-opacity mb-4"
                 />
               )}
 
               {car.isUpcoming && (
-                <div className="mb-4 inline-flex items-center gap-2 self-start rounded-full bg-sky-600 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-white">
+                <div className="mb-4 inline-flex items-center gap-2 self-start rounded-full bg-sapphire px-3.5 py-1.5 text-xs font-semibold text-white">
                   <CalendarClock size={13} /> Coming Soon
                 </div>
               )}
@@ -502,20 +502,20 @@ export default function GalleryDetailClient({
                 answers "can I import this to Kenya?" above the fold instead of
                 300 lines down — and so the two URLs are not competing in search
                 with byte-identical headings. */}
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-[0.95] mb-3 uppercase">
+              <h1 className="text-balance text-4xl md:text-5xl font-bold mb-3 leading-none tracking-tighter">
                 {/* A model stored with its make ("Lexus LX500d") would read
                     "Lexus Lexus LX500d" — strip the repeat, as the title does. */}
                 {car.make}{" "}
-                <span className="text-zinc-400">
+                <span className="text-zinc-500">
                   {formatVehicleTitle(car.make, car.model)
                     .slice(car.make?.length ?? 0)
                     .trim() || car.model}
                 </span>{" "}
-                <span className="text-zinc-300">{car.year}</span>
+                <span className="text-zinc-500">{car.year}</span>
                 {selectedDestination && (
                   <>
                     <br />
-                    <span className="text-2xl md:text-3xl lg:text-4xl text-[#4da8da]">
+                    <span className="text-2xl md:text-3xl lg:text-4xl text-sapphire">
                       Import to {selectedDestination.name}
                     </span>
                   </>
@@ -525,8 +525,8 @@ export default function GalleryDetailClient({
               {/* Pre-order framing: state plainly that this car isn't here yet,
                 and link to the announcement it was launched in. */}
               {car.isUpcoming && (
-                <div className="mt-3 rounded-2xl border border-sky-200 bg-sky-50/60 p-4">
-                  <p className="text-sm text-zinc-600 font-light leading-relaxed">
+                <div className="mt-3 rounded-2xl border border-sapphire/20 bg-sapphire/5 p-4">
+                  <p className="text-sm text-zinc-600 leading-relaxed">
                     Announced but not yet available to import.
                     {dealer
                       ? null
@@ -534,7 +534,7 @@ export default function GalleryDetailClient({
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
                     {car.expectedAvailability && (
-                      <p className="flex items-center gap-1.5 text-sm font-bold text-sky-700">
+                      <p className="flex items-center gap-1.5 text-sm font-bold text-sapphire">
                         <CalendarClock size={14} className="shrink-0" />
                         {car.expectedAvailability}
                       </p>
@@ -542,7 +542,7 @@ export default function GalleryDetailClient({
                     {car.newsSlug && (
                       <Link
                         href={`/latest-news/${car.newsSlug}`}
-                        className="group inline-flex items-center gap-1.5 text-sm font-bold text-sky-600 hover:text-sky-700 transition-colors"
+                        className="group inline-flex items-center gap-1.5 text-sm font-bold text-sapphire hover:text-sapphire-deep transition-colors"
                       >
                         Read the announcement
                         <ArrowRight
@@ -562,7 +562,7 @@ export default function GalleryDetailClient({
                 <div className="mt-3">
                   <Link
                     href={`/latest-news/${car.newsSlug}`}
-                    className="group inline-flex items-center gap-1.5 text-sm font-bold text-sky-600 hover:text-sky-700 transition-colors"
+                    className="group inline-flex items-center gap-1.5 text-sm font-bold text-sapphire hover:text-sapphire-deep transition-colors"
                   >
                     Read the announcement
                     <ArrowRight
@@ -576,7 +576,7 @@ export default function GalleryDetailClient({
               {car.notes && (
                 <div className="mt-5">
                   <p
-                    className={`text-base text-zinc-600 font-light leading-relaxed ${descriptionOpen ? "" : "line-clamp-4"}`}
+                    className={`text-base text-zinc-600 leading-relaxed ${descriptionOpen ? "" : "line-clamp-4"}`}
                   >
                     {car.notes}
                   </p>
@@ -584,7 +584,7 @@ export default function GalleryDetailClient({
                     <button
                       type="button"
                       onClick={() => setDescriptionOpen((v) => !v)}
-                      className="mt-2 text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-black transition-colors"
+                      className="mt-2 text-sm font-semibold text-zinc-500 hover:text-black transition-colors"
                     >
                       {descriptionOpen ? "Show less" : "Read more"}
                     </button>
@@ -599,7 +599,7 @@ export default function GalleryDetailClient({
               {(destinations.length > 0 ||
                 grades.length > 0 ||
                 steeringOptions.length > 1) && (
-                <div className="mt-6 rounded-2xl border border-black/5 bg-white p-5 shadow-[0_12px_28px_rgba(0,0,0,0.03)]">
+                <div className="mt-6 rounded-2xl border border-black/10 bg-white p-5">
                   {destinations.length > 0 && (
                     <div
                       className={
@@ -634,8 +634,8 @@ export default function GalleryDetailClient({
                   {grades.length > 0 && (
                     <div>
                       <div className="flex items-center gap-2 mb-3">
-                        <Layers size={17} className="text-zinc-400" />
-                        <p className="text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase">
+                        <Layers size={17} className="text-zinc-500" />
+                        <p className="text-sm font-semibold text-black">
                           Grade
                         </p>
                       </div>
@@ -651,8 +651,8 @@ export default function GalleryDetailClient({
                               aria-pressed={isActive}
                               className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-bold border transition-feedback ${
                                 isActive
-                                  ? "bg-black text-white border-black shadow-md"
-                                  : "bg-white text-zinc-600 border-black/10 hover:border-black/40"
+                                  ? "bg-sapphire text-white border-sapphire"
+                                  : "bg-white text-zinc-600 border-black/15 hover:border-sapphire hover:text-sapphire"
                               }`}
                             >
                               {isActive && <Check size={14} strokeWidth={3} />}
@@ -663,7 +663,7 @@ export default function GalleryDetailClient({
                       </div>
 
                       {selectedGrade?.summary && (
-                        <p className="mt-3.5 text-sm text-zinc-600 font-light leading-relaxed">
+                        <p className="mt-3.5 text-sm text-zinc-600 leading-relaxed">
                           {selectedGrade.summary}
                         </p>
                       )}
@@ -683,8 +683,8 @@ export default function GalleryDetailClient({
                       }
                     >
                       <div className="flex items-center gap-2 mb-3">
-                        <CarFront size={17} className="text-zinc-400" />
-                        <p className="text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase">
+                        <CarFront size={17} className="text-zinc-500" />
+                        <p className="text-sm font-semibold text-black">
                           Steering
                         </p>
                       </div>
@@ -700,8 +700,8 @@ export default function GalleryDetailClient({
                               aria-pressed={isActive}
                               className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-bold border transition-feedback ${
                                 isActive
-                                  ? "bg-black text-white border-black shadow-md"
-                                  : "bg-white text-zinc-600 border-black/10 hover:border-black/40"
+                                  ? "bg-sapphire text-white border-sapphire"
+                                  : "bg-white text-zinc-600 border-black/15 hover:border-sapphire hover:text-sapphire"
                               }`}
                             >
                               {isActive && <Check size={14} strokeWidth={3} />}
@@ -711,7 +711,7 @@ export default function GalleryDetailClient({
                         })}
                       </div>
 
-                      <p className="mt-3 text-[11px] text-zinc-400 font-light leading-relaxed">
+                      <p className="mt-3 text-sm leading-relaxed text-zinc-600">
                         Your destination country decides which hand you can
                         register, and we export this model from both.
                       </p>
@@ -723,7 +723,7 @@ export default function GalleryDetailClient({
               <div className="flex flex-col sm:flex-row gap-3 mt-6">
                 <button
                   onClick={scrollToInquiry}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 pa-gloss text-white text-sm font-bold uppercase tracking-wider rounded-full transition-feedback"
+                  className="flex-1 inline-flex items-center justify-center gap-2 min-h-13 px-5 pa-gloss text-white text-base font-semibold rounded-full transition-feedback"
                 >
                   <Mail size={17} />{" "}
                   {car.isUpcoming ? "Register Interest" : "Inquire Now"}
@@ -736,7 +736,7 @@ export default function GalleryDetailClient({
                     target="_blank"
                     rel="noopener"
                     aria-label="Spec sheet (PDF)"
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-white border border-black/10 hover:border-black/30 hover:bg-zinc-50 text-black text-sm font-bold uppercase tracking-wider whitespace-nowrap rounded-full transition-feedback"
+                    className="flex-1 inline-flex items-center justify-center gap-2 min-h-13 border border-black/15 bg-white px-5 hover:border-sapphire hover:text-sapphire text-black text-base font-semibold whitespace-nowrap rounded-full transition-feedback"
                   >
                     <FileDown size={17} className="shrink-0" /> Spec sheet
                   </a>
@@ -761,7 +761,7 @@ export default function GalleryDetailClient({
                   key={activeImage}
                   src={displayImages[activeImage]}
                   alt={`${car.make} ${car.model} — view ${activeImage + 1}`}
-                  className="w-full h-full object-cover animate-in fade-in zoom-in-95 duration-500"
+                  className="w-full h-full object-cover animate-in fade-in zoom-in-95"
                 />
               </div>
 
@@ -772,7 +772,7 @@ export default function GalleryDetailClient({
                       <button
                         key={`${img}-${idx}`}
                         onClick={() => setActiveImage(idx)}
-                        className={`relative aspect-[4/3] rounded-xl overflow-hidden bg-zinc-100 border-2 transition-feedback ${activeImage === idx ? "border-black shadow-md" : "border-transparent hover:border-black/20"}`}
+                        className={`relative aspect-[4/3] rounded-xl overflow-hidden bg-zinc-100 border-2 transition-feedback ${activeImage === idx ? "border-sapphire" : "border-transparent hover:border-black/20"}`}
                       >
                         <img
                           src={img}
@@ -796,13 +796,13 @@ export default function GalleryDetailClient({
                 <div className="mt-2 rounded-2xl border border-black/5 bg-white p-5">
                   <div className="flex items-center justify-between gap-3 mb-4">
                     <div className="flex items-center gap-2">
-                      <Palette size={17} className="text-zinc-400" />
-                      <p className="text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase">
+                      <Palette size={17} className="text-zinc-500" />
+                      <p className="text-sm font-semibold text-black">
                         Colours &amp; Finishes
                       </p>
                     </div>
                     {anyColorLinked && (
-                      <p className="hidden sm:flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-sky-600">
+                      <p className="hidden sm:flex items-center gap-1.5 text-sm font-semibold text-sapphire">
                         <Images size={12} /> Tap a swatch to view
                       </p>
                     )}
@@ -828,7 +828,7 @@ export default function GalleryDetailClient({
                       ))}
                   </div>
 
-                  <p className="mt-4 text-[11px] text-zinc-400 font-light leading-relaxed">
+                  <p className="mt-4 text-sm leading-relaxed text-zinc-600">
                     Swatches are an approximation of the factory paint, not a
                     colour match. Availability varies by market and build slot.
                   </p>
@@ -839,7 +839,7 @@ export default function GalleryDetailClient({
         </section>
 
         {/* Details */}
-        <section className="mt-16 lg:mt-24 px-6 max-w-[1400px] mx-auto">
+        <section className="mt-14 lg:mt-20 px-6 max-w-[1400px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             <div className="lg:col-span-6 flex flex-col">
               {/* Retail landed estimates; the dealer page, like the dealer
@@ -847,10 +847,10 @@ export default function GalleryDetailClient({
               {!dealer && pricing.length > 0 && (
                 <div className="mb-8">
                   <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
-                    <Globe size={18} className="text-[#4da8da]" /> Landed
-                    Pricing Estimate
+                    <Globe size={18} className="text-sapphire" /> Landed Pricing
+                    Estimate
                     {selectedGrade && (
-                      <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                      <span className="text-sm font-semibold text-zinc-500">
                         {selectedGrade.name}
                       </span>
                     )}
@@ -871,15 +871,15 @@ export default function GalleryDetailClient({
                           key={i}
                           className={`flex justify-between items-center p-3.5 rounded-xl shadow-sm transition-colors ${
                             isDestinationRow
-                              ? "bg-sky-50 border border-sky-300"
+                              ? "bg-sapphire/5 border border-sapphire/40"
                               : "bg-white border border-black/5"
                           }`}
                         >
                           <div>
-                            <p className="text-[10px] font-black uppercase text-zinc-400 tracking-widest">
+                            <p className="text-sm font-semibold text-black">
                               {p.country}
                               {isDestinationRow && (
-                                <span className="ml-2 text-sky-600">
+                                <span className="ml-2 text-sapphire">
                                   Your destination
                                 </span>
                               )}
@@ -889,7 +889,7 @@ export default function GalleryDetailClient({
                             </p>
                           </div>
                           <p className="text-lg font-bold text-black tracking-tight">
-                            <span className="text-sm font-medium mr-1 text-[#4da8da]">
+                            <span className="text-sm font-medium mr-1 text-sapphire">
                               {p.currency}
                             </span>
                             {p.amount.toLocaleString()}
@@ -897,7 +897,7 @@ export default function GalleryDetailClient({
                         </div>
                       );
                     })}
-                    <p className="text-[10px] text-zinc-400 italic px-1 pt-1">
+                    <p className="text-xs text-zinc-500 italic px-1 pt-1">
                       * Estimates include logistics and estimated duties. Final
                       quote provided upon inquiry.
                     </p>
@@ -905,7 +905,7 @@ export default function GalleryDetailClient({
                 </div>
               )}
 
-              <h3 className="text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase mb-4">
+              <h3 className="text-sm font-semibold text-black mb-4">
                 Technical Specifications
               </h3>
               <div className="bg-white rounded-2xl border border-black/5 p-6 shadow-[0_12px_28px_rgba(0,0,0,0.02)]">
@@ -937,22 +937,16 @@ export default function GalleryDetailClient({
               {advantages.length > 0 && (
                 <div className="mb-8">
                   <h3 className="text-lg font-bold text-black flex items-center gap-2 mb-4">
-                    <Zap
-                      size={18}
-                      className="text-amber-500 fill-amber-500/10"
-                    />{" "}
-                    Providence Advantages
+                    <Zap size={18} className="text-sapphire" /> Providence
+                    Advantages
                   </h3>
                   <div className="space-y-3">
                     {visibleAdvantages.map((point, i) => (
-                      <div
-                        key={i}
-                        className="p-5 bg-amber-50/50 rounded-2xl border border-amber-100/70"
-                      >
-                        <h4 className="text-sm font-bold text-zinc-900 mb-1">
+                      <div key={i} className="border-t border-black/15 pt-4">
+                        <h4 className="mb-1 text-base font-bold tracking-tight text-black">
                           {point.title}
                         </h4>
-                        <p className="text-xs text-zinc-600 leading-relaxed font-light">
+                        <p className="text-[0.9375rem] leading-relaxed text-zinc-600">
                           {point.description}
                         </p>
                       </div>
@@ -975,14 +969,14 @@ export default function GalleryDetailClient({
             line and the block collapses to a couple of rows. */}
           {features.length > 0 && (
             <div className="mt-10 lg:mt-12">
-              <h3 className="text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase mb-4">
+              <h3 className="text-sm font-semibold text-black mb-4">
                 Included Features
               </h3>
               <div className="flex flex-wrap gap-2">
                 {visibleFeatures.map((feature, idx) => (
                   <span
                     key={idx}
-                    className="px-3.5 py-1.5 bg-zinc-100/80 text-zinc-800 text-[11px] font-bold uppercase tracking-wider rounded-lg border border-black/5"
+                    className="px-3.5 py-1.5 bg-zinc-100/80 text-zinc-800 text-sm font-semibold rounded-lg border border-black/5"
                   >
                     {feature}
                   </span>
@@ -1006,12 +1000,12 @@ export default function GalleryDetailClient({
         <section
           id="inquiry"
           ref={inquiryRef}
-          className="mt-16 lg:mt-24 px-6 py-16 bg-zinc-50 border-y border-black/5 scroll-mt-24"
+          className="mt-14 lg:mt-20 px-6 py-16 bg-zinc-50 border-y border-black/5 scroll-mt-24"
         >
           {dealer && dealerInquiry ? (
             <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
               <div className="lg:col-span-4">
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter leading-[0.95]">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter leading-[0.95]">
                   Import this {car.model || "car"} for your dealership.
                 </h2>
               </div>
@@ -1020,20 +1014,20 @@ export default function GalleryDetailClient({
           ) : (
             <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
               <div className="lg:col-span-4">
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter uppercase leading-[0.85] mb-4">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold mb-4 leading-none tracking-tighter">
                   {car.isUpcoming ? (
                     <>
                       Register <br />{" "}
-                      <span className="text-[#4da8da]">Interest</span>
+                      <span className="text-sapphire">Interest</span>
                     </>
                   ) : (
                     <>
                       Start Your <br />{" "}
-                      <span className="text-[#4da8da]">Purchase</span>
+                      <span className="text-sapphire">Purchase</span>
                     </>
                   )}
                 </h2>
-                <p className="text-zinc-500 text-base font-light leading-relaxed">
+                <p className="text-zinc-500 text-base leading-relaxed">
                   {car.isUpcoming
                     ? `We'll hold your specification for this ${car.model} and come back with a landed cost for your country as soon as it's confirmed for release.`
                     : selectedDestination
@@ -1089,19 +1083,19 @@ function GradeHighlights({ grade }: { grade: VehicleGrade }) {
 
   return (
     <div className="mt-4 border-t border-black/5 pt-4">
-      <p className="text-[10px] font-bold tracking-[0.25em] text-zinc-400 uppercase mb-3">
+      <p className="text-sm font-semibold text-black mb-3">
         What the {grade.name} adds
       </p>
       <ul className="space-y-2">
         {visible.map((highlight) => (
           <li
             key={highlight}
-            className="flex gap-2.5 text-sm text-zinc-600 font-light leading-snug"
+            className="flex gap-2.5 text-sm text-zinc-600 leading-snug"
           >
             <Check
               size={14}
               strokeWidth={3}
-              className="mt-0.5 shrink-0 text-[#4da8da]"
+              className="mt-0.5 shrink-0 text-sapphire"
               aria-hidden="true"
             />
             {highlight}
@@ -1137,9 +1131,7 @@ function ColorGroup({
 
   return (
     <div className="mb-4 last:mb-0">
-      <p className="text-[10px] font-bold tracking-[0.25em] text-zinc-400 uppercase mb-3">
-        {label}
-      </p>
+      <p className="text-sm font-semibold text-black mb-3">{label}</p>
       <ul className="flex flex-wrap gap-x-3 gap-y-3">
         {visible.map((color) => {
           const idx = linkedImage(color);
@@ -1159,11 +1151,11 @@ function ColorGroup({
                 style={swatchStyle(color)}
                 aria-hidden="true"
               />
-              <span className="text-[11px] font-medium text-zinc-600 leading-tight line-clamp-2">
+              <span className="text-xs font-medium text-zinc-600 leading-tight line-clamp-2">
                 {color.name}
               </span>
               {color.isDualTone && (
-                <span className="-mt-1 text-[9px] font-bold uppercase tracking-wider text-zinc-400">
+                <span className="-mt-1 text-sm font-semibold text-zinc-500">
                   Two-tone
                 </span>
               )}

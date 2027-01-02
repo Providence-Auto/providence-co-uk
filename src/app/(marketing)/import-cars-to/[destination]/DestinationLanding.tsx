@@ -1,8 +1,9 @@
 import { ArrowRight, Calculator, Clock } from "lucide-react";
 import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
-import GradientMesh from "@/components/GradientMesh";
+import { cardColumns } from "@/lib/card-columns";
 import MinimalHeader from "@/components/MinimalHeader";
+import PageHero, { heroPrimary, heroQuiet } from "@/components/PageHero";
 import PreferredSourceCallout from "@/components/PreferredSourceCallout";
 import { Reveal } from "@/components/Reveal";
 import RequestForm from "@/components/requestForm";
@@ -47,7 +48,7 @@ function SectionTitle({ children }: { children: ReactNode }) {
   return (
     <Reveal y={24} duration={0.7} className="text-center mb-10 md:mb-12">
       <SectionRule />
-      <h2 className="text-3xl md:text-5xl font-bold tracking-tighter">
+      <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter">
         {children}
       </h2>
     </Reveal>
@@ -60,7 +61,7 @@ function BulletList({ items, dot }: { items: string[]; dot: string }) {
       {items.map((item) => (
         <li
           key={item}
-          className="flex gap-3 text-base text-zinc-600 font-light leading-relaxed"
+          className="flex gap-3 text-base text-zinc-600 leading-relaxed"
         >
           <span className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${dot}`} />
           <span>{item}</span>
@@ -73,7 +74,7 @@ function BulletList({ items, dot }: { items: string[]; dot: string }) {
 const panel =
   "rounded-[2rem] border border-black/5 bg-zinc-50/60 p-8 md:p-10 h-full";
 const arrowLink =
-  "inline-flex items-center gap-2 text-sm font-bold text-black hover:text-sky-600 transition-colors";
+  "inline-flex items-center gap-2 text-sm font-bold text-black hover:text-sapphire transition-colors";
 
 export default function DestinationLanding({
   page,
@@ -109,63 +110,31 @@ export default function DestinationLanding({
           <MinimalHeader />
 
           {/* ── 1 · HERO: the H1 and the direct answer ───── */}
-          <section className="relative min-h-[85vh] flex flex-col justify-center items-center px-6 pt-28 pb-16 bg-white overflow-hidden">
-            <GradientMesh image={page.hero.image} />
-            <div className="relative z-10 text-center max-w-4xl mx-auto flex flex-col items-center">
-              <Reveal
-                immediate
-                as="h1"
-                y={30}
-                scale={0.95}
-                delay={0.15}
-                duration={1}
-                className="pa-headline-gradient text-4xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-8 leading-[1.05] drop-shadow-[0_0_15px_rgba(255,255,255,1)]"
-              >
-                {destinationHeading(page)}
-              </Reveal>
-              <Reveal
-                immediate
-                as="p"
-                y={20}
-                delay={0.29}
-                duration={0.8}
-                className="text-lg md:text-2xl text-zinc-700 font-light tracking-tight mb-10 max-w-3xl drop-shadow-[0_0_10px_rgba(255,255,255,1)]"
-              >
-                {page.answer}
-              </Reveal>
-              <Reveal
-                immediate
-                y={20}
-                delay={0.4}
-                duration={0.8}
-                className="flex flex-col sm:flex-row items-center gap-4"
-              >
-                <a
-                  href="#inquiry"
-                  className="group inline-flex items-center justify-center gap-2 px-10 py-5 text-lg font-bold text-white pa-gloss rounded-full transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
-                >
-                  Get your landed quote
-                  <ArrowRight
-                    size={18}
-                    className="group-hover:translate-x-1 transition-feedback"
-                  />
-                </a>
-                {page.taxTool && (
-                  <Link
-                    href={page.taxTool.href}
-                    className="inline-flex items-center justify-center gap-2 px-8 py-5 text-lg font-medium text-black bg-white/80 backdrop-blur border border-black/10 rounded-full hover:bg-black hover:text-white transition-colors"
-                  >
-                    <Calculator size={18} />
-                    {page.taxTool.heroLabel}
-                  </Link>
-                )}
-              </Reveal>
+          <PageHero
+            title={destinationHeading(page)}
+            intro={page.answer}
+            image={page.hero.image}
+          >
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href="#inquiry" className={heroPrimary}>
+                Get your landed quote
+                <ArrowRight
+                  size={18}
+                  className="transition-feedback group-hover:translate-x-1"
+                />
+              </a>
+              {page.taxTool && (
+                <Link href={page.taxTool.href} className={heroQuiet}>
+                  <Calculator size={18} />
+                  {page.taxTool.heroLabel}
+                </Link>
+              )}
             </div>
-          </section>
+          </PageHero>
 
           {/* ── 2 · FACTS ────────────────────────────────── */}
-          <section className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-t border-black/5">
-            <div className="max-w-4xl mx-auto">
+          <section className="py-16 md:py-20 px-6 bg-[#FAFAFA] border-t border-black/5">
+            <div className="max-w-6xl mx-auto">
               <SectionTitle>
                 What you get when you import a car to {place} with us
               </SectionTitle>
@@ -179,11 +148,11 @@ export default function DestinationLanding({
                       <tr key={row.label} className="align-top">
                         <th
                           scope="row"
-                          className="w-[38%] md:w-1/3 px-5 md:px-7 py-4 md:py-5 text-sm font-bold text-black"
+                          className="w-[38%] md:w-1/3 px-5 py-3.5 md:px-7 text-sm font-bold text-black"
                         >
                           {row.label}
                         </th>
-                        <td className="px-5 md:px-7 py-4 md:py-5 text-sm md:text-base text-zinc-600 font-light leading-relaxed">
+                        <td className="px-5 py-3.5 md:px-7 text-sm md:text-base text-zinc-600 leading-relaxed">
                           {row.value}
                         </td>
                       </tr>
@@ -214,13 +183,13 @@ export default function DestinationLanding({
           </section>
 
           {/* ── 3 · STEPS ────────────────────────────────── */}
-          <section className="py-20 md:py-28 px-6 pa-lacquer text-white">
-            <div className="max-w-4xl mx-auto">
+          <section className="py-16 md:py-20 px-6 pa-lacquer text-white">
+            <div className="max-w-7xl mx-auto">
               <SectionTitle>
                 Import your car to {place} in {numberWord(page.steps.length)}{" "}
                 steps
               </SectionTitle>
-              <ol className="space-y-4">
+              <ol className="grid gap-6 lg:auto-cols-fr lg:grid-flow-col lg:gap-6">
                 {page.steps.map((step, index) => (
                   <Reveal
                     as="li"
@@ -228,11 +197,11 @@ export default function DestinationLanding({
                     y={20}
                     delay={index * 0.05}
                     duration={0.5}
-                    className="flex gap-5 md:gap-7 rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6 md:p-8"
+                    className="flex gap-5 border-t border-white/20 pt-5 lg:flex-col lg:gap-4 lg:pt-6"
                   >
                     <span
                       aria-hidden="true"
-                      className="text-3xl md:text-4xl font-bold tracking-tighter text-white/25 shrink-0 w-10 md:w-12"
+                      className="w-10 shrink-0 text-3xl font-bold tracking-tighter text-silver tabular-nums lg:text-4xl"
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -240,7 +209,7 @@ export default function DestinationLanding({
                       <h3 className="text-lg md:text-xl font-bold tracking-tight mb-2">
                         {step.title}
                       </h3>
-                      <p className="text-white/60 text-base leading-relaxed font-light">
+                      <p className="text-[0.9375rem] leading-relaxed text-white/70">
                         {step.desc}
                       </p>
                     </div>
@@ -248,7 +217,7 @@ export default function DestinationLanding({
                 ))}
               </ol>
               {mainGuide && (
-                <p className="mt-8 text-center text-white/60 font-light">
+                <p className="mt-8 text-center text-white/70">
                   Researching first? Read our guide,{" "}
                   <Link
                     href={`${BLOG_BASE_PATH}/${mainGuide.slug}`}
@@ -263,7 +232,7 @@ export default function DestinationLanding({
           </section>
 
           {/* ── 4 + 5 · QUOTE AND DOCUMENTS ──────────────── */}
-          <section className="py-20 md:py-28 px-6 bg-white">
+          <section className="py-16 md:py-20 px-6 bg-white">
             <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Reveal y={24} duration={0.6} className={panel}>
                 <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-6">
@@ -273,9 +242,9 @@ export default function DestinationLanding({
                   {quote.map((line) => (
                     <li
                       key={line.item}
-                      className="flex gap-3 text-base text-zinc-600 font-light leading-relaxed"
+                      className="flex gap-3 text-base text-zinc-600 leading-relaxed"
                     >
-                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sapphire" />
                       <span>
                         {line.item}{" "}
                         <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
@@ -311,20 +280,17 @@ export default function DestinationLanding({
                 <h3 className="text-base font-bold mb-3">
                   You receive these with the car
                 </h3>
-                <BulletList
-                  items={documentsWithCar(page)}
-                  dot="bg-violet-500"
-                />
+                <BulletList items={documentsWithCar(page)} dot="bg-sapphire" />
                 <h3 className="text-base font-bold mt-6 mb-3">
                   {page.documents.yoursHeading}
                 </h3>
-                <BulletList items={page.documents.yours} dot="bg-violet-500" />
+                <BulletList items={page.documents.yours} dot="bg-sapphire" />
               </Reveal>
             </div>
           </section>
 
           {/* ── 6 · ROUTES ───────────────────────────────── */}
-          <section className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-t border-black/5">
+          <section className="py-16 md:py-20 px-6 bg-[#FAFAFA] border-t border-black/5">
             <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
               {page.routes.map((route, i) => (
                 <Reveal
@@ -337,7 +303,7 @@ export default function DestinationLanding({
                   <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-4">
                     Importing to {place} from {routeCountry(route)}
                   </h2>
-                  <p className="text-zinc-600 font-light leading-relaxed flex-1">
+                  <p className="text-zinc-600 leading-relaxed flex-1">
                     {route.body}
                   </p>
                   <Link href={route.href} className={`mt-6 ${arrowLink}`}>
@@ -350,7 +316,7 @@ export default function DestinationLanding({
           </section>
 
           {/* ── 7 · WHAT PEOPLE IMPORT ───────────────────── */}
-          <section className="py-20 md:py-28 px-6 bg-white border-t border-black/5">
+          <section className="py-16 md:py-20 px-6 bg-white border-t border-black/5">
             <div className="max-w-5xl mx-auto">
               <SectionTitle>{page.popular.heading}</SectionTitle>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -362,19 +328,19 @@ export default function DestinationLanding({
                     >
                       <span className="flex flex-col">
                         <span className="font-bold">{item.label}</span>
-                        <span className="text-sm text-zinc-500 font-light">
+                        <span className="text-sm text-zinc-500">
                           {item.note}
                         </span>
                       </span>
                       <ArrowRight
                         size={16}
-                        className="shrink-0 text-zinc-300 group-hover:text-sky-600 group-hover:translate-x-0.5 transition-feedback"
+                        className="shrink-0 text-zinc-300 group-hover:text-sapphire group-hover:translate-x-0.5 transition-feedback"
                       />
                     </Link>
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-center text-zinc-600 font-light">
+              <p className="mt-6 text-center text-zinc-600">
                 Importing a motorcycle instead?{" "}
                 <Link
                   href="/import-bikes"
@@ -390,17 +356,17 @@ export default function DestinationLanding({
           {/* ── 8 · INQUIRY (the primary CTA) ────────────── */}
           <section
             id="inquiry"
-            className="py-24 md:py-32 px-6 bg-zinc-50 border-t border-black/5 scroll-mt-20"
+            className="py-16 md:py-24 px-6 bg-zinc-50 border-t border-black/5 scroll-mt-20"
           >
             <Reveal
               y={40}
               duration={1}
               className="text-center max-w-4xl mx-auto mb-10"
             >
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter mb-6">
+              <h2 className="text-balance text-4xl md:text-5xl font-bold tracking-tighter mb-6">
                 Tell us the car you want to import to {place}
               </h2>
-              <p className="text-xl md:text-2xl text-zinc-500 font-light max-w-2xl mx-auto">
+              <p className="text-xl md:text-2xl text-zinc-500 max-w-2xl mx-auto">
                 One landed figure, itemised, before you commit.
               </p>
             </Reveal>
@@ -419,18 +385,18 @@ export default function DestinationLanding({
 
           {/* ── 9 · FAQ — plain text, never an accordion: a collapsed one
               keeps its answers out of the served HTML. ─────────────── */}
-          <section className="py-20 md:py-28 px-6 bg-white border-t border-black/5">
-            <div className="max-w-3xl mx-auto">
+          <section className="py-16 md:py-20 px-6 bg-white border-t border-black/5">
+            <div className="max-w-6xl mx-auto">
               <SectionTitle>
                 Your questions about importing a car to {place}, answered
               </SectionTitle>
-              <div className="divide-y divide-black/5 rounded-[1.5rem] border border-black/5 bg-white">
+              <div className="grid gap-x-10 gap-y-7 md:grid-cols-2 lg:grid-cols-3">
                 {page.faqs.map((faq) => (
-                  <div key={faq.q} className="px-6 md:px-8 py-6">
+                  <div key={faq.q} className="border-t border-black/15 pt-5">
                     <h3 className="text-lg font-bold tracking-tight mb-2">
                       {faq.q}
                     </h3>
-                    <p className="text-base text-zinc-600 font-light leading-relaxed">
+                    <p className="text-base text-zinc-600 leading-relaxed">
                       {faq.a}
                     </p>
                   </div>
@@ -440,12 +406,14 @@ export default function DestinationLanding({
           </section>
 
           {/* ── 10 · GUIDES, then the one secondary CTA ──── */}
-          <section className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-t border-black/5">
+          <section className="py-16 md:py-20 px-6 bg-[#FAFAFA] border-t border-black/5">
             <div className="max-w-6xl mx-auto">
               <SectionTitle>
                 Read our guides to importing a car to {place}
               </SectionTitle>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div
+                className={`grid grid-cols-1 gap-5 ${cardColumns(guides.length)}`}
+              >
                 {guides.map((post, i) => (
                   <Reveal
                     key={post.slug}
@@ -455,20 +423,20 @@ export default function DestinationLanding({
                   >
                     <Link
                       href={`${BLOG_BASE_PATH}/${post.slug}`}
-                      className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-black/5 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:border-sky-500/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)]"
+                      className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-black/5 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:border-sapphire/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)]"
                     >
                       {/* biome-ignore lint/performance/noImgElement: static hero image, intentional <img> per site convention */}
                       <img
                         src={post.heroImage}
                         alt={post.heroAlt}
                         loading="lazy"
-                        className="h-40 w-full object-cover"
+                        className="aspect-[2/1] w-full object-cover"
                       />
-                      <div className="p-6 flex flex-1 flex-col">
-                        <h3 className="text-lg font-bold group-hover:text-sky-600 transition-colors mb-2">
+                      <div className="flex flex-1 flex-col p-5">
+                        <h3 className="text-lg font-bold group-hover:text-sapphire transition-colors mb-2">
                           {post.title}
                         </h3>
-                        <p className="text-sm text-zinc-500 font-light leading-relaxed flex-1">
+                        <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-zinc-600">
                           {post.excerpt}
                         </p>
                         <span className="mt-4 inline-flex items-center gap-1.5 text-xs text-zinc-500 font-medium">
@@ -481,7 +449,7 @@ export default function DestinationLanding({
                 ))}
               </div>
               {neighbours.length > 0 && (
-                <p className="mt-10 text-center text-zinc-600 font-light">
+                <p className="mt-10 text-center text-zinc-600">
                   Importing to another country nearby?{" "}
                   {neighbours.map((other, i) => (
                     <span key={other.slug}>

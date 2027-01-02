@@ -263,13 +263,13 @@ export default function CarSourcingForDealersPage() {
 
         {/* ── 2. How fast each market moves, with the proof figures
             (moved up to follow the hero, business request 2026-10-15) ── */}
-        <section className="relative overflow-hidden pa-lacquer px-6 py-20 text-white md:py-28">
+        <section className="relative overflow-hidden pa-lacquer px-6 py-16 text-white md:py-20">
           <div
             aria-hidden
-            className="pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(14,165,233,0.22),rgba(139,92,246,0.12),transparent)]"
+            className="pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(21,70,200,0.22),rgba(21,70,200,0.08),transparent)]"
           />
-          <div className="relative mx-auto max-w-6xl">
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+          <div className="relative mx-auto max-w-7xl">
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
               <Reveal y={30} className="max-w-3xl">
                 <span
                   aria-hidden
@@ -278,7 +278,7 @@ export default function CarSourcingForDealersPage() {
                 <h2 className="text-3xl font-bold tracking-tighter md:text-5xl">
                   Import from eight markets, with your first quote in 24 hours.
                 </h2>
-                <dl className="mt-10 grid max-w-xl grid-cols-3 gap-3">
+                <dl className="mt-8 grid max-w-xl grid-cols-3 gap-5">
                   {PROOF.map((item) => (
                     // Label first in the markup (dt before dd), figure first
                     // on screen — so it reads "years trading: 15+" once.
@@ -286,7 +286,7 @@ export default function CarSourcingForDealersPage() {
                     // figure sits on the same line however its label wraps.
                     <div
                       key={item.label}
-                      className="flex flex-col-reverse justify-end rounded-2xl border border-white/10 bg-white/[0.05] p-4 md:p-5"
+                      className="flex flex-col-reverse justify-end border-t border-white/20 pt-4"
                     >
                       <dt className="mt-2 text-xs font-medium leading-snug text-white/60 md:text-sm">
                         {item.label}
@@ -317,14 +317,14 @@ export default function CarSourcingForDealersPage() {
               </Reveal>
             </div>
 
-            <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {sourceMarkets.map((m, index) => (
                 <Reveal
                   as="li"
                   key={m.slug}
                   y={24}
-                  delay={(index % 3) * 0.05}
-                  className="flex flex-col rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-6 transition-colors hover:border-white/25 hover:bg-white/[0.07]"
+                  delay={(index % 4) * 0.05}
+                  className="flex flex-col rounded-[1.25rem] border border-white/10 bg-white/[0.04] p-5 transition-colors hover:border-white/25 hover:bg-white/[0.07]"
                 >
                   <div className="flex items-center gap-3">
                     <Flag iso={m.iso} size={28} />
@@ -337,22 +337,22 @@ export default function CarSourcingForDealersPage() {
                   </p>
 
                   {m.page && (
-                    <dl className="mt-6 space-y-4 text-sm">
+                    <dl className="mt-4 space-y-3 text-sm">
                       <div>
-                        <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/40">
+                        <dt className="flex items-center gap-2 text-sm text-white/65">
                           <Ship size={14} aria-hidden />
                           Sea transit
                         </dt>
-                        <dd className="mt-1.5 leading-relaxed text-white/85">
+                        <dd className="mt-0.5 leading-snug text-white/90">
                           {m.page.logistics.transit}
                         </dd>
                       </div>
                       <div>
-                        <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/40">
+                        <dt className="flex items-center gap-2 text-sm text-white/65">
                           <Anchor size={14} aria-hidden />
                           Loading ports
                         </dt>
-                        <dd className="mt-1.5 leading-relaxed text-white/85">
+                        <dd className="mt-0.5 leading-snug text-white/90">
                           {listSentence(m.page.logistics.ports)}
                         </dd>
                       </div>
@@ -362,7 +362,7 @@ export default function CarSourcingForDealersPage() {
                   {m.page && (
                     <Link
                       href={`${COUNTRY_BASE_PATH}/${m.slug}`}
-                      className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-sky-300 transition-colors hover:text-sky-200"
+                      className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-sapphire-light transition-colors hover:text-white"
                     >
                       Import cars from {m.page.country}
                       <ArrowUpRight size={15} aria-hidden />
@@ -375,7 +375,7 @@ export default function CarSourcingForDealersPage() {
                 as="li"
                 y={24}
                 delay={0.15}
-                className="flex flex-col justify-between rounded-[1.5rem] bg-gradient-to-br sm:col-span-2 lg:col-span-1 from-sky-500 to-violet-600 p-6"
+                className="flex flex-col justify-between gap-5 rounded-[1.25rem] bg-sapphire p-6 sm:col-span-2 md:flex-row md:items-center lg:col-span-4"
               >
                 <p className="text-lg font-bold leading-snug tracking-tight">
                   Check whether you can import into your country, then name up
@@ -383,7 +383,7 @@ export default function CarSourcingForDealersPage() {
                 </p>
                 <a
                   href="#inquiry-form"
-                  className="mt-8 inline-flex items-center justify-center gap-2 self-start rounded-full pa-chrome px-5 py-3 text-sm font-bold text-black transition-feedback hover:scale-[1.03]"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 self-start md:self-auto rounded-full pa-chrome px-5 py-3 text-sm font-bold text-black transition-feedback hover:scale-[1.03]"
                 >
                   Check your market
                   <ArrowRight size={16} aria-hidden />
@@ -404,7 +404,7 @@ export default function CarSourcingForDealersPage() {
         </section>
 
         {/* ── 3. The value proposition ────────────────────────────────── */}
-        <section className="border-y border-black/5 bg-zinc-50 px-6 py-20 md:py-28">
+        <section className="border-y border-black/5 bg-zinc-50 px-6 py-16 md:py-20">
           <div className="mx-auto max-w-6xl">
             <Reveal y={30} className="max-w-3xl">
               <SectionRule align="left" />
@@ -418,21 +418,21 @@ export default function CarSourcingForDealersPage() {
               </p>
             </Reveal>
 
-            <div className="mt-14 grid gap-5 md:grid-cols-2">
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {PILLARS.map((pillar, index) => (
                 <Reveal
                   key={pillar.title}
                   y={30}
                   delay={index * 0.06}
-                  className="pa-lift rounded-[1.75rem] border border-black/5 bg-white p-7 md:p-9"
+                  className="pa-lift rounded-[1.5rem] border border-black/5 bg-white p-6"
                 >
-                  <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-black text-white">
+                  <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-black text-white">
                     <pillar.icon size={22} />
                   </span>
-                  <h3 className="text-xl font-bold tracking-tight text-black md:text-2xl">
+                  <h3 className="text-lg leading-snug font-bold tracking-tight text-black">
                     {pillar.title}
                   </h3>
-                  <p className="mt-3 leading-relaxed text-zinc-600">
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-zinc-600">
                     {pillar.body}
                   </p>
                 </Reveal>

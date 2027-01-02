@@ -145,7 +145,7 @@ export function DestinationChips({
   return (
     <div>
       <div className="flex items-center gap-2 mb-3">
-        <Globe2 size={17} className="text-zinc-400" />
+        <Globe2 size={17} className="text-zinc-500" />
         <p className="text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase">
           Import to
         </p>
@@ -198,7 +198,7 @@ export function DestinationChips({
         </div>
       )}
 
-      <p className="mt-3 text-[11px] text-zinc-400 font-light leading-relaxed">
+      <p className="mt-3 text-xs text-zinc-500 leading-relaxed">
         Somewhere else?{" "}
         <a href={inquiryHref} className="underline underline-offset-2">
           Name your country in the form
@@ -280,7 +280,7 @@ export function DestinationBrief({
       <h2 className="text-xl md:text-2xl font-bold tracking-tighter text-black mb-3">
         {briefHeading(vehicle, destination.name, isUsed)}
       </h2>
-      <p className="text-sm text-zinc-500 font-light leading-relaxed mb-5">
+      <p className="text-sm text-zinc-500 leading-relaxed mb-5">
         {briefBody(vehicle, destination.name)}
       </p>
 
@@ -363,7 +363,7 @@ export function DestinationGuides({
                     className="text-xs font-bold text-zinc-600 underline underline-offset-4 hover:text-black transition-colors"
                   >
                     {guide.title}
-                    <span className="font-medium text-zinc-400">
+                    <span className="font-medium text-zinc-500">
                       {" "}
                       · {guide.readingTimeMins} min
                     </span>

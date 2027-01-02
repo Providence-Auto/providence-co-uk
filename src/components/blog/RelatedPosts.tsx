@@ -29,18 +29,18 @@ export default function RelatedPosts({ slug }: { slug: string }) {
           >
             <Link
               href={`${BLOG_BASE_PATH}/${post.slug}`}
-              className="group flex h-full flex-col rounded-[1.5rem] border border-black/5 bg-white p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:border-sky-500/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)]"
+              className="group flex h-full flex-col rounded-[1.5rem] border border-black/5 bg-white p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:border-sapphire/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)]"
             >
-              <p className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-400 mb-2">
+              <p className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-500 mb-2">
                 {post.cluster}
               </p>
-              <h3 className="text-lg font-bold text-black group-hover:text-sky-600 transition-colors mb-2">
+              <h3 className="text-lg font-bold text-black group-hover:text-sapphire transition-colors mb-2">
                 {post.title}
               </h3>
-              <p className="text-sm text-zinc-500 font-light leading-relaxed flex-1">
+              <p className="text-sm text-zinc-500 leading-relaxed flex-1">
                 {post.excerpt}
               </p>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-sky-600">
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-sapphire">
                 Read guide
                 <ArrowRight
                   size={14}

@@ -52,38 +52,48 @@ export function ExciseRateTables() {
         They apply to motor cars up to three years old and were read from
         Gazette Extraordinary 2521/43 on 1 January 2027.
       </P>
-      {CC_TABLES.map(({ id, label }) => (
-        <div key={id}>
-          <H3>{label}: excise duty by engine capacity</H3>
-          <Table
-            head={["Engine capacity", "Fixed excise duty"]}
-            rows={CC_BANDS[id].map((b, i, all) => [
-              bandLabel(i === 0 ? 0 : all[i - 1].upTo, b.upTo, "cc"),
-              [
-                b.perUnit ? `Rs ${n(b.perUnit)} per car` : "",
-                b.perCc ? `Rs ${n(b.perCc)} per cc` : "",
-              ]
-                .filter(Boolean)
-                .join(" or "),
-            ])}
-          />
+      {/* Two tables a row where the page is wide enough (the calculators);
+          one under the other inside a guide. */}
+      <div className="grid gap-x-10 @4xl:grid-cols-2">
+        {CC_TABLES.map(({ id, label }) => (
+          <div key={id}>
+            <H3>{label}: excise duty by engine capacity</H3>
+            <Table
+              head={["Engine capacity", "Fixed excise duty"]}
+              rows={CC_BANDS[id].map((b, i, all) => [
+                bandLabel(i === 0 ? 0 : all[i - 1].upTo, b.upTo, "cc"),
+                [
+                  b.perUnit ? `Rs ${n(b.perUnit)} per car` : "",
+                  b.perCc ? `Rs ${n(b.perCc)} per cc` : "",
+                ]
+                  .filter(Boolean)
+                  .join(" or "),
+              ])}
+            />
+          </div>
+        ))}
+        {KW_TABLES.map(({ id, label }) => (
+          <div key={id}>
+            <H3>{label}: excise duty by motor power</H3>
+            <Table
+              head={[
+                "Motor power",
+                "Up to 1 year old",
+                "Over 1, up to 3 years",
+              ]}
+              rows={KW_BANDS[id].map((b, i, all) => [
+                bandLabel(i === 0 ? 0 : all[i - 1].upTo, b.upTo, "kW"),
+                `Rs ${n(b.under1)} per kW`,
+                `Rs ${n(b.to3)} per kW`,
+              ])}
+            />
+          </div>
+        ))}
+        <div>
+          <H3>Luxury tax: the threshold and rate for each fuel</H3>
+          <LuxuryTable />
         </div>
-      ))}
-      {KW_TABLES.map(({ id, label }) => (
-        <div key={id}>
-          <H3>{label}: excise duty by motor power</H3>
-          <Table
-            head={["Motor power", "Up to 1 year old", "Over 1, up to 3 years"]}
-            rows={KW_BANDS[id].map((b, i, all) => [
-              bandLabel(i === 0 ? 0 : all[i - 1].upTo, b.upTo, "kW"),
-              `Rs ${n(b.under1)} per kW`,
-              `Rs ${n(b.to3)} per kW`,
-            ])}
-          />
-        </div>
-      ))}
-      <H3>Luxury tax: the threshold and rate for each fuel</H3>
-      <LuxuryTable />
+      </div>
     </>
   );
 }
