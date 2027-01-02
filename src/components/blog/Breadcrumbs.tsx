@@ -8,7 +8,7 @@ type Crumb = { label: string; href?: string };
 export default function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-zinc-400">
+      <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-zinc-500">
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (
@@ -16,7 +16,7 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
               {item.href && !last ? (
                 <Link
                   href={item.href}
-                  className="hover:text-sky-600 transition-colors"
+                  className="hover:text-sapphire transition-colors"
                 >
                   {item.label}
                 </Link>

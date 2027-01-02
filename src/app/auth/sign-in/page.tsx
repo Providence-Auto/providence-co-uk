@@ -106,16 +106,16 @@ export default function SignIn() {
   }
 
   // Dynamic classes: Add a red ring if there's an error
-  const inputClasses = `w-full bg-black/5 border focus:bg-white text-black placeholder:text-zinc-400 rounded-2xl px-5 py-4 text-base transition-feedback outline-none ${
+  const inputClasses = `h-13 w-full rounded-xl border bg-white px-4 text-base text-black outline-none transition-[border-color,box-shadow] placeholder:text-zinc-500 ${
     errorMessage
       ? "border-red-500/50 focus:border-red-500 focus:ring-4 focus:ring-red-500/10"
-      : "border-transparent focus:border-black/20 focus:ring-4 focus:ring-black/5"
+      : "border-black/15 hover:border-black/35 focus:border-sapphire focus:ring-4 focus:ring-sapphire/15"
   }`;
 
   return (
     <main className="min-h-screen bg-white text-black relative flex items-center justify-center px-4 font-sans selection:bg-black/10 selection:text-black overflow-hidden">
-      {/* === HERO IMAGE + GRADIENT MESH BACKGROUND === */}
-      <GradientMesh image="/stock/classic-car.webp" />
+      {/* === BACKGROUND === */}
+      <GradientMesh />
 
       {/* Back Button */}
       <Link
@@ -133,13 +133,13 @@ export default function SignIn() {
         scale={0.95}
         delay={0.2}
         duration={0.8}
-        className="relative z-10 w-full max-w-[440px] bg-white/80 backdrop-blur-2xl border border-black/5 rounded-[2.5rem] p-10 shadow-[0_40px_100px_rgba(0,0,0,0.08)]"
+        className="relative z-10 w-full max-w-[440px] rounded-[2rem] border border-black/8 bg-white p-8 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.28)] sm:p-10"
       >
         <div className="text-center mb-10">
           <h1 className="pa-headline-gradient text-3xl font-bold tracking-tight mb-2">
             Welcome Back
           </h1>
-          <p className="text-zinc-500 font-light text-sm">
+          <p className="text-zinc-500 text-sm">
             Enter your credentials to access the portal.
           </p>
         </div>
@@ -175,7 +175,7 @@ export default function SignIn() {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   disabled={isLoading}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-black transition-colors focus:outline-none disabled:opacity-50"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-black transition-colors focus:outline-none disabled:opacity-50"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
@@ -212,7 +212,7 @@ export default function SignIn() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-black text-white rounded-2xl py-4 font-bold flex items-center justify-center gap-2 hover:scale-[1.02] hover:shadow-[0_10px_30px_rgba(0,0,0,0.15)] transition-feedback disabled:opacity-70 disabled:hover:scale-100"
+            className="pa-gloss flex min-h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-full font-semibold transition-feedback disabled:cursor-default disabled:opacity-70"
           >
             {isLoading && <Loader2 className="size-5 animate-spin" />}
             {isLoading ? "Signing in..." : "Sign In"}
@@ -224,7 +224,7 @@ export default function SignIn() {
             <span className="w-full border-t border-black/5" />
           </div>
           <div className="relative flex justify-center text-xs font-bold tracking-widest uppercase">
-            <span className="bg-white/80 backdrop-blur-md px-4 text-zinc-400 rounded-full">
+            <span className="bg-white/80 backdrop-blur-md px-4 text-zinc-500 rounded-full">
               Or
             </span>
           </div>

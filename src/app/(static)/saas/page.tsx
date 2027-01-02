@@ -55,11 +55,11 @@ export default function SaaSSignup() {
 
         <MinimalHeader />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 py-24 pt-40">
+        <div className="relative z-10 mx-auto max-w-7xl px-6 pt-32 pb-16">
           {/* === HERO SECTION === */}
-          <div className="text-center mb-32 max-w-4xl mx-auto">
+          <div className="mb-14 max-w-4xl text-center mx-auto">
             <Reveal immediate y={30} scale={0.95} delay={0.1} duration={1}>
-              <h1 className="pa-headline-gradient text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-6 leading-[1.05]">
+              <h1 className="pa-headline-gradient mb-5 text-4xl leading-[1.02] font-bold tracking-tighter md:text-6xl">
                 The Dealer Platform
                 <br />
                 for Imported Stock.
@@ -72,7 +72,7 @@ export default function SaaSSignup() {
               y={20}
               delay={0.3}
               duration={0.8}
-              className="text-2xl md:text-3xl text-zinc-500 font-medium tracking-tight mb-6"
+              className="mb-4 text-xl font-medium tracking-tight text-black md:text-2xl"
             >
               Transform your website into a borderless lot.
             </Reveal>
@@ -83,7 +83,7 @@ export default function SaaSSignup() {
               y={20}
               delay={0.4}
               duration={0.8}
-              className="text-xl text-zinc-400 font-light max-w-2xl mx-auto"
+              className="mx-auto max-w-2xl text-lg text-zinc-600"
             >
               The ultimate B2B sourcing software. Fulfill customer inquiries
               faster, manage global orders seamlessly, and leverage AI to find
@@ -95,15 +95,15 @@ export default function SaaSSignup() {
           <Reveal
             y={40}
             duration={0.8}
-            className="bg-zinc-50 border border-black/5 rounded-[3rem] p-12 md:p-16 mb-32 text-center max-w-4xl mx-auto shadow-[0_20px_60px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.06)] transition-shadow duration-500"
+            className="mx-auto mb-20 max-w-4xl rounded-[2rem] border border-black/8 bg-white p-8 text-center md:p-12"
           >
-            <h2 className="text-red-500 font-bold tracking-[0.2em] uppercase text-sm mb-6">
+            <h2 className="mb-3 text-sm font-medium text-zinc-600">
               The Bottleneck
             </h2>
-            <h3 className="text-3xl md:text-4xl font-bold mb-6 text-black tracking-tight">
+            <h3 className="mb-4 text-3xl font-bold tracking-tighter text-black md:text-4xl">
               Manual sourcing doesn't scale.
             </h3>
-            <p className="text-zinc-500 text-lg md:text-xl leading-relaxed font-light">
+            <p className="text-lg text-zinc-600 leading-relaxed">
               Tracking shipments on spreadsheets, checking dozens of
               international sites, and manually calculating import taxes is a
               barrier to your growth. It's time to let software do the heavy
@@ -112,17 +112,17 @@ export default function SaaSSignup() {
           </Reveal>
 
           {/* === INTERACTIVE TABS (THE SOLUTION) === */}
-          <div className="mb-32">
-            <Reveal y={40} duration={0.8} className="text-center mb-16">
-              <h2 className="text-blue-600 font-bold tracking-[0.2em] uppercase text-sm mb-4">
+          <div className="mb-20">
+            <Reveal y={40} duration={0.8} className="mb-10 text-center">
+              <h2 className="mb-3 text-sm font-medium text-zinc-600">
                 The Solution
               </h2>
-              <h3 className="text-4xl md:text-5xl font-bold text-black tracking-tight">
+              <h3 className="text-4xl md:text-5xl font-bold tracking-tighter text-black">
                 Your New Unfair Advantage.
               </h3>
             </Reveal>
 
-            <div className="grid lg:grid-cols-2 gap-12 items-center bg-zinc-50 border border-black/5 rounded-[3rem] p-6 md:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.03)]">
+            <div className="grid lg:grid-cols-2 gap-12 items-center bg-zinc-50 border border-black/5 rounded-[2rem] p-5 md:p-7">
               {/* Tabs List */}
               <div className="space-y-4 flex flex-col justify-center h-full">
                 {features.map((feature, idx) => (
@@ -135,10 +135,10 @@ export default function SaaSSignup() {
                   >
                     <button
                       onClick={() => setActiveTab(idx)}
-                      className={`w-full text-left p-6 md:p-8 rounded-[2rem] transition-feedback relative overflow-hidden ${
+                      className={`w-full text-left cursor-pointer rounded-[1.5rem] p-5 md:p-6 transition-feedback relative overflow-hidden ${
                         activeTab === idx
-                          ? "bg-white shadow-[0_10px_40px_rgba(0,0,0,0.08)] border border-black/5"
-                          : "hover:bg-black/5 border border-transparent opacity-60 hover:opacity-100"
+                          ? "border border-black/8 bg-white shadow-[0_16px_30px_-20px_rgba(0,0,0,0.3)]"
+                          : "border border-transparent hover:bg-white/60"
                       }`}
                     >
                       <div className="relative z-10 flex items-center gap-5 mb-3">
@@ -147,11 +147,11 @@ export default function SaaSSignup() {
                         >
                           {feature.icon}
                         </div>
-                        <h4 className="text-2xl font-bold text-black tracking-tight">
+                        <h4 className="text-xl font-bold tracking-tight text-black">
                           {feature.title}
                         </h4>
                       </div>
-                      <p className="text-zinc-500 text-lg font-light leading-relaxed pl-[4.5rem] relative z-10">
+                      <p className="pl-[4rem] text-base leading-relaxed text-zinc-600 relative z-10">
                         {feature.desc}
                       </p>
                     </button>
@@ -160,7 +160,7 @@ export default function SaaSSignup() {
               </div>
 
               {/* Visual Display (Crossfading Images) */}
-              <div className="h-[400px] lg:h-[600px] w-full rounded-[2.5rem] bg-zinc-100 border border-black/5 relative overflow-hidden shadow-inner">
+              <div className="relative h-[300px] w-full overflow-hidden rounded-[1.5rem] bg-zinc-100 lg:h-[460px]">
                 {/* Both images sit absolute in the frame, so they cross-fade in place:
                   no mode, nothing waits on the exit (rule book §5.4). */}
                 <AnimatePresence initial={false}>
@@ -175,11 +175,9 @@ export default function SaaSSignup() {
                     <img
                       src={features[activeTab].image}
                       alt={features[activeTab].title}
-                      className="object-cover object-center h-[400px] lg:h-[600px]"
+                      className="h-full w-full object-cover object-center"
                       height="600px"
                     />
-                    {/* Subtle inner shadow overlay to make the image feel embedded */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -191,12 +189,12 @@ export default function SaaSSignup() {
             y={40}
             scale={0.95}
             duration={1}
-            className="text-center max-w-4xl mx-auto py-20 border-t border-black/5"
+            className="text-center max-w-4xl mx-auto border-t pt-16 border-black/5"
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-black tracking-tight">
               Don't get left behind.
             </h2>
-            <p className="text-zinc-500 text-lg md:text-xl font-light mb-12 max-w-2xl mx-auto">
+            <p className="text-lg text-zinc-600 mb-12 max-w-2xl mx-auto">
               Technology is moving fast. Dealerships using our SaaS tool are
               fulfilling orders in days, while traditional dealers spend weeks
               making calls. Stop artificially capping your revenue.
@@ -204,7 +202,7 @@ export default function SaaSSignup() {
 
             <Link
               href="/signup"
-              className="group inline-flex items-center justify-center gap-3 bg-black text-white px-10 py-5 rounded-full text-xl font-bold hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.15)] transition-feedback"
+              className="group inline-flex items-center justify-center gap-3 pa-gloss text-white min-h-13 rounded-full px-9 text-base font-semibold transition-feedback"
             >
               Apply to join — it&apos;s free
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-feedback" />

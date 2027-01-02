@@ -1,10 +1,17 @@
 "use client";
 
-import { ArrowRight, CalendarClock, ImageOff, Images } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CalendarClock,
+  ImageOff,
+  Images,
+} from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getGalleryPreviewCars } from "@/actions/spec-actions";
 import { Reveal } from "@/components/Reveal";
+import { scrollBehavior } from "@/lib/fluid";
 import {
   formatLeadPrice,
   formatVehicleTitle,
@@ -31,6 +38,13 @@ type GalleryPreviewProps = {
    * catalogue, as the home page does.
    */
   tags?: string[];
+  /**
+   * A tag from vehicle-tags.ts whose cars lead the strip, before the newest.
+   * A string, not an array: it sits in the effect's dependencies.
+   */
+  featuredTag?: string;
+  /** Run the strip to the right edge of the window. The section must clip. */
+  bleed?: boolean;
   /** Small uppercase kicker above the heading. */
   eyebrow?: string;
   /** Section heading. */
@@ -41,19 +55,29 @@ type GalleryPreviewProps = {
 
 export default function GalleryPreview({
   tags,
+  featuredTag,
+  bleed = false,
   eyebrow = "Portfolio",
   title = "The Gallery",
   subtitle = "A curated selection of globally-sourced vehicles, ready to be commissioned to your exact specification.",
 }: GalleryPreviewProps = {}) {
   const [cars, setCars] = useState<PreviewCar[]>([]);
   const [loading, setLoading] = useState(true);
+  const strip = useRef<HTMLDivElement>(null);
+
+  // The browser's own scroll, so a swipe or a second press redirects it.
+  const page = (direction: 1 | -1) =>
+    strip.current?.scrollBy({
+      left: direction * strip.current.clientWidth * 0.8,
+      behavior: scrollBehavior(),
+    });
 
   useEffect(() => {
     let active = true;
     // Lean, purpose-built read: filters to Active and caps at 12 in SQL, and
     // only selects the columns a preview card renders — see
     // getGalleryPreviewCars for why that matters.
-    getGalleryPreviewCars(tags, 12)
+    getGalleryPreviewCars(tags, 12, featuredTag)
       .then((res) => {
         if (!active) return;
         setCars(res.success ? (res.data as PreviewCar[]) : []);
@@ -65,7 +89,7 @@ export default function GalleryPreview({
     return () => {
       active = false;
     };
-  }, [tags]);
+  }, [tags, featuredTag]);
 
   // Don't render an empty band when there's nothing published to show.
   if (!loading && cars.length === 0) return null;
@@ -76,28 +100,45 @@ export default function GalleryPreview({
         <div className="flex items-end justify-between gap-6 mb-8 md:mb-10">
           <div>
             <div className="flex items-center gap-3 mb-3">
-              <Images className="text-sky-500 h-5 w-5" />
-              <span className="text-zinc-400 font-bold tracking-[0.2em] uppercase text-xs">
+              <Images className="text-sapphire h-5 w-5" />
+              <span className="text-zinc-500 font-bold tracking-[0.2em] uppercase text-xs">
                 {eyebrow}
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tighter text-black">
               {title}
             </h2>
-            <p className="text-zinc-500 text-base md:text-lg font-light mt-3 max-w-xl">
+            <p className="text-zinc-500 text-base md:text-lg mt-3 max-w-xl">
               {subtitle}
             </p>
           </div>
-          <Link
-            href="/b2c/gallery"
-            className="hidden md:inline-flex shrink-0 items-center gap-2 px-6 py-3 rounded-full bg-black text-white font-bold text-sm hover:bg-sky-500 transition-colors duration-300 group"
-          >
-            View Collection
-            <ArrowRight
-              size={16}
-              className="group-hover:translate-x-1 transition-feedback"
-            />
-          </Link>
+          <div className="hidden shrink-0 items-center gap-2 md:flex">
+            {([-1, 1] as const).map((direction) => (
+              <button
+                key={direction}
+                type="button"
+                aria-label={direction < 0 ? "Previous cars" : "Next cars"}
+                onClick={() => page(direction)}
+                className="transition-feedback grid size-11 place-items-center rounded-full border border-silver-line text-black hover:border-black active:scale-95"
+              >
+                {direction < 0 ? (
+                  <ArrowLeft size={18} />
+                ) : (
+                  <ArrowRight size={18} />
+                )}
+              </button>
+            ))}
+            <Link
+              href="/b2c/gallery"
+              className="ml-2 inline-flex shrink-0 items-center gap-2 px-6 py-3 rounded-full pa-gloss font-bold text-sm transition-feedback group"
+            >
+              View Collection
+              <ArrowRight
+                size={16}
+                className="group-hover:translate-x-1 transition-feedback"
+              />
+            </Link>
+          </div>
         </div>
       </Reveal>
 
@@ -107,7 +148,10 @@ export default function GalleryPreview({
           every card. Proximity still aligns cards once you stop near one.
           overscroll-x-contain stops the gesture from bubbling into page
           scroll once the strip hits its end. */}
-      <div className="flex gap-5 overflow-x-auto overscroll-x-contain pb-6 -mx-4 px-4 sm:-mx-6 sm:px-6 snap-x snap-proximity hide-scrollbar">
+      <div
+        ref={strip}
+        className={`flex gap-5 overflow-x-auto overscroll-x-contain pb-6 -mx-4 px-4 sm:-mx-6 sm:px-6 snap-x snap-proximity scroll-px-4 sm:scroll-px-6 hide-scrollbar ${bleed ? "lg:mr-[calc(50%-50vw)]" : ""}`}
+      >
         {loading
           ? ["s1", "s2", "s3", "s4"].map((sk) => (
               <div
@@ -128,7 +172,7 @@ export default function GalleryPreview({
                   href={`/b2c/gallery/${car.slug || car._id}`}
                   className="snap-start shrink-0 w-[260px] md:w-[320px] group"
                 >
-                  <div className="relative aspect-[4/3] rounded-[1.75rem] overflow-hidden bg-zinc-100 border border-black/[0.07]">
+                  <div className="relative aspect-[4/3] rounded-[1.75rem] overflow-hidden bg-silver border border-silver-line">
                     {img ? (
                       <img
                         src={img}
@@ -145,7 +189,7 @@ export default function GalleryPreview({
                         strip — a "From £X" badge on a car nobody can order
                         yet is the misleading combination. */}
                     {car.isUpcoming && (
-                      <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-sky-600/95 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-full backdrop-blur-sm">
+                      <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-sapphire/95 text-white text-xs font-semibold px-2.5 py-1.5 rounded-full backdrop-blur-sm">
                         <CalendarClock size={11} /> Coming Soon
                       </div>
                     )}
@@ -155,13 +199,11 @@ export default function GalleryPreview({
                       </div>
                     )}
                   </div>
-                  <div className="mt-4 px-1">
-                    <h3 className="font-bold text-black tracking-tight group-hover:text-sky-500 transition-colors duration-300 line-clamp-1">
+                  <div className="mt-4">
+                    <h3 className="font-bold text-black tracking-tight group-hover:text-sapphire transition-colors duration-300 line-clamp-1">
                       {title}
                     </h3>
-                    <p className="text-zinc-400 text-sm font-light">
-                      {car.year || ""}
-                    </p>
+                    <p className="text-zinc-500 text-sm">{car.year || ""}</p>
                   </div>
                 </Link>
               );

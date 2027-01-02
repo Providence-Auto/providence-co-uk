@@ -171,7 +171,7 @@ step settles the exact slug from SERP research (T-20 wins over the pattern).
 | P-17 | Inventory hub (gallery) | Landing | `/b2c/gallery` | Exists |
 | P-20 | About and trust | Navigational | `/about-us`, proposed `/how-it-works` | Partial |
 | P-21 | Contact | Navigational | Proposed `/contact` | **Missing** |
-| P-22 | Team and consultant | Navigational | `/team`, `/team/<slug>` | Exists |
+| P-22 | Team and consultant | `/team` landing; `/team/<slug>` navigational | `/team`, `/team/<slug>` | Exists |
 | P-30 | Landed-cost calculator | Tool | `/<destination>-…-calculator` | Ireland only |
 | P-31 | Eligibility checker (age, hand) | Tool | Proposed `/can-i-import-this-car` | **Missing** (the market check inside `/b2b-inquiry` is a widget, not a page) |
 | P-40 | Pillar guide, per vehicle class | Informational | `/blog/how-to-import-a-car`, `-motorcycle`, `-truck` | Dealer pillar and `/blog/how-to-import-a-motorcycle`; **no buyer car pillar, no truck pillar** |
@@ -278,6 +278,7 @@ Japan → the US, Canada and Germany for luxury, sports and hyper cars.
 | F-Svc0 | A service on its own | ship my car from japan, inspect a car i found in japan, export documents for my car | — | **Not ours** (`business-context.md` §6.2). No page targets these; a P-47 explainer may answer the question and point to importing with us. | — |
 | F-Svc6 | Japanese auction cars | japanese auction cars, japan auction cars, japanese car auction list, upcoming japanese auction cars | A | **`/import-cars-from/japan/auction-cars`** (live list plus the P-16 sections). Each car's page is indexed until its auction day, titled "<year> <make> <model>, Japanese Auction Car" so it never reads as the model's P-13 page, then `noindex` (decided 2026-11-26) | P-47 auction and grade guides |
 | F-Svc5 | Japan auction access | japanese car auction agent, bid on japanese car auctions, uss auction access | A | **P-16 auction access** (Japan only) | P-47 |
+| F-Svc7 | A consultant for an import | car import consultant, car import specialist, automotive export consultant, free car import consultation, consultant to import a car to <D> / from <S>, luxury car import consultant | A | **P-22 `/team`** | P-06, P-08, P-11, linked from its tables |
 | F-Svc6 | Payment protection | safe way to pay for a car from japan, escrow car import | R/V | P-20 section | P-47 |
 
 #### 1.7.8 Research, compare, own (informational)
@@ -469,7 +470,7 @@ order** (what a plan proposes), **must not**, the **indexing minimum**,
 
 - **Owns:** F-B1 (brand name), F-B3 (generic company).
 - **Title / H1:** the brand line; the H1 states the offer ("Import Any Car. From Any Country. To Any Port.").
-- **Sections:** the offer in one sentence plus the repeated line · the three audiences (direct buyers, dealerships, brokers) as links · what we export (cars, motorcycles, trucks) as links to P-11 · where from (seven sources) and where to (destination hub) as links · how it works in five steps · the proof line (years, countries, dealership clients, destinations) · the limits (T-82) · the primary CTA.
+- **Sections:** the offer in one sentence plus the repeated line · the three audiences (direct buyers, dealerships, brokers) as links · what we export (cars, motorcycles, trucks) as links to P-11 · where from (seven sources) and where to (destination hub) as links · how it works in three steps (request, export, ship; kept by business decision 2027-01-02) · the proof line (years, countries, dealership clients, destinations) · the limits (T-82) · the primary CTA.
 - **Must not:** target a country, class or make keyword — those belong to their own pages.
 - **Index minimum:** always indexed.
 - **Schema:** `Organization`/`AutoDealer` (T-45) with `sameAs`, `WebSite`, `BreadcrumbList`. The root `ItemList` of unlinked categories is replaced by one whose items carry URLs, or removed.
@@ -524,7 +525,7 @@ order** (what a plan proposes), **must not**, the **indexing minimum**,
 - **Index minimum:** at least **five reviewed, country-specific facts** in the table (drive side alone does not count) and at least one source H2 with a real route fact. Below that: `noindex, follow`, on the gap list. In registry terms, `depth: "full"` is indexed and `depth: "listed"` is not (`src/config/destinations.ts`); a country reaches `full` when its facts are reviewed.
 - **Schema:** `Service` (`areaServed`: the country), `FAQPage`, `BreadcrumbList`.
 - **Links:** up to P-09; down to its P-10 routes, P-14 model pages and P-42 guides; across to neighbouring destinations. Every car page offered into the country links here.
-- **Code:** one registry (extend `src/config/destinations.ts`, which already holds `formCountry`, `rhdOnly`, `depth`, `byOrigin`), one template, one test (T-95). `formCountry` MUST equal the `COUNTRIES` string (`destinations.test.ts`). Ireland's `/import-cars-to-ireland` is the owner for Ireland until its split (`page-types.md` §8); if it then moves under `/import-cars-to/ireland`, it gets a 308.
+- **Code:** one registry (extend `src/config/destinations.ts`, which already holds `formCountry`, `rhdOnly`, `depth`, `byOrigin`), one template, one test (T-95). `formCountry` MUST equal the `COUNTRIES` string (`destinations.test.ts`). Ireland's `/import-cars-to-ireland` is the owner for Ireland and keeps that address (split done 2026-12-29); it renders through the same template.
 
 #### P-10 Route `/import-cars-from/<source>/<destination>`
 
@@ -602,7 +603,11 @@ order** (what a plan proposes), **must not**, the **indexing minimum**,
 - **Owns:** F-B1, F-B2, F-Svc6.
 - **P-20 sections:** who we are (the boilerplate, `brand-position.md` §9) · **what we do and what we don't** (T-82) · how a payment is protected · how the inspection works · the people (link P-22) · the proof line · the destination list (complete lists include Sri Lanka) · secondary CTA. A reviews section only with real, permitted reviews (business decision 2026-09-25 removed them).
 - **P-21 sections:** name, legal name, address, phone, email, hours, WhatsApp, the London office as the visitable one; a contact form. `LocalBusiness` for London only. It answers `200` before it goes in the sitemap.
-- **P-22:** `sales-profile-spec.md`; `Person` with `worksFor`.
+- **P-22 `/team`** — a landing page since 2026-12-31 (Q25). **Owns:** F-Svc7. **H1:** "Car import consultants for your country and your car".
+  - **Sections:** H1 + direct answer · the consultants · free consultation (advice, collectables, luxury export) · by destination · by source country · by type of car · five steps · FAQ · the inquiry CTA · secondary CTA to `/b2b-inquiry`.
+  - **Must not:** use "import cars from <country>" or "import <type>" as a heading (they belong to P-06 and P-11, which it links to); tie a consultant to a country (every consultant covers every one, 2026-12-31); state a tax, duty or age figure; go past `business-context.md` §6.3 on collectables. Job titles stay "Sales Consultant".
+  - **Schema:** `Service`, `FAQPage`, `ItemList` of `Person`, `BreadcrumbList`.
+- **P-22 `/team/<slug>`** — navigational: `sales-profile-spec.md`; `Person` with `worksFor`.
 - **Schema:** `AboutPage` / `ContactPage` + the shared Organization (T-45), `BreadcrumbList`.
 
 #### P-30 / P-31 Tools
@@ -749,7 +754,7 @@ Found while writing this document; confirm each in the audit.
 | 5 | Static routes and news categories use `lastModified: new Date()` | T-61 | S4 |
 | 6 | `/import-cars-from/japan` ("Import Cars from Japan: Get a Quote") and `/import-japanese-cars` ("Import Japanese Cars — Grade 4 and Above") target the same intent | L-2 | S3 |
 | 6a | `/japanese-luxury-cars-lhd` meta description is about 220 characters, and says "direct from Japan's grade-verified auctions" where Japan copy says dealers and auctions | T-02, C-05 | S4 |
-| 7 | `/import-cars-to-ireland` is a mixed page (`page-types.md` §8) | L-3 | S3 |
+| 7 | ~~`/import-cars-to-ireland` is a mixed page (`page-types.md` §8)~~ **Closed 2027-01-01 — split on 2026-12-29, now a landing page** (Q23) | — | — |
 | 8 | Car pages emit `Product`, not `Car`, so the steering position, body type and fuel are not exposed | T-41 | S4 |
 | 9 | Root layout `ItemList` names five categories with no URLs | T-43 | S4 |
 | 10 | The root `AutoDealer` offer descriptions ("logistical handling", "save on local dealer markups") read in the retired concierge voice. Its "physical offices" line was left on purpose (`brand-position.md` §11.3, closed) — change it only if the business reopens that decision | C-04 | S4 |

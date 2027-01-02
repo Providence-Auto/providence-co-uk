@@ -146,7 +146,7 @@ export function DestinationChips({
   return (
     <div>
       <div className="flex items-center gap-2 mb-3">
-        <Globe2 size={17} className="text-zinc-400" />
+        <Globe2 size={17} className="text-zinc-500" />
         <p className="text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase">
           Import to
         </p>
@@ -199,7 +199,7 @@ export function DestinationChips({
         </div>
       )}
 
-      <p className="mt-3 text-[11px] text-zinc-400 font-light leading-relaxed">
+      <p className="mt-3 text-xs text-zinc-500 leading-relaxed">
         Somewhere else?{" "}
         <a href={inquiryHref} className="underline underline-offset-2">
           Name your country in the form
@@ -278,13 +278,13 @@ export function DestinationBrief({
           carries the context for a screen reader. */}
       <span
         aria-hidden
-        className="mb-4 block h-px w-10 bg-gradient-to-r from-sky-500 to-violet-500"
+        className="mb-4 block h-0.5 w-10 rounded-full bg-gradient-to-r from-zinc-900 via-steel via-60% to-racing"
       />
 
       <h2 className="text-xl md:text-2xl font-bold tracking-tighter text-black mb-3">
         {briefHeading(vehicle, destination.name, isUsed)}
       </h2>
-      <p className="text-sm text-zinc-500 font-light leading-relaxed mb-5">
+      <p className="text-sm text-zinc-500 leading-relaxed mb-5">
         {briefBody(vehicle, destination.name)}
       </p>
 
@@ -318,7 +318,7 @@ export function DestinationBrief({
       <div className="flex flex-wrap items-center gap-3">
         <a
           href={inquiryHref}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black text-white text-xs font-bold hover:bg-zinc-800 transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full pa-gloss text-white text-xs font-bold transition-feedback"
         >
           Start your {destination.name} inquiry
           <ArrowRight size={14} />
@@ -382,7 +382,7 @@ export function DestinationGuides({
                     className="text-xs font-bold text-zinc-600 underline underline-offset-4 hover:text-black transition-colors"
                   >
                     {guide.title}
-                    <span className="font-medium text-zinc-400">
+                    <span className="font-medium text-zinc-500">
                       {" "}
                       · {guide.readingTimeMins} min
                     </span>
@@ -395,7 +395,7 @@ export function DestinationGuides({
         action={
           <Link
             href={`/blog/${lead.slug}`}
-            className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-zinc-800"
+            className="inline-flex items-center gap-2 rounded-full pa-gloss px-6 py-3 text-sm font-bold text-white transition-feedback"
           >
             Read the guide
             <ArrowRight size={16} />

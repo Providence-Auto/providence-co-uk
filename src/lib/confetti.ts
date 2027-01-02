@@ -24,14 +24,14 @@ export interface ConfettiPiece {
   life: number;
 }
 
-/** Sky → violet, the site's accent pair, with an emerald and an amber. */
+/** Sapphire in three depths, the site's one accent, with silver and ink. */
 export const CONFETTI_COLORS = [
-  "#0ea5e9",
-  "#38bdf8",
-  "#8b5cf6",
-  "#a78bfa",
-  "#10b981",
-  "#f59e0b",
+  "#1546c8",
+  "#3f72ff",
+  "#8aabff",
+  "#c7ccd3",
+  "#9ea3ab",
+  "#08090a",
 ] as const;
 
 export const GRAVITY = 1400; // px/s²

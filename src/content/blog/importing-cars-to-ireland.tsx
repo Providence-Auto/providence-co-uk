@@ -21,7 +21,7 @@ export default function Body() {
         Importing a car to Ireland can save you thousands — or quietly cost you
         thousands — depending on three taxes, where the car was built, and which
         model you choose. This guide pulls the whole picture together: what you
-        pay, where to import from, and the cars that land cheapest in 2026.
+        pay, where to import from, and the cars that land cheapest in 2027.
       </Lead>
 
       <KeyTakeaways
@@ -36,7 +36,7 @@ export default function Body() {
             <Strong>0% customs duty</Strong> — the same as UK-built cars.
           </>,
           <>
-            VRT swings from <Strong>7% to 41%</Strong> of the car&rsquo;s Irish
+            VRT swings from <Strong>7% to 42%</Strong> of the car&rsquo;s Irish
             value based on CO₂, so a low-emission model is your biggest lever.
           </>,
           <>
@@ -62,8 +62,9 @@ export default function Body() {
           <Strong>VAT</Strong> — 23% of the landed value plus any duty.
         </CheckLI>
         <CheckLI>
-          <Strong>VRT</Strong> — 7% to 41% of the Irish Open Market Selling
-          Price (OMSP), driven by CO₂ emissions, plus a separate NOx levy.
+          <Strong>VRT</Strong> — 7% to 42% of the Irish Open Market Selling
+          Price (OMSP) from 1 January 2027, driven by CO₂ emissions, plus a
+          separate NOx levy.
         </CheckLI>
       </UL>
 
@@ -89,9 +90,9 @@ export default function Body() {
       />
       <Callout title="The most expensive mistake" tone="amber">
         <p>
-          A BMW or VW imported from Britain was built in Germany — it pays the full
-          10%. A Toyota imported from Britain but built in Japan can claim 0%{" "}
-          <em>only</em> with a valid Statement of Origin. Without documentary
+          A BMW or VW imported from Britain was built in Germany — it pays the
+          full 10%. A Toyota imported from Britain but built in Japan can claim
+          0% <em>only</em> with a valid Statement of Origin. Without documentary
           proof, Revenue charges 10% by default. See{" "}
           <InlineLink href="/blog/import-car-from-japan-or-uk-to-ireland">
             Japan vs the UK
@@ -125,13 +126,13 @@ export default function Body() {
       <StatGrid
         stats={[
           { value: "7%", label: "Battery EV / PHEV (0–50 g/km)" },
-          { value: "~12%", label: "Efficient hybrid (~95–110 g/km)" },
-          { value: "41%", label: "High-emission car (over 190 g/km)" },
+          { value: "~13%", label: "Efficient hybrid (~95–110 g/km)" },
+          { value: "42%", label: "High-emission car (over 190 g/km)" },
         ]}
       />
       <P>
-        On a €25,000 OMSP, a 95 g/km hybrid pays about €3,000 VRT; a 145 g/km
-        diesel SUV pays about €5,375; a 195 g/km performance car pays €10,250
+        On a €25,000 OMSP, a 95 g/km hybrid pays about €3,060 VRT; a 145 g/km
+        diesel SUV pays about €5,625; a 195 g/km performance car pays €10,500
         plus the heaviest NOx levy. Same value, but emissions alone move the
         bill by €7,000+. We break the maths down fully in{" "}
         <InlineLink href="/blog/vrt-explained-ireland">
@@ -142,8 +143,8 @@ export default function Body() {
 
       <H2 id="where-to-buy">Where to import from</H2>
       <P>
-        Five source countries are commonly considered. In 2026 only two are
-        genuinely worth it for most buyers:
+        Seven places are commonly considered. For most buyers, two of them are
+        worth pricing first: Japan and the United Kingdom.
       </P>
       <Table
         head={["Country", "Duty (locally-built car)", "Shipping", "Verdict"]}
@@ -173,6 +174,18 @@ export default function Body() {
             "€2,500–4,500, 6–10 wks",
             "Classics / enthusiast only",
           ],
+          [
+            "Another EU country",
+            "0% (single market)",
+            "€400–900, 1–2 wks",
+            "No VAT if genuinely used, but mostly left-hand drive",
+          ],
+          [
+            "Northern Ireland",
+            "0%, with proof the car was properly imported there",
+            "€100–300, same day",
+            "Check how and when the car arrived there",
+          ],
         ]}
       />
       <P>
@@ -183,6 +196,18 @@ export default function Body() {
         <InlineLink href="/blog/import-car-from-japan-or-uk-to-ireland">
           Compare Japan vs the UK in detail →
         </InlineLink>
+      </P>
+
+      <P>
+        A car bought in Northern Ireland can be registered on payment of VRT
+        alone, but only in two cases: it was imported there under the rules of
+        the Windsor Framework, or it was already there before 1 January 2021 and
+        has stayed since.{" "}
+        <InlineLink href="https://www.revenue.ie/en/vrt/registration-of-imported-used-vehicles/index.aspx">
+          Revenue
+        </InlineLink>{" "}
+        sets out both (checked 29 December 2026). Otherwise, import VAT and
+        customs duty can still be due.
       </P>
 
       <H2 id="best-cars">The best cars to import</H2>
@@ -219,6 +244,8 @@ export default function Body() {
       </P>
 
       <BlogCTA
+        href="/import-cars-to-ireland#inquiry"
+        label="Import a car to Ireland"
         heading="Not sure which car works for you?"
         body="Tell us your budget and how you'll use the car. We'll suggest the models that land cheapest after all Irish taxes — and quote the exact total before you commit."
       />
@@ -254,8 +281,8 @@ export default function Body() {
 
       <H2 id="steps">The import process, step by step</H2>
       <P>
-        With a service like Providence, the process is hands-off, but it helps
-        to know the shape of it:
+        There are four stages. The two deadlines both run from the day the car
+        arrives in Ireland, not the day you paid for it:
       </P>
       <UL>
         <CheckLI>
@@ -267,12 +294,56 @@ export default function Body() {
           days by ferry from the UK), fully insured.
         </CheckLI>
         <CheckLI>
-          <Strong>Clear</Strong> — customs declaration, then VRT assessment and
-          payment at the NCTS.
+          <Strong>Clear</Strong> — make the customs declaration, and pay any
+          duty and the import VAT before customs releases the car.
         </CheckLI>
         <CheckLI>
-          <Strong>Register</Strong> — Irish plates, road-legal, ready to
-          collect.
+          <Strong>Register</Strong> — book the NCTS appointment within{" "}
+          <Strong>7 days</Strong> of arrival and complete the registration
+          within <Strong>30 days</Strong>. You pay the VRT there and get your
+          registration number, and the plates must be on the car within three
+          working days.
+        </CheckLI>
+      </UL>
+      <P>
+        You then need Irish insurance and motor tax before you drive it. A car
+        four years old or more also has to pass the NCT.
+      </P>
+      <P>
+        When you have a car in mind, you can{" "}
+        <InlineLink href="/import-cars-to-ireland">
+          import a car to Ireland
+        </InlineLink>{" "}
+        with the duty, VAT and VRT worked out before you commit.
+      </P>
+
+      <H2 id="documents">The documents for registration</H2>
+      <P>
+        Bring these to the NCTS appointment, as listed by{" "}
+        <InlineLink href="https://www.citizensinformation.ie/en/moving-country/moving-to-ireland/coming-to-live-in-ireland/importing-car-into-ireland/">
+          Citizens Information
+        </InlineLink>{" "}
+        and{" "}
+        <InlineLink href="https://www.revenue.ie/en/vrt/registration-of-imported-used-vehicles/registering-vehicle-from-gb.aspx">
+          Revenue
+        </InlineLink>{" "}
+        (checked 29 December 2026):
+      </P>
+      <UL>
+        <CheckLI>
+          The foreign registration document, such as the V5C for a UK car.
+          Without it the car cannot be registered.
+        </CheckLI>
+        <CheckLI>
+          A copy of the customs declaration showing its Master Reference Number
+          (MRN), where one was required.
+        </CheckLI>
+        <CheckLI>The invoice, with the date of purchase clearly shown.</CheckLI>
+        <CheckLI>
+          The Vehicle Purchase Details form (VRTVPD2) for a private car.
+        </CheckLI>
+        <CheckLI>
+          Proof of your identity, your name and address, and your PPS number.
         </CheckLI>
       </UL>
       <P>

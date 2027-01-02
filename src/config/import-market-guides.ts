@@ -1397,14 +1397,31 @@ const sriLanka: ImportMarketGuide = {
     },
     gazette: {
       label:
-        "Gazette Notification No. 2421/43 (31 January 2025) — customs surcharge",
+        "Gazette Extraordinary 2521/43 (31 December 2026) — excise duty on vehicles",
       publisher: "Ministry of Finance, Sri Lanka",
-      url: "https://www.treasury.gov.lk/api/file/50324d16-41ec-4512-bd1f-f12e38578425",
+      url: "https://www.treasury.gov.lk/api/file/81003c12-9777-4923-b93b-2e3ad09bdea8",
+    },
+    surcharge: {
+      label:
+        "Gazette Extraordinary 2501/88 (13 August 2026) — customs surcharge",
+      publisher: "Ministry of Finance, Sri Lanka",
+      url: "https://www.treasury.gov.lk/api/file/1cd1a221-5c6f-49b9-9e60-519fa156c9f8",
+    },
+    regulations: {
+      label: "Imports and Exports (Control) Regulations No. 01 of 2025",
+      publisher: "Department of Imports and Exports Control, via EconomyNext",
+      url: "https://economynext.com/wp-content/uploads/2025/01/2421-04-vehicle-imports-gazette-EN.pdf",
+    },
+    inspection: {
+      label:
+        "Notice on approved vehicle inspection agencies, from 1 January 2027",
+      publisher: "Department of Imports and Exports Control",
+      url: "https://www.imexport.gov.lk/images/Notices/Authorized_Inspection_Notice.pdf",
     },
     tariff: {
-      label: "National Imports Tariff Guide 2025 — Chapter 87",
+      label: "Customs tariff guide 2026",
       publisher: "Sri Lanka Customs",
-      url: "https://www.customs.gov.lk/wp-content/uploads/2025/02/Tariff-2022-Chapter-87-Final-1.pdf",
+      url: "https://www.customs.gov.lk/customs-tariff/import-tariff/",
     },
     customs: {
       label: "Sri Lanka Customs",
@@ -1432,10 +1449,10 @@ const sriLanka: ImportMarketGuide = {
       summary:
         "Sri Lanka charges customs import duty, excise duty and luxury tax on vehicles, and the rates change often — the Customs tariff for the month of import is the only safe figure.",
       points: [
-        "A 20% customs import duty on motor vehicles took effect on 28 January 2025, and Gazette 2421/43 added a 50% surcharge on that duty from 1 February 2025 for one year. Check with Sri Lanka Customs whether the surcharge was renewed.",
+        "Customs duty on cars is 30% of the CIF value. The 50% surcharge on that duty ended on 31 December 2026, and excise duty rose by 10% on 1 January 2027.",
         "The Customs tariff carries separate lines for many cars by age, such as 'not more than three years old' and 'more than three years old'.",
       ],
-      src: ["treasury", "gazette", "tariff"],
+      src: ["tariff", "gazette", "surcharge"],
     },
     valuation: {
       summary:
@@ -1444,11 +1461,11 @@ const sriLanka: ImportMarketGuide = {
     },
     age: {
       summary:
-        "Vehicle imports resumed on 1 February 2025, with an Import Control Licence required for a vehicle that exceeds the maximum age limit.",
+        "A car can be up to three years old, counted from its date of manufacture to the date of its bill of lading. An older one needs an Import Control Licence.",
       points: [
         "Age also changes the tariff line a car is taxed under, so the year of manufacture moves the landed cost as well as the paperwork.",
       ],
-      src: ["treasury", "tariff"],
+      src: ["regulations", "tariff"],
     },
     steering: {
       summary:
@@ -1457,8 +1474,8 @@ const sriLanka: ImportMarketGuide = {
     },
     inspection: {
       summary:
-        "For a licensed import, the guidelines require an assessment report from an accepted institution in the exporting country and a certificate that the car is free of mud and soil.",
-      src: ["iecd"],
+        "A used vehicle needs a certificate from an approved inspection agency before it is shipped. Five more agencies were approved for six months from 1 January 2027.",
+      src: ["inspection"],
     },
     permits: {
       summary:
@@ -1477,8 +1494,8 @@ const sriLanka: ImportMarketGuide = {
     },
     registration: {
       summary:
-        "Vehicles are registered with the Department of Motor Traffic; a licensed import must be registered within two weeks of release from the port.",
-      src: ["dmt", "iecd"],
+        "Vehicles are registered with the Department of Motor Traffic within 90 days of the Customs declaration. After that the late fee is 3% of the CIF value a month, up to 45%.",
+      src: ["regulations", "dmt"],
     },
     ports: {
       summary: "Cars land at Colombo, run by the Sri Lanka Ports Authority.",

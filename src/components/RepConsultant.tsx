@@ -105,7 +105,7 @@ export function ConsultantCard({
         <div
           role="img"
           aria-label={alt}
-          className="flex aspect-[4/5] w-full items-center justify-center rounded-[1.5rem] bg-gradient-to-br from-sky-100 to-violet-100 text-5xl font-bold tracking-tight text-zinc-700 shadow-[0_20px_40px_rgba(0,0,0,0.08)]"
+          className="flex aspect-[4/5] w-full items-center justify-center rounded-[1.5rem] bg-silver text-5xl font-bold tracking-tight text-zinc-700 shadow-[0_20px_40px_rgba(0,0,0,0.08)]"
         >
           {initialsOf(name)}
         </div>

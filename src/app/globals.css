@@ -87,10 +87,30 @@ html {
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+  /* Finishes (2027-01-02, brand-position.md §11.3 Q28): lacquer black, liquid
+     silver and one thin racing red. Red is a line or a light — never a button,
+     a form, a price or a background, because red already means "error" in the
+     forms. Silver is never text on white: it is too faint to read. */
+  --color-lacquer: #08090a;
+  --color-lacquer-soft: #121316;
+  --color-silver-mist: #f4f5f6;
+  --color-silver: #d9dce0;
+  --color-silver-line: #c9cdd3;
+  --color-steel: #9ea3ab;
+  --color-racing: #c8102e;
+  /* The accent (2027-01-02): one deep blue. `sapphire` on light surfaces,
+     `sapphire-light` on black, `sapphire-mid` only for a focus ring that has
+     to show on both. It marks what is chosen, done or moving. */
+  --color-sapphire: #1546c8;
+  --color-sapphire-deep: #0f3499; /* the hover of a sapphire link */
+  --color-sapphire-mid: #3f72ff;
+  --color-sapphire-light: #8aabff;
 }
 
 :root {
   --radius: 0.625rem;
+  /* The height left under the fixed header: what "fits in one screen" means. */
+  --pa-screen: calc(100svh - 5.5rem);
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
   --card: oklch(1 0 0);
@@ -169,30 +189,31 @@ html {
 
 /* ── Design system: gradient mesh, grid overlay, gradient headline, hover lift ── */
 
-/* Stripe-style soft gradient mesh — use as a hero/section background layer */
+/* Soft metal light — a hero/section background layer. Silver first, with the
+   one sapphire accent as a faint reflection in it (2027-01-02; it was a pastel
+   sky/violet/pink/teal mesh). <GradientMesh> adds the metal shape on top. */
 .pa-mesh {
   background:
     radial-gradient(
-      40% 50% at 12% 18%,
-      rgba(56, 189, 248, 0.3),
+      45% 55% at 12% 14%,
+      rgba(176, 181, 189, 0.34),
       transparent 70%
     ),
     radial-gradient(
-      45% 55% at 82% 12%,
-      rgba(139, 92, 246, 0.26),
+      45% 55% at 84% 12%,
+      rgba(21, 70, 200, 0.08),
       transparent 70%
     ),
     radial-gradient(
-      50% 60% at 65% 88%,
-      rgba(236, 72, 153, 0.18),
+      55% 60% at 68% 88%,
+      rgba(176, 181, 189, 0.3),
       transparent 70%
     ),
     radial-gradient(
-      40% 50% at 25% 80%,
-      rgba(45, 212, 191, 0.22),
+      40% 50% at 22% 82%,
+      rgba(138, 171, 255, 0.16),
       transparent 70%
     );
-  filter: saturate(1.1);
 }
 
 /* Animated variant of the mesh (GradientMesh `animated`). The static .pa-mesh
@@ -297,25 +318,25 @@ html {
   }
 }
 
-/* Warm wash behind <RadialBurst />. Sits under the canvas, so the rays read as
+/* Silver wash behind <RadialBurst />. Sits under the canvas, so the rays read as
    light coming through it rather than as lines drawn on top of a flat colour. */
 .pa-burst-backdrop {
   background:
     radial-gradient(
       70% 60% at 50% 100%,
-      rgba(236, 72, 153, 0.28),
+      rgba(21, 70, 200, 0.16),
       transparent 70%
     ),
     radial-gradient(
       60% 50% at 20% 90%,
-      rgba(139, 92, 246, 0.24),
+      rgba(138, 171, 255, 0.22),
       transparent 70%
     ),
     linear-gradient(
       180deg,
       rgba(255, 255, 255, 0) 0%,
-      rgba(253, 230, 138, 0.35) 55%,
-      rgba(251, 207, 232, 0.5) 100%
+      rgba(241, 242, 244, 0.6) 55%,
+      rgba(214, 224, 248, 0.6) 100%
     );
 }
 
@@ -403,20 +424,10 @@ html {
 
    The problem this solves: a bordered `bg-zinc-50` panel is exactly what the
    surrounding prose cards already look like, so a secondary CTA rendered that
-   way disappears into the page. It needs to read as a *module*, not a
-   paragraph.
-
-   Three devices, in order of how much work they do:
-
-   1. THE ACCENT BAR is the one that actually separates it from content.
-      Same sky→violet gradient as the `SectionRule` hairline on /about-us, so
-      the site has one accent, not two. It is the reason this reads as a
-      distinct block at a glance.
-   2. A TINTED WASH, not a flat grey — a sky/violet radial bloom from the top
-      left over white. Warm enough to lift off the page, pale enough that the
-      black primary CTA still obviously outranks it.
-   3. A COLOURED LIFT SHADOW rather than a neutral one, which is what stops
-      the panel reading as "another card" in a stack of neutral cards.
+   way disappears into the page. Three devices separate it: a silver finish
+   where the cards are flat white, a sapphire hairline all the way round, and a
+   short sapphire-tinted lift. It was a sky→violet bar and bloom until
+   2027-01-02, before the site had one accent.
 
    Deliberately NOT dark: the primary CTA on every page is the black block
    (`BlogCTA` and its equivalents). A secondary CTA that also went dark would
@@ -429,31 +440,11 @@ html {
   position: relative;
   overflow: hidden;
   border-radius: 1.75rem;
-  border: 1px solid rgb(14 165 233 / 0.18);
-  background:
-    radial-gradient(
-      120% 140% at 0% 0%,
-      rgb(14 165 233 / 0.1) 0%,
-      rgb(139 92 246 / 0.07) 42%,
-      rgb(255 255 255 / 0) 72%
-    ), linear-gradient(180deg, rgb(255 255 255 / 0.92), rgb(250 250 250 / 0.92));
+  border: 1px solid rgb(21 70 200 / 0.28);
+  background: linear-gradient(165deg, #fff 0%, #f4f6fb 55%, #e7ecf8 100%);
   box-shadow:
-    0 18px 40px -20px rgb(14 165 233 / 0.3),
-    0 2px 6px rgb(0 0 0 / 0.03);
-}
-
-/* The accent bar. `::before` rather than a border-top so it keeps the full
-   corner radius and never shifts the content box. */
-.pa-cta-secondary::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--color-sky-500, #0ea5e9),
-    var(--color-violet-500, #8b5cf6)
-  );
+    inset 0 1px 0 #fff,
+    0 18px 36px -24px rgb(21 70 200 / 0.4);
 }
 
 /* ── Values deck (/about-us) ───────────────────────────────────────────────
@@ -631,49 +622,11 @@ html {
   }
 }
 
-/* ── Hero photo legibility (GradientMesh overlay="spotlight") ───────────────
-   The alternative to bleaching a whole hero photo: buy contrast only where the
-   copy sits. An elliptical white scrim sits under the text column and falls off
-   to fully transparent well before the frame edge, so the photo's edges and
-   lower third keep their colour and the subject stays readable. Centred at 42%
-   height to track the copy block, which sits slightly above centre once the
-   tagline and CTA row are laid out. */
-.pa-hero-spotlight {
-  background: radial-gradient(
-    62% 52% at 50% 42%,
-    rgba(255, 255, 255, 0.94) 0%,
-    rgba(255, 255, 255, 0.86) 30%,
-    rgba(255, 255, 255, 0.55) 55%,
-    rgba(255, 255, 255, 0.18) 75%,
-    rgba(255, 255, 255, 0) 100%
-  );
-}
-
-/* Text sitting directly on a photo. The scrim above handles most of the
-   contrast; this covers the rest — a tight white halo that reads as a glow
-   rather than a box, so it works over both the pale sky and the darker subject
-   without introducing a visible panel edge. */
-.pa-text-scrim {
-  text-shadow:
-    0 0 12px rgba(255, 255, 255, 0.95),
-    0 0 32px rgba(255, 255, 255, 0.8),
-    0 1px 2px rgba(255, 255, 255, 0.9);
-}
-
-/* Gradient-accent headline — clips a sky→violet→pink gradient to text.
-   NB: `color: transparent` means text-shadow would paint over the clipped
-   gradient, so headlines using this class take their halo from a drop-shadow
-   filter (which follows the glyph alpha) instead of .pa-text-scrim. */
+/* The headline ink. It was a blue-to-violet gradient through the letters until
+   2027-01-02; a headline is one solid near-black now, like the homepage. The
+   class keeps its name because nine pages and the admin sign-in use it. */
 .pa-headline-gradient {
-  background-image: linear-gradient(
-    100deg,
-    #0ea5e9 0%,
-    #8b5cf6 50%,
-    #ec4899 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-lacquer);
 }
 
 /* ── Dual-range slider (request form mileage selector) ──────────────────────
@@ -703,7 +656,7 @@ input[type="range"].pa-range::-webkit-slider-thumb {
   width: 22px;
   border-radius: 9999px;
   background: #ffffff;
-  border: 3px solid #4da8da;
+  border: 3px solid var(--color-sapphire);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
   cursor: grab;
 }
@@ -715,7 +668,7 @@ input[type="range"].pa-range::-moz-range-thumb {
   pointer-events: all;
   height: 22px;
   width: 22px;
-  border: 3px solid #4da8da;
+  border: 3px solid var(--color-sapphire);
   border-radius: 9999px;
   background: #ffffff;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
@@ -752,6 +705,370 @@ input[type="range"].pa-range::-moz-range-track {
   .pa-lift:hover {
     transform: translateY(-6px);
     box-shadow: 0 30px 60px rgba(2, 6, 23, 0.08);
+  }
+}
+
+/* ── Finishes ───────────────────────────────────────────────────────────────
+   Buttons and dark blocks in satin, not chrome (2027-01-02, round 3). The first
+   version had a hard reflection line across the middle of every button; at
+   button size that reads as clip art, so a finish is now one even tone with a
+   single lit top edge.
+
+     .pa-gloss    satin black — the main button on a light section
+     .pa-chrome   satin silver — the main button on a black section
+     .pa-lacquer  a black section or block
+     .pa-silver   a light panel
+
+   A finish is paint only. Padding, radius and `transition-feedback` stay on the
+   element. The hover is a colour change, on a fine pointer only. */
+.pa-gloss {
+  color: #fff;
+  background-color: #0e0f11;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 1px 2px rgb(8 9 10 / 0.3);
+}
+.pa-chrome {
+  color: #08090a;
+  background-color: #eceef0;
+  box-shadow: inset 0 1px 0 #fff;
+}
+.pa-lacquer {
+  background-color: var(--color-lacquer);
+  background-image: radial-gradient(
+    120% 90% at 50% -20%,
+    rgb(75 78 85 / 0.26),
+    transparent 62%
+  );
+}
+.pa-silver {
+  background-image: linear-gradient(165deg, #fff 0%, #f1f2f4 48%, #e3e6e9 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 26px 44px -36px rgb(0 0 0 / 0.55);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pa-gloss:not(:disabled):hover {
+    background-color: #2a2c31;
+  }
+  .pa-chrome:not(:disabled):hover {
+    background-color: #fff;
+  }
+}
+/* A focus ring that shows on both finishes: the accent blue, set off the edge. */
+:is(.pa-gloss, .pa-chrome):focus-visible {
+  outline: 2px solid var(--color-sapphire-mid);
+  outline-offset: 3px;
+}
+
+/* Clips to the box without becoming a scroll container. `overflow: hidden`
+   makes one, and a view() timeline attaches to the NEAREST scroll container —
+   so a scroll-linked child of an overflow-hidden box watches a box that never
+   scrolls and stands still. Use this around anything with a .pa-scroll-* class. */
+.pa-clip {
+  overflow: hidden;
+}
+@supports (overflow: clip) {
+  .pa-clip {
+    overflow: clip;
+  }
+}
+
+/* ── Scroll-linked motion ───────────────────────────────────────────────────
+   Kind F (rule book §5.5): tied to the scroll position, compositor-only, and
+   never holding the page in place. Rules for using these:
+
+   - Every ancestor that clips uses .pa-clip, never overflow-hidden (above).
+   - Never on a .pa-reveal element, whose transform the reveal runtime owns, and
+     never inside a data-pa-loop container, which pauses every animation in it.
+   - The state without the animation is the finished state: a browser with no
+     scroll timelines, and a reader who asked for reduced motion, get a still,
+     complete page. The global reduced-motion block below can't stop a scroll
+     timeline (it only shortens durations), so the guard is here. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The hero car comes closer; on other pages the metal shape sweeps away. */
+    .pa-scroll-approach {
+      animation: pa-approach linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 110vh;
+    }
+    .pa-scroll-sweep {
+      animation: pa-sweep linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 110vh;
+    }
+    /* A photo easing back inside its frame as it crosses the screen. */
+    .pa-scroll-settle {
+      animation: pa-settle linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 70%;
+    }
+    /* A wide picture gliding sideways inside its frame. */
+    .pa-scroll-pan {
+      animation: pa-pan linear both;
+      animation-timeline: view();
+      animation-range: cover 5% cover 95%;
+    }
+    /* The Export yard: every other car goes dark, and the camera moves in on
+       the one that is left. Both halves of the photo share one timeline
+       (.pa-yard), so the lit car never slips off its place in the row. */
+    .pa-yard {
+      view-timeline: --pa-yard;
+    }
+    .pa-scroll-push {
+      animation: pa-push linear both;
+      animation-timeline: --pa-yard;
+      animation-range: cover 22% cover 56%;
+    }
+    .pa-scroll-dim {
+      animation: pa-dim linear both;
+      animation-timeline: --pa-yard;
+      animation-range: cover 26% cover 48%;
+    }
+    /* A wide block opening to its full width as it arrives. */
+    .pa-scroll-open {
+      animation: pa-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    /* The globe growing in. */
+    .pa-scroll-grow {
+      animation: pa-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    /* The voyage: a line running in from the left. It slides rather than
+       stretches, so the bright end stays the same length all the way. */
+    .pa-scroll-voyage {
+      animation: pa-voyage linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 76%;
+    }
+  }
+}
+@keyframes pa-approach {
+  to {
+    transform: translate3d(0, 9%, 0) scale(1.1);
+  }
+}
+@keyframes pa-sweep {
+  to {
+    transform: translate3d(9%, -16%, 0) rotate(-5deg);
+  }
+}
+@keyframes pa-settle {
+  from {
+    transform: scale(1.16);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes pa-pan {
+  from {
+    transform: translate3d(var(--pa-pan-from, 0%), 0, 0);
+  }
+  to {
+    transform: translate3d(var(--pa-pan-to, -18%), 0, 0);
+  }
+}
+@keyframes pa-grow {
+  from {
+    transform: scale(0.86);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes pa-voyage {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes pa-push {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.7);
+  }
+}
+@keyframes pa-dim {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.2;
+  }
+}
+@keyframes pa-open {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ── Showroom lights ────────────────────────────────────────────────────────
+   The one motion idea on the home page (2027-01-02, round 3): a photo's lights
+   come on. It is the picture itself brightening against the black behind it,
+   never a layer over the car, so it always needs a .bg-lacquer parent.
+
+     .pa-lights-now   on load (the hero)
+     .pa-lights       when the nearest <Reveal> arrives; --pa-lights-delay staggers
+     .pa-spotlight    a group where resting on one .pa-spot dims the others'
+                      .pa-spot-light — the picture or words inside the item,
+                      never the item, or the page would show through its black
+
+   One-shot (rule book §5.6), and the finished state is the default: without the
+   animation the photo is simply lit. The start is never opacity 0, which would
+   hold back Largest Contentful Paint (see .pa-reveal-immediate). */
+@media (prefers-reduced-motion: no-preference) {
+  .pa-lights-now {
+    animation: pa-lights 1700ms cubic-bezier(0.45, 0, 0.2, 1) both;
+  }
+  .pa-revealed .pa-lights {
+    animation: pa-lights 1300ms cubic-bezier(0.45, 0, 0.2, 1)
+      var(--pa-lights-delay, 0ms) both;
+  }
+}
+@keyframes pa-lights {
+  from {
+    opacity: 0.1;
+  }
+  38% {
+    opacity: 0.34;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .pa-spot-light {
+    transition: opacity 260ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .pa-spotlight:has(.pa-spot:hover) .pa-spot:not(:hover) .pa-spot-light {
+    opacity: 0.34;
+  }
+}
+
+/* The hero line rising word by word behind its own baseline. It starts part
+   risen, never hidden, for the same Largest Contentful Paint reason. */
+.pa-word {
+  display: inline-block;
+  overflow: hidden;
+  margin-block: -0.1em -0.16em;
+  padding-block: 0.1em 0.16em;
+  vertical-align: top;
+}
+.pa-word > span {
+  display: inline-block;
+  animation: pa-word-rise 900ms cubic-bezier(0.16, 1, 0.3, 1)
+    var(--pa-word-delay, 0ms) both;
+}
+@keyframes pa-word-rise {
+  from {
+    transform: translate3d(0, 64%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ── Marquee ────────────────────────────────────────────────────────────────
+   Two copies of the row, each sliding by its own width plus one gap, so the
+   loop has no seam at any screen size. Mark the container data-pa-loop so it
+   rests while off screen. */
+.marquee-container {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: 2rem;
+  padding: 2rem 0;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+.marquee-content {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 2rem;
+  min-width: 100%;
+  animation: pa-marquee 40s linear infinite;
+}
+.marquee-content.reverse {
+  animation-direction: reverse;
+}
+.marquee-item {
+  width: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.marquee-item img {
+  max-width: 100%;
+  max-height: 50px;
+  object-fit: contain;
+  filter: grayscale(100%) opacity(75%);
+  transition: filter 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (min-width: 768px) {
+  .marquee-item {
+    width: 140px;
+  }
+  .marquee-item img {
+    max-height: 60px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+  }
+  .marquee-item img:hover {
+    filter: none;
+  }
+}
+/* A flag and the country's name, in colour and at reading size. */
+.marquee-named .marquee-item {
+  width: auto;
+  gap: 0.625rem;
+  color: var(--color-silver);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.marquee-named .marquee-item img {
+  height: 18px;
+  width: auto;
+  max-width: none;
+  border-radius: 2px;
+  filter: none;
+}
+@keyframes pa-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - 2rem));
   }
 }
 

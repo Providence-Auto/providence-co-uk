@@ -96,9 +96,8 @@ export default function VoyageTrack({
         <title>Shipment route progress</title>
         <defs>
           <linearGradient id="voyage-lane" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#0ea5e9" />
-            <stop offset="55%" stopColor="#8b5cf6" />
-            <stop offset="100%" stopColor="#ec4899" />
+            <stop offset="0%" stopColor="#08090a" />
+            <stop offset="100%" stopColor="#1546c8" />
           </linearGradient>
         </defs>
 
@@ -133,8 +132,8 @@ export default function VoyageTrack({
                 cx={point.x}
                 cy={point.y}
                 r={passed ? 7 : 5}
-                fill={passed ? "#8b5cf6" : "#ffffff"}
-                stroke={passed ? "#8b5cf6" : "#d4d4d8"}
+                fill={passed ? "#1546c8" : "#ffffff"}
+                stroke={passed ? "#1546c8" : "#d4d4d8"}
                 strokeWidth={2}
                 className="transition-colors duration-300"
               />
@@ -159,10 +158,10 @@ export default function VoyageTrack({
           transform={`translate(${vessel.x} ${vessel.y}) rotate(${heading})`}
           style={{ opacity: t > 0.001 && t < 0.999 ? 1 : 0 }}
         >
-          <circle r={13} fill="#8b5cf6" opacity={0.16} />
+          <circle r={13} fill="#1546c8" opacity={0.16} />
           <path
             d="M-9,-5 L7,-5 L11,0 L7,5 L-9,5 Z"
-            fill="#8b5cf6"
+            fill="#1546c8"
             stroke="#ffffff"
             strokeWidth={1.5}
           />

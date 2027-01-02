@@ -1,12 +1,22 @@
 "use server";
 
 import crypto from "node:crypto";
-import { and, arrayOverlaps, desc, eq, inArray, ne, or } from "drizzle-orm";
+import {
+  and,
+  arrayOverlaps,
+  desc,
+  eq,
+  inArray,
+  ne,
+  or,
+  sql,
+} from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import {
   dossierMatchesTag,
   parseTags,
+  resolveTag,
   type TagCollection,
 } from "@/config/vehicle-tags";
 import { db, specDossiers } from "@/db";
@@ -541,7 +551,11 @@ export async function getSpecDossiersByTags(tags: string[]) {
  * filter by status in SQL — it fetched everything and filtered client-side)
  * before the component discarded all but 12 of them.
  */
-export async function getGalleryPreviewCars(tags?: string[], limit = 12) {
+export async function getGalleryPreviewCars(
+  tags?: string[],
+  limit = 12,
+  featuredTag?: string,
+) {
   const actionName = "[getGalleryPreviewCars]";
   try {
     // Cars only: every strip that calls this links into /b2c/gallery — and
@@ -554,6 +568,23 @@ export async function getGalleryPreviewCars(tags?: string[], limit = 12) {
     if (tags && tags.length > 0) {
       const normalizedTags = tags.map((t) => t.toLowerCase());
       conditions.push(arrayOverlaps(specDossiers.searchTags, normalizedTags));
+    }
+
+    // The home page leads with its luxury cars, then the newest (approved
+    // 2027-01-02). Same rule as the tag's own page: the slug in `tags`, or one
+    // of its aliases in `searchTags`.
+    const newest = desc(specDossiers.createdAt);
+    const orderBy = [newest];
+    if (featuredTag) {
+      const tag = resolveTag(featuredTag);
+      const isFeatured = or(
+        arrayOverlaps(specDossiers.tags, [tag.slug]),
+        arrayOverlaps(specDossiers.searchTags, [
+          tag.slug,
+          ...(tag.aliases ?? []),
+        ]),
+      );
+      orderBy.unshift(sql`(case when ${isFeatured} then 0 else 1 end)`);
     }
 
     const dossiers = await db.query.specDossiers.findMany({
@@ -571,7 +602,7 @@ export async function getGalleryPreviewCars(tags?: string[], limit = 12) {
         grades: true,
       },
       where: and(...conditions),
-      orderBy: desc(specDossiers.createdAt),
+      orderBy,
       limit,
     });
 

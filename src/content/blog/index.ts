@@ -7,10 +7,16 @@ import BestCarsToImportFromJapan from "./best-cars-to-import-from-japan";
 import BestCarsToImportFromNewZealand from "./best-cars-to-import-from-new-zealand";
 import BestCarsToImportFromTheUk from "./best-cars-to-import-from-the-uk";
 import BestCarsToImportToSriLanka from "./best-cars-to-import-to-sri-lanka";
+import ChineseRhd_BestChineseElectricSuvsInRightHandDrive from "./best-chinese-electric-suvs-in-right-hand-drive";
 import BestCountryToImportCarsFrom from "./best-country-to-import-cars-from";
 import BestPickupsToImportFromThailand from "./best-pickups-to-import-from-thailand";
 import BillOfLadingForCarImports from "./bill-of-lading-for-car-imports";
 import BuyingCarsAtOverseasAuctions from "./buying-cars-at-overseas-auctions";
+import ChineseRhd_BydAtto3EvoGradesExplained from "./byd-atto-3-evo-grades-explained";
+import ChineseRhd_BydAtto3EvoVsBydSealion7 from "./byd-atto-3-evo-vs-byd-sealion-7";
+import ChineseRhd_BydSealion6GradesExplained from "./byd-sealion-6-grades-explained";
+import ChineseRhd_BydSealion6VsBydSealion7 from "./byd-sealion-6-vs-byd-sealion-7";
+import ChineseRhd_BydSealion7GradesExplained from "./byd-sealion-7-grades-explained";
 import ChineseRhd_BydShark6ImportGuide from "./byd-shark-6-import-guide";
 import CarImportDocumentsChecklist from "./car-import-documents-checklist";
 import CarImportDutyAndTaxesExplained from "./car-import-duty-and-taxes-explained";
@@ -22,10 +28,15 @@ import BestCarsToImportToIreland from "./cheapest-cars-to-import-to-ireland";
 import CheapestWayToImportACarToIreland from "./cheapest-way-to-import-a-car-to-ireland";
 import CheckingMileageOnImportedCars from "./checking-mileage-on-imported-cars";
 import ChineseRhd_ChecksBeforeImportingAChineseEv from "./checks-before-importing-a-chinese-ev";
+import ChineseRhd_CheryTiggo4GradesExplained from "./chery-tiggo-4-grades-explained";
 import ChineseRhd_CheryTiggo4HybridVsJaecooJ5Hybrid from "./chery-tiggo-4-hybrid-vs-jaecoo-j5-hybrid";
+import ChineseRhd_CheryTiggo4VsCheryTiggo7 from "./chery-tiggo-4-vs-chery-tiggo-7";
+import ChineseRhd_CheryTiggo7GradesExplained from "./chery-tiggo-7-grades-explained";
+import ChineseRhd_CheryTiggo7SuperHybridVsBydSealion6 from "./chery-tiggo-7-super-hybrid-vs-byd-sealion-6";
 import ChineseRhd_CheryTiggo7SuperHybridVsJaecooJ7Shs from "./chery-tiggo-7-super-hybrid-vs-jaecoo-j7-shs";
 import ChineseRhd_ChineseCarBrandsThatBuildRightHandDrive from "./chinese-car-brands-that-build-right-hand-drive";
 import ChineseRhd_ChinesePlugInHybridsInRightHandDrive from "./chinese-plug-in-hybrids-in-right-hand-drive";
+import ChineseRhd_ChineseRhdCarGlossary from "./chinese-rhd-car-glossary";
 import ChoosingAShippingLineForCarImports from "./choosing-a-shipping-line-for-car-imports";
 import CostOfImportingACarToIreland from "./cost-of-importing-a-car-to-ireland";
 import CostToImportACarFromAustralia from "./cost-to-import-a-car-from-australia";
@@ -41,7 +52,10 @@ import CustomsValuationOfImportedCars from "./customs-valuation-of-imported-cars
 import DoINeedAnIvaTest from "./do-i-need-an-iva-test";
 import ChineseRhd_GbtVsCcs2ChineseEvCharging from "./gbt-vs-ccs2-chinese-ev-charging";
 import GccSpecCarsExplained from "./gcc-spec-cars-explained";
+import ChineseRhd_GeelyEx5GradesExplained from "./geely-ex5-grades-explained";
 import ChineseRhd_GeelyEx5VsBydAtto3Evo from "./geely-ex5-vs-byd-atto-3-evo";
+import ChineseRhd_GeelyEx5VsBydSealion7 from "./geely-ex5-vs-byd-sealion-7";
+import ChineseRhd_GeelyEx5VsOmodaE5 from "./geely-ex5-vs-omoda-e5";
 import HowToBuyACarAtJapaneseAuction from "./how-to-buy-a-car-at-japanese-auction";
 import HowToImportACarFromAustralia from "./how-to-import-a-car-from-australia";
 import HowToImportACarFromIndia from "./how-to-import-a-car-from-india";
@@ -54,6 +68,7 @@ import HowToImportAMotorcycle from "./how-to-import-a-motorcycle";
 import HowToImportANissanPatrol from "./how-to-import-a-nissan-patrol";
 import HowToImportASuzukiJimny from "./how-to-import-a-suzuki-jimny";
 import HowToSourceCarsOverseas from "./how-to-source-cars-overseas";
+import ImportAVehicleToSriLankaForPersonalUse from "./import-a-vehicle-to-sri-lanka-for-personal-use";
 import ImportCarFromJapanOrUkToIreland from "./import-car-from-japan-or-uk-to-ireland";
 import ChineseRhd_ImportDutyOnChineseCarsUk from "./import-duty-on-chinese-cars-uk";
 import ImportJapaneseCarsToUk from "./import-japanese-cars-to-uk";
@@ -85,7 +100,10 @@ import IvaTestCentresUk from "./iva-test-centres-uk";
 import IvaTestCost from "./iva-test-cost";
 import IvaTestExplained from "./iva-test-explained";
 import IvaTestRequirements from "./iva-test-requirements";
+import ChineseRhd_JaecooJ5HybridVsJaecooJ7Shs from "./jaecoo-j5-hybrid-vs-jaecoo-j7-shs";
+import ChineseRhd_JaecooJ7ShsGradesExplained from "./jaecoo-j7-shs-grades-explained";
 import ChineseRhd_JaecooJ7ShsVsBydSealion6 from "./jaecoo-j7-shs-vs-byd-sealion-6";
+import ChineseRhd_JaecooJ7ShsVsJaecooJ8Shs from "./jaecoo-j7-shs-vs-jaecoo-j8-shs";
 import JapanCarExportDocumentsExplained from "./japan-car-export-documents-explained";
 import JapaneseAuctionGradesExplained from "./japanese-auction-grades-explained";
 import JapaneseCarImportDutyUk from "./japanese-car-import-duty-uk";
@@ -99,7 +117,10 @@ import MarineInsuranceForImportedCars from "./marine-insurance-for-imported-cars
 import ChineseRhd_NedcVsWltpRangeChineseCars from "./nedc-vs-wltp-range-chinese-cars";
 import NewZealandVsJapanForUsedImports from "./new-zealand-vs-japan-for-used-imports";
 import NissanPatrolY63GradesExplained from "./nissan-patrol-y63-grades-explained";
+import ChineseRhd_OmodaC9ShsVsBydSealion6 from "./omoda-c9-shs-vs-byd-sealion-6";
 import ChineseRhd_OmodaC9ShsVsJaecooJ8Shs from "./omoda-c9-shs-vs-jaecoo-j8-shs";
+import ChineseRhd_OmodaE5GradesExplained from "./omoda-e5-grades-explained";
+import ChineseRhd_OmodaE5VsBydAtto3Evo from "./omoda-e5-vs-byd-atto-3-evo";
 import PayingForACarFromJapan from "./paying-for-a-car-from-japan";
 import PayingOverseasCarSuppliers from "./paying-overseas-car-suppliers";
 import PreShipmentInspectionForUsedCars from "./pre-shipment-inspection-for-used-cars";
@@ -110,6 +131,7 @@ import RoroVsContainerCarShipping from "./roro-vs-container-car-shipping";
 import ShippingACarFromJapanToTheUk from "./shipping-a-car-from-japan-to-the-uk";
 import ShippingSeveralCarsInOneContainer from "./shipping-several-cars-in-one-container";
 import SriLankaCarImportDocumentsExplained from "./sri-lanka-car-import-documents-explained";
+import SriLankaVehicleImportRules from "./sri-lanka-vehicle-import-rules";
 import SriLankaVehicleImportRulesForDealers from "./sri-lanka-vehicle-import-rules-for-dealers";
 import SriLankaVehicleImportTaxesExplained from "./sri-lanka-vehicle-import-taxes-explained";
 import ThailandCarExportDocumentsExplained from "./thailand-car-export-documents-explained";
@@ -126,7 +148,9 @@ import ChineseRhd_WhyChineseCarsAreCheaperInAustralia from "./why-chinese-cars-a
 import ChineseRhd_WhyChineseCarsAreCheaperInNewZealand from "./why-chinese-cars-are-cheaper-in-new-zealand";
 import ChineseRhd_WhyImportACarFromAustralia from "./why-import-a-car-from-australia";
 import ChineseRhd_WhyImportACarFromNewZealand from "./why-import-a-car-from-new-zealand";
+import ChineseRhd_XpengG6GradesExplained from "./xpeng-g6-grades-explained";
 import ChineseRhd_XpengG6VsBydSealion7 from "./xpeng-g6-vs-byd-sealion-7";
+import ChineseRhd_Zeekr7xGradesExplained from "./zeekr-7x-grades-explained";
 import ChineseRhd_Zeekr7xVsBydSealion7 from "./zeekr-7x-vs-byd-sealion-7";
 import ChineseRhd_Zeekr7xVsXpengG6 from "./zeekr-7x-vs-xpeng-g6";
 
@@ -135,6 +159,30 @@ import ChineseRhd_Zeekr7xVsXpengG6 from "./zeekr-7x-vs-xpeng-g6";
 // (per-source-country clusters).
 export const BLOG_BODIES: Record<string, ComponentType> = {
   // ── Chinese RHD Cars (src/config/blog-chinese-rhd.ts) ─────────────────────
+  "byd-sealion-7-grades-explained": ChineseRhd_BydSealion7GradesExplained,
+  "byd-sealion-6-grades-explained": ChineseRhd_BydSealion6GradesExplained,
+  "byd-atto-3-evo-grades-explained": ChineseRhd_BydAtto3EvoGradesExplained,
+  "chery-tiggo-4-grades-explained": ChineseRhd_CheryTiggo4GradesExplained,
+  "chery-tiggo-7-grades-explained": ChineseRhd_CheryTiggo7GradesExplained,
+  "geely-ex5-grades-explained": ChineseRhd_GeelyEx5GradesExplained,
+  "jaecoo-j7-shs-grades-explained": ChineseRhd_JaecooJ7ShsGradesExplained,
+  "omoda-e5-grades-explained": ChineseRhd_OmodaE5GradesExplained,
+  "xpeng-g6-grades-explained": ChineseRhd_XpengG6GradesExplained,
+  "zeekr-7x-grades-explained": ChineseRhd_Zeekr7xGradesExplained,
+  "geely-ex5-vs-omoda-e5": ChineseRhd_GeelyEx5VsOmodaE5,
+  "omoda-e5-vs-byd-atto-3-evo": ChineseRhd_OmodaE5VsBydAtto3Evo,
+  "geely-ex5-vs-byd-sealion-7": ChineseRhd_GeelyEx5VsBydSealion7,
+  "chery-tiggo-7-super-hybrid-vs-byd-sealion-6":
+    ChineseRhd_CheryTiggo7SuperHybridVsBydSealion6,
+  "jaecoo-j5-hybrid-vs-jaecoo-j7-shs": ChineseRhd_JaecooJ5HybridVsJaecooJ7Shs,
+  "jaecoo-j7-shs-vs-jaecoo-j8-shs": ChineseRhd_JaecooJ7ShsVsJaecooJ8Shs,
+  "omoda-c9-shs-vs-byd-sealion-6": ChineseRhd_OmodaC9ShsVsBydSealion6,
+  "chery-tiggo-4-vs-chery-tiggo-7": ChineseRhd_CheryTiggo4VsCheryTiggo7,
+  "byd-sealion-6-vs-byd-sealion-7": ChineseRhd_BydSealion6VsBydSealion7,
+  "byd-atto-3-evo-vs-byd-sealion-7": ChineseRhd_BydAtto3EvoVsBydSealion7,
+  "best-chinese-electric-suvs-in-right-hand-drive":
+    ChineseRhd_BestChineseElectricSuvsInRightHandDrive,
+  "chinese-rhd-car-glossary": ChineseRhd_ChineseRhdCarGlossary,
   "is-an-imported-car-new-or-used": ChineseRhd_IsAnImportedCarNewOrUsed,
   "import-duty-on-chinese-cars-uk": ChineseRhd_ImportDutyOnChineseCarsUk,
   "nedc-vs-wltp-range-chinese-cars": ChineseRhd_NedcVsWltpRangeChineseCars,
@@ -302,6 +350,9 @@ export const BLOG_BODIES: Record<string, ComponentType> = {
   "importing-a-used-ev-from-new-zealand": ImportingAUsedEvFromNewZealand,
 
   // ── Sri Lanka ──────────────────────────────────────────────────────────────
+  "sri-lanka-vehicle-import-rules": SriLankaVehicleImportRules,
+  "import-a-vehicle-to-sri-lanka-for-personal-use":
+    ImportAVehicleToSriLankaForPersonalUse,
   "importing-a-car-to-sri-lanka": ImportingACarToSriLanka,
   "sri-lanka-vehicle-import-taxes-explained":
     SriLankaVehicleImportTaxesExplained,

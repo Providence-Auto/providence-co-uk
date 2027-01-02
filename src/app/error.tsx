@@ -27,7 +27,7 @@ export default function RootError({
   }, [error]);
 
   return (
-    <div className="flex min-h-[70vh] flex-col items-center justify-center p-10 text-center">
+    <div className="flex min-h-[70vh] flex-col items-center justify-center p-10 text-center font-sans">
       <AlertCircle className="mb-4 text-zinc-300" size={40} />
       <h1 className="text-xl font-bold text-zinc-900">
         Something went wrong loading this page
@@ -35,7 +35,7 @@ export default function RootError({
       <p className="mt-2 max-w-md text-sm text-zinc-500">
         {error.message || "An unexpected error occurred."}
         {error.digest ? (
-          <span className="mt-1 block font-mono text-[11px] text-zinc-400">
+          <span className="mt-1 block font-mono text-xs text-zinc-500">
             {error.digest}
           </span>
         ) : null}

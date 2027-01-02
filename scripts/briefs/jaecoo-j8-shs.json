@@ -1,5 +1,5 @@
 {
-  "_comment": "Jaecoo J8 SHS, exported NEW from dealers in New Zealand (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: Omoda Jaecoo NZ model page https://www.omodajaecoo.co.nz/models/jaecoo-j8-shs (its banner reads 'All-New Jaecoo J8 Super Hybrid. Available now.' — taken as the on-sale evidence, though the price card still read 'Coming soon'; the one grade, 315 kW / 580 Nm, 169 km NEDC, 3-speed DHT, seven seats, 738 L, the included-features list, the four paint names). DELIBERATELY LEFT OUT: Battery capacity, dimensions, towing and consumption (CarExpert reports them; Jaecoo NZ's own page does not), and the Australian J8's separate grade list. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: Omoda Jaecoo NZ website imagery from omodajaecoo.co.nz/sites/default/files/2026-09/ (J8-SHS-gallery-5, J8-SHS-SHS-15, J8-SHS-SHS-3, J8-SHS-gallery-6, the Ocean Blue cut-out, J8-SHS-interior-7 — right-hand drive — and J8-SHS-SHS-8). The site notes 'Overseas model shown' on some images. Rejected: the 5000x2800 banner (text overlay) and the powertrain and chassis renders. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago, Seychelles and Mauritius are left out because their registry copy describes used-import or engine-size rules that do not fit a new (often electric) car, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/jaecoo-j8-shs.json --env staging --publish (production is handed to Rakeez). UPDATED 22 December 2026 (business instruction): the page names no source country and no origin — countryOfOrigin blanked, the Exported-from row and the source-country searchTags removed, and every Australia/New Zealand mention taken out of the notes and value points.",
+  "_comment": "Jaecoo J8 SHS, exported NEW from dealers in New Zealand (business answer, 30 November 2026: the Chinese-brand cars we export from Australia and New Zealand are new, from local dealers). Built in China, hence countryOfOrigin \"China\"; the source market is stated in customData (\"Exported from\") and the copy, because a dossier has no source-country column. Listed on /import-chinese-cars through the \"chinese-cars\" tag (business request 2026-11-30: a landing page for Chinese RHD cars with twelve listings, sourcing country AU or NZ). SOURCES, all checked 30 November 2026: Omoda Jaecoo NZ model page https://www.omodajaecoo.co.nz/models/jaecoo-j8-shs (its banner reads 'All-New Jaecoo J8 Super Hybrid. Available now.' — taken as the on-sale evidence, though the price card still read 'Coming soon'; the one grade, 315 kW / 580 Nm, 169 km NEDC, 3-speed DHT, seven seats, 738 L, the included-features list, the four paint names). DELIBERATELY LEFT OUT: Battery capacity, dimensions, towing and consumption (CarExpert reports them; Jaecoo NZ's own page does not), and the Australian J8's separate grade list. PRICING: none, per the car-landing-page skill; no price was supplied in the request. IMAGES: Omoda Jaecoo NZ website imagery from omodajaecoo.co.nz/sites/default/files/2026-09/ (J8-SHS-gallery-5, J8-SHS-SHS-15, J8-SHS-SHS-3, J8-SHS-gallery-6, the Ocean Blue cut-out, J8-SHS-interior-7 — right-hand drive — and J8-SHS-SHS-8). The site notes 'Overseas model shown' on some images. Rejected: the 5000x2800 banner (text overlay) and the powertrain and chassis renders. Manufacturer/distributor website imagery. The account owner chose on 30 November 2026 to obtain written permission from the dealer or distributor for commercial use of these photographs (the Omoda Jaecoo NZ site was given as the example). That permission is NOT yet confirmed: keep this page on dev until it is, and record the date and who granted it here. PLATES: no country number plate in any selected frame; where a plate position shows anything it is the manufacturer's own model placard. Checked at full size 30 November 2026. DESTINATIONS: united-kingdom, ireland, kenya, tanzania, uganda, sri-lanka, fiji. Australia and New Zealand are left out because they are the source. Jamaica, Trinidad & Tobago, Seychelles and Mauritius are left out because their registry copy describes used-import or engine-size rules that do not fit a new (often electric) car, and whether a car bought new is exported unregistered or registered-then-deregistered is an open question to the business. Recreate on another environment: node --env-file=.env.local scripts/create-car-page.mjs scripts/briefs/jaecoo-j8-shs.json --env staging --publish (production is handed to Rakeez). UPDATED 22 December 2026 (business instruction): the page names no source country and no origin — countryOfOrigin blanked, the Exported-from row and the source-country searchTags removed, and every Australia/New Zealand mention taken out of the notes and value points. UPDATED 31 December 2026 from the maker's 2027 specification sheet, which now publishes what was left out above: battery, WLTP range, charging, dimensions, luggage, weights, towing and fuel use.",
   "make": "Jaecoo",
   "model": "J8 SHS",
   "year": "2027",
@@ -79,11 +79,59 @@
     },
     {
       "label": "Electric range",
-      "value": "Up to 169 km (NEDC)"
+      "value": "134 km (WLTP); up to 169 km (NEDC)"
+    },
+    {
+      "label": "Battery",
+      "value": "34 kWh NCM"
+    },
+    {
+      "label": "DC charging",
+      "value": "30–80% in about 25 minutes (70 kW)"
+    },
+    {
+      "label": "AC charging",
+      "value": "10–100% in about 5.5 hours (6.6 kW)"
+    },
+    {
+      "label": "Electric motors",
+      "value": "Two at the front (75 kW and 90 kW), one at the rear (175 kW)"
+    },
+    {
+      "label": "Petrol engine",
+      "value": "1.5-litre turbo, 105 kW / 215 Nm"
+    },
+    {
+      "label": "Fuel consumption",
+      "value": "2.1 L/100 km combined (WLTP)"
+    },
+    {
+      "label": "Fuel tank",
+      "value": "70 litres, unleaded 95 RON or higher"
     },
     {
       "label": "Cargo space",
-      "value": "738 litres with the third row folded"
+      "value": "738 litres with the third row folded; 200 litres with all seven seats up, both measured to the roof"
+    },
+    {
+      "label": "Length × width × height",
+      "value": "4,820 × 1,930 × 1,715 mm"
+    },
+    {
+      "label": "Wheelbase",
+      "value": "2,820 mm"
+    },
+    {
+      "label": "Weight",
+      "value": "2,275 kg unladen; 2,893 kg gross"
+    },
+    {
+      "label": "Towing",
+      "value": "1,600 kg braked; 750 kg unbraked"
+    },
+    {
+      "label": "Tyres",
+      "value": "245/50 R20"
     }
   ],
   "images": [
@@ -117,5 +165,5 @@
     }
   ],
   "interiorColors": [],
-  "notes": "The Jaecoo J8 SHS is a seven-seat plug-in hybrid SUV. Its Super Hybrid System pairs a 1.5-litre turbo hybrid engine with three electric motors and a 3-speed Dedicated Hybrid Transmission for 315 kW and 580 Nm through all four wheels, and up to 169 km of electric range (NEDC). It is sold as one grade, the SHS-P Summit AWD. Our own team exports the Jaecoo J8 SHS new. Choose the grade, the paint and the interior, tell us your destination port, and you see the landed figure for that exact car before anything is committed. Colour swatches are our approximation of the factory paint, not a colour match."
+  "notes": "The Jaecoo J8 SHS is a seven-seat plug-in hybrid SUV. Its Super Hybrid System pairs a 1.5-litre turbo hybrid engine with three electric motors and a 3-speed Dedicated Hybrid Transmission for 315 kW and 580 Nm through all four wheels, and 134 km of electric range on the WLTP test (up to 169 km on NEDC) from a 34 kWh battery. It is sold as one grade, the SHS-P Summit AWD. Our own team exports the Jaecoo J8 SHS new. Choose the grade, the paint and the interior, tell us your destination port, and you see the landed figure for that exact car before anything is committed. Colour swatches are our approximation of the factory paint, not a colour match."
 }

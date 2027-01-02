@@ -32,7 +32,7 @@ export default function SuggestedGuides({
   return (
     <div className="w-full max-w-2xl mt-12 pt-10 border-t border-black/5 text-left">
       <div className="flex items-center gap-2 mb-2">
-        <BookOpen size={18} className="text-[#4da8da]" />
+        <BookOpen size={18} className="text-sapphire" />
         <h3 className="text-lg font-bold tracking-tight text-black">
           While you wait — worth reading
         </h3>
@@ -50,13 +50,13 @@ export default function SuggestedGuides({
             href={guide.href}
             className="group block rounded-2xl border border-black/[0.07] bg-zinc-50/60 hover:bg-white hover:border-black/10 p-5 transition-colors"
           >
-            <p className="font-bold text-black text-base leading-snug mb-1 group-hover:text-[#4da8da] transition-colors">
+            <p className="font-bold text-black text-base leading-snug mb-1 group-hover:text-sapphire transition-colors">
               {guide.title}
             </p>
-            <p className="text-sm text-zinc-500 font-light leading-relaxed mb-3">
+            <p className="text-sm text-zinc-500 leading-relaxed mb-3">
               {guide.excerpt}
             </p>
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-400">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500">
               <Clock size={13} />
               {guide.readingTimeMins} min read
             </span>
@@ -66,7 +66,7 @@ export default function SuggestedGuides({
 
       <Link
         href="/blog"
-        className="group mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#4da8da] hover:text-[#3d92c2] transition-colors"
+        className="group mt-6 inline-flex items-center gap-2 text-sm font-bold text-sapphire hover:text-sapphire-deep-deep transition-colors"
       >
         Browse all import guides
         <ArrowRight

@@ -58,7 +58,9 @@ Abdallah launch content.
 
 ### SEO / meta
 - Title: `{Name} — Sales Consultant | Providence Auto`
-- Description built from headline + sourcing countries
+- Description built from the name, "any of seven countries" and the free consultation, 120–155
+  characters (`consultantDescription` in `src/config/team-page.ts`). It never lists a consultant's
+  own countries: every consultant covers every country (business answer 2026-12-31)
 - Add published profiles to `src/app/sitemap.ts`
 
 ---

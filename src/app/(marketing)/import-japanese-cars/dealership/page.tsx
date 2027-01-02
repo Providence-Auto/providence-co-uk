@@ -12,17 +12,18 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { cardColumns } from "@/lib/card-columns";
 import DealerInquiryForm from "@/components/dealer/DealerInquiryForm";
 import GlobalPartnersStrip from "@/components/GlobalPartnersStrip";
 import GradientMesh from "@/components/GradientMesh";
 import MinimalHeader from "@/components/MinimalHeader";
 import PreferredSourceCallout from "@/components/PreferredSourceCallout";
-import { Reveal } from "@/components/Reveal";
 import {
   ConsultantCard,
   ConsultantText,
   RepConsultantProvider,
 } from "@/components/RepConsultant";
+import { Reveal } from "@/components/Reveal";
 import SectionRule from "@/components/SectionRule";
 import ToolDemos from "@/components/tool-demos/ToolDemos";
 import { BLOG_BASE_PATH, getPost } from "@/config/blog";
@@ -156,12 +157,12 @@ export default function JapaneseCarsForDealershipsPage() {
       <RepConsultantProvider defaultName={D.consultant.name}>
         <div className="overflow-x-clip">
           {/* ── 1. H1, the answer and the form ───────────────────────────── */}
-          <section className="relative px-4 pb-16 pt-28 sm:px-6 md:pb-24 md:pt-36">
+          <section className="relative px-4 pt-28 pb-16 sm:px-6">
             <GradientMesh animated />
             <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-14">
               <div className="min-w-0 lg:col-start-1 lg:row-start-1 lg:pt-6">
                 <Reveal immediate y={24} duration={0.9}>
-                  <h1 className="pa-headline-gradient pb-2 text-5xl font-bold leading-[1.02] tracking-tighter drop-shadow-[0_0_14px_rgba(255,255,255,0.85)] sm:text-6xl lg:text-7xl">
+                  <h1 className="pa-headline-gradient pb-2 text-4xl leading-[1.02] font-bold tracking-tighter text-balance sm:text-5xl lg:text-6xl">
                     {D.h1}
                   </h1>
                 </Reveal>
@@ -200,7 +201,7 @@ export default function JapaneseCarsForDealershipsPage() {
                   {PROOF.map((item) => (
                     <div
                       key={item.label}
-                      className="flex flex-col-reverse rounded-2xl border border-black/5 bg-white/70 px-4 py-4 backdrop-blur-sm"
+                      className="flex flex-col-reverse justify-end border-t border-black/15 pt-3"
                     >
                       <dt className="mt-1 text-xs leading-snug text-zinc-500 md:text-sm">
                         {item.label}
@@ -216,7 +217,7 @@ export default function JapaneseCarsForDealershipsPage() {
           </section>
 
           {/* ── 3. The value proposition ─────────────────────────────────── */}
-          <section className="border-y border-black/5 bg-zinc-50 px-6 py-20 md:py-28">
+          <section className="border-y border-black/5 bg-zinc-50 px-6 py-16 md:py-20">
             <div className="mx-auto max-w-6xl">
               <Reveal y={30} className="max-w-3xl">
                 <SectionRule align="left" />
@@ -230,7 +231,7 @@ export default function JapaneseCarsForDealershipsPage() {
                   floor-planning them on spec.
                 </p>
               </Reveal>
-              <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-10 grid gap-x-10 gap-y-9 md:grid-cols-2 lg:grid-cols-3">
                 {D.pillars.map((pillar, index) => {
                   const Icon = PILLAR_ICONS[index];
                   return (
@@ -238,15 +239,15 @@ export default function JapaneseCarsForDealershipsPage() {
                       key={pillar.title}
                       y={30}
                       delay={index * 0.06}
-                      className="pa-lift rounded-[1.75rem] border border-black/5 bg-white p-7 md:p-9"
+                      className="border-t border-black/15 pt-5"
                     >
-                      <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-black text-white">
-                        <Icon size={22} />
+                      <span className="mb-4 block text-sapphire">
+                        <Icon size={24} strokeWidth={1.75} aria-hidden />
                       </span>
-                      <h3 className="text-xl font-bold tracking-tight text-black md:text-2xl">
+                      <h3 className="text-lg leading-snug font-bold tracking-tight text-black">
                         {pillar.title}
                       </h3>
-                      <p className="mt-3 leading-relaxed text-zinc-600">
+                      <p className="mt-2 text-[0.9375rem] leading-relaxed text-zinc-600">
                         <ConsultantText text={pillar.body} />
                       </p>
                     </Reveal>
@@ -264,11 +265,11 @@ export default function JapaneseCarsForDealershipsPage() {
           />
 
           {/* ── 4. Japan facts for stock ─────────────────────────────────── */}
-          <section className="bg-white px-6 py-20 md:py-28">
+          <section className="bg-white px-6 py-16 md:py-20">
             <div className="mx-auto max-w-4xl">
               <Reveal y={24} duration={0.7} className="text-center mb-10">
                 <SectionRule />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                   Japanese stock for UK dealers, at a glance
                 </h2>
               </Reveal>
@@ -282,11 +283,11 @@ export default function JapaneseCarsForDealershipsPage() {
                       <tr key={row.label} className="align-top">
                         <th
                           scope="row"
-                          className="w-[38%] md:w-1/3 px-5 md:px-7 py-4 md:py-5 text-sm font-bold text-black"
+                          className="w-[38%] md:w-1/3 px-5 py-3.5 md:px-7 text-sm font-bold text-black"
                         >
                           {row.label}
                         </th>
-                        <td className="px-5 md:px-7 py-4 md:py-5 text-sm md:text-base text-zinc-600 font-light leading-relaxed">
+                        <td className="px-5 py-3.5 md:px-7 text-sm md:text-base text-zinc-600 leading-relaxed">
                           <ConsultantText text={row.value} />
                         </td>
                       </tr>
@@ -298,16 +299,16 @@ export default function JapaneseCarsForDealershipsPage() {
           </section>
 
           {/* ── 5 + 6. Landed figure per car, and how an order runs ──────── */}
-          <section className="relative overflow-hidden bg-zinc-950 px-6 py-20 text-white md:py-28">
+          <section className="relative overflow-hidden pa-lacquer px-6 py-16 text-white md:py-20">
             <div
               aria-hidden
-              className="pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(14,165,233,0.22),rgba(139,92,246,0.12),transparent)]"
+              className="pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(21,70,200,0.22),rgba(21,70,200,0.08),transparent)]"
             />
             <div className="relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
               <Reveal y={24}>
                 <span
                   aria-hidden
-                  className="mb-6 block h-px w-12 bg-gradient-to-r from-sky-400 to-violet-400"
+                  className="mb-6 block h-0.5 w-12 rounded-full bg-gradient-to-r from-white via-steel via-60% to-racing"
                 />
                 <h2 className="text-3xl font-bold tracking-tighter md:text-4xl">
                   Your landed figure per car is itemised before you commit
@@ -318,10 +319,10 @@ export default function JapaneseCarsForDealershipsPage() {
                       key={line.item}
                       className="flex gap-3 leading-relaxed text-white/75"
                     >
-                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sapphire-light" />
                       <span>
                         {line.item}
-                        <span className="mt-1 block text-xs font-semibold uppercase tracking-wider text-white/40">
+                        <span className="mt-1 block text-sm text-white/65">
                           {line.payee}
                         </span>
                       </span>
@@ -331,7 +332,7 @@ export default function JapaneseCarsForDealershipsPage() {
                 {guides[0] && (
                   <Link
                     href={`${BLOG_BASE_PATH}/${guides[0].slug}`}
-                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sky-300 hover:text-sky-200 transition-colors"
+                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sapphire-light hover:text-white transition-colors"
                   >
                     The VAT and duty rules for dealers: {guides[0].title}
                     <ArrowRight size={14} />
@@ -342,20 +343,20 @@ export default function JapaneseCarsForDealershipsPage() {
               <Reveal y={24} delay={0.08}>
                 <span
                   aria-hidden
-                  className="mb-6 block h-px w-12 bg-gradient-to-r from-sky-400 to-violet-400"
+                  className="mb-6 block h-0.5 w-12 rounded-full bg-gradient-to-r from-white via-steel via-60% to-racing"
                 />
                 <h2 className="text-3xl font-bold tracking-tighter md:text-4xl">
                   Your dealer order runs in five steps
                 </h2>
-                <ol className="mt-8 space-y-4">
+                <ol className="mt-6">
                   {D.steps.map((step, index) => (
                     <li
                       key={step.title}
-                      className="flex gap-5 rounded-[1.25rem] border border-white/10 bg-white/[0.04] p-5"
+                      className="flex gap-5 border-t border-white/20 py-4"
                     >
                       <span
                         aria-hidden
-                        className="text-2xl font-bold tracking-tighter text-white/25 shrink-0 w-8"
+                        className="w-9 shrink-0 text-2xl font-bold tracking-tighter text-silver tabular-nums"
                       >
                         {String(index + 1).padStart(2, "0")}
                       </span>
@@ -363,7 +364,7 @@ export default function JapaneseCarsForDealershipsPage() {
                         <h3 className="font-bold tracking-tight">
                           {step.title}
                         </h3>
-                        <p className="mt-1 text-sm leading-relaxed text-white/60">
+                        <p className="mt-1 text-sm leading-relaxed text-white/75">
                           <ConsultantText text={step.desc} />
                         </p>
                       </div>
@@ -372,7 +373,7 @@ export default function JapaneseCarsForDealershipsPage() {
                 </ol>
                 <a
                   href="#inquiry-form"
-                  className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition-feedback hover:scale-[1.03]"
+                  className="mt-8 inline-flex items-center justify-center gap-2 rounded-full pa-chrome px-6 py-3 text-sm font-bold text-black transition-feedback hover:scale-[1.03]"
                 >
                   Start your dealer inquiry
                   <ArrowRight size={16} aria-hidden />
@@ -382,7 +383,7 @@ export default function JapaneseCarsForDealershipsPage() {
           </section>
 
           {/* ── 7. Ishak and the London office ──────────────────────────── */}
-          <section className="bg-white px-6 py-20 md:py-28">
+          <section className="bg-white px-6 py-16 md:py-20">
             <div className="mx-auto max-w-5xl">
               <Reveal
                 y={24}
@@ -405,7 +406,7 @@ export default function JapaneseCarsForDealershipsPage() {
                     <MapPin
                       size={18}
                       aria-hidden
-                      className="mt-1 shrink-0 text-zinc-400"
+                      className="mt-1 shrink-0 text-zinc-500"
                     />
                     <span>
                       Providence Auto head office
@@ -419,7 +420,7 @@ export default function JapaneseCarsForDealershipsPage() {
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <a
                       href="#inquiry-form"
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-bold text-white transition-feedback hover:scale-[1.03]"
+                      className="inline-flex items-center justify-center gap-2 rounded-full pa-gloss px-6 py-3 text-sm font-bold text-white transition-feedback hover:scale-[1.03]"
                     >
                       <ConsultantText
                         text={`Send your inquiry to ${D.consultant.name}`}
@@ -440,22 +441,22 @@ export default function JapaneseCarsForDealershipsPage() {
           </section>
 
           {/* ── 8. FAQ — plain h3 + p so the answers are in the served HTML ── */}
-          <section className="bg-white px-6 py-20 md:py-28 border-b border-black/5">
-            <div className="mx-auto max-w-3xl">
+          <section className="bg-white px-6 py-16 md:py-20 border-b border-black/5">
+            <div className="mx-auto max-w-7xl">
               <Reveal y={24} duration={0.7} className="text-center mb-12">
                 <SectionRule />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                   Your questions about Japanese stock for your dealership,
                   answered
                 </h2>
               </Reveal>
-              <div className="divide-y divide-black/5 rounded-[1.5rem] border border-black/5 bg-white">
+              <div className="grid gap-x-10 gap-y-7 md:grid-cols-2 lg:grid-cols-4">
                 {D.faqs.map((faq) => (
-                  <div key={faq.q} className="px-6 md:px-8 py-6">
+                  <div key={faq.q} className="border-t border-black/15 pt-5">
                     <h3 className="text-lg font-bold tracking-tight text-black mb-2">
                       {faq.q}
                     </h3>
-                    <p className="text-base text-zinc-600 font-light leading-relaxed">
+                    <p className="text-base text-zinc-600 leading-relaxed">
                       <ConsultantText text={faq.a} />
                     </p>
                   </div>
@@ -466,15 +467,17 @@ export default function JapaneseCarsForDealershipsPage() {
 
           {/* ── 9. Dealer guides ─────────────────────────────────────────── */}
           {guides.length > 0 && (
-            <section className="bg-[#FAFAFA] px-6 py-20 md:py-28">
+            <section className="bg-[#FAFAFA] px-6 py-16 md:py-20">
               <div className="mx-auto max-w-6xl">
                 <Reveal y={24} duration={0.7} className="text-center mb-12">
                   <SectionRule />
-                  <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+                  <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                     Read our guides for dealers importing from Japan
                   </h2>
                 </Reveal>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div
+                  className={`grid grid-cols-1 gap-5 ${cardColumns(guides.length)}`}
+                >
                   {guides.map((post, i) => (
                     <Reveal
                       as="div"
@@ -485,23 +488,23 @@ export default function JapaneseCarsForDealershipsPage() {
                     >
                       <Link
                         href={`${BLOG_BASE_PATH}/${post.slug}`}
-                        className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-black/5 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:border-sky-500/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)]"
+                        className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-black/5 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-feedback hover:border-sapphire/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)]"
                       >
                         {/* biome-ignore lint/performance/noImgElement: static hero image, intentional <img> per site convention */}
                         <img
                           src={post.heroImage}
                           alt={post.heroAlt}
                           loading="lazy"
-                          className="h-40 w-full object-cover"
+                          className="aspect-[2/1] w-full object-cover"
                         />
-                        <div className="p-6 flex flex-1 flex-col">
-                          <h3 className="text-lg font-bold text-black group-hover:text-sky-600 transition-colors mb-2">
+                        <div className="flex flex-1 flex-col p-5">
+                          <h3 className="mb-2 text-[1.0625rem] leading-snug font-bold tracking-tight text-pretty text-black transition-colors group-hover:text-sapphire">
                             {post.title}
                           </h3>
-                          <p className="text-sm text-zinc-500 font-light leading-relaxed flex-1">
+                          <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-zinc-600">
                             {post.excerpt}
                           </p>
-                          <span className="mt-4 inline-flex items-center gap-1.5 text-xs text-zinc-400 font-medium">
+                          <span className="mt-4 inline-flex items-center gap-1.5 text-xs text-zinc-500 font-medium">
                             <Clock size={12} />
                             {post.readingTimeMins} min read
                           </span>

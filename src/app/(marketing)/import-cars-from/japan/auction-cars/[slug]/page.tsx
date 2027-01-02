@@ -247,7 +247,7 @@ export default async function AuctionCarPage({
                     </p>
                     <a
                       href="#inquiry"
-                      className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-black px-8 py-4 font-bold text-white"
+                      className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full pa-gloss px-8 py-4 font-bold text-white"
                     >
                       {auction.upcoming
                         ? "Get your landed quote"
@@ -427,7 +427,7 @@ export default async function AuctionCarPage({
 
         <section
           id="inquiry"
-          className="py-24 md:py-32 px-6 bg-zinc-50 border-t border-black/5 scroll-mt-20"
+          className="py-16 md:py-24 px-6 bg-zinc-50 border-t border-black/5 scroll-mt-20"
         >
           <Reveal
             y={24}
@@ -435,11 +435,11 @@ export default async function AuctionCarPage({
             className="max-w-3xl mx-auto text-center mb-12"
           >
             <SectionRule />
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+            <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
               {auction.upcoming
                 ? "Set your maximum for this car, "
                 : "Tell us the car you want, "}
-              <span className="text-zinc-400">
+              <span className="text-zinc-500">
                 and get your landed quote before you commit.
               </span>
             </h2>

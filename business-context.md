@@ -281,6 +281,8 @@ outsourcing. Full treatment in `brand-position.md` §5.
 | **Ireland-specific route** | `/import-cars-to-ireland`, `/import-japanese-cars-to-ireland`, `/ireland-cost-calculator` | Ireland gets dedicated pages because of its live VRT calculator and the depth of its registration process (VRT, NCTS). It is CNF to an Irish port with clearance support, like every other market — see §4.1. |
 | **Chinese-brand cars in right-hand drive** | `/import-chinese-rhd-cars` | Private buyers and dealers importing a new BYD, Chery, Geely, Jaecoo, Omoda, Xpeng or Zeekr in factory right-hand drive (recorded 2026-12-31). **No landing page or car page names the country we export them from, or China as a source** — see §14.4. |
 | **Motorcycles** | `/import-bikes`, `/import-bikes/[slug]` | Private buyers and dealers importing a motorcycle (recorded 2026-11-03). **Which source countries we export bikes from is not yet stated** (`brand-position.md` §11.3), so no page names a source country for a bike, and none states an inspection standard or a grade — the 4.0 rule in §2 is a car rule. |
+| **Free consultation** | `/team` | Anyone who wants automotive advice before choosing a car, help finding a collectable, or advice on having a luxury car exported to them (recorded 2026-12-31). See §6.3. |
+| **Collectable and classic cars** | `/team` | Private buyers and collectors looking for one particular model, year and specification (recorded 2026-12-31). Inspection terms in §6.3. |
 | **Sales-profile pages** | `/team`, `/team/[slug]` | The **sales team** (renamed from "sourcing team" on 2026-09-23); each page is a named sales consultant's personal landing page; leads assigned directly to them, bypassing round-robin. Spec: `sales-profile-spec.md`. |
 | **Sourcing & Profit Analyzer** | `/admin/sourcing-calculator` | Internal tool, not customer-facing: landed cost → UK market comparables → buy/avoid verdict, used by the desk to price auction bids. Methodology: `sourcing-analyzer-methodology.md`. |
 
@@ -316,6 +318,24 @@ elsewhere, or prepare the documents for a car they bought from someone else.
   ("ship my car from Japan", "inspect a car I found").
 - This is consistent with `brand-position.md` §7: freight is a step in the
   process, not the product.
+
+### 6.3 Free consultations, and collectable cars
+
+Decided 2026-12-31.
+
+- **Talking to a consultant is free, and commits the customer to nothing.**
+  "Free" describes the consultation only, never the import, the inspection or
+  any other part of the service.
+- **A consultation leads to an import with us.** It is not a paid advisory
+  product, and it does not extend §6.2: "exporting a luxury car" means a car we
+  find and export to the customer, never one they already own.
+- **Collectable and classic cars are in scope, from any source country.** They
+  get the same physical inspection, photographed, before the customer pays (§2
+  step 2). The 4.0 auction-grade minimum for Japanese cars applies to them too,
+  with no exception for age.
+- **We show the history and the paperwork; we do not vouch for them.** No page
+  may say we certify that a car is original, confirm matching numbers, or value
+  it. An independent specialist does that.
 
 ## 7. Who Providence sells to — and writes for
 
@@ -524,7 +544,9 @@ don't just fix the copy silently.
 | 2026-11-03 | **SEO audit decisions** (`seo-audit-plan-2026-11-03.md` §6, all accepted as recommended): `/import-cars-from/japan` owns "import cars from Japan" and `/import-japanese-cars` is re-aimed at "Japanese import cars" as the Japan routes hub; `/b2b` takes technical fixes, the dealer FAQ and a button to `/b2b-inquiry`; the home H1 becomes "Import Any Car. From Any Country. To Any Port."; class pages take the P-11 sections and stay `noindex` below eight models; trucks are a vehicle type, with buses and vans as sections of one trucks page; duplicate car dossiers are merged into one page per model; the two remaining `/campaigns/*` URLs 308 to their pages and every other campaign URL 404s; `/request` is `noindex`; new destination pages live at `/import-cars-to/<country>` and routes at `/import-cars-from/<source>/<destination>`, Ireland keeping `/import-cars-to-ireland`; the Ireland explainer moves to the blog; sample auction sheets, inspection reports and document packs may be published with personal data removed; the calculator's FAQ is shown only once its figures are re-verified against Revenue. | Business answers to the 2026-11-03 SEO audit. Recorded so the reasoning survives the edits: each one closes a rule failure in `seo-page-rules.md` (L-2, T-11, T-13, T-43, L-4) rather than being a copy preference. Broker transaction structure and motorcycle source countries remain unanswered, so no page states either. |
 | 2026-11-12 | **For UK dealerships, Providence arranges the UK conversion (speedometer, rear fog light), the MOT and the DVLA registration** once the car lands, in the dealership's name. Recorded as the one exception in §4.3; `/import-japanese-cars/dealership` says so. Every inquiry from that page goes to Ishak (`PAGE_LEAD_OWNERS`, ahead of the all-leads rule). | Business answer to Q13, raised from Ishak's dealer video, which says we manage "conversion … MOT and registration" while §4.3 said registration is always the buyer's. The UK desk already arranges these for its own stock (the analyzer's cost base carries each line), so the claim is real; it is bounded to UK dealerships, and to *arranged*, because the import entry, duty and VAT stay in the dealership's name and the CNF rule is otherwise unchanged. Flexible payment terms (Q14) remain unanswered, so the page quotes no figure for them. |
 | 2026-12-31 | **Chinese-brand cars in right-hand drive recorded as an offer** (§6), the Chinese RHD Cars blog cluster added to §9, and the landing page added to `page-types.md` §8. The rule that public pages name no source country for these cars is recorded in §14.4. | Business answers to Q20 and Q21. On Q19 (are these cars exported registered or unregistered?) the instruction is to leave what Providence does out: guides explain each country's own test for a new car, and no page or document states our practice. |
+| 2026-12-31 | **Free consultations and collectable cars recorded as offers** (§6, §6.3): the first conversation with a consultant is free; a collectable gets the same inspection as any car, before payment; the 4.0 grade minimum keeps no exception for age; and we never certify or value one. "Exporting a luxury car" is a car we find and export. | Business answers to Q24 (`brand-position.md` §11.3). The business approved recording both and left the inspection terms to be decided here; the strictest reading of the existing rules was taken, so nothing new is promised. |
 | 2026-11-26 | **Japanese auction cars**: a car coming up at a Japanese auction can be listed from `/admin/specs` ("Listing for → Auction") and is shown on `/import-cars-from/japan/auction-cars` until its auction day, with the auction date, its grade, its **starting price — the bid the auction opens at** — and its auction sheet translated into English. Only cars graded 4.0 and above go live. The auction house is shown; the lot number is not; the original sheet is shown only when staff choose to. Each car's page is indexed until its auction day, titled as an auction car. Recorded in `page-types.md` §8. | Business request 2026-11-25 and answers 2026-11-26. The translation is drafted by Gemini and published only once staff tick that they checked it against the sheet: on a real sheet the model listed equipment that was not circled. The starting price is never read from the sheet. Indexing the car pages was the business's call over the proposed `noindex`, on condition that the title and description make an auction car distinguishable from the model's own page in search results. |
+| 2027-01-02 | **The homepage was redesigned in black, silver, the existing blue and violet, and a thin red.** The black hero is for the homepage only; other pages stay mostly light and take the same finishes (buttons, header, footer, section lines, metal shape) with no wording change. Red is a line or a light, never a button, form, price or background. New on the homepage: the seven-country links, the tool demos, six vehicle-class tiles, the four proof figures and one line on CNF, duty and clearance. The gallery strip leads with luxury cars. The three steps stay. | The business wanted the site to look like a premium car's paintwork and to show the service rather than describe it. This reverses "no site-wide dark hero" (2026-10-09) for the homepage. Red stays rare because it already means "error" in the forms. |
 
 ## 12. Known documentation to reconcile
 

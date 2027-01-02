@@ -200,15 +200,16 @@ const SelectDropdown = ({
   return (
     <div className="relative w-full" ref={dropdownRef}>
       <div
-        className={`w-full bg-transparent border-b flex items-center justify-between px-0 py-3 text-lg transition-colors outline-none
+        className={`flex h-13 w-full items-center justify-between rounded-xl border bg-white px-4 text-base transition-[border-color,box-shadow] outline-none
                     ${disabled || isLoading ? "opacity-50 cursor-not-allowed" : ""}
-                    ${error ? "border-red-500 text-red-500" : isOpen ? "border-sky-500 text-black" : "border-black/10 text-black hover:border-black/30"}
+                    ${error ? "border-red-500 text-red-500" : isOpen ? "border-sapphire text-black shadow-[0_0_0_4px_rgba(21,70,200,0.12)]" : "border-black/15 text-black hover:border-black/35"}
                 `}
       >
         <input
           type="text"
           disabled={disabled || isLoading}
-          className="font-sans bg-transparent w-full outline-none placeholder:text-zinc-400 text-black"
+          aria-label={placeholder}
+          className="w-full min-w-0 bg-transparent font-sans text-black outline-none placeholder:text-zinc-500"
           placeholder={selectedLabel || value || placeholder}
           value={isOpen ? searchTerm : selectedLabel || value || ""}
           onChange={(e) => setSearchTerm(e.target.value)}
@@ -217,12 +218,12 @@ const SelectDropdown = ({
 
         <div className="flex items-center gap-2">
           {isLoading ? (
-            <Loader2 size={18} className="animate-spin text-zinc-400" />
+            <Loader2 size={18} className="animate-spin text-zinc-500" />
           ) : (
             <ChevronDown
               size={18}
               onClick={() => !disabled && setIsOpen(!isOpen)}
-              className={`transition-transform duration-(--pa-spring-smooth-duration) ease-(--pa-spring-smooth) cursor-pointer ${isOpen ? "rotate-180 text-sky-500" : "text-zinc-400"}`}
+              className={`transition-transform duration-(--pa-spring-smooth-duration) ease-(--pa-spring-smooth) cursor-pointer ${isOpen ? "rotate-180 text-sapphire" : "text-zinc-500"}`}
             />
           )}
         </div>
@@ -243,25 +244,26 @@ const SelectDropdown = ({
               </div>
             ) : (
               filteredOptions.map((opt) => (
-                <div
+                <button
+                  type="button"
                   key={opt.value}
                   onClick={() => {
                     onChange(id, opt.value);
                     setSearchTerm("");
                     setIsOpen(false);
                   }}
-                  className={`px-4 py-3 text-sm cursor-pointer transition-colors hover:bg-sky-50 hover:text-sky-600 ${value === opt.value ? "bg-sky-500/10 text-sky-600 font-bold" : "text-zinc-700"}`}
+                  className={`block w-full cursor-pointer px-4 py-3 text-left text-sm transition-colors hover:bg-sapphire/5 hover:text-sapphire ${value === opt.value ? "bg-sapphire/10 text-sapphire font-bold" : "text-zinc-700"}`}
                 >
                   {opt.label}
-                </div>
+                </button>
               ))
             )}
           </motion.div>
         )}
       </AnimatePresence>
       {error && (
-        <p className="absolute -bottom-5 left-0 text-[10px] font-bold text-red-500 flex items-center gap-1">
-          <AlertCircle size={10} /> {error}
+        <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-red-600">
+          <AlertCircle size={14} className="shrink-0" /> {error}
         </p>
       )}
     </div>
@@ -315,9 +317,7 @@ function ChipChoiceField({
 
   return (
     <div>
-      <p className="text-[10px] font-bold text-[#4da8da] uppercase tracking-wider mb-3">
-        {label}
-      </p>
+      <p className="text-sm font-semibold text-black mb-3">{label}</p>
 
       <div className="flex flex-wrap items-center gap-2.5">
         {options.map((option) => {
@@ -332,10 +332,10 @@ function ChipChoiceField({
                 // Clicking the active chip clears it — the field is optional.
                 onChange(isSelected ? "" : option);
               }}
-              className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-medium border transition-feedback ${
+              className={`inline-flex items-center gap-1.5 min-h-11 cursor-pointer rounded-full border px-4 text-sm font-medium transition-feedback ${
                 isSelected
-                  ? "bg-[#4da8da] text-white border-[#4da8da] shadow-md"
-                  : "bg-transparent text-zinc-500 border-black/10 hover:border-[#4da8da]/40"
+                  ? "bg-sapphire text-white border-sapphire"
+                  : "bg-white text-zinc-700 border-black/15 hover:border-sapphire hover:text-sapphire"
               }`}
             >
               {isSelected && <Check size={14} strokeWidth={3} />}
@@ -353,10 +353,10 @@ function ChipChoiceField({
             if (!next) onChange("");
             else if (!isCustom) onChange("");
           }}
-          className={`px-4 py-2.5 rounded-full text-sm font-medium border transition-feedback ${
+          className={`min-h-11 cursor-pointer rounded-full border px-4 text-sm font-medium transition-feedback ${
             showCustom
-              ? "bg-[#4da8da] text-white border-[#4da8da] shadow-md"
-              : "bg-transparent text-zinc-500 border-black/10 hover:border-[#4da8da]/40"
+              ? "bg-sapphire text-white border-sapphire"
+              : "bg-white text-zinc-700 border-black/15 hover:border-sapphire hover:text-sapphire"
           }`}
         >
           Other
@@ -370,7 +370,7 @@ function ChipChoiceField({
           value={isCustom ? value : ""}
           onChange={(e) => onChange(e.target.value)}
           placeholder={`Tell us which ${label.toLowerCase()} you want`}
-          className="mt-4 w-full font-sans bg-transparent border-b border-black/10 focus:border-sky-500 text-black placeholder:text-zinc-400 focus:outline-none transition-colors rounded-none px-0 py-3 text-lg"
+          className="mt-4 h-13 w-full rounded-xl border border-black/15 bg-white px-4 font-sans text-base text-black transition-[border-color,box-shadow] placeholder:text-zinc-500 hover:border-black/35 focus:border-sapphire focus:shadow-[0_0_0_4px_rgba(21,70,200,0.12)] focus:outline-none"
         />
       )}
     </div>
@@ -405,7 +405,7 @@ function ColorChoiceField({
       <div className="relative">
         <label
           htmlFor={fieldId}
-          className="text-[10px] font-bold text-[#4da8da] uppercase tracking-wider block mb-2"
+          className="text-sm font-semibold text-black block mb-2"
         >
           {label} (optional)
         </label>
@@ -414,7 +414,7 @@ function ColorChoiceField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="w-full font-sans bg-transparent border-b border-black/10 focus:border-sky-500 text-black placeholder:text-zinc-400 focus:outline-none transition-colors rounded-none px-0 py-3 text-lg"
+          className="h-13 w-full rounded-xl border border-black/15 bg-white px-4 font-sans text-base text-black transition-[border-color,box-shadow] placeholder:text-zinc-500 hover:border-black/35 focus:border-sapphire focus:shadow-[0_0_0_4px_rgba(21,70,200,0.12)] focus:outline-none"
         />
       </div>
     );
@@ -438,15 +438,13 @@ function ColorChoiceField({
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-3">
-        <p className="text-[10px] font-bold text-[#4da8da] uppercase tracking-wider">
-          {label} (optional)
-        </p>
+        <p className="text-sm font-semibold text-black">{label} (optional)</p>
         {/* Live region: a swatch has no visible caption, so the name has to be
             announced when selection moves by keyboard as well as by mouse. */}
         <p
           aria-live="polite"
           className={`text-sm font-medium leading-tight ${
-            readout ? "text-black" : "text-zinc-400"
+            readout ? "text-black" : "text-zinc-500"
           }`}
         >
           {readout || "No preference"}
@@ -479,8 +477,8 @@ function ColorChoiceField({
               }}
               className={`relative h-11 w-11 shrink-0 rounded-full transition-feedback focus:outline-none ${
                 isSelected
-                  ? "ring-2 ring-sky-500 ring-offset-2 ring-offset-white"
-                  : "ring-1 ring-black/15 hover:ring-black/40 hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-sky-400 transition-feedback"
+                  ? "ring-2 ring-sapphire ring-offset-2 ring-offset-white"
+                  : "ring-1 ring-black/15 hover:ring-black/40 hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-sapphire-light transition-feedback"
               }`}
               style={swatchStyle(color)}
             >
@@ -519,7 +517,7 @@ function ColorChoiceField({
           }}
           className={`flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-dashed px-4 text-sm font-medium transition-feedback ${
             showCustom
-              ? "border-sky-500 bg-sky-50 text-sky-600"
+              ? "border-sapphire bg-sapphire/5 text-sapphire"
               : "border-black/25 bg-white text-zinc-500 hover:border-black/50 hover:text-black"
           }`}
         >
@@ -533,7 +531,7 @@ function ColorChoiceField({
           <button
             type="button"
             onClick={clear}
-            className="ml-1 text-xs font-medium text-zinc-400 underline underline-offset-4 hover:text-black transition-colors"
+            className="ml-1 text-xs font-medium text-zinc-500 underline underline-offset-4 hover:text-black transition-colors"
           >
             Clear
           </button>
@@ -546,7 +544,7 @@ function ColorChoiceField({
           value={isCustom ? value : ""}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="mt-4 w-full font-sans bg-transparent border-b border-black/10 focus:border-sky-500 text-black placeholder:text-zinc-400 focus:outline-none transition-colors rounded-none px-0 py-3 text-lg"
+          className="mt-4 h-13 w-full rounded-xl border border-black/15 bg-white px-4 font-sans text-base text-black transition-[border-color,box-shadow] placeholder:text-zinc-500 hover:border-black/35 focus:border-sapphire focus:shadow-[0_0_0_4px_rgba(21,70,200,0.12)] focus:outline-none"
         />
       )}
     </div>
@@ -1235,8 +1233,8 @@ export default function RequestForm({
 
   const inputClasses = (
     id: string,
-  ) => `w-full font-sans bg-transparent border-b text-black placeholder:text-zinc-400 focus:outline-none transition-colors rounded-none px-0 py-3 text-lg
-        ${errors[id] ? "border-red-500 focus:border-red-600" : "border-black/10 focus:border-sky-500"}`;
+  ) => `min-h-13 w-full rounded-xl border bg-white px-4 font-sans text-base text-black transition-[border-color,box-shadow] placeholder:text-zinc-500 focus:shadow-[0_0_0_4px_rgba(21,70,200,0.12)] focus:outline-none
+        ${errors[id] ? "border-red-500 focus:border-red-600" : "border-black/15 hover:border-black/35 focus:border-sapphire"}`;
 
   // --- Budget field derivations ---
   // Separators as you type, so a six-figure budget is readable rather than a
@@ -1260,13 +1258,13 @@ export default function RequestForm({
   return (
     <motion.div
       id="inquiry-form"
-      className="w-full max-w-3xl font-sans bg-white/80 backdrop-blur-xl rounded-[2.5rem] border border-black/5 shadow-[0_40px_100px_rgba(0,0,0,0.08)] overflow-visible relative text-black mx-auto"
+      className="relative mx-auto w-full max-w-3xl overflow-visible rounded-[2rem] border border-black/8 bg-white font-sans text-black shadow-[0_24px_50px_-28px_rgba(0,0,0,0.28)]"
     >
       {/* Progress Bar */}
-      <div className="w-full h-1.5 bg-[#4da8da]/10 absolute top-0 left-0 overflow-hidden rounded-t-[2.5rem]">
+      <div className="absolute inset-x-8 top-0 h-[3px] overflow-hidden rounded-full bg-black/8">
         {/* Scaled, not resized: only transform animates per frame (§8). */}
         <motion.div
-          className="h-full w-full origin-left bg-[#4da8da]"
+          className="h-full w-full origin-left bg-sapphire"
           initial={false}
           animate={{ scaleX: stepNumber / stepCount }}
           transition={springTransition()}
@@ -1281,11 +1279,11 @@ export default function RequestForm({
           transition={springTransition()}
           className="p-10 md:p-16 text-center flex flex-col items-center justify-center min-h-[500px]"
         >
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#4da8da] mb-10 tracking-tight">
+          <h2 className="mb-8 text-3xl font-bold tracking-tighter text-black md:text-4xl">
             You're all set, {formData.name.split(" ")[0]}!
           </h2>
 
-          <div className="w-32 h-32 rounded-full border-4 border-[#e6f3fa] overflow-hidden mb-6 shadow-sm bg-[#f2f8fc] flex items-center justify-center">
+          <div className="w-32 h-32 rounded-full border-4 border-sapphire/20 overflow-hidden mb-6 shadow-sm bg-sapphire/5 flex items-center justify-center">
             {assignedAgent?.image ? (
               <img
                 src={assignedAgent.image}
@@ -1293,7 +1291,7 @@ export default function RequestForm({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <User className="h-14 w-14 text-[#4da8da]" />
+              <User className="h-14 w-14 text-sapphire" />
             )}
           </div>
 
@@ -1320,27 +1318,27 @@ export default function RequestForm({
           </p>
 
           {/* Contact plan summary card */}
-          <div className="w-full max-w-md bg-[#f0f9ff] border border-[#bae6fd] rounded-2xl p-5 mb-8 text-left space-y-2">
+          <div className="w-full max-w-md bg-sapphire/5 border border-sapphire/20 rounded-2xl p-5 mb-8 text-left space-y-2">
             <div className="flex items-center gap-2 text-sm text-zinc-700">
               {(() => {
                 const Icon =
                   CONTACT_METHOD_ICONS[formData.contactMethods[0]] ||
                   MessageCircle;
-                return <Icon size={16} className="text-[#0369a1]" />;
+                return <Icon size={16} className="text-sapphire" />;
               })()}
               <span className="font-semibold">
                 {formData.contactMethods.join(" & ") || "—"}
               </span>
             </div>
             <div className="flex items-center gap-2 text-sm text-zinc-700">
-              <Clock size={16} className="text-[#0369a1]" />
+              <Clock size={16} className="text-sapphire" />
               <span>
                 {formData.contactTimeWindow.join(", ")} ·{" "}
                 {formData.contactDays?.join(", ")}
               </span>
             </div>
             <div className="flex items-center gap-2 text-sm text-zinc-700">
-              <Globe size={16} className="text-[#0369a1]" />
+              <Globe size={16} className="text-sapphire" />
               <span>
                 {formData.contactTimezoneLabel || formData.contactTimezone}
               </span>
@@ -1361,7 +1359,7 @@ export default function RequestForm({
           <div className="flex flex-col items-center gap-6 w-full max-w-md">
             <a
               href={`/track/${submittedRequestId}`}
-              className="w-full bg-[#4da8da] hover:bg-[#3d92c2] text-white py-4 px-6 rounded-2xl font-bold text-lg transition-colors text-center shadow-md shadow-[#4da8da]/20"
+              className="pa-gloss transition-feedback flex min-h-13 w-full items-center justify-center rounded-full px-6 text-base font-semibold"
             >
               Track My Inquiry
             </a>
@@ -1375,7 +1373,7 @@ export default function RequestForm({
                 setSuggestedGuides([]);
                 setErrors({});
               }}
-              className="text-[#4da8da] font-bold hover:text-[#3d92c2] transition-colors underline decoration-2 underline-offset-4 text-base"
+              className="cursor-pointer text-base font-semibold text-sapphire underline decoration-sapphire/40 underline-offset-4 transition-colors hover:decoration-sapphire"
             >
               New Inquiry
             </button>
@@ -1387,14 +1385,14 @@ export default function RequestForm({
           />
         </motion.div>
       ) : (
-        <div className="p-5 sm:p-8 md:p-14 min-h-[520px] flex flex-col">
-          <div className="flex justify-between items-end border-b border-black/5 pb-4 mb-6 sm:pb-6 sm:mb-8">
-            <h3 className="text-xl sm:text-2xl font-bold">
+        <div className="flex flex-col p-5 sm:p-8 md:px-10 md:py-9">
+          <div className="mb-6 flex items-baseline justify-between gap-4">
+            <h3 className="text-xl font-bold tracking-tight sm:text-2xl">
               {stepNumber}. {step === 1 && "Vehicle & Specs"}
               {step === 2 && "Delivery Details"}
               {step === 3 && "How should we reach you?"}
             </h3>
-            <span className="text-[#4da8da] text-xs font-bold uppercase tracking-widest">
+            <span className="shrink-0 text-sm font-medium text-sapphire tabular-nums">
               Step {stepNumber}/{stepCount}
             </span>
           </div>
@@ -1414,18 +1412,18 @@ export default function RequestForm({
             {step === 1 && (
               <>
                 {canChooseType && (
-                  <div className="mb-10 sm:mb-14">
-                    <span className="text-[10px] font-bold text-[#4da8da] uppercase tracking-wider block mb-3">
+                  <div className="mb-6">
+                    <span className="text-sm font-semibold text-black block mb-3">
                       Vehicle
                     </span>
-                    <div className="flex gap-4">
+                    <div className="flex gap-3">
                       {VEHICLE_TYPES.map((type) => (
                         <button
                           key={type}
                           type="button"
                           aria-pressed={activeType === type}
                           onClick={() => chooseType(type)}
-                          className={`flex-1 py-4 rounded-2xl font-bold border transition-feedback ${activeType === type ? "bg-[#4da8da] text-white border-[#4da8da] shadow-md" : "bg-transparent text-zinc-400 hover:border-[#4da8da]/30 border-black/10"}`}
+                          className={`min-h-13 flex-1 cursor-pointer rounded-xl border text-base font-semibold transition-feedback ${activeType === type ? "bg-sapphire text-white border-sapphire" : "bg-white text-zinc-700 hover:border-sapphire hover:text-sapphire border-black/15"}`}
                         >
                           {vehicleTypeLabel(type)}
                         </button>
@@ -1433,7 +1431,7 @@ export default function RequestForm({
                     </div>
                   </div>
                 )}
-                <div className="flex flex-col gap-10 sm:gap-14">
+                <div className="grid items-start gap-4 sm:grid-cols-2">
                   <SelectDropdown
                     id="make"
                     placeholder="Select Make"
@@ -1459,8 +1457,9 @@ export default function RequestForm({
                       />
                       <div className="flex items-center justify-between">
                         {errors.vehicle_model ? (
-                          <p className="text-[10px] font-bold text-red-500 flex items-center gap-1">
-                            <AlertCircle size={10} /> {errors.vehicle_model}
+                          <p className="flex items-center gap-1.5 text-sm font-medium text-red-600">
+                            <AlertCircle size={14} className="shrink-0" />{" "}
+                            {errors.vehicle_model}
                           </p>
                         ) : (
                           <span />
@@ -1476,7 +1475,7 @@ export default function RequestForm({
                                 vehicle_model: "",
                               }));
                             }}
-                            className="text-[10px] text-zinc-400 hover:text-sky-500 transition-colors"
+                            className="text-[0.8125rem] text-zinc-500 hover:text-sapphire transition-colors"
                           >
                             Use dropdown instead
                           </button>
@@ -1503,7 +1502,7 @@ export default function RequestForm({
                           <button
                             type="button"
                             onClick={() => setApiFailed(true)}
-                            className="text-[10px] text-zinc-400 hover:text-sky-500 transition-colors"
+                            className="text-[0.8125rem] text-zinc-500 hover:text-sapphire transition-colors"
                           >
                             Type manually
                           </button>
@@ -1514,11 +1513,11 @@ export default function RequestForm({
                 </div>
 
                 {/* Condition */}
-                <div className="mt-12">
-                  <label className="text-[10px] font-bold text-[#4da8da] uppercase tracking-wider block mb-3">
+                <div className="mt-6">
+                  <label className="text-sm font-semibold text-black block mb-3">
                     Condition
                   </label>
-                  <div className="flex gap-4">
+                  <div className="flex gap-3">
                     {VEHICLE_CONDITIONS.map((cond) => (
                       <button
                         key={cond}
@@ -1532,7 +1531,7 @@ export default function RequestForm({
                           if (errors.condition)
                             setErrors((prev) => ({ ...prev, condition: "" }));
                         }}
-                        className={`flex-1 py-4 rounded-2xl font-bold border transition-feedback ${formData.condition === cond ? "bg-[#4da8da] text-white border-[#4da8da] shadow-md" : `bg-transparent text-zinc-400 hover:border-[#4da8da]/30 ${errors.condition ? "border-red-300" : "border-black/10"}`}`}
+                        className={`min-h-13 flex-1 cursor-pointer rounded-xl border text-base font-semibold transition-feedback ${formData.condition === cond ? "bg-sapphire text-white border-sapphire" : `bg-white text-zinc-700 hover:border-sapphire hover:text-sapphire ${errors.condition ? "border-red-400" : "border-black/15"}`}`}
                       >
                         {cond === "New" ? "Brand New" : "Pre-Owned"}
                       </button>
@@ -1540,8 +1539,9 @@ export default function RequestForm({
                   </div>
 
                   {errors.condition && (
-                    <p className="text-[10px] font-bold text-red-500 flex items-center gap-1 mt-3">
-                      <AlertCircle size={10} /> {errors.condition}
+                    <p className="flex items-center gap-1.5 text-sm font-medium text-red-600 mt-3">
+                      <AlertCircle size={14} className="shrink-0" />{" "}
+                      {errors.condition}
                     </p>
                   )}
 
@@ -1552,11 +1552,11 @@ export default function RequestForm({
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
                         transition={springTransition()}
-                        className="overflow-hidden mt-8 space-y-8"
+                        className="mt-6 space-y-6 overflow-hidden"
                       >
                         {/* Model year — quick presets */}
                         <div>
-                          <label className="text-[10px] font-bold text-[#4da8da] uppercase tracking-wider block mb-3">
+                          <label className="text-sm font-semibold text-black block mb-3">
                             Model Year
                           </label>
                           <div className="flex flex-wrap gap-2">
@@ -1572,7 +1572,7 @@ export default function RequestForm({
                                       yearRange: p.label,
                                     }))
                                   }
-                                  className={`px-4 py-2.5 rounded-full text-sm font-medium border transition-feedback ${active ? "bg-[#4da8da] text-white border-[#4da8da] shadow-md" : "bg-transparent text-zinc-500 border-black/10 hover:border-[#4da8da]/40"}`}
+                                  className={`min-h-11 cursor-pointer rounded-full border px-4 text-sm font-medium transition-feedback ${active ? "bg-sapphire text-white border-sapphire" : "bg-white text-zinc-700 border-black/15 hover:border-sapphire hover:text-sapphire"}`}
                                 >
                                   {p.label}
                                 </button>
@@ -1583,7 +1583,7 @@ export default function RequestForm({
 
                         {/* Mileage — draggable min/max range */}
                         <div>
-                          <label className="text-[10px] font-bold text-[#4da8da] uppercase tracking-wider block mb-5">
+                          <label className="text-sm font-semibold text-black block mb-5">
                             Mileage Range
                           </label>
                           <div className="px-2.5">
@@ -1625,7 +1625,7 @@ export default function RequestForm({
                     <motion.p
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      className="text-zinc-500 italic text-center py-4 text-sm"
+                      className="text-zinc-500 pt-4 text-sm"
                     >
                       New vehicles will be exported with 2025/2026 factory
                       specifications.
@@ -1638,7 +1638,7 @@ export default function RequestForm({
                       customer who came in on one grade and changed their mind
                       shouldn't have to scroll back up to say so. */}
                 {(gradeOptions.length > 0 || steeringOptions.length > 0) && (
-                  <div className="mt-10 space-y-8">
+                  <div className="mt-6 space-y-6">
                     {gradeOptions.length > 0 && (
                       <ChipChoiceField
                         label="Grade"
@@ -1663,8 +1663,15 @@ export default function RequestForm({
                   </div>
                 )}
 
-                {/* Colours */}
-                <div className="mt-10 space-y-8">
+                {/* Colours: two text fields pair up; swatch palettes need the width. */}
+                <div
+                  className={`mt-6 grid items-start gap-6 ${
+                    exteriorColorOptions.length === 0 &&
+                    interiorColorOptions.length === 0
+                      ? "sm:grid-cols-2"
+                      : ""
+                  }`}
+                >
                   {/* A motorcycle has one colour and no interior. */}
                   <ColorChoiceField
                     label={
@@ -1695,8 +1702,8 @@ export default function RequestForm({
                 </div>
 
                 {/* Specs */}
-                <div className="relative mt-10">
-                  <label className="text-[10px] font-bold text-[#4da8da] uppercase tracking-wider block mb-2">
+                <div className="relative mt-6">
+                  <label className="text-sm font-semibold text-black block mb-2">
                     Specification requests (optional)
                   </label>
                   <textarea
@@ -1708,14 +1715,14 @@ export default function RequestForm({
                         ? "e.g. Quickshifter, heated grips, panniers..."
                         : "e.g. Carbon Fiber Pack, Magma Red Interior, Night Package..."
                     }
-                    className={`${inputClasses("specs")} min-h-[100px] resize-none`}
+                    className={`${inputClasses("specs")} min-h-22! resize-none py-3`}
                   />
                 </div>
               </>
             )}
 
             {step === 2 && (
-              <div className="space-y-8">
+              <div className="space-y-6">
                 {fixedVehicle ? (
                   <div className="flex items-center gap-4 rounded-2xl border border-black/5 bg-zinc-50 p-3 sm:p-4">
                     {fixedVehicle.image ? (
@@ -1728,7 +1735,7 @@ export default function RequestForm({
                     ) : null}
                     <div className="min-w-0">
                       {fixedVehicle.badge ? (
-                        <span className="inline-block rounded-full bg-black px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                        <span className="inline-block rounded-full bg-black px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
                           {fixedVehicle.badge}
                         </span>
                       ) : null}
@@ -1741,7 +1748,7 @@ export default function RequestForm({
                     </div>
                   </div>
                 ) : null}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
                   <div className="relative">
                     <input
                       id="name"
@@ -1751,8 +1758,9 @@ export default function RequestForm({
                       className={inputClasses("name")}
                     />
                     {errors.name && (
-                      <p className="absolute -bottom-5 left-0 text-[10px] font-bold text-red-500 flex items-center gap-1">
-                        <AlertCircle size={10} /> {errors.name}
+                      <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-red-600">
+                        <AlertCircle size={14} className="shrink-0" />{" "}
+                        {errors.name}
                       </p>
                     )}
                   </div>
@@ -1766,8 +1774,9 @@ export default function RequestForm({
                       className={inputClasses("email")}
                     />
                     {errors.email && (
-                      <p className="absolute -bottom-5 left-0 text-[10px] font-bold text-red-500 flex items-center gap-1">
-                        <AlertCircle size={10} /> {errors.email}
+                      <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-red-600">
+                        <AlertCircle size={14} className="shrink-0" />{" "}
+                        {errors.email}
                       </p>
                     )}
                   </div>
@@ -1775,7 +1784,7 @@ export default function RequestForm({
 
                 {/* Country of Import — before phone so selection auto-fills the country code */}
                 <div className="relative">
-                  <label className="text-[10px] font-bold text-[#4da8da] uppercase tracking-wider block mb-1">
+                  <label className="text-sm font-semibold text-black block mb-1">
                     Where are you importing to?
                   </label>
                   <SelectDropdown
@@ -1797,14 +1806,14 @@ export default function RequestForm({
                 <div className="space-y-1">
                   <label
                     htmlFor="budgetAmount"
-                    className="text-[10px] font-bold text-[#4da8da] uppercase tracking-wider block"
+                    className="text-sm font-semibold text-black block"
                   >
                     What's your budget? <span className="text-red-500">*</span>
                   </label>
                   <div className="grid grid-cols-[1fr_130px] sm:grid-cols-[1fr_230px] gap-3 items-start">
-                    <div className="flex items-center gap-2 border-b border-black/10 focus-within:border-sky-500 transition-colors">
+                    <div className="flex h-13 items-center gap-2 rounded-xl border border-black/15 bg-white px-4 transition-[border-color,box-shadow] hover:border-black/35 focus-within:border-sapphire focus-within:shadow-[0_0_0_4px_rgba(21,70,200,0.12)]">
                       {budgetSymbol && (
-                        <span className="text-lg text-zinc-400 shrink-0">
+                        <span className="shrink-0 text-base text-zinc-500">
                           {budgetSymbol}
                         </span>
                       )}
@@ -1817,7 +1826,7 @@ export default function RequestForm({
                         onChange={handleBudgetAmountChange}
                         placeholder="e.g. 45,000"
                         aria-describedby="budget-note"
-                        className="w-full font-sans bg-transparent border-0 text-black placeholder:text-zinc-400 focus:outline-none rounded-none px-0 py-3 text-lg"
+                        className="w-full min-w-0 border-0 bg-transparent p-0 font-sans text-base text-black placeholder:text-zinc-500 focus:outline-none"
                       />
                     </div>
                     <SelectDropdown
@@ -1829,14 +1838,14 @@ export default function RequestForm({
                     />
                   </div>
                   {errors.budgetAmount || errors.budgetCurrency ? (
-                    <p className="text-[10px] font-bold text-red-500 flex items-center gap-1 pt-0.5">
-                      <AlertCircle size={10} />{" "}
+                    <p className="flex items-center gap-1.5 text-sm font-medium text-red-600 pt-0.5">
+                      <AlertCircle size={14} className="shrink-0" />{" "}
                       {errors.budgetAmount || errors.budgetCurrency}
                     </p>
                   ) : null}
                   <p
                     id="budget-note"
-                    className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-2 flex items-start gap-2"
+                    className="text-[0.8125rem] leading-snug text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-2 flex items-start gap-2"
                   >
                     <AlertCircle
                       size={12}
@@ -1859,7 +1868,7 @@ export default function RequestForm({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={springTransition()}
-                      className="text-xs text-sky-500 font-medium -mt-4 pl-1"
+                      className="text-xs text-sapphire font-medium -mt-4 pl-1"
                     >
                       Country code updated to {updatedCountryCodeLabel} based on
                       your import destination.
@@ -1869,7 +1878,7 @@ export default function RequestForm({
 
                 {/* Phone: country code selector | local number — two separate columns */}
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-[#4da8da] uppercase tracking-wider block">
+                  <label className="text-sm font-semibold text-black block">
                     WhatsApp / Phone Number
                   </label>
                   <div className="grid grid-cols-[120px_1fr] sm:grid-cols-[150px_1fr] gap-3 items-start">
@@ -1894,18 +1903,19 @@ export default function RequestForm({
                   </div>
                   {/* Error / hint always in normal flow — no overlay */}
                   {errors.phone ? (
-                    <p className="text-[10px] font-bold text-red-500 flex items-center gap-1 pt-0.5">
-                      <AlertCircle size={10} /> {errors.phone}
+                    <p className="flex items-center gap-1.5 text-sm font-medium text-red-600 pt-0.5">
+                      <AlertCircle size={14} className="shrink-0" />{" "}
+                      {errors.phone}
                     </p>
                   ) : (
-                    <p className="text-[10px] text-zinc-400 pt-0.5">
+                    <p className="text-[0.8125rem] text-zinc-500 pt-0.5">
                       Enter local number only — country code is selected above
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-bold text-[#4da8da] uppercase tracking-wider block mb-3">
+                  <label className="text-sm font-semibold text-black block mb-3">
                     When are you planning to import?{" "}
                     <span className="text-red-500">*</span>
                   </label>
@@ -1925,10 +1935,10 @@ export default function RequestForm({
                               importTimeline: "",
                             }));
                         }}
-                        className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium border transition-feedback ${
+                        className={`min-h-11 cursor-pointer rounded-full border px-4 text-sm font-medium transition-feedback ${
                           formData.importTimeline === option
-                            ? "bg-[#4da8da] text-white border-[#4da8da] shadow-md"
-                            : "bg-transparent text-zinc-500 border-black/10 hover:border-[#4da8da]/30"
+                            ? "bg-sapphire text-white border-sapphire"
+                            : "bg-white text-zinc-700 border-black/15 hover:border-sapphire hover:text-sapphire"
                         }`}
                       >
                         {option}
@@ -1936,8 +1946,9 @@ export default function RequestForm({
                     ))}
                   </div>
                   {errors.importTimeline && (
-                    <p className="text-[10px] font-bold text-red-500 flex items-center gap-1 pt-2">
-                      <AlertCircle size={10} /> {errors.importTimeline}
+                    <p className="flex items-center gap-1.5 text-sm font-medium text-red-600 pt-2">
+                      <AlertCircle size={14} className="shrink-0" />{" "}
+                      {errors.importTimeline}
                     </p>
                   )}
                 </div>
@@ -1951,10 +1962,10 @@ export default function RequestForm({
             )}
 
             {step === 3 && (
-              <div className="space-y-8">
+              <div className="space-y-6">
                 {/* Assigned agent header */}
-                <div className="flex items-center gap-4 bg-[#f0f9ff] border border-[#bae6fd] rounded-2xl p-4">
-                  <div className="w-14 h-14 rounded-full border-2 border-white overflow-hidden bg-[#e6f3fa] shrink-0 flex items-center justify-center shadow-sm">
+                <div className="flex items-center gap-4 bg-sapphire/5 border border-sapphire/20 rounded-2xl p-4">
+                  <div className="w-14 h-14 rounded-full border-2 border-white overflow-hidden bg-sapphire/10 shrink-0 flex items-center justify-center shadow-sm">
                     {assignedAgent?.image ? (
                       <img
                         src={assignedAgent.image}
@@ -1962,7 +1973,7 @@ export default function RequestForm({
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <User className="h-7 w-7 text-[#4da8da]" />
+                      <User className="h-7 w-7 text-sapphire" />
                     )}
                   </div>
                   <div className="text-sm">
@@ -1982,10 +1993,10 @@ export default function RequestForm({
 
                 {/* Contact method (multi-select) */}
                 <div>
-                  <label className="text-[10px] font-bold text-[#4da8da] uppercase tracking-wider block mb-1">
+                  <label className="text-sm font-semibold text-black block mb-1">
                     How should we contact you?
                   </label>
-                  <p className="text-[11px] text-zinc-400 mb-3">
+                  <p className="text-[0.8125rem] text-zinc-500 mb-3">
                     Pick all that work — e.g. WhatsApp and WhatsApp Call.
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -1998,7 +2009,7 @@ export default function RequestForm({
                           type="button"
                           aria-pressed={active}
                           onClick={() => toggleContactMethod(method)}
-                          className={`relative flex flex-col items-center justify-center gap-1.5 py-3 rounded-2xl border text-xs font-semibold transition-feedback ${active ? "bg-[#4da8da] text-white border-[#4da8da] shadow-md" : "bg-transparent text-zinc-500 border-black/10 hover:border-[#4da8da]/40"}`}
+                          className={`relative flex flex-col items-center justify-center gap-1.5 cursor-pointer rounded-xl border py-3 text-sm font-medium transition-feedback ${active ? "bg-sapphire text-white border-sapphire" : "bg-white text-zinc-700 border-black/15 hover:border-sapphire hover:text-sapphire"}`}
                         >
                           {active && (
                             <CheckCircle2
@@ -2013,15 +2024,16 @@ export default function RequestForm({
                     })}
                   </div>
                   {errors.contactMethods && (
-                    <p className="text-[10px] font-bold text-red-500 flex items-center gap-1 mt-2">
-                      <AlertCircle size={10} /> {errors.contactMethods}
+                    <p className="flex items-center gap-1.5 text-sm font-medium text-red-600 mt-2">
+                      <AlertCircle size={14} className="shrink-0" />{" "}
+                      {errors.contactMethods}
                     </p>
                   )}
                 </div>
 
                 {/* Preferred day(s) */}
                 <div>
-                  <label className="text-[10px] font-bold text-[#4da8da] uppercase tracking-wider block mb-3 flex items-center gap-1.5">
+                  <label className="text-sm font-semibold text-black block mb-3 flex items-center gap-1.5">
                     <CalendarDays size={12} /> Which day(s) suit you?
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -2032,7 +2044,7 @@ export default function RequestForm({
                           key={day}
                           type="button"
                           onClick={() => toggleContactDay(day)}
-                          className={`px-3 py-2 rounded-full text-xs font-medium border transition-feedback ${active ? "bg-[#4da8da] text-white border-[#4da8da] shadow-md" : "bg-transparent text-zinc-500 border-black/10 hover:border-[#4da8da]/40"}`}
+                          className={`min-h-11 cursor-pointer rounded-full border px-4 text-sm font-medium transition-feedback ${active ? "bg-sapphire text-white border-sapphire" : "bg-white text-zinc-700 border-black/15 hover:border-sapphire hover:text-sapphire"}`}
                         >
                           {day}
                         </button>
@@ -2040,18 +2052,19 @@ export default function RequestForm({
                     })}
                   </div>
                   {errors.contactDays && (
-                    <p className="text-[10px] font-bold text-red-500 flex items-center gap-1 mt-2">
-                      <AlertCircle size={10} /> {errors.contactDays}
+                    <p className="flex items-center gap-1.5 text-sm font-medium text-red-600 mt-2">
+                      <AlertCircle size={14} className="shrink-0" />{" "}
+                      {errors.contactDays}
                     </p>
                   )}
                 </div>
 
                 {/* Time window */}
                 <div>
-                  <label className="text-[10px] font-bold text-[#4da8da] uppercase tracking-wider block mb-1 flex items-center gap-1.5">
+                  <label className="text-sm font-semibold text-black block mb-1 flex items-center gap-1.5">
                     <Clock size={12} /> Best time of day
                   </label>
-                  <p className="text-[11px] text-zinc-400 mb-3">
+                  <p className="text-[0.8125rem] text-zinc-500 mb-3">
                     Pick every time that works — select all that apply.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -2064,7 +2077,7 @@ export default function RequestForm({
                           key={w.label}
                           type="button"
                           onClick={() => toggleContactTimeWindow(w.label)}
-                          className={`py-3 rounded-2xl border text-sm font-semibold transition-feedback ${active ? "bg-[#4da8da] text-white border-[#4da8da] shadow-md" : "bg-transparent text-zinc-500 border-black/10 hover:border-[#4da8da]/40"}`}
+                          className={`min-h-12 cursor-pointer rounded-xl border text-sm font-medium transition-feedback ${active ? "bg-sapphire text-white border-sapphire" : "bg-white text-zinc-700 border-black/15 hover:border-sapphire hover:text-sapphire"}`}
                         >
                           {w.label}
                         </button>
@@ -2072,15 +2085,16 @@ export default function RequestForm({
                     })}
                   </div>
                   {errors.contactTimeWindow && (
-                    <p className="text-[10px] font-bold text-red-500 flex items-center gap-1 mt-2">
-                      <AlertCircle size={10} /> {errors.contactTimeWindow}
+                    <p className="flex items-center gap-1.5 text-sm font-medium text-red-600 mt-2">
+                      <AlertCircle size={14} className="shrink-0" />{" "}
+                      {errors.contactTimeWindow}
                     </p>
                   )}
                 </div>
 
                 {/* Timezone */}
                 <div className="relative">
-                  <label className="text-[10px] font-bold text-[#4da8da] uppercase tracking-wider block mb-1 flex items-center gap-1.5">
+                  <label className="text-sm font-semibold text-black block mb-1 flex items-center gap-1.5">
                     <Globe size={12} /> Your timezone
                   </label>
                   <SelectDropdown
@@ -2107,7 +2121,7 @@ export default function RequestForm({
                     error={errors.contactTimezone}
                   />
                   {formData.countryOfImport && (
-                    <p className="text-[10px] text-zinc-400 mt-1">
+                    <p className="text-[0.8125rem] text-zinc-500 mt-1">
                       Auto-set from {formData.countryOfImport} — change it if
                       you're elsewhere.
                     </p>
@@ -2122,7 +2136,7 @@ export default function RequestForm({
                     <div className="bg-zinc-50 border border-black/5 rounded-xl px-4 py-3 text-xs text-zinc-600 flex items-start gap-2">
                       <CheckCircle2
                         size={14}
-                        className="text-[#4da8da] mt-0.5 shrink-0"
+                        className="text-sapphire mt-0.5 shrink-0"
                       />
                       <span>
                         We'll reach you via{" "}
@@ -2164,10 +2178,10 @@ export default function RequestForm({
             )}
           </motion.div>
 
-          <div className="mt-12 pt-8 flex items-center justify-between border-t border-black/5">
+          <div className="mt-7 flex items-center justify-between border-t border-black/8 pt-6">
             <button
               onClick={handlePrev}
-              className={`flex items-center gap-2 font-bold transition-feedback ${step === firstStep ? "opacity-0 pointer-events-none" : "opacity-100 text-zinc-500 hover:text-[#4da8da]"}`}
+              className={`flex items-center gap-2 font-bold transition-feedback ${step === firstStep ? "opacity-0 pointer-events-none" : "opacity-100 text-zinc-500 hover:text-sapphire"}`}
             >
               <ArrowLeft size={18} /> Back
             </button>
@@ -2175,7 +2189,7 @@ export default function RequestForm({
               <button
                 onClick={handleNext}
                 disabled={isCreatingLead}
-                className="bg-[#4da8da] text-white px-10 py-4 rounded-full font-bold hover:bg-[#3d92c2] hover:scale-[1.03] transition-feedback shadow-[0_10px_20px_rgba(77,168,218,0.3)] disabled:opacity-50 disabled:hover:scale-100 flex items-center gap-2"
+                className="pa-gloss flex min-h-13 cursor-pointer items-center gap-2 rounded-full px-9 text-base font-semibold transition-feedback active:scale-[0.97] active:duration-0 disabled:cursor-default disabled:opacity-50"
               >
                 {isCreatingLead ? (
                   <>
@@ -2189,7 +2203,7 @@ export default function RequestForm({
               <button
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="bg-[#4da8da] text-white px-10 py-4 rounded-full font-bold hover:bg-[#3d92c2] hover:scale-[1.03] transition-feedback shadow-[0_10px_20px_rgba(77,168,218,0.3)] disabled:opacity-50 disabled:hover:scale-100 flex items-center gap-2"
+                className="pa-gloss flex min-h-13 cursor-pointer items-center gap-2 rounded-full px-9 text-base font-semibold transition-feedback active:scale-[0.97] active:duration-0 disabled:cursor-default disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>

@@ -94,7 +94,7 @@ function QuoteButton({ label }: { label: string }) {
   return (
     <a
       href="#inquiry"
-      className="group inline-flex items-center justify-center gap-2 px-10 py-5 text-lg font-bold text-white bg-black rounded-full transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
+      className="group inline-flex items-center justify-center gap-2 px-10 py-5 text-lg font-bold text-white pa-gloss rounded-full transition-feedback hover:scale-[1.03] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
     >
       {label}
       <ArrowRight
@@ -110,13 +110,13 @@ const linkClass =
 
 function Ticks({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-2 text-base text-zinc-600 font-light">
+    <ul className="space-y-2 text-base text-zinc-600">
       {items.map((item) => (
         <li key={item} className="flex gap-3">
           <Check
             size={16}
             strokeWidth={3}
-            className="mt-1 shrink-0 text-sky-500"
+            className="mt-1 shrink-0 text-sapphire"
             aria-hidden="true"
           />
           {item}
@@ -220,7 +220,7 @@ export default async function ImportChineseRhdCarsPage() {
               className="text-4xl md:text-7xl font-bold tracking-tighter mb-8 leading-[1.05] text-black"
             >
               Import Chinese RHD Cars{" "}
-              <span className="text-zinc-400">
+              <span className="text-zinc-500">
                 new, from BYD and Chery to Xpeng and Zeekr.
               </span>
             </Reveal>
@@ -230,7 +230,7 @@ export default async function ImportChineseRhdCarsPage() {
               y={20}
               delay={0.29}
               duration={0.8}
-              className="text-lg md:text-2xl text-zinc-700 font-light tracking-tight mb-10 max-w-3xl"
+              className="text-lg md:text-2xl text-zinc-700 tracking-tight mb-10 max-w-3xl"
             >
               {CHINESE_CARS_ANSWER}
             </Reveal>
@@ -250,7 +250,7 @@ export default async function ImportChineseRhdCarsPage() {
                   <Check
                     size={14}
                     strokeWidth={3}
-                    className="text-sky-500"
+                    className="text-sapphire"
                     aria-hidden="true"
                   />
                   {item}
@@ -268,14 +268,14 @@ export default async function ImportChineseRhdCarsPage() {
           <div className="max-w-6xl mx-auto">
             <Reveal y={24} duration={0.7} className="text-center mb-12">
               <SectionRule />
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+              <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                 Choose the Chinese RHD car you want to import
               </h2>
             </Reveal>
             {cars.length > 0 ? (
               <VehicleListingGrid vehicles={cars} />
             ) : (
-              <p className="text-center text-zinc-500 font-light">
+              <p className="text-center text-zinc-500">
                 Tell us the Chinese RHD car you want in the form below.
               </p>
             )}
@@ -284,13 +284,13 @@ export default async function ImportChineseRhdCarsPage() {
 
         {/* ── MAKE BY MAKE, MODEL BY MODEL: one H3 per make ── */}
         {makes.length > 0 && (
-          <section className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-t border-black/5">
+          <section className="py-16 md:py-20 px-6 bg-[#FAFAFA] border-t border-black/5">
             <div className="max-w-6xl mx-auto">
               <Reveal y={24} duration={0.7} className="max-w-3xl mb-12">
                 <SectionRule align="left" />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+                <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                   Chinese RHD models you can import,{" "}
-                  <span className="text-zinc-400">make by make.</span>
+                  <span className="text-zinc-500">make by make.</span>
                 </h2>
               </Reveal>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -316,7 +316,7 @@ export default async function ImportChineseRhdCarsPage() {
                             <Link href={vehiclePath(car)} className={linkClass}>
                               {m.make} {m.model}
                             </Link>
-                            <p className="text-base text-zinc-600 font-light mt-1">
+                            <p className="text-base text-zinc-600 mt-1">
                               {m.line}.
                             </p>
                           </li>
@@ -331,13 +331,13 @@ export default async function ImportChineseRhdCarsPage() {
         )}
 
         {/* ── WHAT CHANGES AT YOUR BORDER ── */}
-        <section className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-t border-black/5">
+        <section className="py-16 md:py-20 px-6 bg-[#FAFAFA] border-t border-black/5">
           <div className="max-w-4xl mx-auto">
             <Reveal y={24} duration={0.7} className="mb-10">
               <SectionRule align="left" />
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+              <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                 Import Chinese RHD cars to your country,{" "}
-                <span className="text-zinc-400">
+                <span className="text-zinc-500">
                   with its duty on a China-built car confirmed first.
                 </span>
               </h2>
@@ -349,14 +349,12 @@ export default async function ImportChineseRhdCarsPage() {
                     <th className="py-4 pr-6 font-bold text-black align-top w-1/3">
                       {row.market}
                     </th>
-                    <td className="py-4 text-zinc-600 font-light">
-                      {row.rule}
-                    </td>
+                    <td className="py-4 text-zinc-600">{row.rule}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <p className="mt-6 text-sm text-zinc-500 font-light">
+            <p className="mt-6 text-sm text-zinc-500">
               Rates read at their source on {CHINESE_CARS_CHECKED}: the UK Trade
               Tariff and Commission Implementing Regulation (EU) 2024/2754.
               Rates change; the figure that applies to your car is confirmed in
@@ -366,13 +364,13 @@ export default async function ImportChineseRhdCarsPage() {
         </section>
 
         {/* ── THE FACTS, as a table ── */}
-        <section className="py-20 md:py-28 px-6 bg-white border-t border-black/5">
+        <section className="py-16 md:py-20 px-6 bg-white border-t border-black/5">
           <div className="max-w-4xl mx-auto">
             <Reveal y={24} duration={0.7} className="mb-10">
               <SectionRule align="left" />
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+              <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                 Your Chinese RHD car comes new, in right-hand drive,{" "}
-                <span className="text-zinc-400">on these terms.</span>
+                <span className="text-zinc-500">on these terms.</span>
               </h2>
             </Reveal>
             <table className="w-full text-left text-base md:text-lg">
@@ -382,9 +380,7 @@ export default async function ImportChineseRhdCarsPage() {
                     <th className="py-4 pr-6 font-bold text-black align-top w-1/3">
                       {fact.label}
                     </th>
-                    <td className="py-4 text-zinc-600 font-light">
-                      {fact.value}
-                    </td>
+                    <td className="py-4 text-zinc-600">{fact.value}</td>
                   </tr>
                 ))}
               </tbody>
@@ -393,18 +389,18 @@ export default async function ImportChineseRhdCarsPage() {
         </section>
 
         {/* ── THE FIVE STEPS ── */}
-        <section className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-t border-black/5">
-          <div className="max-w-5xl mx-auto">
+        <section className="py-16 md:py-20 px-6 bg-[#FAFAFA] border-t border-black/5">
+          <div className="max-w-7xl mx-auto">
             <Reveal y={24} duration={0.7} className="max-w-3xl mb-12">
               <SectionRule align="left" />
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+              <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                 Import your Chinese RHD car in five steps,{" "}
-                <span className="text-zinc-400">
+                <span className="text-zinc-500">
                   from your first message to your port.
                 </span>
               </h2>
             </Reveal>
-            <ol className="space-y-4">
+            <ol className="grid gap-6 lg:auto-cols-fr lg:grid-flow-col lg:gap-6">
               {CHINESE_CARS_STEPS.map((step, index) => (
                 <Reveal
                   key={step.title}
@@ -412,16 +408,16 @@ export default async function ImportChineseRhdCarsPage() {
                   y={20}
                   delay={index * 0.05}
                   duration={0.6}
-                  className="flex gap-6 rounded-[1.5rem] border border-black/5 bg-white p-6 md:p-8"
+                  className="flex gap-5 border-t border-black/15 pt-5 lg:flex-col lg:gap-3 lg:pt-6"
                 >
                   <span
                     aria-hidden="true"
-                    className="shrink-0 text-3xl md:text-4xl font-bold tracking-tighter text-zinc-300 tabular-nums"
+                    className="w-10 shrink-0 text-3xl font-bold tracking-tighter text-zinc-500 tabular-nums lg:text-4xl"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <p className="text-base md:text-lg text-zinc-600 font-light leading-relaxed self-center">
-                    <strong className="font-bold text-black">
+                  <p className="text-[0.9375rem] leading-relaxed text-zinc-600">
+                    <strong className="mb-2 block text-lg leading-snug font-bold tracking-tight text-black">
                       {step.title}
                     </strong>{" "}
                     {step.body}
@@ -429,7 +425,7 @@ export default async function ImportChineseRhdCarsPage() {
                 </Reveal>
               ))}
             </ol>
-            <p className="mt-10 text-zinc-500 font-light">
+            <p className="mt-10 text-zinc-500">
               Researching first? Read{" "}
               <Link
                 href={`${BLOG_BASE_PATH}/how-to-import-a-chinese-rhd-car`}
@@ -443,13 +439,13 @@ export default async function ImportChineseRhdCarsPage() {
         </section>
 
         {/* ── WHAT THE QUOTE COVERS, and THE DOCUMENTS ── */}
-        <section className="py-20 md:py-28 px-6 bg-white border-t border-black/5">
+        <section className="py-16 md:py-20 px-6 bg-white border-t border-black/5">
           <div className="max-w-6xl mx-auto">
             <Reveal y={24} duration={0.7} className="max-w-3xl mb-12">
               <SectionRule align="left" />
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+              <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                 Your landed quote is one figure in two parts,{" "}
-                <span className="text-zinc-400">
+                <span className="text-zinc-500">
                   itemised before you commit.
                 </span>
               </h2>
@@ -474,7 +470,7 @@ export default async function ImportChineseRhdCarsPage() {
                 <Ticks items={CHINESE_CARS_DOCUMENTS} />
               </div>
             </div>
-            <p className="mt-10 text-zinc-500 font-light">
+            <p className="mt-10 text-zinc-500">
               For the full breakdown, read{" "}
               <Link
                 href={`${BLOG_BASE_PATH}/landed-cost-of-a-chinese-rhd-car`}
@@ -493,7 +489,7 @@ export default async function ImportChineseRhdCarsPage() {
         {/* ── THE INQUIRY: the primary CTA ── */}
         <section
           id="inquiry"
-          className="py-24 md:py-32 px-6 bg-zinc-50 border-t border-black/5 scroll-mt-20"
+          className="py-16 md:py-24 px-6 bg-zinc-50 border-t border-black/5 scroll-mt-20"
         >
           <Reveal
             y={24}
@@ -501,9 +497,9 @@ export default async function ImportChineseRhdCarsPage() {
             className="max-w-3xl mx-auto text-center mb-12"
           >
             <SectionRule />
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+            <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
               Tell us the Chinese RHD car you want,{" "}
-              <span className="text-zinc-400">
+              <span className="text-zinc-500">
                 and see your landed figure first.
               </span>
             </h2>
@@ -532,7 +528,7 @@ export default async function ImportChineseRhdCarsPage() {
             action={
               <Link
                 href="/b2b-inquiry"
-                className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-zinc-800"
+                className="inline-flex items-center gap-2 rounded-full pa-gloss px-6 py-3 text-sm font-bold text-white transition-feedback"
               >
                 Open the dealer form
                 <ArrowRight size={16} />
@@ -542,21 +538,21 @@ export default async function ImportChineseRhdCarsPage() {
         </section>
 
         {/* ── FAQ: pre-purchase, plain h3 + p ── */}
-        <section className="py-20 md:py-28 px-6 bg-white border-t border-black/5">
-          <div className="max-w-3xl mx-auto">
+        <section className="py-16 md:py-20 px-6 bg-white border-t border-black/5">
+          <div className="max-w-6xl mx-auto">
             <Reveal y={24} duration={0.7} className="mb-12">
               <SectionRule align="left" />
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-black">
+              <h2 className="text-balance text-3xl md:text-5xl font-bold tracking-tighter text-black">
                 Questions buyers ask before they import a Chinese RHD car
               </h2>
             </Reveal>
-            <div className="space-y-10">
+            <div className="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
               {CHINESE_CARS_FAQS.map((faq) => (
-                <div key={faq.q}>
-                  <h3 className="text-xl md:text-2xl font-bold tracking-tight text-black mb-3">
+                <div key={faq.q} className="border-t border-black/15 pt-5">
+                  <h3 className="mb-2 text-lg font-bold tracking-tight text-pretty text-black">
                     {faq.q}
                   </h3>
-                  <p className="text-base md:text-lg text-zinc-600 font-light leading-relaxed">
+                  <p className="text-base leading-relaxed text-zinc-600">
                     {faq.a}
                   </p>
                 </div>
@@ -566,7 +562,7 @@ export default async function ImportChineseRhdCarsPage() {
         </section>
 
         {/* ── GUIDES ── */}
-        <section className="py-20 md:py-28 px-6 bg-[#FAFAFA] border-t border-black/5">
+        <section className="py-16 md:py-20 px-6 bg-[#FAFAFA] border-t border-black/5">
           <div className="max-w-5xl mx-auto">
             <h2 className="text-2xl md:text-4xl font-bold tracking-tighter text-black mb-8">
               Read the Chinese RHD car guides before you import

@@ -25,7 +25,7 @@ export default function Footer() {
   // No z-index on the footer: it is the last element in normal flow, so raising
   // it only lets it paint over `fixed` chrome (e.g. the admin sidebar).
   return (
-    <footer className="w-full border-t border-white/5 bg-black pt-16 pb-8 relative">
+    <footer className="w-full font-sans pa-lacquer pt-16 pb-8 relative">
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-x-8 gap-y-12 mb-16">
         {/* Brand */}
         <div className="flex flex-col justify-start col-span-2 sm:col-span-1">
@@ -42,7 +42,7 @@ export default function Footer() {
                 className="grayscale brightness-200" // Forces the logo to be sleek and white
               />
             </div>
-            <div className="leading-tight tracking-[0.15em] font-semibold text-[10px] text-white">
+            <div className="leading-tight tracking-[0.15em] font-semibold text-xs text-white">
               PROVIDENCE
               <br />
               AUTO
@@ -60,7 +60,7 @@ export default function Footer() {
 
         {/* Company: the marketing paths in and the account entry points */}
         <div className="flex flex-col gap-4">
-          <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400">
+          <h2 className="text-sm font-semibold whitespace-nowrap text-white">
             Company
           </h2>
           <nav className="flex flex-col gap-2.5 text-sm font-light text-zinc-400">
@@ -105,7 +105,7 @@ export default function Footer() {
             what is imported. The category links are the /import/<tag> pages
             (src/config/vehicle-tags.ts). */}
         <div className="flex flex-col gap-4">
-          <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400">
+          <h2 className="text-sm font-semibold whitespace-nowrap text-white">
             Import
           </h2>
           <nav className="flex flex-col gap-2.5 text-sm font-light text-zinc-400">
@@ -161,7 +161,7 @@ export default function Footer() {
 
         {/* Bikes: the motorcycle landing page, its categories and its guide */}
         <div className="flex flex-col gap-4">
-          <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400">
+          <h2 className="text-sm font-semibold whitespace-nowrap text-white">
             Bikes
           </h2>
           <nav className="flex flex-col gap-2.5 text-sm font-light text-zinc-400">
@@ -191,7 +191,7 @@ export default function Footer() {
 
         {/* Import-from column: one link per country we buy in */}
         <div className="flex flex-col gap-4">
-          <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400">
+          <h2 className="text-sm font-semibold whitespace-nowrap text-white">
             Import cars from
           </h2>
           <nav className="flex flex-col gap-2.5 text-sm font-light text-zinc-400">
@@ -215,7 +215,7 @@ export default function Footer() {
 
         {/* Guides & News: internal links to the editorial content clusters */}
         <div className="flex flex-col gap-4">
-          <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400">
+          <h2 className="text-sm font-semibold whitespace-nowrap text-white">
             Guides &amp; News
           </h2>
           <nav className="flex flex-col gap-2.5 text-sm font-light text-zinc-400">
@@ -246,12 +246,20 @@ export default function Footer() {
             >
               Import cost calculator
             </Link>
+            <Link
+              href="/sri-lanka-vehicle-import-tax-calculator"
+              className="hover:text-white transition-colors"
+            >
+              Sri Lanka tax calculator
+            </Link>
           </nav>
         </div>
 
-        {/* Contact: head office details + social */}
-        <div className="flex flex-col gap-4">
-          <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400">
+        {/* Contact: head office details + social. Full width in the two-column
+            phone grid: half of a 320px screen is narrower than the email
+            address, and the overflow made every page scroll sideways. */}
+        <div className="col-span-2 flex min-w-0 flex-col gap-4 sm:col-span-1">
+          <h2 className="text-sm font-semibold whitespace-nowrap text-white">
             Group Head Office
           </h2>
           <address className="flex flex-col gap-2 not-italic text-sm font-light text-zinc-400">
@@ -268,9 +276,11 @@ export default function Footer() {
             </a>
             <a
               href="mailto:info@providenceauto.uk.com"
-              className="hover:text-white transition-colors"
+              className="wrap-anywhere hover:text-white transition-colors"
             >
-              info@providenceauto.uk.com
+              info@
+              <wbr />
+              providenceauto.uk.com
             </a>
           </address>
 
@@ -297,7 +307,7 @@ export default function Footer() {
               href="https://www.instagram.com/providenceautouk/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-light text-zinc-400 hover:text-sky-400 transition-colors group"
+              className="inline-flex items-center gap-2 text-sm font-light text-zinc-400 hover:text-sapphire-light transition-colors group"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -306,7 +316,7 @@ export default function Footer() {
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="w-5 h-5 text-zinc-400 group-hover:text-sky-400 transition-colors"
+                className="w-5 h-5 text-zinc-400 group-hover:text-sapphire-light transition-colors"
               >
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -320,7 +330,7 @@ export default function Footer() {
 
       {/* Bottom Bar: Legal line, Copyright & Credits */}
       <div className="max-w-7xl mx-auto px-6 border-t border-white/10 pt-6">
-        <p className="text-center md:text-left text-[11px] font-light text-zinc-400 mb-4">
+        <p className="text-center md:text-left text-xs font-light text-zinc-400 mb-4">
           Providence Auto is the trading name of Providence Trading Limited.
         </p>
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-light text-zinc-400 tracking-wide">

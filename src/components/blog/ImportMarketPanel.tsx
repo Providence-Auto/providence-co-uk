@@ -92,7 +92,7 @@ function MarketDetail({
         const entry = market.topics[topic];
         return (
           <div key={topic}>
-            <p className="text-xs font-bold tracking-[0.15em] uppercase text-sky-700 mb-2">
+            <p className="text-xs font-bold tracking-[0.15em] uppercase text-sapphire mb-2">
               {MARKET_TOPIC_LABELS[topic]} · {market.name}
             </p>
             <p className="text-base md:text-lg leading-relaxed text-zinc-800 font-normal">
@@ -103,9 +103,9 @@ function MarketDetail({
                 {entry.points.map((point) => (
                   <li
                     key={point}
-                    className="flex gap-3 text-base leading-relaxed text-zinc-600 font-light"
+                    className="flex gap-3 text-base leading-relaxed text-zinc-600"
                   >
-                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
+                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sapphire" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -115,7 +115,7 @@ function MarketDetail({
         );
       })}
       <div className="border-t border-black/5 pt-4">
-        <p className="text-xs text-zinc-500 font-light mb-2">
+        <p className="text-xs text-zinc-500 mb-2">
           Sources for {market.name}, checked{" "}
           {formatChecked(IMPORT_MARKETS_CHECKED)}:
         </p>
@@ -124,12 +124,12 @@ function MarketDetail({
             const s = market.sources[key];
             if (!s) return null;
             return (
-              <li key={key} className="text-sm text-zinc-500 font-light">
+              <li key={key} className="text-sm text-zinc-500">
                 <a
                   href={s.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-sky-600 underline decoration-sky-600/30 underline-offset-2 hover:decoration-sky-600"
+                  className="font-medium text-sapphire underline decoration-sapphire/30 underline-offset-2 hover:decoration-sapphire"
                 >
                   {s.label}
                 </a>{" "}
@@ -185,7 +185,7 @@ export default function ImportMarketPanel({
           htmlFor={id}
           className="flex items-center gap-2 text-sm font-semibold text-black"
         >
-          <Globe2 size={16} className="text-sky-600" aria-hidden />
+          <Globe2 size={16} className="text-sapphire" aria-hidden />
           Importing to
         </label>
         <select
@@ -232,12 +232,12 @@ export default function ImportMarketPanel({
                       <button
                         type="button"
                         onClick={() => setSelected(m.slug)}
-                        className="font-medium text-sky-600 underline decoration-sky-600/30 underline-offset-2 hover:decoration-sky-600"
+                        className="font-medium text-sapphire underline decoration-sapphire/30 underline-offset-2 hover:decoration-sapphire"
                       >
                         {m.name}
                       </button>
                     </td>
-                    <td className="py-3 text-zinc-600 font-light leading-relaxed">
+                    <td className="py-3 text-zinc-600 leading-relaxed">
                       {m.topics[lead].summary}
                     </td>
                   </tr>
@@ -245,7 +245,7 @@ export default function ImportMarketPanel({
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-xs text-zinc-500 font-light">
+          <p className="mt-4 text-xs text-zinc-500">
             Choose a country for its full rules and the official sources,
             checked {formatChecked(IMPORT_MARKETS_CHECKED)}.
           </p>

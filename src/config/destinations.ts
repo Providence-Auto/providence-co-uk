@@ -517,6 +517,7 @@ const sriLanka: DestinationConfig = {
     },
   },
   guideSlugs: [
+    "sri-lanka-vehicle-import-rules",
     "importing-a-car-to-sri-lanka",
     "sri-lanka-vehicle-import-taxes-explained",
     "best-cars-to-import-to-sri-lanka",

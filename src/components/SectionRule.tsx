@@ -1,5 +1,7 @@
 /**
- * Short gradient hairline that sits where an eyebrow label used to. Section
+ * Short metal line that runs out to a red tip, like a tail light — the one red
+ * detail of a section (2027-01-02; it was a sky→violet hairline). It sits where
+ * an eyebrow label used to. Section
  * headings carry their own label inside the sentence (see CLAUDE.md, "Heading
  * language"), so this rule is what re-establishes the visual step down from
  * one section to the next.
@@ -15,7 +17,7 @@ export default function SectionRule({
   return (
     <span
       aria-hidden
-      className={`mb-6 block h-px w-12 bg-gradient-to-r from-sky-500 to-violet-500 ${
+      className={`mb-6 block h-0.5 w-12 rounded-full bg-gradient-to-r from-zinc-900 via-steel via-60% to-racing ${
         align === "center" ? "mx-auto" : ""
       }`}
     />

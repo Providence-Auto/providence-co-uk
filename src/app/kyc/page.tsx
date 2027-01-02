@@ -17,7 +17,7 @@ export default async function KycPage({
   const prefill = token ? await getKycPrefill(token).catch(() => null) : null;
 
   return (
-    <div className="min-h-screen bg-zinc-50 text-black">
+    <div className="min-h-screen bg-zinc-50 font-sans text-black">
       <header className="mx-auto flex max-w-3xl items-center justify-between px-4 py-6 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
           <Image src="/logo.png" alt="" width={28} height={28} priority />
@@ -31,7 +31,7 @@ export default async function KycPage({
       </header>
 
       <main className="mx-auto max-w-3xl px-4 pb-24 pt-6 sm:px-6 sm:pt-10">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+        <h1 className="text-3xl font-bold tracking-tighter text-balance sm:text-4xl">
           Complete your KYC details
         </h1>
         <p className="mt-3 max-w-xl text-zinc-500">

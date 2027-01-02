@@ -81,7 +81,7 @@ const DIAL_CODES = Array.from(new Set(COUNTRIES.map((c) => c.c))).sort(
 );
 
 const inputClass = (invalid: boolean) =>
-  `block h-12 w-full rounded-xl border px-4 text-base text-black placeholder:text-zinc-400 transition-[border-color,box-shadow] focus:border-sky-500 focus:shadow-[0_0_0_4px_rgba(14,165,233,0.12)] focus:outline-none ${
+  `block h-12 w-full rounded-xl border px-4 text-base text-black placeholder:text-zinc-500 transition-[border-color,box-shadow] focus:border-sapphire focus:shadow-[0_0_0_4px_rgba(21,70,200,0.12)] focus:outline-none ${
     invalid ? "border-red-400 bg-red-50/40" : "border-black/10 bg-white"
   }`;
 
@@ -466,9 +466,9 @@ export default function KycForm({
     return (
       <div
         ref={topRef}
-        className="rounded-3xl border border-black/5 bg-white p-8 text-center shadow-[0_24px_60px_rgba(2,6,23,0.06)] sm:p-12"
+        className="rounded-[2rem] border border-black/8 bg-white p-8 text-center shadow-[0_24px_60px_rgba(2,6,23,0.06)] sm:p-12"
       >
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
           <CheckCircle2 size={28} aria-hidden />
         </span>
         <h2 className="mt-5 text-2xl font-bold tracking-tight">
@@ -627,7 +627,7 @@ export default function KycForm({
       <Progress steps={steps} index={index} />
 
       {prefill && index === 0 && (
-        <div className="mb-6 rounded-2xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900">
+        <div className="mb-6 rounded-2xl border border-sapphire/20 bg-sapphire/5 p-4 text-sm text-sapphire">
           {prefill.updating
             ? `Welcome back${prefill.firstName ? `, ${prefill.firstName}` : ""}. We've kept everything you sent before — check each step, answer the new questions and add the documents still missing.`
             : `Welcome${prefill.firstName ? `, ${prefill.firstName}` : ""}. Your sale is confirmed; these details let us issue your proforma invoice.`}
@@ -665,14 +665,14 @@ export default function KycForm({
                     onClick={() => set("customerType", value)}
                     className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition-feedback active:scale-[0.98] active:duration-0 ${
                       on
-                        ? "border-black bg-zinc-50 ring-1 ring-black"
+                        ? "border-sapphire bg-sapphire/5 ring-1 ring-sapphire"
                         : "border-black/10 hover:border-black/30"
                     }`}
                   >
                     <span
                       className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                         on
-                          ? "border-black bg-black text-white"
+                          ? "border-sapphire bg-sapphire text-white"
                           : "border-black/20"
                       }`}
                       aria-hidden
@@ -1105,7 +1105,7 @@ export default function KycForm({
                 ))}
               </ol>
               <label
-                className={`flex cursor-pointer gap-3 rounded-2xl border p-4 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-sky-500/20 ${
+                className={`flex cursor-pointer gap-3 rounded-2xl border p-4 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-sapphire/20 ${
                   errors.declarationAccepted
                     ? "border-red-300 bg-red-50/40"
                     : app.declarationAccepted
@@ -1181,7 +1181,7 @@ export default function KycForm({
             type="button"
             onClick={next}
             disabled={Boolean(sending) || !draftId}
-            className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-black px-8 text-sm font-semibold text-white transition-feedback hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500/30 active:scale-[0.98] active:duration-0 disabled:cursor-wait disabled:bg-zinc-700 sm:flex-none"
+            className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-black px-8 text-sm font-semibold text-white transition-feedback hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sapphire/30 active:scale-[0.98] active:duration-0 disabled:cursor-wait disabled:bg-zinc-700 sm:flex-none"
           >
             {sending && (
               <Loader2 size={16} className="animate-spin" aria-hidden />
@@ -1229,7 +1229,7 @@ function Progress({
         aria-label="Progress"
       >
         <div
-          className="h-full origin-left rounded-full bg-gradient-to-r from-sky-500 to-violet-500"
+          className="h-full origin-left rounded-full bg-sapphire"
           style={{ transform: `scaleX(${Math.max(pct, 4) / 100})` }}
         />
       </div>
@@ -1247,7 +1247,7 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-3xl border border-black/5 bg-white p-5 shadow-[0_24px_60px_rgba(2,6,23,0.05)] sm:p-8">
+    <section className="rounded-[2rem] border border-black/8 bg-white p-5 shadow-[0_24px_60px_rgba(2,6,23,0.05)] sm:p-8">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-lg font-bold tracking-tight sm:text-xl">{title}</h2>
         {action}
@@ -1280,7 +1280,7 @@ function Labelled({
       >
         {label}
         {optional && (
-          <span className="ml-1.5 font-normal text-zinc-400">Optional</span>
+          <span className="ml-1.5 font-normal text-zinc-500">Optional</span>
         )}
       </label>
       {children}
@@ -1399,7 +1399,7 @@ function PhoneField({
   return (
     <Labelled id="kyc-phone" label={label} error={error}>
       <div
-        className={`flex h-12 overflow-hidden rounded-xl border transition-[border-color,box-shadow] focus-within:border-sky-500 focus-within:shadow-[0_0_0_4px_rgba(14,165,233,0.12)] ${
+        className={`flex h-12 overflow-hidden rounded-xl border transition-[border-color,box-shadow] focus-within:border-sapphire focus-within:shadow-[0_0_0_4px_rgba(21,70,200,0.12)] ${
           error ? "border-red-400 bg-red-50/40" : "border-black/10 bg-white"
         }`}
       >
@@ -1459,7 +1459,7 @@ function Chips({
       <legend className="mb-2 block text-sm font-medium text-zinc-800">
         {label}
         {optional && (
-          <span className="ml-1.5 font-normal text-zinc-400">Optional</span>
+          <span className="ml-1.5 font-normal text-zinc-500">Optional</span>
         )}
       </legend>
       <div className="flex flex-wrap gap-2" data-field={path} tabIndex={-1}>
@@ -1480,7 +1480,7 @@ function Chips({
               }}
               className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-feedback active:scale-[0.97] active:duration-0 ${
                 on
-                  ? "border-black bg-black text-white"
+                  ? "border-sapphire bg-sapphire text-white"
                   : error
                     ? "border-red-300 bg-white text-zinc-700"
                     : "border-black/10 bg-white text-zinc-700 hover:border-black/30"
@@ -1536,7 +1536,7 @@ function YesNo({
                 on
                   ? v === "yes"
                     ? "border-amber-500 bg-amber-500 text-white"
-                    : "border-black bg-black text-white"
+                    : "border-sapphire bg-sapphire text-white"
                   : "border-black/10 bg-white text-zinc-700 hover:border-black/30"
               }`}
             >
@@ -1613,7 +1613,7 @@ function DocBox({
             has
               ? "bg-emerald-100 text-emerald-700"
               : required
-                ? "bg-sky-100 text-sky-700"
+                ? "bg-sapphire/10 text-sapphire"
                 : "bg-zinc-100 text-zinc-500"
           }`}
         >
@@ -1643,8 +1643,8 @@ function DocBox({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <span className="flex flex-col items-center gap-1 px-1 text-center text-[10px] text-zinc-600">
-                  <FileText size={18} className="text-zinc-400" aria-hidden />
+                <span className="flex flex-col items-center gap-1 px-1 text-center text-xs text-zinc-600">
+                  <FileText size={18} className="text-zinc-500" aria-hidden />
                   <span className="line-clamp-2 break-all">{f.name}</span>
                 </span>
               )}
@@ -1664,7 +1664,7 @@ function DocBox({
       {!full && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <label
-            className={`inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-black px-4 text-sm font-semibold text-white transition-feedback hover:bg-zinc-800 active:scale-[0.97] active:duration-0 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-sky-500/30 sm:hidden ${off}`}
+            className={`inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-black px-4 text-sm font-semibold text-white transition-feedback hover:bg-zinc-800 active:scale-[0.97] active:duration-0 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-sapphire/30 sm:hidden ${off}`}
           >
             <Camera size={15} aria-hidden />
             Take photo
@@ -1678,7 +1678,7 @@ function DocBox({
             />
           </label>
           <label
-            className={`inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-black/15 bg-white px-4 text-sm font-semibold text-zinc-800 transition-feedback hover:border-black/30 active:scale-[0.97] active:duration-0 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-sky-500/30 ${off}`}
+            className={`inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-black/15 bg-white px-4 text-sm font-semibold text-zinc-800 transition-feedback hover:border-black/30 active:scale-[0.97] active:duration-0 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-sapphire/30 ${off}`}
           >
             <Upload size={15} aria-hidden />
             {files.length || onFile ? "Add another" : "Upload"}
@@ -1700,7 +1700,7 @@ function DocBox({
           )}
         </div>
       )}
-      <p className="mt-2 text-xs text-zinc-400">
+      <p className="mt-2 text-xs text-zinc-500">
         JPG, PNG, WebP or PDF, up to 10 MB
       </p>
       {(uploadError || error) && (
@@ -1765,7 +1765,7 @@ function SignaturePad({
       >
         <div className="pointer-events-none absolute inset-x-6 bottom-10 border-b border-dashed border-black/15" />
         {!value && (
-          <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-zinc-400">
+          <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-zinc-500">
             Sign here with your finger or mouse
           </span>
         )}

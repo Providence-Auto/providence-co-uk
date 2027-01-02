@@ -15,6 +15,7 @@ import {
   NEWS_BASE_PATH,
   NEWS_CATEGORY_BASE_PATH,
 } from "@/config/news";
+import { ogImage } from "@/lib/og-image";
 
 const SITE = "https://www.providenceauto.co.uk";
 
@@ -35,6 +36,7 @@ export async function generateMetadata({
 
   const path = `${NEWS_CATEGORY_BASE_PATH}/${meta.slug}`;
   const lead = getNewsByCategory(meta.label)[0];
+  const image = lead ? await ogImage(lead.heroImage, lead.heroAlt) : null;
 
   return {
     title: { absolute: meta.seoTitle },
@@ -48,13 +50,13 @@ export async function generateMetadata({
       siteName: "Providence Auto",
       title: meta.seoTitle,
       description: meta.description,
-      ...(lead ? { images: [{ url: lead.heroImage, alt: lead.heroAlt }] } : {}),
+      ...(image ? { images: [image] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: meta.seoTitle,
       description: meta.description,
-      ...(lead ? { images: [lead.heroImage] } : {}),
+      ...(image ? { images: [image.url] } : {}),
     },
     robots: {
       index: true,
@@ -174,7 +176,7 @@ export default async function NewsCategoryPage({
               immediate
               y={16}
               duration={0.6}
-              className="text-sm font-bold tracking-[0.3em] text-sky-600 uppercase mb-4"
+              className="text-sm font-medium text-zinc-600 mb-4"
             >
               {meta.label}
             </Reveal>
@@ -192,14 +194,14 @@ export default async function NewsCategoryPage({
               y={16}
               delay={0.1}
               duration={0.6}
-              className="text-lg md:text-xl text-zinc-500 font-light max-w-2xl"
+              className="text-lg md:text-xl text-zinc-500 max-w-2xl"
             >
               {meta.blurb}
             </Reveal>
           </header>
 
-          <section className="px-6 max-w-6xl mx-auto pb-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <section className="mx-auto max-w-[88rem] px-6 pb-12">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {articles.map((article, i) => (
                 <NewsCard key={article.slug} article={article} index={i} />
               ))}
@@ -214,7 +216,7 @@ export default async function NewsCategoryPage({
                 duration={0.5}
                 className="flex items-center gap-4 mb-6"
               >
-                <p className="text-xs font-bold tracking-[0.3em] text-zinc-400 uppercase shrink-0">
+                <p className="text-sm font-medium text-zinc-500 shrink-0">
                   Other topics
                 </p>
                 <div className="flex-1 h-px bg-black/5" />
@@ -224,14 +226,14 @@ export default async function NewsCategoryPage({
                   <Link
                     key={c.slug}
                     href={`${NEWS_CATEGORY_BASE_PATH}/${c.slug}`}
-                    className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-zinc-600 transition-colors hover:border-sky-500/40 hover:text-sky-600"
+                    className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-zinc-600 transition-colors hover:border-sapphire/40 hover:text-sapphire"
                   >
                     {c.chip}
                   </Link>
                 ))}
                 <Link
                   href={NEWS_BASE_PATH}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-zinc-50 px-4 py-2 text-sm font-bold text-sky-600 transition-colors hover:border-sky-500/40"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-zinc-50 px-4 py-2 text-sm font-bold text-sapphire transition-colors hover:border-sapphire/40"
                 >
                   All news
                   <ArrowRight size={14} />

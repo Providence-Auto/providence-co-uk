@@ -4,6 +4,7 @@ import {
   ArrowUpDown,
   Calendar,
   CalendarClock,
+  ChevronDown,
   Cog,
   Filter,
   Fuel,
@@ -15,6 +16,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import FAQSection from "@/components/faqSection";
 import MinimalHeader from "@/components/MinimalHeader";
+import ValueProps from "@/components/ValueProps";
 import { Reveal } from "@/components/Reveal";
 import {
   formatLeadPrice as formatLeadPriceFor,
@@ -47,6 +49,9 @@ type Dossier = {
   // Grade ladder (raw jsonb — run through parseGrades before use)
   grades?: unknown;
 };
+
+/** How many filter tags show before "Filter by" is opened. */
+const TOP_TAGS = 12;
 
 type SortKey = "newest" | "price-asc" | "price-desc";
 
@@ -134,6 +139,21 @@ export default function GalleryClient({
     return Array.from(tags).sort();
   }, [publishedDossiers]);
 
+  // Around 150 tags is a wall, not a filter: the dozen that the most cars carry
+  // are on show, and pressing "Filter by" opens the rest.
+  const [showAllTags, setShowAllTags] = useState(false);
+  const visibleTags = useMemo(() => {
+    if (showAllTags || availableTags.length <= TOP_TAGS) return availableTags;
+    const count = (tag: string) =>
+      publishedDossiers.filter((car) => car.searchTags?.includes(tag)).length;
+    const top = [...availableTags]
+      .sort((a, b) => count(b) - count(a))
+      .slice(0, TOP_TAGS);
+    return availableTags.filter(
+      (tag) => top.includes(tag) || selectedTags.includes(tag),
+    );
+  }, [availableTags, publishedDossiers, selectedTags, showAllTags]);
+
   // 3. Filter logic: If tags are selected, the car must have ALL selected tags
   const filteredDossiers = useMemo(() => {
     const base =
@@ -178,28 +198,26 @@ export default function GalleryClient({
         <MinimalHeader />
 
         {/* Hero Section */}
-        <section className="relative pt-40 pb-10 px-6 bg-white overflow-hidden">
+        <section className="relative overflow-hidden bg-white px-6 pt-32 pb-8">
           <Reveal
             immediate
             y={40}
             duration={1}
             className="relative z-10 text-center max-w-4xl mx-auto"
           >
-            <h1 className="text-4xl md:text-6xl lg:text-8xl font-bold tracking-tighter mb-6 text-black leading-[1.1]">
+            <h1 className="mb-4 text-4xl leading-[1.02] font-bold tracking-tighter text-balance text-black md:text-6xl">
               {heading}
             </h1>
             {intro ? (
-              <p className="text-xl md:text-2xl text-zinc-500 font-light max-w-2xl mx-auto">
+              <p className="mx-auto max-w-2xl text-lg text-zinc-600 md:text-xl">
                 {intro}
               </p>
             ) : null}
           </Reveal>
-
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-zinc-100 blur-[120px] rounded-full pointer-events-none -z-10" />
         </section>
 
         {/* Sticky Browse Toolbar: result count + sort */}
-        <div className="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-y border-black/5">
+        <div className="border-y border-black/8 bg-white">
           <div className="px-6 max-w-[1400px] mx-auto py-4 flex items-center justify-between gap-4">
             <p className="text-sm font-medium text-zinc-500">
               Showing{" "}
@@ -208,16 +226,16 @@ export default function GalleryClient({
               </span>{" "}
               {filteredDossiers.length === 1 ? "vehicle" : "vehicles"}
               {selectedTags.length > 0 && (
-                <span className="text-zinc-400"> · filtered</span>
+                <span className="text-zinc-500"> · filtered</span>
               )}
             </p>
             <label className="flex items-center gap-2 text-sm">
-              <ArrowUpDown size={14} className="text-zinc-400" />
+              <ArrowUpDown size={14} className="text-zinc-500" />
               <span className="sr-only">Sort vehicles</span>
               <select
                 value={sortKey}
                 onChange={(e) => setSortKey(e.target.value as SortKey)}
-                className="bg-zinc-50 border border-black/5 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-600 cursor-pointer hover:border-black/20 focus:outline-none focus:ring-2 focus:ring-black/10 transition-colors"
+                className="min-h-11 cursor-pointer rounded-full border border-black/15 bg-white px-4 text-sm font-medium text-black transition-colors hover:border-black/35 focus:border-sapphire focus:ring-4 focus:ring-sapphire/15 focus:outline-none"
               >
                 <option value="newest">Newest</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -229,22 +247,33 @@ export default function GalleryClient({
 
         {/* Filter Section */}
         {availableTags.length > 0 && (
-          <section className="px-6 max-w-[1400px] mx-auto relative z-20 mb-8 mt-8">
-            <div className="flex flex-col md:flex-row gap-4 items-start md:items-center border-b border-black/5 pb-8">
-              <div className="flex items-center gap-2 text-zinc-400 font-bold uppercase tracking-widest text-xs shrink-0">
-                <Filter size={14} /> Filter By:
-              </div>
+          <section className="px-6 max-w-[1400px] mx-auto relative z-20 mt-5">
+            <div className="flex flex-col items-start gap-3 md:flex-row">
+              <button
+                type="button"
+                aria-expanded={showAllTags}
+                onClick={() => setShowAllTags((open) => !open)}
+                className="flex min-h-10 shrink-0 cursor-pointer items-center gap-2 text-sm font-semibold text-black transition-colors hover:text-sapphire"
+              >
+                <Filter size={15} aria-hidden /> Filter By:
+                <ChevronDown
+                  size={16}
+                  aria-hidden
+                  className={`transition-transform duration-(--pa-spring-smooth-duration) ease-(--pa-spring-smooth) ${showAllTags ? "rotate-180" : ""}`}
+                />
+              </button>
               <div className="flex flex-wrap gap-2">
-                {availableTags.map((tag) => {
+                {visibleTags.map((tag) => {
                   const isSelected = selectedTags.includes(tag);
                   return (
                     <button
                       key={tag}
                       onClick={() => toggleTag(tag)}
-                      className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-feedback border ${
+                      aria-pressed={isSelected}
+                      className={`min-h-10 cursor-pointer rounded-full border px-4 text-xs font-semibold uppercase transition-feedback ${
                         isSelected
-                          ? "bg-black text-white border-black shadow-md scale-105"
-                          : "bg-zinc-50 text-zinc-500 border-black/5 hover:border-black/20 hover:bg-zinc-100"
+                          ? "border-sapphire bg-sapphire text-white"
+                          : "border-black/15 bg-white text-zinc-700 hover:border-sapphire hover:text-sapphire"
                       }`}
                     >
                       {tag}
@@ -265,10 +294,10 @@ export default function GalleryClient({
         )}
 
         {/* Grid Section */}
-        <section className="pt-8 pb-20 px-6 max-w-[1400px] mx-auto bg-white relative z-10">
+        <section className="relative z-10 mx-auto max-w-[1400px] bg-white px-6 pt-6 pb-16 md:pb-20">
           {filteredDossiers.length === 0 ? (
             <div className="text-center py-32 bg-zinc-50 rounded-[2.5rem] border border-black/5">
-              <p className="text-zinc-400 font-medium text-lg">
+              <p className="text-zinc-500 font-medium text-lg">
                 No vehicles match your current filter selection.
               </p>
               <button
@@ -279,22 +308,21 @@ export default function GalleryClient({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 gap-y-16">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filteredDossiers.map((car, index) => (
                 <Reveal
                   key={car._id}
-                  y={40}
-                  scale={0.98}
-                  delay={(index % 3) * 0.1}
-                  duration={0.8}
-                  className="group relative flex flex-col rounded-[2rem] bg-white border border-black/5 overflow-hidden hover:shadow-[0_30px_60px_rgba(0,0,0,0.06)] hover:border-black/10 transition-feedback cursor-pointer"
+                  y={20}
+                  delay={(index % 4) * 0.05}
+                  duration={0.5}
+                  className="group relative flex flex-col rounded-[1.5rem] bg-white border border-black/5 overflow-hidden hover:shadow-[0_30px_60px_rgba(0,0,0,0.06)] hover:border-black/10 transition-feedback cursor-pointer"
                 >
                   <Link
                     href={`${basePath}/${car.slug || car._id}`}
                     className="flex flex-col h-full outline-none"
                   >
                     {/* Image Container */}
-                    <div className="relative aspect-[4/3] bg-zinc-100 overflow-hidden">
+                    <div className="relative aspect-[3/2] bg-zinc-100 overflow-hidden">
                       {(() => {
                         const cardImage = car.heroImageUrl || car.images?.[0];
                         return cardImage ? (
@@ -313,37 +341,37 @@ export default function GalleryClient({
                         always newly created, and showing both reads as a
                         contradiction ("arrived" vs "not out yet"). */}
                       {car.isUpcoming ? (
-                        <div className="absolute top-4 left-4 flex items-center gap-1.5 bg-sky-600/95 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full backdrop-blur-sm">
+                        <div className="absolute top-4 left-4 flex items-center gap-1.5 rounded-full bg-sapphire px-3 py-1.5 text-xs font-semibold text-white">
                           <CalendarClock size={12} /> Coming Soon
                         </div>
                       ) : (
                         isNewArrival(car) && (
-                          <div className="absolute top-4 left-4 flex items-center gap-1.5 bg-black/85 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full backdrop-blur-sm">
+                          <div className="absolute top-4 left-4 flex items-center gap-1.5 rounded-full bg-black px-3 py-1.5 text-xs font-semibold text-white">
                             <Sparkles size={12} /> New Arrival
                           </div>
                         )
                       )}
 
                       {formatLeadPrice(car) && (
-                        <div className="absolute bottom-4 right-4 bg-white/95 text-black text-sm font-bold px-4 py-2 rounded-full shadow-lg backdrop-blur-sm">
+                        <div className="absolute bottom-4 right-4 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-black">
                           {formatLeadPrice(car)}
                         </div>
                       )}
                     </div>
 
                     {/* Content Container */}
-                    <div className="p-8 flex flex-col flex-grow">
-                      <div className="mb-6 flex-grow">
-                        <h2 className="text-2xl font-bold tracking-tight text-black mb-1 group-hover:text-sky-600 transition-colors duration-500 line-clamp-1">
+                    <div className="flex flex-grow flex-col p-5">
+                      <div className="mb-4 flex-grow">
+                        <h2 className="mb-1 text-lg font-bold tracking-tight text-black group-hover:text-sapphire transition-colors line-clamp-1">
                           {formatTitle(car)}
                         </h2>
-                        <p className="text-zinc-500 font-light line-clamp-1">
+                        <p className="line-clamp-1 text-sm text-zinc-600">
                           {gradeNames(car) ||
                             car.trim ||
                             "Standard Specification"}
                         </p>
                         {car.isUpcoming && car.expectedAvailability && (
-                          <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-600">
+                          <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-sapphire">
                             <CalendarClock size={12} />
                             {car.expectedAvailability}
                           </p>
@@ -351,52 +379,33 @@ export default function GalleryClient({
                       </div>
 
                       {/* Specs Grid (Updated to match blueprint schema) */}
-                      <div className="grid grid-cols-2 gap-y-4 gap-x-2 pt-6 border-t border-black/5">
+                      <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 pt-4 border-t border-black/5">
                         <div className="flex items-center gap-2 text-sm text-zinc-600 font-medium">
-                          <Calendar size={16} className="text-zinc-400" />
+                          <Calendar size={16} className="text-zinc-500" />
                           {car.year || "Year N/A"}
                         </div>
                         <div className="flex items-center gap-2 text-sm text-zinc-600 font-medium capitalize truncate">
                           <MapPin
                             size={16}
-                            className="text-zinc-400 shrink-0"
+                            className="text-zinc-500 shrink-0"
                           />
                           <span className="truncate">
                             {car.countryOfOrigin || "Global"}
                           </span>
                         </div>
                         <div className="flex items-center gap-2 text-sm text-zinc-600 font-medium truncate">
-                          <Fuel size={16} className="text-zinc-400 shrink-0" />
+                          <Fuel size={16} className="text-zinc-500 shrink-0" />
                           <span className="truncate">
                             {car.fuelSystem || "N/A"}
                           </span>
                         </div>
                         <div className="flex items-center gap-2 text-sm text-zinc-600 font-medium truncate">
-                          <Cog size={16} className="text-zinc-400 shrink-0" />
+                          <Cog size={16} className="text-zinc-500 shrink-0" />
                           <span className="truncate">
                             {car.transmission || "N/A"}
                           </span>
                         </div>
                       </div>
-
-                      {/* Tags Container */}
-                      {car.searchTags && car.searchTags.length > 0 && (
-                        <div className="flex flex-wrap gap-2 pt-6 mt-6 border-t border-black/5">
-                          {car.searchTags.slice(0, 3).map((tag) => (
-                            <span
-                              key={tag}
-                              className="px-2.5 py-1 bg-zinc-100 text-zinc-600 text-[10px] font-bold uppercase tracking-wider rounded-md"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                          {car.searchTags.length > 3 && (
-                            <span className="px-2.5 py-1 text-zinc-400 text-[10px] font-bold uppercase tracking-wider">
-                              +{car.searchTags.length - 3} More
-                            </span>
-                          )}
-                        </div>
-                      )}
                     </div>
                   </Link>
                 </Reveal>
@@ -408,62 +417,31 @@ export default function GalleryClient({
         {showSupportingSections ? (
           <>
             {/* Value Propositions Section */}
-            <section className="py-32 px-6 bg-[#FAFAFA] border-y border-black/5">
-              <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-                <Reveal y={30} duration={0.8}>
-                  <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tighter mb-16 uppercase leading-tight">
-                    Why Import From <br />
-                    Providence Auto
-                  </h2>
-
-                  <div className="space-y-12">
-                    {[
-                      {
-                        title: "Unrestricted Market Access",
-                        desc: "Gain direct entry to global wholesale markets in Japan, the UK, and Europe. Stop paying domestic dealership markups and secure vehicles at their true international value.",
-                      },
-                      {
-                        title: "Compliance, Confirmed First",
-                        desc: "Import rules differ on every route and are the usual reason an import goes wrong. We confirm what your country requires — homologation, emissions, age limits — before you commit, and prepare the documentation you need to clear and register it.",
-                      },
-                      {
-                        title: "Insured and Tracked, All the Way",
-                        desc: "From the moment of purchase to the port of arrival, your vehicle is under marine cover and trackable. Enclosed container shipping is available where the car warrants it.",
-                      },
-                      {
-                        title: "Rigorous Quality Assurance",
-                        desc: "We deploy independent inspectors to physically verify every vehicle before purchase. You receive a comprehensive 150-point dossier, ensuring zero surprises.",
-                      },
-                    ].map((prop, idx) => (
-                      <div
-                        key={idx}
-                        className="relative pl-8 border-l border-black/10 hover:border-black/50 transition-colors duration-500"
-                      >
-                        <h3 className="text-xl font-bold tracking-tight mb-3 uppercase text-zinc-800">
-                          {prop.title}
-                        </h3>
-                        <p className="text-zinc-500 font-light leading-relaxed">
-                          {prop.desc}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </Reveal>
-
-                <Reveal
-                  y={0}
-                  scale={0.95}
-                  duration={1}
-                  className="relative h-[600px] lg:h-[800px] rounded-[2.5rem] overflow-hidden bg-zinc-200"
-                >
-                  <img
-                    src="/gallery_image.webp"
-                    alt="Vehicles being loaded into a shipping container"
-                    className="w-full h-full object-cover"
-                  />
-                </Reveal>
-              </div>
-            </section>
+            <ValueProps
+              title="Why Import From Providence Auto"
+              features={[
+                {
+                  title: "Unrestricted Market Access",
+                  desc: "Gain direct entry to global wholesale markets in Japan, the UK, and Europe. Stop paying domestic dealership markups and secure vehicles at their true international value.",
+                },
+                {
+                  title: "Compliance, Confirmed First",
+                  desc: "Import rules differ on every route and are the usual reason an import goes wrong. We confirm what your country requires — homologation, emissions, age limits — before you commit, and prepare the documentation you need to clear and register it.",
+                },
+                {
+                  title: "Insured and Tracked, All the Way",
+                  desc: "From the moment of purchase to the port of arrival, your vehicle is under marine cover and trackable. Enclosed container shipping is available where the car warrants it.",
+                },
+                {
+                  title: "Rigorous Quality Assurance",
+                  desc: "We deploy independent inspectors to physically verify every vehicle before purchase. You receive a comprehensive 150-point dossier, ensuring zero surprises.",
+                },
+              ]}
+              image={{
+                src: "/gallery_image.webp",
+                alt: "Vehicles being loaded into a shipping container",
+              }}
+            />
 
             {/* FAQs Section */}
             <FAQSection />

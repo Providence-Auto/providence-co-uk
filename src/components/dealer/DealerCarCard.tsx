@@ -149,9 +149,9 @@ export default function DealerCarCard({
           onClick={onToggle}
           aria-expanded={open}
           aria-controls={`${prefix}-body`}
-          className="flex min-w-0 flex-1 items-center gap-3 rounded-xl py-2 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500/20"
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-xl py-2 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sapphire/20"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-sm font-bold text-white">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sapphire text-sm font-bold text-white">
             {index + 1}
           </span>
           <span className="min-w-0 flex-1">
@@ -172,7 +172,7 @@ export default function DealerCarCard({
           <ChevronDown
             size={18}
             aria-hidden
-            className={`shrink-0 text-zinc-400 transition-transform duration-(--pa-spring-smooth-duration) ease-(--pa-spring-smooth) ${open ? "rotate-180" : ""}`}
+            className={`shrink-0 text-zinc-500 transition-transform duration-(--pa-spring-smooth-duration) ease-(--pa-spring-smooth) ${open ? "rotate-180" : ""}`}
           />
         </button>
         {canRemove && (
@@ -180,7 +180,7 @@ export default function DealerCarCard({
             type="button"
             onClick={onRemove}
             aria-label={`Remove ${heading.toLowerCase()}`}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-500/20"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-500/20"
           >
             <Trash2 size={17} />
           </button>

@@ -1,6 +1,5 @@
 import {
   Callout,
-  CheckLI,
   Disclaimer,
   H2,
   InlineLink,
@@ -8,198 +7,203 @@ import {
   Lead,
   P,
   Strong,
-  UL,
+  Table,
 } from "@/components/blog/prose";
+import NewsSources from "@/components/news/NewsSources";
+import {
+  ExciseRateTables,
+  WorkedTaxTable,
+} from "@/components/sri-lanka-tools/ToolDetails";
+import { ToolEmbed } from "@/components/sri-lanka-tools/ToolWidget";
+import { SL } from "@/config/sri-lanka-sources";
 
 export default function Body() {
   return (
     <>
       <Lead>
-        Sri Lanka does not tax what you paid for the car. It taxes what it
-        determines the car is worth, and then applies rates that depend on
-        engine capacity, drivetrain and age. Once you understand that
-        distinction, a great deal of confusing advice about Sri Lankan imports
-        resolves itself — including why the cheapest car abroad is frequently
-        not the cheapest car to land.
+        Sri Lanka charges six taxes on an imported vehicle, one on top of
+        another. On a typical hybrid they come to about{" "}
+        <Strong>twice the value of the car at the port</Strong>. This guide
+        explains each one, with the rates in force from{" "}
+        <Strong>1 January 2027</Strong> and a full worked example.
       </Lead>
 
       <KeyTakeaways
         items={[
           <>
-            Duty and excise sit on a <Strong>customs valuation</Strong>, not on
-            your invoice.
+            The base is the <Strong>CIF value</Strong>: the price of the vehicle
+            plus insurance and freight.
           </>,
           <>
-            <Strong>Engine capacity bands</Strong> step up — crossing one can
-            cost more than the extra capacity is worth.
+            <Strong>Customs duty</Strong> is 30% of CIF. The 50% surcharge on it
+            ended on 31 December 2026.
           </>,
           <>
-            <Strong>Drivetrain matters.</Strong> Petrol, hybrid and electric are
-            not treated alike.
+            <Strong>Excise duty</Strong> is the largest charge on most cars. It
+            is a rupee rate by cc or kW, plus 10%.
           </>,
-          <>Rates change often. Verify before committing — always.</>,
+          <>
+            <Strong>Luxury tax</Strong> applies to the part of the value above a
+            threshold.
+          </>,
+          <>
+            <Strong>VAT at 18%</Strong> and <Strong>SSCL at 2.5%</Strong> are
+            charged on top of the other taxes.
+          </>,
         ]}
       />
 
-      <H2 id="principle">The principle: value, not invoice</H2>
+      <H2 id="the-order">The bill is built in a fixed order</H2>
+
       <P>
-        In many countries the customs value of an imported car starts from the
-        transaction price on the invoice. Sri Lanka&rsquo;s approach places far
-        more weight on an assessed value determined by customs, which means your
-        negotiating skill at the point of purchase has less effect on the final
-        bill than most buyers assume.
-      </P>
-      <P>
-        This is not an anomaly to work around; it is the system working as
-        designed, and it exists precisely to prevent under-invoicing. The
-        practical implication is that the useful question is never &ldquo;how
-        cheap can I buy this car?&rdquo; but{" "}
-        <Strong>
-          &ldquo;how will this specific vehicle be valued and banded?&rdquo;
-        </Strong>
+        Here is a 1,496cc petrol hybrid, more than one year old, with a CIF
+        value of Rs 4.8 million.
       </P>
 
-      <H2 id="cif">What CIF means for you</H2>
-      <P>
-        Customs valuation on imported goods is conventionally built on a{" "}
-        <Strong>CIF</Strong> basis — cost, insurance and freight — meaning the
-        value of the goods plus what it cost to insure and ship them to the port
-        of arrival.
-      </P>
-      <P>Two consequences worth internalising:</P>
-      <UL>
-        <CheckLI>
-          <Strong>Freight and insurance are taxed too.</Strong> They form part
-          of the base on which duty is calculated, so a cheaper sailing reduces
-          your tax bill as well as your shipping bill.
-        </CheckLI>
-        <CheckLI>
-          <Strong>Source country affects tax, not just price.</Strong> A
-          shorter, cheaper route from India or the Gulf produces a lower CIF
-          base than a longer one, for the same vehicle. It is a small effect,
-          and it is real.
-        </CheckLI>
-      </UL>
+      <WorkedTaxTable />
 
-      <H2 id="engine">Engine capacity bands</H2>
+      <P>Enter your own vehicle to see the same lines.</P>
+
+      <ToolEmbed id="tax" />
+
+      <H2 id="cif">The CIF value is what Customs accepts</H2>
+
       <P>
-        Sri Lanka&rsquo;s excise structure has long been banded by engine
-        capacity, with the rate stepping up as capacity increases. The bands are
-        steps rather than a smooth curve, which produces the single most
-        important practical rule in Sri Lankan importing:
-      </P>
-      <Callout
-        title="Crossing a band costs more than the engine is worth"
-        tone="amber"
-      >
-        <p>
-          A car that sits marginally above a capacity threshold can attract
-          substantially more tax than one marginally below it, for a difference
-          in performance you will never notice. Specification choice — not just
-          model choice — is what moves the final figure, and it is worth
-          deciding deliberately rather than by accident.
-        </p>
-      </Callout>
-      <P>
-        This is why Sri Lankan roads are full of small-capacity cars, and why a
-        1.5-litre version of a model can be a completely different purchase from
-        the 1.8-litre version of the same car.
+        CIF stands for cost, insurance and freight. Freight is part of the base,
+        so a cheaper sailing lowers the tax a little as well as the shipping
+        bill.
       </P>
 
-      <H2 id="drivetrain">Drivetrain treatment</H2>
       <P>
-        Petrol, diesel, hybrid and electric vehicles have historically been
-        treated differently, and the differences have been large enough to
-        reshape the market. The dominance of the Toyota Aqua, Prius and Axio and
-        the Honda Fit and Vezel on Sri Lankan roads is not a coincidence of
-        taste — it is the visible result of a duty structure that favoured
-        small-capacity hybrids.
+        The invoice is the starting point and not always the final figure. A
+        used vehicle is valued at no less than{" "}
+        <Strong>85% of the price of the same model new</Strong> in the exporting
+        country, without local taxes. That rule is{" "}
+        <InlineLink href="/latest-news/sri-lanka-used-vehicle-valuation-85-percent">
+          under dispute
+        </InlineLink>
+        , and it stands for now.
       </P>
+
       <P>
-        The important caveat is that this treatment has been revised more than
-        once. What was favourable three years ago may not be favourable now, and
-        the reverse is equally true. This is one of the specific things we
-        confirm before ordering rather than assuming. More on the practical
-        implications in{" "}
-        <InlineLink href="/blog/importing-hybrids-and-evs-to-sri-lanka">
-          importing hybrids and EVs to Sri Lanka
+        Customs converts the value into rupees at{" "}
+        <InlineLink href="/latest-news/sri-lanka-customs-exchange-rate-vehicles">
+          its own weekly exchange rate
         </InlineLink>
         .
       </P>
 
-      <H2 id="age">Age and depreciation</H2>
+      <H2 id="customs-duty">Customs duty is 30%, with no surcharge</H2>
+
       <P>
-        A vehicle&rsquo;s age affects the assessment in two directions at once,
-        which is why it is easy to reason about badly.
-      </P>
-      <UL>
-        <CheckLI>
-          <Strong>Older cars are valued lower</Strong>, which reduces the base
-          on which duty is calculated.
-        </CheckLI>
-        <CheckLI>
-          <Strong>Age limits and age-related treatment</Strong> may apply,
-          restricting eligibility or altering the rate.
-        </CheckLI>
-      </UL>
-      <P>
-        So the intuition that &ldquo;older is cheaper to import&rdquo; is only
-        half right. There is generally a sweet spot — old enough for
-        depreciation to have reduced the assessed value, young enough to remain
-        comfortably eligible and to have useful life left. Where that sweet spot
-        sits depends on the rules in force at the time, which is the recurring
-        theme of this article.
+        The general rate on cars is 30% of the CIF value. In 2026 a surcharge
+        took half as much again, which made 45%. That ended on 31 December 2026.
+        Some reports of a 40% rate were{" "}
+        <InlineLink href="/latest-news/sri-lanka-vehicle-customs-duty-30-percent">
+          a mix-up with excise duty
+        </InlineLink>
+        .
       </P>
 
-      <H2 id="modelling">How we model it before you commit</H2>
+      <H2 id="excise">Excise duty depends on the engine or motor</H2>
+
       <P>
-        Because the tax structure dominates the outcome, we model the landed
-        figure before recommending a vehicle rather than after ordering one. The
-        sequence:
+        Each fuel type has its own table. The rate rises in steps, and the rate
+        for a step applies to the whole engine or motor. From 1 January 2027
+        every line also carries 10% of the excise value, which is CIF plus 15%,
+        plus customs duty.
       </P>
-      <UL>
-        <CheckLI>
-          <Strong>Confirm the current position</Strong> with Sri Lanka Customs
-          for that specific vehicle category, capacity and drivetrain.
-        </CheckLI>
-        <CheckLI>
-          <Strong>Estimate the customs valuation</Strong> on a CIF basis for the
-          actual route, not an average one.
-        </CheckLI>
-        <CheckLI>
-          <Strong>Apply the current duty and excise treatment</Strong> for that
-          band.
-        </CheckLI>
-        <CheckLI>
-          <Strong>Compare across source countries</Strong> — Japan, Thailand,
-          India and the UK — for the same specification.
-        </CheckLI>
-        <CheckLI>
-          <Strong>Present the figure line by line</Strong>, so you can see which
-          decisions are moving it.
-        </CheckLI>
-      </UL>
+
+      <ExciseRateTables />
+
+      <Callout title="One cc can cost over Rs 2 million" tone="amber">
+        <p>
+          Check the exact capacity on the export certificate. A car sold as 1.5
+          litre is usually 1,496cc or so, and stays under the line. One just
+          above it pays the next rate on every cc.
+        </p>
+      </Callout>
+
+      <H2 id="luxury-tax">Luxury tax applies above a threshold</H2>
+
+      <Table
+        head={["Fuel", "Starts at a CIF value of", "Rate on the part above"]}
+        rows={[
+          ["Petrol", "Rs 5.0 million", "100%"],
+          ["Diesel", "Rs 5.0 million", "120%"],
+          ["Petrol hybrid", "Rs 5.5 million", "80%"],
+          ["Diesel hybrid", "Rs 5.5 million", "90%"],
+          ["Electric", "Rs 6.0 million", "60%"],
+        ]}
+        caption={"Source: Sri Lanka Customs tariff guide 2026."}
+      />
+
       <P>
-        That last step matters more here than anywhere else we operate. When the
-        tax structure is this influential, a total without a breakdown tells you
-        nothing about which choice to change.
+        The thresholds are in rupees, so a weaker rupee brings more cars over
+        them.
       </P>
+
+      <H2 id="vat-sscl">VAT and SSCL are charged on the other taxes</H2>
+
       <P>
-        The full import process is in{" "}
-        <InlineLink href="/blog/importing-a-car-to-sri-lanka">
-          importing a car to Sri Lanka
+        VAT is 18% and the social security contribution levy is 2.5%. Both use
+        the same base: the CIF value plus 10%, plus all the taxes above. That is
+        why Rs 1 million of extra excise adds about Rs 1.2 million to the bill.
+      </P>
+
+      <H2 id="age">Age moves the tax as well as the eligibility</H2>
+
+      <P>
+        A car has to be three years old or less on the date of its bill of
+        lading. Within that limit, age changes the tax on electric cars, which
+        pay{" "}
+        <InlineLink href="/latest-news/sri-lanka-electric-car-excise-duty-age">
+          a higher rate after the first year
+        </InlineLink>
+        . An older car may have a lower price, but the 85% floor limits how far
+        its taxed value falls.
+      </P>
+
+      <H2 id="compare">Compare the cars before you choose one</H2>
+
+      <P>The same CIF value can lead to very different bills.</P>
+
+      <ToolEmbed id="compare" />
+
+      <P>
+        To see what the January change did to a car’s tax, use the{" "}
+        <InlineLink href="/sri-lanka-vehicle-tax-2026-vs-2027">
+          2026 and 2027 comparison
+        </InlineLink>
+        . The age, inspection, payment and registration rules are in{" "}
+        <InlineLink href="/blog/sri-lanka-vehicle-import-rules">
+          the full guide to Sri Lanka vehicle import rules
         </InlineLink>
         .
       </P>
 
       <Disclaimer>
-        Sri Lanka&rsquo;s vehicle duty and excise structure has been revised
-        substantially and repeatedly, and continues to change. Nothing in this
-        article states current rates, bands or eligibility, and it should not be
-        relied on as doing so. Confirm the applicable position with Sri Lanka
-        Customs for your specific vehicle before committing — we do this per
-        shipment.
+        Rates were checked on 1 January 2027 against Gazette 2521/43 and the
+        Customs tariff guide. The gazette does not print the base of the added
+        10%, and we have applied the one in the tariff guide. Rates change by
+        gazette without notice. Confirm yours with{" "}
+        <InlineLink href="https://www.customs.gov.lk/">
+          Sri Lanka Customs
+        </InlineLink>{" "}
+        before you commit money.
       </Disclaimer>
+
+      <NewsSources
+        sources={[
+          SL.excise2027,
+          SL.tariff,
+          SL.surchargeAugust,
+          SL.exchangeRates,
+          SL.pixampTax,
+          SL.pixampValue,
+          SL.taxadvisor,
+        ]}
+      />
     </>
   );
 }

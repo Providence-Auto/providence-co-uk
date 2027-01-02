@@ -28,6 +28,7 @@ export default function ToolDemos({
   source,
   background = "bg-[#FAFAFA]",
   vehicle = "car",
+  wide = false,
 }: {
   /** Which demos, in order. A motorcycle page never shows the inspection. */
   cards: ToolDemoKind[];
@@ -41,6 +42,11 @@ export default function ToolDemos({
    * for a motorcycle (`business-context.md` §1).
    */
   vehicle?: "car" | "motorcycle";
+  /**
+   * The home page's wider column, with the heading on its left edge. From `lg`
+   * it is also compact, so the heading and all three cards fit in one screen.
+   */
+  wide?: boolean;
 }) {
   const isBike = vehicle === "motorcycle";
   const data = toolDemoData(source);
@@ -71,28 +77,40 @@ export default function ToolDemos({
 
   return (
     <section
-      className={`relative z-10 border-y border-black/5 ${background} px-6 py-24 md:py-32`}
+      data-compact
+      className={`relative z-10 border-y border-black/5 ${background} ${wide ? "px-5 py-24 sm:px-6 md:py-32 lg:py-24" : "px-6 py-16 md:py-20"}`}
     >
-      <div className="mx-auto max-w-6xl">
+      <div
+        className={`mx-auto ${wide ? "max-w-[77rem]" : shown.length === 4 ? "max-w-[88rem]" : "max-w-7xl"}`}
+      >
         <Reveal
           y={30}
           duration={0.7}
-          className="mx-auto mb-12 max-w-3xl text-center md:mb-16"
+          className={`${wide ? "mb-12 max-w-3xl md:mb-16 lg:mb-7 lg:max-w-none" : "mb-10 max-w-3xl mx-auto text-center lg:mb-8"}`}
         >
-          {/* One sentence per line, so the break never splits the first. */}
-          <h2 className="text-4xl font-bold tracking-tighter md:text-6xl">
-            <span className="block text-zinc-400">
+          {/* One sentence per line, so the break never splits the first. The
+              home page has room for both on one line. */}
+          <h2
+            className={`font-bold tracking-tighter ${wide ? "text-4xl md:text-6xl" : "text-3xl md:text-5xl"}`}
+          >
+            <span className={`block text-zinc-500 ${wide ? "lg:inline" : ""}`}>
               {TOOL_DEMOS_HEADING.lead}
             </span>{" "}
-            <span className="block text-black">{TOOL_DEMOS_HEADING.rest}</span>
+            <span className={`block text-black ${wide ? "lg:inline" : ""}`}>
+              {TOOL_DEMOS_HEADING.rest}
+            </span>
           </h2>
         </Reveal>
 
-        {/* items-start: each card is as tall as its own demo, rather than
-            stretching to the tallest and leaving a blank panel of white. */}
+        {/* The home page sets the three cards to one height, with the stamp at
+            the foot of each; the landing pages do the same, four across. */}
         <div
-          className={`grid grid-cols-1 items-start gap-6 ${
-            shown.length % 3 === 0 ? "lg:grid-cols-3" : "md:grid-cols-2"
+          className={`grid grid-cols-1 gap-5 ${
+            shown.length % 3 === 0
+              ? "lg:grid-cols-3"
+              : shown.length === 4
+                ? "md:grid-cols-2 xl:grid-cols-4"
+                : "md:grid-cols-2"
           }`}
         >
           {shown.map((kind, index) => (
@@ -101,12 +119,12 @@ export default function ToolDemos({
               y={24}
               delay={index * 0.08}
               duration={0.6}
-              className="rounded-[2rem] border border-black/5 bg-white p-6 shadow-[0_20px_40px_rgba(0,0,0,0.03)] md:p-8"
+              className="flex flex-col rounded-[2rem] border border-black/5 bg-white p-6 shadow-[0_20px_40px_rgba(0,0,0,0.03)] md:p-8 lg:in-data-compact:p-5"
             >
-              <h3 className="mb-6 text-xl font-bold tracking-tight text-balance text-black">
+              <h3 className="mb-6 text-xl font-bold tracking-tight text-balance text-black lg:in-data-compact:mb-3">
                 {TOOL_DEMO_TITLES[kind]}
               </h3>
-              {demo(kind)}
+              <div className="grid flex-1">{demo(kind)}</div>
             </Reveal>
           ))}
         </div>

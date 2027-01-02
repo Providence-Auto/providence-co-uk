@@ -21,25 +21,25 @@ export default function IrelandEvIncentivesTaper20262028() {
       <Lead>
         Ireland&rsquo;s electric vehicle incentives were always described as
         temporary. They are now, visibly, temporary. The &euro;5,000 VRT relief
-        has a legislated end date of <Strong>31 December 2026</Strong>, and the
-        benefit-in-kind relief that has softened company car tax since 2023
-        halves in 2027 and halves again in 2028. If an EV is in your plans, the
-        calendar has become part of the specification.
+        now runs to <Strong>31 December 2028</Strong>, and the benefit-in-kind
+        relief that has softened company car tax since 2023 halves in 2027 and
+        halves again in 2028. If an EV is in your plans, the calendar has become
+        part of the specification.
       </Lead>
 
       <Callout
-        title="Updated 28 October 2026: the VRT relief now runs to 2028"
+        title="Updated 29 December 2026: the VRT relief runs to 31 December 2028"
         tone="amber"
       >
         <p>
-          Budget 2027 extended the EV VRT relief by two years, to 31 December
-          2028. Electric cars with an OMSP up to &euro;40,000 keep relief of up
-          to &euro;5,000, and those between &euro;40,000 and &euro;50,000
-          receive reduced relief (Department of Finance, Finance (No. 2) Bill
-          2026, 19 October 2026). The 31 December 2026 end date below was
-          correct when this report was published and is kept as written. The
-          same Budget raises VRT on cars above 80 g/km from 1 January 2027
-          &mdash; see our report on{" "}
+          This report, published in August, gave 31 December 2026 as the end of
+          the EV VRT relief. Budget 2027 extended it by two years, and the
+          Finance (No. 2) Act 2026, signed on 22 December, makes 31 December
+          2028 the date in law. We have corrected it throughout. Electric cars
+          with an OMSP up to &euro;40,000 keep relief of up to &euro;5,000, and
+          those between &euro;40,000 and &euro;50,000 receive reduced relief
+          (Department of Finance, 19 October 2026). The same Act raises VRT on
+          cars above 80 g/km from 1 January 2027 &mdash; see our report on{" "}
           <InlineLink href="/latest-news/ireland-budget-2027-vrt-increase-bands-3-20">
             the Budget 2027 VRT increase
           </InlineLink>
@@ -52,8 +52,8 @@ export default function IrelandEvIncentivesTaper20262028() {
           <>
             VRT relief of up to <Strong>&euro;5,000</Strong> for new EVs with an
             OMSP under &euro;40,000 now runs to{" "}
-            <Strong>31 December 2026</Strong> &mdash; extended by one year from
-            its previous 2025 expiry.
+            <Strong>31 December 2028</Strong> &mdash; extended by two years from
+            its previous 2026 expiry.
           </>,
           <>
             The universal BIK reduction to original market value stays at{" "}
@@ -89,7 +89,7 @@ export default function IrelandEvIncentivesTaper20262028() {
 
       <StatGrid
         stats={[
-          { value: "€5,000", label: "Max VRT relief, to end-2026" },
+          { value: "€5,000", label: "Max VRT relief, to end-2028" },
           { value: "€40,000", label: "OMSP ceiling for the relief" },
           { value: "€2,500", label: "BIK OMV reduction by 2028" },
         ]}
@@ -101,20 +101,21 @@ export default function IrelandEvIncentivesTaper20262028() {
         Electric vehicles in Ireland benefit from VRT relief of up to{" "}
         <Strong>&euro;5,000</Strong>, available on new EVs with an open market
         selling price below <Strong>&euro;40,000</Strong>. That relief was due
-        to expire on 31 December 2025 and has been extended by one year, to{" "}
-        <Strong>31 December 2026</Strong>.
+        to expire on 31 December 2025, was extended by one year to 31 December
+        2026, and has now been extended again, to{" "}
+        <Strong>31 December 2028</Strong>.
       </P>
 
       <P>
-        It has been extended before, so a further extension in a future budget
-        is entirely possible. But nothing beyond 31 December 2026 is currently
-        legislated, and planning a purchase on the assumption that a relief will
-        be renewed is a decision, not a forecast.
+        It has been extended twice, so a further extension in a future budget is
+        possible. But nothing beyond 31 December 2028 is currently legislated,
+        and planning a purchase on the assumption that a relief will be renewed
+        is a decision, not a forecast.
       </P>
 
       <P>
-        <Strong>Update, 28 October 2026:</Strong> Budget 2027 did extend it, to
-        31 December 2028, with the same &euro;5,000 maximum and reduced relief
+        <Strong>Update, 29 December 2026:</Strong> the extension to 31 December
+        2028 is now law, with the same &euro;5,000 maximum and reduced relief
         for cars with an OMSP between &euro;40,000 and &euro;50,000.
       </P>
 
@@ -168,16 +169,6 @@ export default function IrelandEvIncentivesTaper20262028() {
             ),
           },
           {
-            time: "31 December 2026",
-            title: "VRT relief expires",
-            body: (
-              <>
-                The up-to-&euro;5,000 relief for qualifying new EVs ends unless
-                extended again in a future budget.
-              </>
-            ),
-          },
-          {
             time: "2027",
             title: "OMV reduction halves",
             body: <>Down to &euro;5,000, raising the taxable benefit.</>,
@@ -189,11 +180,12 @@ export default function IrelandEvIncentivesTaper20262028() {
           },
           {
             time: "31 December 2028",
-            title: "Taper complete",
+            title: "VRT relief expires, BIK taper complete",
             body: (
               <>
-                The temporary reduction ends and BIK is charged on full original
-                market value.
+                The up-to-&euro;5,000 VRT relief for qualifying new EVs ends
+                unless extended again. The temporary OMV reduction ends too, and
+                BIK is charged on full original market value.
               </>
             ),
           },
@@ -243,9 +235,9 @@ export default function IrelandEvIncentivesTaper20262028() {
         <CheckLI>
           <Strong>If you want the VRT relief, the deadline is real.</Strong>{" "}
           Registration &mdash; not order, not shipping &mdash; must happen by 31
-          December 2026. Sea freight from our Asian and Australasian source
+          December 2028. Sea freight from our Asian and Australasian source
           markets typically runs to several weeks before you even reach the
-          registration queue, so a Q4 order is already tight.
+          registration queue, so leave room for both before the date.
         </CheckLI>
         <CheckLI>
           <Strong>Used EV imports need their own calculation.</Strong> The

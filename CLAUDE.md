@@ -178,6 +178,8 @@ Feeds and discovery, all automatic: `/news-sitemap.xml` (Google News, 48-hour wi
 
 **Japan → UK cluster.** Research base `japanese-car-import-uk-research.md` (every rule sourced and dated); guides in `src/config/blog-japan-uk.ts`; landing-page copy in `src/config/japan-uk.ts`. The landing pages state **no duty rate** (business decision 2026-10-07).
 
+**Sri Lanka import rules cluster** (2027-01-01). Pillar `/blog/sri-lanka-vehicle-import-rules`, with the personal-import, dealer and taxes guides in `src/config/blog-sri-lanka-rules.ts`, 25 news stories in `src/config/news-sri-lanka.ts` and six calculators. Every rate lives once, in `src/lib/sri-lanka-import-tax.ts` (tested); every citation once, in `src/config/sri-lanka-sources.ts`. The calculators are registered in `src/config/sri-lanka-tools.ts`, each with its own page under `src/app/(marketing)/`, and go into an article with `<ToolEmbed id="tax" />`. When a gazette changes a rate, change the engine and its test, then the prose that quotes a worked figure. A new Sri Lanka story goes in `SRI_LANKA_NEWS_GROUPS` (`ClusterLinks.tsx`) so the pillar links to it; a test fails if it does not. The figure cards come from `scripts/make-fact-cards.mjs` and `scripts/briefs/sri-lanka-fact-cards.json`.
+
 Three standing editorial rules: **never invent a tax, duty or registration-tax figure** — cite the revenue authority, date the check and add `<Disclaimer />`; **never forecast a currency** — name the pair, date the level, and say which side of the trade it lands on (a weak *source* currency makes the car cheaper; a weak *destination* currency makes everything dearer); and **a missing number is not a failure, a wrong number is.**
 
 ### Heading language: one heading says the whole thing
@@ -203,7 +205,7 @@ The rules:
 - **Keep it short enough to set at `text-5xl`** — one line of thought, usually
   under twelve words.
 - **Replace the eyebrow's visual job with a rule, not with more text.**
-  `/about-us` uses a 48 px sky→violet hairline (`SectionRule` in that page) above
+  `SectionRule` is a 48 px metal line with a red tip, used above
   each H2 to keep the visual step down from one section to the next.
 - **The one exception is an AEO direct-answer block**, where the eyebrow is the
   *question* a reader or an LLM would ask ("What is Providence Auto?") and the
@@ -219,6 +221,58 @@ sentence, the second clause set in muted ink (`zinc-400` on white) —
 one heading with no eyebrow, so every rule above applies to it. Never on the
 `/import-cars-from` keyword H1s. See `landing-page-playbook.md` recipe R1.
 
+### Finishes: lacquer, silver, one blue accent, and one thin red
+
+The site is painted like a car (business decision 2027-01-02). The finishes are
+classes in `globals.css` — use them, never a hand-written gradient:
+
+- **`.pa-gloss`** — the primary button on a light section. **`.pa-chrome`** —
+  the primary button on a black one. **`.pa-lacquer`** — a black section or
+  block. **`.pa-silver`** — a light panel. They are paint only: padding, radius
+  and `transition-feedback` stay on the element. Each is one even satin tone with
+  a lit top edge: no reflection stripe or metal gradient (round 3, 2027-01-02).
+- **Red (`racing`) is one line or light per screen.** Never a button, a form, a
+  price or a background: red already means "error" in the forms.
+- **Blue (`sapphire`) is the one accent** (business instruction 2027-01-02): what is
+  chosen, done or moving — the selected tab, ticks, progress bars, a finished
+  stamp, link hovers, focus rings. `sapphire` on light, `sapphire-light` on
+  black, `sapphire-mid` only for a ring that must show on both. Not a button or a
+  section background. On the homepage, never `sky-` or `violet-` beside it.
+- **Homepage sections fit in one screen on a laptop.** `--pa-screen` in
+  `globals.css` is the height left under the fixed header; cap the picture with
+  `lg:max-h-[calc(var(--pa-screen)-…)]` plus `w-full` (without it the cap narrows
+  the picture). Check 1536×730 and 1366×650.
+- **Silver is never text on white.** It is too faint to read.
+- **The black hero is the homepage's alone.** Other pages stay mostly light.
+- **Nothing is laid over a photo in `src/components/home/`** (business feedback 2027-01-02): no
+  label, button, gradient or second picture on the car. Words go beside or under
+  it. The six tiles share one size, one scale and one wheel line, and no car
+  appears twice. Sources and licences are listed in `src/config/home.ts`.
+- **The homepage has one motion idea: the showroom lights come on.** A photo
+  brightens against the black behind it (`.pa-lights-now`, `.pa-lights`), a group
+  dims around the item you rest on (`.pa-spotlight`), and the Export yard goes
+  dark around one car (`.pa-yard`). Dim the picture itself, never lay a layer
+  over it. New homepage motion extends this idea; it is not another fade-up.
+- **The Request step's paints** are one photo recoloured in the file
+  (`REQUEST_PAINTS` in `src/config/home.ts`). Resting on a country turns the
+  globe to it through `DotGlobe`'s `focus` prop.
+- **A replaced picture gets a new filename.** Cloudflare and browsers keep
+  everything in `public/` for 30 days, so an overwritten file shows the old photo.
+  A name used in the past and since deleted counts too: `git log --all -- <file>`
+  must be empty. Reusing `tile-*` put round 1's rejected photos back on screen
+  (2027-01-02).
+- **Scroll-linked motion** is the `.pa-scroll-*` classes. Every clipping ancestor
+  must use `.pa-clip`, never `overflow-hidden`: that makes a scroll container,
+  the timeline attaches to it, and the animation silently stands still. Only
+  `-approach` and `-sweep` are exempt, because they follow the page's own scroll
+  (`scroll(root)`) — which is why `GradientMesh` can keep `overflow-hidden`.
+
+The homepage is `src/app/page.tsx` plus `src/components/home/`, with its logos,
+tiles and globe colours in `src/config/home.ts`. The destination list and the four
+headline figures are in `src/config/destination-markets.ts`, shared with
+`/about-us`. `src/components/home/__tests__/home.test.tsx` holds the content the
+page must never lose.
+
 ### Secondary CTAs: one style, and always below the primary
 
 A page has **one primary CTA** — the thing it exists to drive. On editorial
@@ -228,8 +282,8 @@ equivalents) or the inquiry form. Everything else that asks the reader to act
 — is a **secondary CTA**, and there is exactly one treatment for it.
 
 **Use `<SecondaryCTA>`** (`src/components/SecondaryCTA.tsx`), which applies the
-`.pa-cta-secondary` surface defined in `globals.css`: a sky→violet accent bar,
-a tinted wash and a coloured lift shadow. Do not hand-roll another bordered
+`.pa-cta-secondary` surface defined in `globals.css`: a silver wash, a
+sapphire hairline and a soft lift shadow. Do not hand-roll another bordered
 `bg-zinc-50` panel — that is what the surrounding prose cards already look
 like, so a secondary CTA built that way reads as body content and is skipped.
 That is the exact failure this style was introduced to fix.
@@ -337,6 +391,13 @@ standard FAQ and the test that enforces title length, description length,
 answer length and "only Japan bids at auction" sit beside them. Add a country
 by adding an entry — never by forking the template.
 
+**Destination pages ("Import a car to <country>")** share one template,
+`src/app/(marketing)/import-cars-to/[destination]/DestinationLanding.tsx`. A
+country is one entry in `DESTINATION_PAGES`; how to add it is at the top of
+`src/config/destination-page.ts`. A fact read from an authority names its
+`source`, and a page with fewer than five of those, or no source route with a
+sourced rule, is `noindex` and out of the sitemap until it has them.
+
 ### Car imagery: the car must exist, match, and carry the right plate
 
 **Before adding or replacing any photograph of a car** — on a car page, a
@@ -351,6 +412,26 @@ run it through `car-imagery-checklist.md` at the repo root. The short version:
 - **A visible number plate must match the page's country, or be removed** —
   dealer placards, trade plates and background cars included. Remove one with
   `scripts/blur-plate.mjs`, on every size of the image.
+
+### The look: one accent, one opening, sections that fit a laptop
+
+Agreed on the homepage and applied to the whole public site on 2027-01-02:
+
+- **One accent: sapphire** (`--color-sapphire`, `-deep` for its hover,
+  `-light` on black). Selected states, links and icons use it; primary buttons
+  stay black (`.pa-gloss`), or `.pa-chrome` on a black section. No purple,
+  sky blue or amber as decoration, no gradient text, no glow blobs, no glass.
+- **A landing page opens with `<PageHero>`** (words left, one clean photo right;
+  `compact` when the opening also holds a country picker). **Nothing is laid
+  over a photograph** — no wash, text or colour. Its alt text and focal point
+  live in `src/config/hero-photos.ts`.
+- **A heading and its content fit one laptop screen (1536×730)** wherever the
+  content allows: lists of equal items go in one or two rows of columns, never a
+  tall single column. `cardColumns()` (`src/lib/card-columns.ts`) picks the
+  columns so no card is left alone on the last row; `<ValueProps>` is the
+  reasons-to-import block.
+- **Text is at least 12 px and 4.5:1**: `zinc-500` or darker on white,
+  `zinc-400` or lighter on black. Labels are sentence case, not spaced capitals.
 
 ### Motion and interaction: read the rule book first
 
@@ -391,6 +472,8 @@ The short version:
 /campaigns/[slug]          Dynamic campaign pages
 /auth/*                    Sign-in, sign-up, password reset
 /request                   Customer car request form
+/team                      Owns "car import consultant" (free consultation, by destination, source country and car type; copy in src/config/team-page.ts)
+/team/[slug]               One consultant's page
 /track/[id]                Request tracking by ID
 /dealer-dashboard          Dealer interface
 /ireland-cost-calculator   Landed cost calculator tool
@@ -410,6 +493,8 @@ The short version:
 /import-japanese-cars/dealership          B2B: UK dealerships buying Japanese stock
 /import-cars-from          Import-from hub (was /source-cars-from, which 301s)
 /import-cars-from/[country] One page per country we buy in
+/import-cars-to/[destination] One page per country we ship to, once written
+/import-cars-to-ireland    Ireland's page: same template, older address
 /import-cars-from/japan/auction-cars        Upcoming Japanese auction cars
 /import-cars-from/japan/auction-cars/[slug] One auction car (indexed until its auction day)
 /b2b-inquiry               B2B inquiry landing page: market check + 3-step dealer form (contact first, dealership optional)

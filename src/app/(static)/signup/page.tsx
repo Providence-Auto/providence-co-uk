@@ -12,6 +12,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import GradientMesh from "@/components/GradientMesh";
 import { createDealerProfile } from "@/actions/dealer-actions";
 import MinimalHeader from "@/components/MinimalHeader";
 import { Button } from "@/components/ui/button";
@@ -75,38 +76,39 @@ export default function SignUp() {
   };
 
   const glassInputClasses =
-    "bg-black/40 border-white/10 text-white placeholder:text-gray-600 focus-visible:ring-white/20 focus-visible:border-white/30 transition-feedback h-12";
+    "h-12 rounded-xl border-black/15 bg-white text-black placeholder:text-zinc-500 focus-visible:border-sapphire focus-visible:ring-4 focus-visible:ring-sapphire/15";
 
   return (
-    <main className="min-h-screen bg-black text-white flex flex-col relative overflow-hidden justify-center items-center py-12">
-      {/* Dark background glow */}
-      <div className="absolute top-0 left-0 w-full h-[600px] bg-gradient-to-b from-blue-900/10 to-black z-0 pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(30,30,30,0.5)_0%,rgba(0,0,0,1)_100%)] z-0 pointer-events-none" />
+    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-white px-4 pt-28 pb-16 text-black">
+      <GradientMesh />
 
       <MinimalHeader />
 
-      <div className="relative z-10 w-full max-w-md px-4 mt-8">
+      <div className="relative z-10 w-full max-w-md">
         <div className="text-center mb-6">
-          <h2 className="font-sans text-3xl font-bold tracking-tight text-white mb-2">
+          <h2 className="font-sans mb-2 text-3xl font-bold tracking-tighter text-black md:text-4xl">
             Partner Sign Up
           </h2>
-          <p className="text-gray-400">
+          <p className="text-zinc-600">
             Create your account to obtain your embed widget
           </p>
         </div>
 
-        <Card className="bg-white/5 backdrop-blur-xl border-white/10 shadow-2xl rounded-[2rem] overflow-hidden">
+        <Card className="overflow-hidden rounded-[2rem] border-black/8 bg-white shadow-[0_24px_50px_-28px_rgba(0,0,0,0.28)]">
           <CardHeader className="pb-2">
             <CardTitle className="sr-only">Dealer Registration</CardTitle>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSignUp} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="companyName" className="text-gray-400 text-xs">
+                <Label
+                  htmlFor="companyName"
+                  className="text-sm font-medium text-black"
+                >
                   Company Name
                 </Label>
                 <div className="relative">
-                  <Building className="absolute left-4 top-3.5 h-5 w-5 text-gray-500" />
+                  <Building className="absolute left-4 top-3.5 h-5 w-5 text-zinc-500" />
                   <Input
                     id="companyName"
                     required
@@ -119,11 +121,14 @@ export default function SignUp() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="name" className="text-gray-400 text-xs">
+                <Label
+                  htmlFor="name"
+                  className="text-sm font-medium text-black"
+                >
                   Contact Name
                 </Label>
                 <div className="relative">
-                  <User className="absolute left-4 top-3.5 h-5 w-5 text-gray-500" />
+                  <User className="absolute left-4 top-3.5 h-5 w-5 text-zinc-500" />
                   <Input
                     id="name"
                     required
@@ -136,11 +141,14 @@ export default function SignUp() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-gray-400 text-xs">
+                <Label
+                  htmlFor="email"
+                  className="text-sm font-medium text-black"
+                >
                   Email Address
                 </Label>
                 <div className="relative">
-                  <Mail className="absolute left-4 top-3.5 h-5 w-5 text-gray-500" />
+                  <Mail className="absolute left-4 top-3.5 h-5 w-5 text-zinc-500" />
                   <Input
                     id="email"
                     type="email"
@@ -154,11 +162,14 @@ export default function SignUp() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="website" className="text-gray-400 text-xs">
+                <Label
+                  htmlFor="website"
+                  className="text-sm font-medium text-black"
+                >
                   Website URL (Optional)
                 </Label>
                 <div className="relative">
-                  <Globe className="absolute left-4 top-3.5 h-5 w-5 text-gray-500" />
+                  <Globe className="absolute left-4 top-3.5 h-5 w-5 text-zinc-500" />
                   <Input
                     id="website"
                     placeholder="https://elitemotors.com"
@@ -170,11 +181,14 @@ export default function SignUp() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-gray-400 text-xs">
+                <Label
+                  htmlFor="password"
+                  className="text-sm font-medium text-black"
+                >
                   Password
                 </Label>
                 <div className="relative">
-                  <Lock className="absolute left-4 top-3.5 h-5 w-5 text-gray-500" />
+                  <Lock className="absolute left-4 top-3.5 h-5 w-5 text-zinc-500" />
                   <Input
                     id="password"
                     type="password"
@@ -190,7 +204,7 @@ export default function SignUp() {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full h-12 mt-4 text-md font-bold bg-white text-black hover:bg-gray-200 shadow-[0_0_30px_rgba(255,255,255,0.1)] hover:shadow-[0_0_40px_rgba(255,255,255,0.3)] transition-feedback rounded-full flex items-center justify-center gap-2"
+                className="pa-gloss mt-4 flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-base font-semibold transition-feedback"
               >
                 {isSubmitting ? (
                   <Loader2 className="h-5 w-5 animate-spin" />

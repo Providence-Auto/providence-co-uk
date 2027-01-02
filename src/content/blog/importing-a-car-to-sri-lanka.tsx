@@ -12,6 +12,7 @@ import {
   Strong,
   UL,
 } from "@/components/blog/prose";
+import { ToolEmbed } from "@/components/sri-lanka-tools/ToolWidget";
 
 export default function Body() {
   return (
@@ -21,7 +22,8 @@ export default function Body() {
         Sri Lanka works the other way round. Eligibility, customs valuation,
         engine-capacity bands and drivetrain treatment can move the final cost
         dramatically, and they can change between one shipment and the next.
-        Here is the process in the order that actually protects you.
+        Here is the process in the order that protects you, with the rules in
+        force from 1 January 2027.
       </Lead>
 
       <KeyTakeaways
@@ -31,8 +33,8 @@ export default function Body() {
             a car.
           </>,
           <>
-            Duty is assessed on{" "}
-            <Strong>customs valuation, not your invoice</Strong>.
+            Import tax is charged on the <Strong>value Customs accepts</Strong>,
+            which can be higher than your invoice.
           </>,
           <>
             Four of our source countries supply this market — compare the{" "}
@@ -48,9 +50,13 @@ export default function Body() {
       <H2 id="policy">Start with the policy, not the car</H2>
       <P>
         This is the single most important paragraph in this guide. Sri Lanka
-        restricted vehicle imports substantially from 2020 and has moved through
-        phased reopening since, with eligibility and treatment varying by
-        vehicle category. Anything published as a fixed rate card ages quickly.
+        suspended vehicle imports in 2020 and reopened them in February 2025.
+        The tax changed again on 1 January 2027. Every rule now in force is in
+        our{" "}
+        <InlineLink href="/blog/sri-lanka-vehicle-import-rules">
+          full guide to Sri Lanka vehicle import rules
+        </InlineLink>
+        .
       </P>
       <P>
         So the first step is not choosing a model. It is establishing, for the
@@ -104,9 +110,9 @@ export default function Body() {
 
       <H2 id="valuation">How customs valuation drives the cost</H2>
       <P>
-        Sri Lankan duty and excise are assessed on a customs valuation of the
-        vehicle rather than on what you paid for it. That single fact reshapes
-        the whole exercise.
+        Import tax is charged on the CIF value that Customs accepts. For a used
+        car, that is at least 85% of the price of the same model new in the
+        exporting country, even if you paid less.
       </P>
       <P>
         The practical consequence is that{" "}
@@ -119,6 +125,8 @@ export default function Body() {
         how the valuation will be reached for your specific vehicle is worth
         more than negotiating the purchase price.
       </P>
+      <P>Work out the full bill for your own car here.</P>
+      <ToolEmbed id="tax" />
       <P>
         The mechanics are set out in{" "}
         <InlineLink href="/blog/sri-lanka-vehicle-import-taxes-explained">
@@ -173,10 +181,15 @@ export default function Body() {
 
       <H2 id="registration">Registration and handover</H2>
       <P>
-        Registration paperwork follows clearance, and then the vehicle is plated
-        and handed over. We remain available afterwards for whatever the process
-        throws up — queries on the assessment, registration follow-ups, or
-        anything that surfaces in the first weeks of ownership.
+        The vehicle has to be registered with the Department of Motor Traffic
+        within <Strong>90 days of the Customs declaration</Strong>. After that
+        the fee is 3% of the CIF value a month, and no waiver is allowed. The{" "}
+        <InlineLink href="/sri-lanka-vehicle-registration-late-fee-calculator">
+          late fee calculator
+        </InlineLink>{" "}
+        gives your deadline. We remain available afterwards for whatever the
+        process throws up — queries on the assessment, registration follow-ups,
+        or anything that surfaces in the first weeks of ownership.
       </P>
       <P>
         For which vehicles actually make sense on Sri Lankan roads and in Sri

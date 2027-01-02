@@ -35,7 +35,7 @@ export default function DualRangeSlider({
     <div className="relative h-6 flex items-center touch-none">
       <div className="absolute h-1.5 w-full rounded-full bg-black/10" />
       <div
-        className="absolute h-1.5 rounded-full bg-[#4da8da]"
+        className="absolute h-1.5 rounded-full bg-sapphire"
         style={{ left: `${minPct}%`, right: `${100 - maxPct}%` }}
       />
       <input

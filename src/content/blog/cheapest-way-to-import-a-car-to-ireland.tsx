@@ -25,8 +25,8 @@ export default function Body() {
       <KeyTakeaways
         items={[
           <>
-            Import a car that qualifies for <Strong>0% duty</Strong> — and insist
-            on the origin document that proves it.
+            Import a car that qualifies for <Strong>0% duty</Strong> — and
+            insist on the origin document that proves it.
           </>,
           <>
             Match the <Strong>source country</Strong> to the car: Japan for
@@ -124,12 +124,13 @@ export default function Body() {
 
       <H2 id="step-4">4. Keep VRT low with CO₂ and NOx</H2>
       <P>
-        VRT is your biggest controllable cost — 7% to 41% of OMSP set by CO₂.
-        Staying under roughly <Strong>110 g/km</Strong> keeps you in the 7–13%
-        range. Favour <Strong>petrol or hybrid over diesel</Strong>: diesels
-        carry a NOx levy capped at €4,850 (versus €600 for petrol), and an old
-        diesel with no documented NOx figure is assessed at the highest assumed
-        rate — a common, expensive surprise. The full breakdown is in{" "}
+        VRT is your biggest controllable cost — 7% to 42% of OMSP set by CO₂, on
+        the rates from 1 January 2027. Staying at or under{" "}
+        <Strong>110 g/km</Strong> keeps you in the 7–14.5% range. Favour{" "}
+        <Strong>petrol or hybrid over diesel</Strong>: diesels carry a NOx levy
+        capped at €4,850 (versus €600 for petrol), and an old diesel with no
+        documented NOx figure is assessed at the highest assumed rate — a
+        common, expensive surprise. The full breakdown is in{" "}
         <InlineLink href="/blog/vrt-explained-ireland">
           VRT explained
         </InlineLink>
@@ -142,8 +143,8 @@ export default function Body() {
       </P>
       <UL>
         <CheckLI>
-          <Strong>Battery EV relief (by 31 Dec 2028)</Strong> — up to €5,000
-          off VRT, the lowest 7% band, and zero NOx. A closing window.
+          <Strong>Battery EV relief (by 31 Dec 2028)</Strong> — up to €5,000 off
+          VRT, the lowest 7% band, and zero NOx. A closing window.
         </CheckLI>
         <CheckLI>
           <Strong>The 30-year classic rule</Strong> — a car over 30 years old at
@@ -174,10 +175,10 @@ export default function Body() {
       <P>
         Doing it yourself saves a service fee but exposes you to exactly the
         mistakes that make imports expensive — paying 10% duty for want of one
-        document, mis-judging the VRT band, or importing a car that fails the Irish
-        NCT. A good importer prices the full landed cost up front and handles
-        customs, VRT and registration, which usually protects more than it
-        costs. Either way, the golden rule holds: model the full landed cost
+        document, mis-judging the VRT band, or importing a car that fails the
+        Irish NCT. A good importer prices the full landed cost up front and
+        handles customs, VRT and registration, which usually protects more than
+        it costs. Either way, the golden rule holds: model the full landed cost
         before you bid. Start with our{" "}
         <InlineLink href="/ireland-cost-calculator">
           import cost calculator

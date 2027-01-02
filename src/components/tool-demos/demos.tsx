@@ -42,7 +42,7 @@ function stamp(frame: LoopFrame): number {
 
 function Panel({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-2xl bg-zinc-50 p-5 ring-1 ring-black/5">
+    <div className="flex h-full flex-col rounded-2xl bg-zinc-50 p-5 ring-1 ring-black/5 lg:in-data-compact:p-4">
       {children}
     </div>
   );
@@ -74,13 +74,13 @@ function PanelHeader({
 function Counter({ levels, noun }: { levels: number[]; noun: string }) {
   const done = levels.filter((level) => level >= 0.999).length;
   return (
-    <span className="text-xs font-semibold tabular-nums text-zinc-500">
+    <span className="text-xs font-semibold tabular-nums text-zinc-600">
       {done} of {levels.length} {noun}
     </span>
   );
 }
 
-/** The stamp a demo lands on: grey while working, gradient once done. */
+/** The stamp a demo lands on: grey while working, the accent blue once done. */
 function Stamp({
   level,
   done,
@@ -93,16 +93,14 @@ function Stamp({
   const finished = level > 0.5;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors duration-300 ${
-        finished
-          ? "bg-gradient-to-r from-sky-500 to-violet-500 text-white"
-          : "bg-zinc-200/70 text-zinc-500"
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-300 ${
+        finished ? "bg-sapphire text-white" : "bg-zinc-200/70 text-zinc-600"
       }`}
     >
       {finished ? (
         <Check className="size-3" strokeWidth={3} />
       ) : (
-        <span className="size-1.5 rounded-full bg-amber-400" />
+        <span className="size-1.5 rounded-full bg-sapphire" />
       )}
       {finished ? done : working}
     </span>
@@ -129,7 +127,7 @@ function StepMark({ level }: { level: number }) {
         cy="10"
         r="8"
         fill="none"
-        stroke="#0ea5e9"
+        stroke="var(--color-sapphire)"
         strokeWidth="2"
         strokeLinecap="round"
         strokeDasharray={circumference}
@@ -137,7 +135,7 @@ function StepMark({ level }: { level: number }) {
         transform="rotate(-90 10 10)"
       />
       <g style={{ opacity: ticked }}>
-        <circle cx="10" cy="10" r="9" fill="#8b5cf6" />
+        <circle cx="10" cy="10" r="9" fill="var(--color-sapphire)" />
         <path
           d="M6 10.4l2.6 2.6L14 7.6"
           fill="none"
@@ -174,7 +172,7 @@ export function InspectionDemo({
   const levels = rows.map((_, index) => step(frame, index, rows.length));
 
   return (
-    <div ref={ref}>
+    <div ref={ref} className="h-full">
       <Panel>
         <PanelHeader
           title="Inspection report"
@@ -185,7 +183,10 @@ export function InspectionDemo({
             const level = levels[index];
             const local = index === points.length;
             return (
-              <li key={row} className="flex items-center gap-3 py-2">
+              <li
+                key={row}
+                className="flex items-center gap-3 py-2 lg:in-data-compact:py-1.5"
+              >
                 <StepMark level={level} />
                 <span
                   className={
@@ -199,17 +200,17 @@ export function InspectionDemo({
                 </span>
                 <Camera
                   aria-hidden
-                  className="ml-auto size-4 shrink-0 text-violet-500"
+                  className="ml-auto size-4 shrink-0 text-zinc-500"
                   style={{ opacity: clamp01((level - 0.75) / 0.25) }}
                 />
               </li>
             );
           })}
         </ul>
-        <div className="mt-3">
+        <div className="mt-auto pt-3">
           <Stamp level={stamp(frame)} done={stampLabel} working="Checking" />
         </div>
-        <p className="mt-3 border-t border-black/5 pt-3 text-xs leading-relaxed text-zinc-500">
+        <p className="mt-3 border-t border-black/5 pt-3 lg:in-data-compact:mt-2.5 lg:in-data-compact:pt-2.5 text-xs leading-relaxed text-zinc-600">
           {guarantee}
         </p>
       </Panel>
@@ -229,12 +230,12 @@ function AmountBar({ level, wide = false }: { level: number; wide?: boolean }) {
     <span
       aria-hidden
       className={`relative block shrink-0 overflow-hidden rounded-full bg-zinc-200 ${
-        wide ? "h-2.5 w-24" : "h-2 w-16"
+        wide ? "h-1.5 w-24" : "h-1 w-16"
       }`}
     >
       <span
-        className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-sky-500 to-violet-500"
-        style={{ width: `${level * 100}%` }}
+        className="absolute inset-0 rounded-full bg-sapphire"
+        style={{ transform: `translateX(${(level - 1) * 100}%)` }}
       />
     </span>
   );
@@ -262,7 +263,7 @@ export function LandedQuoteDemo({
 
   const group = (label: string, rows: string[]) => (
     <div className="py-2">
-      <p className="mb-1.5 text-xs font-medium text-zinc-500">{label}</p>
+      <p className="mb-1.5 text-xs font-medium text-zinc-600">{label}</p>
       <ul className="space-y-2">
         {rows.map((row) => (
           <li key={row} className="flex items-center justify-between gap-4">
@@ -275,7 +276,7 @@ export function LandedQuoteDemo({
   );
 
   return (
-    <div ref={ref}>
+    <div ref={ref} className="h-full">
       <Panel>
         <PanelHeader
           title="Landed quote"
@@ -298,7 +299,7 @@ export function LandedQuoteDemo({
           </span>
           <AmountBar level={step(frame, lines.length, count)} wide />
         </div>
-        <div className="mt-3">
+        <div className="mt-auto pt-3">
           <Stamp level={stamp(frame)} done={quote.stamp} working="Pricing" />
         </div>
       </Panel>
@@ -326,11 +327,11 @@ export function DocumentPackDemo({
   );
 
   return (
-    <div ref={ref}>
+    <div ref={ref} className="h-full">
       <Panel>
         <PanelHeader
           title="Document pack"
-          icon={<FolderOpen aria-hidden className="size-4 text-sky-500" />}
+          icon={<FolderOpen aria-hidden className="size-4 text-zinc-500" />}
           status={<Counter levels={levels} noun="ready" />}
         />
         <ul className="space-y-1.5">
@@ -355,14 +356,14 @@ export function DocumentPackDemo({
                 <Check
                   aria-hidden
                   strokeWidth={3}
-                  className="ml-auto mt-0.5 size-3.5 shrink-0 text-violet-500"
+                  className="ml-auto mt-0.5 size-3.5 shrink-0 text-sapphire"
                   style={{ opacity: clamp01((level - 0.75) / 0.25) }}
                 />
               </li>
             );
           })}
         </ul>
-        <div className="mt-3">
+        <div className="mt-auto pt-3">
           <Stamp level={stamp(frame)} done={stampLabel} working="Preparing" />
         </div>
       </Panel>
@@ -384,12 +385,12 @@ export function TrackingDemo({ stages }: { stages: VoyageStage[] }) {
     stages.filter((stage) => stage.at <= t + 1e-6).at(-1) ?? stages[0];
 
   return (
-    <div ref={ref}>
+    <div ref={ref} className="h-full">
       <Panel>
         <PanelHeader
           title="Your import"
           status={
-            <span className="text-xs font-semibold text-zinc-500">
+            <span className="text-xs font-semibold text-zinc-600">
               Stage {stages.indexOf(current) + 1} of {stages.length}
             </span>
           }
@@ -400,7 +401,7 @@ export function TrackingDemo({ stages }: { stages: VoyageStage[] }) {
             aria-hidden
             className="mt-1 flex items-center justify-between gap-4"
           >
-            <span className="text-sm text-zinc-500">
+            <span className="text-sm text-zinc-600">
               Now:{" "}
               <span className="font-semibold text-zinc-900">
                 {current.label}
@@ -411,7 +412,7 @@ export function TrackingDemo({ stages }: { stages: VoyageStage[] }) {
                 <span
                   key={stage.label}
                   className={`size-2 rounded-full transition-colors duration-300 ${
-                    stage.at <= t + 1e-6 ? "bg-violet-500" : "bg-zinc-300"
+                    stage.at <= t + 1e-6 ? "bg-sapphire" : "bg-zinc-300"
                   }`}
                 />
               ))}

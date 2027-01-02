@@ -31,6 +31,16 @@ export function latLngToVec3({ lat, lng }: LatLng, radius = 1): Vec3 {
   };
 }
 
+/**
+ * The spin that turns a point to face the viewer, as the turn nearest to
+ * `current`, so the globe never goes the long way round.
+ */
+export function facingSpin({ x, z }: Vec3, current: number): number {
+  const turn = 2 * Math.PI;
+  const target = Math.atan2(-x, z);
+  return target + Math.round((current - target) / turn) * turn;
+}
+
 /** Spins a point about the polar axis. Positive `angle` scrolls the globe east. */
 export function rotateY({ x, y, z }: Vec3, angle: number): Vec3 {
   const cos = Math.cos(angle);

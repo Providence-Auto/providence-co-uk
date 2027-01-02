@@ -8,9 +8,11 @@ import {
   type GlobePlace,
   type GlobeRoute,
 } from "@/config/globe";
+import { Spring } from "@/lib/fluid";
 import {
   angleBetween,
   arcPoint,
+  facingSpin,
   fibonacciSphere,
   isLand,
   type LandMask,
@@ -65,25 +67,25 @@ export type GlobePalette = {
   arcs: string[];
 };
 
-/** Matches .pa-headline-gradient / .pa-mesh in globals.css. */
+/** The site's one accent on a light section: sapphire routes, grey ends. */
 export const GLOBE_PALETTE_LIGHT: GlobePalette = {
   dot: "24, 24, 27",
   ocean: "rgba(244, 244, 245, 0.55)",
   limb: "rgba(161, 161, 170, 0.35)",
-  source: "#0ea5e9",
-  hub: "#8b5cf6",
-  destination: "#ec4899",
-  arcs: ["#0ea5e9", "#8b5cf6", "#ec4899", "#2dd4bf"],
+  source: "#1546c8",
+  hub: "#1546c8",
+  destination: "#3f3f46",
+  arcs: ["#1546c8", "#3f72ff", "#71717a", "#8aabff"],
 };
 
 export const GLOBE_PALETTE_DARK: GlobePalette = {
   dot: "228, 228, 231",
   ocean: "rgba(24, 24, 27, 0.65)",
   limb: "rgba(113, 113, 122, 0.45)",
-  source: "#38bdf8",
-  hub: "#a78bfa",
-  destination: "#f472b6",
-  arcs: ["#38bdf8", "#a78bfa", "#f472b6", "#5eead4"],
+  source: "#5c88ff",
+  hub: "#8aabff",
+  destination: "#d9dce0",
+  arcs: ["#5c88ff", "#8aabff", "#d9dce0", "#3f72ff"],
 };
 
 const MASK_SRC = "/globe/land-mask.png";
@@ -142,7 +144,17 @@ type Props = {
    * page that must not print the destination list (/b2b-inquiry).
    */
   label?: string;
+  /**
+   * A place id to turn to and light up: its routes stay bright and the rest
+   * dim. Null lets the globe drift again. Changing it never rebuilds the scene.
+   */
+  focus?: string | null;
 };
+
+/** Spring units per radian. Spring settles in pixels; half a radian is not rest. */
+const SPIN_UNITS = 1000;
+/** How far the other routes and places dim while one country is in focus. */
+const UNFOCUSED_ALPHA = 0.14;
 
 export default function DotGlobe({
   places = GLOBE_PLACES,
@@ -154,7 +166,10 @@ export default function DotGlobe({
   palette = GLOBE_PALETTE_LIGHT,
   className = "",
   label,
+  focus = null,
 }: Props) {
+  const focusRef = useRef<string | null>(focus);
+  const applyFocusRef = useRef<() => void>(() => {});
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -181,6 +196,13 @@ export default function DotGlobe({
     let dragging = false;
     let lastPointerX = 0;
     let onScreen = true;
+
+    // Focus (kind C): a spring that starts from the globe's own angle and speed,
+    // so moving down the country list redirects it mid-turn. `glow` is how far
+    // the other routes have dimmed, 0 to 1.
+    let turning: Spring | null = null;
+    let lit: string | null = null;
+    let glow = 0;
 
     // Flat typed arrays rather than objects: the loop rotates every dot each
     // frame, and allocating ~3,500 objects 60 times a second is the difference
@@ -213,6 +235,8 @@ export default function DotGlobe({
         return {
           a,
           b,
+          from: route.from,
+          to: route.to,
           duration: 2.6 + angleBetween(a, b) * 1.9,
           phase: (index * 0.618) % 1,
           colour: palette.arcs[index % palette.arcs.length],
@@ -344,15 +368,18 @@ export default function DotGlobe({
         };
       };
 
+      const levelOf = (...ids: string[]) =>
+        lit && !ids.includes(lit) ? 1 - glow * (1 - UNFOCUSED_ALPHA) : 1;
+
       for (const lane of lanes) {
+        const level = levelOf(lane.from, lane.to);
         const cycle = (((elapsed / lane.duration + lane.phase) % 1) + 1) % 1;
         const drawing = cycle < DRAW_SHARE;
         // While drawing, the far end advances from the source to the
         // destination; afterwards the whole route is held and faded out.
         const head = drawing ? cycle / DRAW_SHARE : 1;
-        const routeAlpha = drawing
-          ? 1
-          : 1 - (cycle - DRAW_SHARE) / (1 - DRAW_SHARE);
+        const routeAlpha =
+          level * (drawing ? 1 : 1 - (cycle - DRAW_SHARE) / (1 - DRAW_SHARE));
 
         ctx.lineCap = "round";
         ctx.strokeStyle = lane.colour;
@@ -379,7 +406,7 @@ export default function DotGlobe({
         if (drawing) {
           const tip = sampleArc(lane, head);
           if (tip.fade > 0) {
-            ctx.globalAlpha = tip.fade;
+            ctx.globalAlpha = tip.fade * level;
             ctx.fillStyle = lane.colour;
             ctx.beginPath();
             ctx.arc(tip.point.x, tip.point.y, 2.4, 0, Math.PI * 2);
@@ -395,7 +422,7 @@ export default function DotGlobe({
             ctx.arc(
               end.point.x,
               end.point.y,
-              2.4 + (1 - routeAlpha) * 5,
+              2.4 + (1 - routeAlpha / level) * 5,
               0,
               Math.PI * 2,
             );
@@ -409,7 +436,7 @@ export default function DotGlobe({
       // between runs.
       for (const marker of markers) {
         const v = orient(marker.vec);
-        const fade = depthAlpha(v.z);
+        const fade = depthAlpha(v.z) * levelOf(marker.place.id);
         if (fade <= 0) continue;
         const p = project(v, radius, cx, cy);
         const pulse =
@@ -424,7 +451,8 @@ export default function DotGlobe({
 
         ctx.globalAlpha = fade;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        const chosen = lit === marker.place.id ? glow : 0;
+        ctx.arc(p.x, p.y, 2 + chosen * 2.5, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
@@ -438,10 +466,20 @@ export default function DotGlobe({
 
       if (dragging) {
         // Held: the pointer owns the angle.
+      } else if (turning) {
+        const done = turning.step(dt);
+        spin = turning.value / SPIN_UNITS;
+        velocity = turning.velocity / SPIN_UNITS;
+        // Rest on the country until the reader moves on.
+        if (done) velocity = 0;
       } else {
         velocity += (speed - velocity) * Math.min(1, dt * 2.5);
         spin += velocity * dt;
       }
+
+      const towards = focusRef.current ? 1 : 0;
+      glow += (towards - glow) * Math.min(1, dt * 7);
+      if (!towards && glow < 0.01) lit = null;
 
       draw(now / 1000);
       frame = requestAnimationFrame(tick);
@@ -450,6 +488,7 @@ export default function DotGlobe({
     const onPointerDown = (event: PointerEvent) => {
       if (!interactive) return;
       dragging = true;
+      turning = null;
       lastPointerX = event.clientX;
       canvas.setPointerCapture(event.pointerId);
     };
@@ -466,6 +505,34 @@ export default function DotGlobe({
       if (canvas.hasPointerCapture(event.pointerId)) {
         canvas.releasePointerCapture(event.pointerId);
       }
+    };
+
+    applyFocusRef.current = () => {
+      const id = focusRef.current;
+      const marker = id ? markers.find((m) => m.place.id === id) : undefined;
+      if (!marker) {
+        turning = null;
+        if (reduceMotion) {
+          lit = null;
+          glow = 0;
+          draw(0);
+        }
+        return;
+      }
+      lit = marker.place.id;
+      const target = facingSpin(marker.vec, spin);
+      if (reduceMotion) {
+        // One still frame, already turned.
+        spin = target;
+        glow = 1;
+        draw(0);
+        return;
+      }
+      if (!turning) {
+        turning = new Spring(spin * SPIN_UNITS);
+        turning.velocity = velocity * SPIN_UNITS;
+      }
+      turning.retarget(target * SPIN_UNITS);
     };
 
     const resizeObserver = new ResizeObserver(() => {
@@ -493,6 +560,7 @@ export default function DotGlobe({
     visibility.observe(wrap);
 
     resize();
+    if (focusRef.current) applyFocusRef.current();
 
     loadLandMask()
       .then((mask) => {
@@ -534,6 +602,7 @@ export default function DotGlobe({
 
     return () => {
       cancelled = true;
+      applyFocusRef.current = () => {};
       if (frame) cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       visibility.disconnect();
@@ -543,6 +612,11 @@ export default function DotGlobe({
       canvas.removeEventListener("pointercancel", onPointerUp);
     };
   }, [places, routes, dotCount, tilt, speed, interactive, palette]);
+
+  useEffect(() => {
+    focusRef.current = focus;
+    applyFocusRef.current();
+  }, [focus]);
 
   const marketNames = places.map((place) => place.name).join(", ");
 

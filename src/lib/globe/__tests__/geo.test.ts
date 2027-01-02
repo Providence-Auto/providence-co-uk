@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   angleBetween,
   arcPoint,
+  facingSpin,
   fibonacciSphere,
   isLand,
   type LandMask,
@@ -290,5 +291,23 @@ describe("project", () => {
   it("marks the far hemisphere invisible", () => {
     expect(project({ x: 0, y: 0, z: -1 }, 100, 0, 0).visible).toBe(false);
     expect(project({ x: 1, y: 0, z: 0 }, 100, 0, 0).visible).toBe(false);
+  });
+});
+
+describe("facingSpin", () => {
+  const japan = latLngToVec3({ lat: 35.68, lng: 139.69 });
+
+  it("brings the place to the middle of the near side", () => {
+    const v = rotateY(japan, facingSpin(japan, -1.2));
+    expect(v.x).toBeCloseTo(0, 6);
+    expect(v.z).toBeGreaterThan(0);
+  });
+
+  it("never turns more than half way round, however far it has spun", () => {
+    for (const current of [-40, -3, 0, 2.9, 17, 250]) {
+      expect(
+        Math.abs(facingSpin(japan, current) - current),
+      ).toBeLessThanOrEqual(Math.PI + 1e-9);
+    }
   });
 });
