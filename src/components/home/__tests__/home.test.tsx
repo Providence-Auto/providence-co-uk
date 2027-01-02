@@ -136,7 +136,7 @@ describe("the home page's pictures and motion", () => {
 
   it("only names pictures that exist", () => {
     const files = new Set(
-      [...html.matchAll(/\/(?:home|car_logo|country)\/[\w.-]+/g)].map(
+      [...html.matchAll(/\/(?:home|car_logo|country\/flat)\/[\w.-]+/g)].map(
         (m) => m[0],
       ),
     );

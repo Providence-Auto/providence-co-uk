@@ -10,22 +10,15 @@ import { COMPANY_FIGURES } from "@/config/destination-markets";
 export default function HomeProof() {
   return (
     <section className="pa-clip pa-lacquer relative py-24 text-white md:py-36">
-      <img
-        src="/home/metal-dark.webp"
-        srcSet="/home/metal-dark-900.webp 900w, /home/metal-dark.webp 1600w"
-        sizes="100vw"
-        alt=""
-        aria-hidden="true"
-        width={1600}
-        height={1000}
-        loading="lazy"
-        decoding="async"
-        className="pa-scroll-drift pointer-events-none absolute top-[-34%] left-[-12%] h-auto w-[124%] max-w-none min-w-[900px] opacity-45"
-      />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
-        <div className="grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">
           {COMPANY_FIGURES.map((figure, i) => (
-            <Reveal key={figure.label} y={20} delay={i * 0.08}>
+            <Reveal
+              key={figure.label}
+              y={20}
+              delay={i * 0.08}
+              className="border-t border-white/20 pt-6 md:pt-8"
+            >
               <OdometerCounter
                 value={figure.value}
                 suffix={figure.suffix}

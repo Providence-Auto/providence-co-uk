@@ -25,10 +25,8 @@ export default function WhatsAppCTA() {
     <Reveal
       y={30}
       duration={0.8}
-      className="mt-20 md:mt-28 rounded-[2rem] md:rounded-[2.5rem] border border-silver-line pa-silver p-8 md:p-12 overflow-hidden relative"
+      className="mt-20 md:mt-28 rounded-[2rem] md:rounded-[2.5rem] border border-silver-line bg-white p-8 md:p-12 overflow-hidden relative"
     >
-      <div className="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full blur-[90px] bg-emerald-500/10" />
-
       <div className="relative z-10 flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
         <div className="flex-1">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter text-balance text-black mb-3">
@@ -58,7 +56,7 @@ export default function WhatsAppCTA() {
             href={GENERAL_WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-base px-7 py-4 rounded-full transition-feedback shadow-md shadow-emerald-900/20"
+            className="group inline-flex items-center gap-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-base px-7 py-4 rounded-full transition-feedback"
           >
             <WhatsAppIcon className="h-5 w-5" />
             Chat on WhatsApp

@@ -42,9 +42,9 @@ export default function Page() {
       />
       <HomePaths />
       <HomeTiles />
-      <section className="bg-white pb-20 md:pb-28">
+      <section className="pa-clip bg-white pb-20 md:pb-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <GalleryPreview featuredTag="luxury-cars" />
+          <GalleryPreview featuredTag="luxury-cars" bleed />
         </div>
       </section>
       <HomeProof />

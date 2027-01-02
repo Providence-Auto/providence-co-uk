@@ -29,7 +29,8 @@ export const BRAND_LOGOS = [
   { src: "porsche-logo.webp", alt: "Porsche Logo" },
 ];
 
-/** Files in /public/country. */
+/** Files in /public/country/flat: the flag alone, without the caption baked into
+    the older files in /public/country, which was black and lost on black. */
 export const FLAG_LOGOS = [
   { src: "australia.webp", alt: "Australia" },
   { src: "bahamas.webp", alt: "Bahamas" },
@@ -74,6 +75,28 @@ export const HOME_GLOBE_PALETTE: GlobePalette = {
   ),
 };
 
+/**
+ * The Request step's car. Each paint is one photograph, the Ferrari 296 in
+ * public/about, recoloured in the file: the red goes and the reflections stay.
+ * `image` is the path without its size, as in -900.webp.
+ */
+export const REQUEST_PAINTS = [
+  {
+    name: "Red",
+    swatch: "#b3101c",
+    image: "/home/paint-red",
+    alt: "A Ferrari 296 with a Providence Auto plate, in the colour chosen",
+  },
+  { name: "Black", swatch: "#111214", image: "/home/paint-black", alt: "" },
+  { name: "Grey", swatch: "#666a71", image: "/home/paint-grey", alt: "" },
+  { name: "Blue", swatch: "#1c3f9c", image: "/home/paint-blue", alt: "" },
+] as const;
+
+export const REQUEST_TRIM = {
+  image: "/home/paint-trim.webp",
+  alt: "The red leather cabin of a right-hand-drive Ferrari 296",
+} as const;
+
 // Stock photographs in public/home, all under the Unsplash licence (free for
 // commercial use, no credit required), checked on each photo's page on
 // 2027-01-02. Dealer and museum placards and the shipping line's name were
@@ -85,14 +108,15 @@ export const HOME_GLOBE_PALETTE: GlobePalette = {
 //   path-dealers     t4yzxOtDZgQ   @zerotake
 //   export-yard      _Gfb0i7ECpk   @photoken123
 //   shipping-dusk-*  xpnNMW5L-0c   @frontrowsociety_net
-//   studio-luxury     3ARXqTfTy30   @hyundaimotorgroup   Genesis G90
-//   studio-suv        w5HkSArtyow   @lukasparnican       Mercedes-Benz SUV
-//   studio-electric   r3FdW7wwKqI   @hyundaimotorgroup   Genesis GV60
-//   studio-bikes      HGCzmbaMGqo   @patrickian4         Triumph Thruxton
-//   studio-cars       ko4wl3vRt5o   @esmeraldheqimaj     Porsche 911 Targa 4S
+//   tile-luxury     3ARXqTfTy30   @hyundaimotorgroup   Genesis G90
+//   tile-suv        w5HkSArtyow   @lukasparnican       Mercedes-Benz SUV
+//   tile-electric   r3FdW7wwKqI   @hyundaimotorgroup   Genesis GV60
+//   tile-bikes      HGCzmbaMGqo   @patrickian4         Triumph Thruxton
+//   tile-cars       ko4wl3vRt5o   @esmeraldheqimaj     Porsche 911 Targa 4S
 //
-// request-* are crops of the Ferrari 296 photos already in public/about, and
-// studio-chinese is cut from public/cars/omoda-c9-shs/front-architecture.webp.
+// export-yard-one is the orange car cut from export-yard, in register with it.
+// paint-* are the Ferrari 296 photos already in public/about, recoloured, and
+// tile-chinese is cut from public/cars/omoda-c9-shs/front-architecture.webp.
 
 /**
  * "Import the car or bike you have in mind." — one tile per class page. `tag`
@@ -103,32 +127,32 @@ export const HOME_GLOBE_PALETTE: GlobePalette = {
 export const HOME_TILES = [
   {
     tag: "luxury-cars",
-    image: "/home/studio-luxury.webp",
+    image: "/home/tile-luxury.webp",
     alt: "The front of a dark blue Genesis G90",
   },
   {
     tag: "suvs",
-    image: "/home/studio-suv.webp",
+    image: "/home/tile-suv.webp",
     alt: "The front of a grey Mercedes-Benz SUV",
   },
   {
     tag: "electric-cars",
-    image: "/home/studio-electric.webp",
+    image: "/home/tile-electric.webp",
     alt: "The front of a white Genesis GV60",
   },
   {
     tag: "bikes",
-    image: "/home/studio-bikes.webp",
+    image: "/home/tile-bikes.webp",
     alt: "A dark green Triumph Thruxton motorcycle",
   },
   {
     tag: "chinese-cars",
-    image: "/home/studio-chinese.webp",
+    image: "/home/tile-chinese.webp",
     alt: "A silver Omoda C9",
   },
   {
     tag: "cars",
-    image: "/home/studio-cars.webp",
+    image: "/home/tile-cars.webp",
     alt: "The back of a white Porsche 911 Targa 4S",
   },
 ] as const;
