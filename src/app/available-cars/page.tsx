@@ -41,7 +41,7 @@ export default async function AvailableCarsPage() {
   const jsonLd = stockItemListJsonLd(cars, `${STOCK_SITE}${STOCK_PUBLIC_PATH}`);
 
   return (
-    <div className="min-h-screen bg-zinc-50 pb-20 text-black">
+    <div className="min-h-screen bg-[#FAFAFA] pb-20 font-sans text-black">
       <script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD built from our own data
@@ -52,7 +52,7 @@ export default async function AvailableCarsPage() {
       <JsonLd
         data={breadcrumbJsonLd([{ name: STOCK_H1, path: STOCK_PUBLIC_PATH }])}
       />
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-6 sm:px-6">
+      <header className="mx-auto flex max-w-7xl items-center justify-between px-4 py-6 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
           <Image src="/logo.png" alt="" width={28} height={28} priority />
           <span className="text-[15px] font-bold tracking-tight">
@@ -61,14 +61,14 @@ export default async function AvailableCarsPage() {
         </Link>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6 sm:pt-10">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+      <main className="mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 sm:pt-10">
+        <h1 className="text-4xl font-bold tracking-tighter text-balance md:text-5xl">
           {STOCK_H1}
         </h1>
-        <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-zinc-600">
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-600">
           {STOCK_ANSWER}
         </p>
-        <p className="mt-3 text-sm text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-600">
           {cars.length} {cars.length === 1 ? "car" : "cars"}
           {latest ? ` · updated ${updated(latest)}` : ""}
         </p>
