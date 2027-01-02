@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { MERGED_CAR_PAGES } from "./src/config/merged-car-pages";
 
 /** Hosts that must never be crawled or indexed. Regex, anchored ^...$ by Next. */
 const NON_PROD_HOSTS = "(staging|dev)\\.providenceauto\\.co\\.uk";
@@ -83,6 +84,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // "/:path*" also matches the car page itself, with nothing after it.
+      ...MERGED_CAR_PAGES.map(({ from, to }) => ({
+        source: `/b2c/gallery/${from}/:path*`,
+        destination: `/b2c/gallery/${to}/:path*`,
+        permanent: true,
+      })),
       // The Chinese-brand RHD page moved to its keyword on 2026-11-30
       // (src/config/chinese-cars.ts).
       {
